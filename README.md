@@ -2,6 +2,8 @@
 
 A demo bookshop of myth and history where every feature runs on a data structure written by hand in Rust, and an X-ray panel shows that structure at work.
 
+Live: **https://trie-and-true.vercel.app**
+
 The Rust engine is compiled to WebAssembly and runs in a Web Worker in your browser. There is no server: your cart and orders stay in your browser.
 
 > This repo started as a semester-3 data structures project in C++ (kept at the tag [`v0-cpp`](../../tree/v0-cpp)). This version rewrites it so the structures are real, tested and visible. See [docs/AUDIT.md](docs/AUDIT.md).
@@ -10,8 +12,8 @@ The Rust engine is compiled to WebAssembly and runs in a Web Worker in your brow
 
 | Slice | What it adds | State |
 |---|---|---|
-| 01 | Walking skeleton: Rust engine in WASM, Vue page, CI, Vercel | in progress |
-| 02 | Shelf and trie search | planned |
+| 01 | Walking skeleton: Rust engine in WASM, Vue page, CI, Vercel | done |
+| 02 | Shelf with typographic covers; search as you type on a trie, inline completion, X-ray of the walk | done |
 | 03 | Price tree (AVL order-statistic tree) | planned |
 | 04 | Book page, LRU recently viewed, cart with undo/redo | planned |
 | 05 | Checkout and order desk (binary heap) | planned |
