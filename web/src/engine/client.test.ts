@@ -15,21 +15,21 @@ function fakePort(answer: (r: Request) => Response | undefined): Port {
 
 describe("engine client", () => {
   it("resolves a reply with its value and engine time", async () => {
-    const client = createClient(fakePort((r) => ({ id: r.id, ok: true, value: { books: 3, cultures: 2 }, ms: 0.5 })));
-    await expect(client.call("stats")).resolves.toEqual({ value: { books: 3, cultures: 2 }, ms: 0.5 });
+    const client = createClient(fakePort((r) => ({ id: r.id, ok: true, value: [], ms: 0.5 })));
+    await expect(client.call("books")).resolves.toEqual({ value: [], ms: 0.5 });
   });
 
   it("turns an engine error into a rejected promise", async () => {
     const client = createClient(fakePort((r) => ({ id: r.id, ok: false, error: "broken" })));
-    await expect(client.call("stats")).rejects.toThrow(EngineError);
+    await expect(client.call("books")).rejects.toThrow(EngineError);
   });
 
   it("times out when the worker never answers", async () => {
     vi.useFakeTimers();
     const client = createClient(fakePort(() => undefined), 50);
-    const p = client.call("stats");
+    const p = client.call("books");
     vi.advanceTimersByTime(60);
-    await expect(p).rejects.toThrow("did not answer stats");
+    await expect(p).rejects.toThrow("did not answer books");
     vi.useRealTimers();
   });
 
@@ -40,8 +40,8 @@ describe("engine client", () => {
       return undefined;
     });
     const client = createClient(port);
-    const a = client.call("stats");
-    const b = client.call("stats");
+    const a = client.call("books");
+    const b = client.call("books");
     const [ra, rb] = held as [Request, Request];
     port.onmessage?.({ data: { id: rb.id, ok: true, value: "second", ms: 0 } } as MessageEvent<Response>);
     port.onmessage?.({ data: { id: ra.id, ok: true, value: "first", ms: 0 } } as MessageEvent<Response>);

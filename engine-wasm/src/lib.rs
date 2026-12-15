@@ -7,12 +7,6 @@ use engine::Store;
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
-#[derive(Serialize)]
-struct Stats {
-    books: usize,
-    cultures: usize,
-}
-
 fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {
     serde_wasm_bindgen::to_value(value).map_err(|e| JsError::new(&e.to_string()))
 }
@@ -31,13 +25,15 @@ impl Engine {
         }
     }
 
-    /// Size of the shop, for the header.
-    pub fn stats(&self) -> Result<JsValue, JsError> {
-        let c = self.store.catalog();
-        to_js(&Stats {
-            books: c.len(),
-            cultures: c.culture_count(),
-        })
+    /// Every book, once at start-up; the page keeps them and later answers
+    /// refer to books by index.
+    pub fn books(&self) -> Result<JsValue, JsError> {
+        to_js(&self.store.catalog().books())
+    }
+
+    /// Search as you type, with the trie trace.
+    pub fn search(&self, query: &str) -> Result<JsValue, JsError> {
+        to_js(&self.store.search(query))
     }
 }
 
