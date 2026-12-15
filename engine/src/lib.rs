@@ -9,9 +9,12 @@ pub mod graph;
 pub mod heap;
 pub mod history;
 pub mod lru;
+pub mod search;
+pub mod session;
 pub mod store;
 pub mod topk;
 pub mod trace;
+pub mod trie;
 
 pub use catalog::{Book, Catalog, Format};
 pub use store::Store;
