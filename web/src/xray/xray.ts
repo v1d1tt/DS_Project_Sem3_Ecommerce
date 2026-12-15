@@ -1,9 +1,10 @@
 // The last operation the engine ran, as the X-ray shows it.
 import { shallowRef } from "vue";
-import type { PathNode, Trace } from "../engine/protocol";
+import type { PathNode, PrunedTree, Trace } from "../engine/protocol";
 
 export type Diagram =
   | { kind: "trie"; path: PathNode[]; terms: string[]; completion: string | null; nodes: number; words: number }
+  | { kind: "tree"; tree: PrunedTree; inRange: number; range: string }
   | { kind: "none" };
 
 export interface XrayRun {
@@ -16,6 +17,8 @@ export interface XrayRun {
   naiveSteps?: number;
   naiveLabel?: string;
   diagram: Diagram;
+  /** A second trace from the same action (the trie walk that came before the price tree). */
+  also?: { label: string; trace: Trace };
 }
 
 export const lastRun = shallowRef<XrayRun | null>(null);

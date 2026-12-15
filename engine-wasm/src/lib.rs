@@ -3,7 +3,7 @@
 //! Each method converts its result to a plain JS object with
 //! serde-wasm-bindgen. Errors become JS exceptions with a short message.
 
-use engine::Store;
+use engine::{Store, browse::Sort};
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
@@ -31,9 +31,23 @@ impl Engine {
         to_js(&self.store.catalog().books())
     }
 
-    /// Search as you type, with the trie trace.
-    pub fn search(&self, query: &str) -> Result<JsValue, JsError> {
-        to_js(&self.store.search(query))
+    /// Search, sort and price range in one call, with the trie and tree traces.
+    /// `sort` is `relevance`, `title`, `price_asc` or `price_desc`; anything
+    /// else is an error. Prices are cents; the engine swaps and clamps them.
+    pub fn browse(
+        &self,
+        query: &str,
+        min_cents: f64,
+        max_cents: f64,
+        sort: &str,
+    ) -> Result<JsValue, JsError> {
+        let sort = Sort::parse(sort).map_err(|e| JsError::new(&e))?;
+        // `as` saturates and turns NaN into 0, so no number can panic here.
+        to_js(
+            &self
+                .store
+                .browse(query, min_cents as i64, max_cents as i64, sort),
+        )
     }
 }
 
