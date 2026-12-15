@@ -3,6 +3,7 @@ import { computed } from "vue";
 import LruDiagram from "./LruDiagram.vue";
 import StackDiagram from "./StackDiagram.vue";
 import StepLog from "./StepLog.vue";
+import TreeDiagram from "./TreeDiagram.vue";
 import TrieDiagram from "./TrieDiagram.vue";
 import { lastRun } from "./xray";
 
@@ -10,7 +11,8 @@ const run = lastRun;
 const ratio = computed(() => {
   const r = run.value;
   if (!r?.naiveSteps || r.trace.steps.length === 0) return null;
-  return r.naiveSteps / r.trace.steps.length;
+  const x = r.naiveSteps / r.trace.steps.length;
+  return x > 1 ? x : null; // the bars still show the truth when the naive way was shorter
 });
 const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
 </script>
@@ -32,6 +34,7 @@ const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
       <dl class="readout mono">
         <div><dt>steps</dt><dd class="num">{{ run.trace.steps.length }}</dd></div>
         <div><dt>engine time</dt><dd class="num">{{ run.ms < 0.1 ? "<0.1" : run.ms.toFixed(1) }} ms</dd></div>
+        <div v-if="run.also"><dt>{{ run.also.label }} steps</dt><dd class="num">{{ run.also.trace.steps.length }}</dd></div>
         <div v-if="ratio"><dt>fewer than {{ run.naiveLabel ?? "naive" }}</dt><dd class="num">{{ ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1) }}×</dd></div>
       </dl>
 
@@ -43,10 +46,15 @@ const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
       <LruDiagram v-if="run.diagram.kind === 'lru'" v-bind="run.diagram" />
       <StackDiagram v-else-if="run.diagram.kind === 'stacks'" v-bind="run.diagram" />
       <TrieDiagram v-if="run.diagram.kind === 'trie'" v-bind="run.diagram" />
+      <TreeDiagram v-else-if="run.diagram.kind === 'tree'" v-bind="run.diagram" />
 
       <details class="steps">
-        <summary>Every step</summary>
+        <summary>Every step{{ run.also ? ` of the ${run.trace.structure}` : "" }}</summary>
         <StepLog :steps="run.trace.steps" />
+      </details>
+      <details v-if="run.also" class="steps">
+        <summary>Every step of the {{ run.also.label }}</summary>
+        <StepLog :steps="run.also.trace.steps" />
       </details>
     </template>
   </section>
@@ -64,7 +72,7 @@ h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
 .tag { font-size: 12px; color: var(--signal); }
 .empty, .what { margin: 0; font-size: 14px; color: var(--ink-2); }
 .what { color: var(--ink); }
-.readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0; }
 .readout div { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r-1); padding: 6px 8px; }
 dt { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
 dd { margin: 0; font-size: 15px; font-weight: 600; }

@@ -14,7 +14,7 @@ The Rust engine is compiled to WebAssembly and runs in a Web Worker in your brow
 |---|---|---|
 | 01 | Walking skeleton: Rust engine in WASM, Vue page, CI, Vercel | done |
 | 02 | Shelf with typographic covers; search as you type on a trie, inline completion, X-ray of the walk | done |
-| 03 | Price tree (AVL order-statistic tree) | planned |
+| 03 | Price tree: sort by price and a price range on an AVL order-statistic tree, "41st to 103rd cheapest" text, X-ray of the tree | done |
 | 04 | Book page, recently viewed (LRU), cart with undo and redo (two stacks), event log in IndexedDB replayed on load | done |
 | 05 | Checkout and order desk (binary heap) | planned |
 | 06 | Readers also bought (graph) and bestsellers (top-k) | planned |
