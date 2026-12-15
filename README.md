@@ -18,7 +18,7 @@ The Rust engine is compiled to WebAssembly and runs in a Web Worker in your brow
 | 04 | Book page, LRU recently viewed, cart with undo/redo | planned |
 | 05 | Checkout and order desk (binary heap) | planned |
 | 06 | Readers also bought (graph) and bestsellers (top-k) | planned |
-| 07 | Lab: live benchmarks against naive versions | planned |
+| 07 | Lab: seven structures race their naive versions live in the browser, with step counts, timings and criterion results in `docs/benchmarks.md` | done |
 
 ## Run it
 

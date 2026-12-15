@@ -14,6 +14,9 @@ export interface Timed<T> {
   ms: number;
 }
 
+/** A Lab race at 100,000 items can take a few seconds, so it gets more time. */
+const LONG_METHODS: Partial<Record<Method, number>> = { race: 120_000 };
+
 export function createClient(port: Port, timeoutMs = 10_000) {
   let nextId = 1;
   const pending = new Map<number, { resolve: (r: Timed<unknown>) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout> }>();
@@ -30,11 +33,12 @@ export function createClient(port: Port, timeoutMs = 10_000) {
 
   function call<M extends Method>(method: M, ...args: Parameters<EngineApi[M]>): Promise<Timed<ReturnType<EngineApi[M]>>> {
     const id = nextId++;
+    const limit = LONG_METHODS[method] ?? timeoutMs;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         pending.delete(id);
-        reject(new EngineError(`engine did not answer ${method} in ${timeoutMs} ms`));
-      }, timeoutMs);
+        reject(new EngineError(`engine did not answer ${method} in ${limit} ms`));
+      }, limit);
       pending.set(id, { resolve: resolve as (r: Timed<unknown>) => void, reject, timer });
       port.postMessage({ id, method, args });
     });

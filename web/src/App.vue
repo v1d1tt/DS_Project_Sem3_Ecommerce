@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { RouterLink, RouterView } from "vue-router";
 import XrayPanel from "./xray/XrayPanel.vue";
-import { lastRun } from "./xray/xray";
+import { lastRun, stepsOf } from "./xray/xray";
 
 const sheetOpen = ref(false);
 </script>
@@ -17,6 +17,7 @@ const sheetOpen = ref(false);
       </RouterLink>
       <nav aria-label="Main">
         <RouterLink to="/">Shelf</RouterLink>
+        <RouterLink to="/lab">Lab</RouterLink>
       </nav>
     </header>
     <div class="body">
@@ -33,7 +34,7 @@ const sheetOpen = ref(false);
     </footer>
   </div>
   <button type="button" class="xray-fab mono" :aria-expanded="sheetOpen" @click="sheetOpen = !sheetOpen">
-    X-ray<span v-if="lastRun" class="num"> · {{ lastRun.trace.steps.length }} steps</span>
+    X-ray<span v-if="lastRun" class="num"> · {{ stepsOf(lastRun) }} steps</span>
   </button>
 </template>
 

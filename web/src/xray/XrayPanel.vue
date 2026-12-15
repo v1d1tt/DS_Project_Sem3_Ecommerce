@@ -2,13 +2,13 @@
 import { computed } from "vue";
 import StepLog from "./StepLog.vue";
 import TrieDiagram from "./TrieDiagram.vue";
-import { lastRun } from "./xray";
+import { lastRun, stepsOf } from "./xray";
 
 const run = lastRun;
 const ratio = computed(() => {
   const r = run.value;
-  if (!r?.naiveSteps || r.trace.steps.length === 0) return null;
-  return r.naiveSteps / r.trace.steps.length;
+  if (!r?.naiveSteps || stepsOf(r) === 0) return null;
+  return r.naiveSteps / stepsOf(r);
 });
 const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
 </script>
@@ -28,19 +28,19 @@ const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
     <template v-else>
       <p class="what">{{ run.title }}</p>
       <dl class="readout mono">
-        <div><dt>steps</dt><dd class="num">{{ run.trace.steps.length }}</dd></div>
+        <div><dt>steps</dt><dd class="num">{{ stepsOf(run) }}</dd></div>
         <div><dt>engine time</dt><dd class="num">{{ run.ms < 0.1 ? "<0.1" : run.ms.toFixed(1) }} ms</dd></div>
         <div v-if="ratio"><dt>fewer than {{ run.naiveLabel ?? "naive" }}</dt><dd class="num">{{ ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1) }}×</dd></div>
       </dl>
 
-      <div v-if="run.naiveSteps" class="bars" role="img" :aria-label="`${run.trace.steps.length} steps against ${run.naiveSteps} for the naive version`">
-        <div class="bar"><span class="mono">{{ run.trace.structure }}</span><i :style="{ width: bar(run.trace.steps.length, Math.max(run.naiveSteps, run.trace.steps.length)) }" class="ours" /></div>
-        <div class="bar"><span class="mono">{{ run.naiveLabel ?? "naive" }}</span><i :style="{ width: bar(run.naiveSteps, Math.max(run.naiveSteps, run.trace.steps.length)) }" /></div>
+      <div v-if="run.naiveSteps" class="bars" role="img" :aria-label="`${stepsOf(run)} steps against ${run.naiveSteps} for the naive version`">
+        <div class="bar"><span class="mono">{{ run.trace.structure }}</span><i :style="{ width: bar(stepsOf(run), Math.max(run.naiveSteps, stepsOf(run))) }" class="ours" /></div>
+        <div class="bar"><span class="mono">{{ run.naiveLabel ?? "naive" }}</span><i :style="{ width: bar(run.naiveSteps, Math.max(run.naiveSteps, stepsOf(run))) }" /></div>
       </div>
 
       <TrieDiagram v-if="run.diagram.kind === 'trie'" v-bind="run.diagram" />
 
-      <details class="steps">
+      <details v-if="run.trace.steps.length" class="steps">
         <summary>Every step</summary>
         <StepLog :steps="run.trace.steps" />
       </details>
