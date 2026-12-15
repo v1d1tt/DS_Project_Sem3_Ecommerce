@@ -1,10 +1,15 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
+import { engine } from "../engine/client";
+import type { AlsoBought } from "../engine/protocol";
+import { record } from "../xray/xray";
+import AlsoBoughtList from "../shop/AlsoBoughtList.vue";
 import BookCover from "../shop/BookCover.vue";
 import QtyStepper from "../shop/QtyStepper.vue";
 import RecentStrip from "../shop/RecentStrip.vue";
 import { formatPrice, useCatalog } from "../shop/catalog";
+import { alsoBoughtTitle, booksOf, neighbourhoodDiagram } from "../shop/recs";
 import { dispatch, error } from "../shop/session";
 
 const route = useRoute();
@@ -29,12 +34,55 @@ async function start() {
 }
 onMounted(start);
 
-// Opening a book (or moving to another one) counts as a view.
+const alsoPhase = ref<Phase>("loading");
+const alsoError = ref("");
+const also = shallowRef<AlsoBought | null>(null);
+let latest = 0; // a reply for a book the reader has left is dropped
+
+async function loadAlso(index: number, mine = ++latest) {
+  alsoPhase.value = "loading";
+  try {
+    const { value, ms } = await engine().call("alsoBought", index);
+    if (mine !== latest) return;
+    also.value = value;
+    alsoPhase.value = "ready";
+    const all = books.value;
+    if (all) {
+      record({
+        title: alsoBoughtTitle(all[index]?.title ?? `book ${index}`),
+        trace: value.trace,
+        ms,
+        naiveSteps: value.naive_steps,
+        naiveLabel: "pairs",
+        diagram: neighbourhoodDiagram(value, all),
+      });
+    }
+  } catch (err) {
+    if (mine !== latest) return;
+    alsoError.value = err instanceof Error ? err.message : String(err);
+    alsoPhase.value = "failed";
+  }
+}
+
+const alsoItems = computed(() => {
+  const r = also.value;
+  const all = books.value;
+  if (!r || !all) return [];
+  return booksOf(r.items, all).map((b) => ({ book: b, count: r.items.find((i) => i.book === b.index)?.count ?? 0 }));
+});
+
+// Opening a book (or moving to another one) counts as a view. The also-bought
+// lookup waits for the view, so its picture is the last one in the X-ray.
 watch(
   () => (phase.value === "ready" ? book.value?.index : undefined),
-  (index) => {
+  async (index) => {
     qty.value = 1;
-    if (index !== undefined) void dispatch({ type: "viewed", v: 1, book: index });
+    if (index === undefined) return;
+    const mine = ++latest;
+    also.value = null;
+    alsoPhase.value = "loading";
+    await dispatch({ type: "viewed", v: 1, book: index });
+    if (mine === latest) await loadAlso(index, mine);
   },
   { immediate: true },
 );
@@ -95,6 +143,7 @@ onBeforeUnmount(() => clearTimeout(timer));
           </p>
         </div>
       </article>
+      <AlsoBoughtList :phase="alsoPhase" :items="alsoItems" :error="alsoError" @retry="loadAlso(book.index)" />
       <RecentStrip :exclude="book.index" />
     </template>
   </section>

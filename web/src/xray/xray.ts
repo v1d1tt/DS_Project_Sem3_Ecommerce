@@ -2,11 +2,20 @@
 import { shallowRef } from "vue";
 import type { HeapSlot, LruSlot, PathNode, PrunedTree, Trace } from "../engine/protocol";
 
+/** A book next to the centre of the neighbourhood: how often it was bought with it, and whether the page shows it. */
+export interface Neighbour {
+  book: number;
+  title: string;
+  weight: number;
+  chosen: boolean;
+}
+
 export type Diagram =
   | { kind: "trie"; path: PathNode[]; terms: string[]; completion: string | null; nodes: number; words: number }
   | { kind: "lru"; slots: LruSlot[]; capacity: number; touched: number | null; evicted: LruSlot | null }
   | { kind: "stacks"; done: string[]; undone: string[]; moved_to: "done" | "undone" | null; dropped: number }
   | { kind: "heap"; slots: HeapSlot[]; served: string[]; path: number[]; direction: "up" | "down" }
+  | { kind: "neighbourhood"; centre: string; nodes: Neighbour[]; neighbours: number; orders: number }
   | { kind: "tree"; tree: PrunedTree; inRange: number; range: string }
   | { kind: "none" };
 

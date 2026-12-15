@@ -3,6 +3,7 @@ import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { engine } from "../engine/client";
 import type { BrowseResult, Sort } from "../engine/protocol";
+import BestsellersStrip from "../shop/BestsellersStrip.vue";
 import BookCard from "../shop/BookCard.vue";
 import RecentStrip from "../shop/RecentStrip.vue";
 import BrowseBar from "../shop/BrowseBar.vue";
@@ -144,6 +145,8 @@ const summary = computed(() => {
 
     <SearchBox v-model="query" :completion="result?.completion ?? null" :count="result ? result.books.length : null" :total="books?.length ?? 0" />
     <BrowseBar v-if="bounds" v-model:sort="sort" v-model:min="min" v-model:max="max" :lo="bounds.lo" :hi="bounds.hi" :summary="summary" :active="active" @reset="reset" />
+
+    <BestsellersStrip :record="!query.trim() && !active" />
 
     <div v-if="phase === 'loading'" class="grid" aria-busy="true" aria-label="Loading books">
       <div v-for="i in 12" :key="i" class="skeleton" />

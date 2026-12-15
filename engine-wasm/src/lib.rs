@@ -101,6 +101,19 @@ impl Engine {
         to_js(&self.store.session_view())
     }
 
+    /// Books bought with the book at index `book`, from every placed order.
+    /// An unknown index throws.
+    #[wasm_bindgen(js_name = alsoBought)]
+    pub fn also_bought(&self, book: u32) -> Result<JsValue, JsError> {
+        let result = self.store.also_bought(book).map_err(|e| JsError::new(&e))?;
+        to_js(&result)
+    }
+
+    /// The `k` best sellers by copies sold; `k` is clamped to 1..=10.
+    pub fn bestsellers(&self, k: u32) -> Result<JsValue, JsError> {
+        to_js(&self.store.bestsellers(k))
+    }
+
     /// One Lab race: a structure against its naive version on synthetic data
     /// of `n` items (1,000, 10,000 or 100,000).
     pub fn race(&self, kind: &str, n: u32) -> Result<JsValue, JsError> {
