@@ -3,9 +3,15 @@
 //! Pure Rust: no browser or WASM types live here, so the same engine can run
 //! in a Web Worker (through `engine-wasm`) or behind a server.
 
+pub mod avl;
 pub mod catalog;
+pub mod graph;
+pub mod heap;
+pub mod history;
+pub mod lru;
 pub mod search;
 pub mod store;
+pub mod topk;
 pub mod trace;
 pub mod trie;
 
