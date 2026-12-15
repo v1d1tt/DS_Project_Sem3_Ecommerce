@@ -2,9 +2,12 @@
 import { computed, onMounted, ref, shallowRef, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { engine } from "../engine/client";
-import type { SearchResult } from "../engine/protocol";
+import type { BrowseResult, Sort } from "../engine/protocol";
 import BookCard from "../shop/BookCard.vue";
+import RecentStrip from "../shop/RecentStrip.vue";
+import BrowseBar from "../shop/BrowseBar.vue";
 import SearchBox from "../shop/SearchBox.vue";
+import { buildQuery, dollarsToCents, normalizeRange, rangeLabel, rankText, readDollars, readSort, runTitle } from "../shop/browse";
 import { useCatalog } from "../shop/catalog";
 import { record } from "../xray/xray";
 
@@ -16,21 +19,52 @@ type Phase = "loading" | "ready" | "failed";
 const phase = ref<Phase>(books.value ? "ready" : "loading");
 const error = ref("");
 const query = ref(typeof route.query.q === "string" ? route.query.q : "");
-const result = shallowRef<SearchResult | null>(null);
+// Sort and range come from the URL but are checked: unknown values fall back to the defaults.
+const sort = ref<Sort>(readSort(route.query.sort));
+const min = ref<number | null>(readDollars(route.query.min));
+const max = ref<number | null>(readDollars(route.query.max));
+const result = shallowRef<BrowseResult | null>(null);
 
-let latest = 0; // replies to older keystrokes are dropped
-async function run(q: string) {
+/** The shop's price bounds in whole dollars, known once the catalog is loaded. */
+const bounds = computed(() => {
+  const all = books.value;
+  if (!all?.length) return null;
+  const cents = all.map((b) => b.price_cents);
+  return { lo: Math.floor(Math.min(...cents) / 100), hi: Math.floor(Math.max(...cents) / 100) };
+});
+const active = computed(() => sort.value !== "relevance" || min.value !== null || max.value !== null);
+
+let latest = 0; // replies to older requests are dropped
+async function run() {
+  const b = bounds.value;
+  if (!b) return;
   const mine = ++latest;
+  const minD = min.value ?? b.lo;
+  const maxD = max.value ?? b.hi;
+  const [minC, maxC] = dollarsToCents(minD, maxD);
   try {
-    const { value, ms } = await engine().call("search", q);
+    const { value, ms } = await engine().call("browse", query.value, minC, maxC, sort.value);
     if (mine !== latest) return;
     result.value = value;
-    if (value.terms.length) {
+    const trie = { label: "trie", trace: value.trie_trace };
+    if (value.price_active) {
+      const range = rangeLabel(minD, maxD);
+      const byPrice = value.sort === "price_asc" || value.sort === "price_desc";
       record({
-        title: `Searched for “${value.terms.join(" ")}”`,
-        trace: value.trace,
+        title: runTitle(value.sort, value.books.length, range, min.value !== null || max.value !== null),
+        trace: value.tree_trace,
         ms,
         naiveSteps: value.naive_steps,
+        naiveLabel: byPrice ? "sort" : "filter",
+        diagram: { kind: "tree", tree: value.tree, inRange: value.in_range, range },
+        also: value.terms.length ? trie : undefined,
+      });
+    } else if (value.terms.length) {
+      record({
+        title: `Searched for “${value.terms.join(" ")}”`,
+        trace: value.trie_trace,
+        ms,
+        naiveSteps: value.trie_naive_steps,
         naiveLabel: "scan",
         diagram: { kind: "trie", path: value.path, terms: value.terms, completion: value.completion, nodes: value.trie_nodes, words: value.trie_words },
       });
@@ -43,16 +77,34 @@ async function run(q: string) {
   }
 }
 
-watch(query, (q) => {
-  void run(q);
-  void router.replace({ query: q.trim() ? { q } : {} });
+function syncUrl() {
+  void router.replace({ query: buildQuery(query.value, sort.value, min.value, max.value) });
+}
+
+watch([query, sort, min, max], () => {
+  void run();
+  syncUrl();
 });
+
+function reset() {
+  sort.value = "relevance";
+  min.value = null;
+  max.value = null;
+}
 
 async function start() {
   phase.value = "loading";
   try {
     await load();
-    await run(query.value);
+    const b = bounds.value;
+    if (b) {
+      // Fit what the URL said to this shop (swap, clamp), then show the clean URL.
+      const fit = normalizeRange(min.value, max.value, b.lo, b.hi);
+      min.value = fit.min;
+      max.value = fit.max;
+    }
+    await run();
+    syncUrl();
     phase.value = "ready";
   } catch (err) {
     phase.value = "failed";
@@ -67,6 +119,13 @@ const shown = computed(() => {
   if (!all || !r) return [];
   return r.books.map((i) => all[i]!).filter(Boolean);
 });
+
+const summary = computed(() => {
+  const r = result.value;
+  const b = bounds.value;
+  if (!r || !b) return "";
+  return `${rangeLabel(min.value ?? b.lo, max.value ?? b.hi)} · ${rankText(r, books.value?.length ?? 0)}`;
+});
 </script>
 
 <template>
@@ -76,11 +135,15 @@ const shown = computed(() => {
       <p>
         Epics, sagas and histories in public-domain English editions. Every search
         below walks a trie written in Rust and running in your browser; the X-ray
-        shows the walk.
+        shows the walk. Sorting by price and the price range run on an AVL tree, also
+        written in Rust.
       </p>
     </div>
 
+    <RecentStrip />
+
     <SearchBox v-model="query" :completion="result?.completion ?? null" :count="result ? result.books.length : null" :total="books?.length ?? 0" />
+    <BrowseBar v-if="bounds" v-model:sort="sort" v-model:min="min" v-model:max="max" :lo="bounds.lo" :hi="bounds.hi" :summary="summary" :active="active" @reset="reset" />
 
     <div v-if="phase === 'loading'" class="grid" aria-busy="true" aria-label="Loading books">
       <div v-for="i in 12" :key="i" class="skeleton" />
@@ -95,6 +158,10 @@ const shown = computed(() => {
       <ul v-if="shown.length" class="grid" data-testid="shelf-grid">
         <li v-for="b in shown" :key="b.index"><BookCard :book="b" /></li>
       </ul>
+      <div v-else-if="min !== null || max !== null" class="none">
+        <p>No book{{ query.trim() ? ` matches “${query.trim()}”` : "" }} in this price range.</p>
+        <button type="button" class="btn" @click="reset">Reset sort and prices</button>
+      </div>
       <div v-else class="none">
         <p>No book matches every word of “{{ query.trim() }}”.</p>
         <button type="button" class="btn" @click="query = ''">Clear the search</button>

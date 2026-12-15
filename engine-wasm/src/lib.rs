@@ -3,12 +3,20 @@
 //! Each method converts its result to a plain JS object with
 //! serde-wasm-bindgen. Errors become JS exceptions with a short message.
 
-use engine::{Store, lab};
+use engine::session::Event;
+use engine::{Store, browse::Sort, lab};
 use serde::Serialize;
 use wasm_bindgen::prelude::*;
 
 fn to_js<T: Serialize>(value: &T) -> Result<JsValue, JsError> {
-    serde_wasm_bindgen::to_value(value).map_err(|e| JsError::new(&e.to_string()))
+    // Missing values (`None`) become `null`, as the TypeScript types say.
+    value
+        .serialize(&serde_wasm_bindgen::Serializer::new().serialize_missing_as_null(true))
+        .map_err(|e| JsError::new(&e.to_string()))
+}
+
+fn from_js<T: serde::de::DeserializeOwned>(value: JsValue) -> Result<T, JsError> {
+    serde_wasm_bindgen::from_value(value).map_err(|e| JsError::new(&e.to_string()))
 }
 
 /// The Lab's data seed: fixed, so the same size always races the same data.
@@ -54,9 +62,43 @@ impl Engine {
         to_js(&self.store.catalog().books())
     }
 
-    /// Search as you type, with the trie trace.
-    pub fn search(&self, query: &str) -> Result<JsValue, JsError> {
-        to_js(&self.store.search(query))
+    /// Search, sort and price range in one call, with the trie and tree traces.
+    /// `sort` is `relevance`, `title`, `price_asc` or `price_desc`; anything
+    /// else is an error. Prices are cents; the engine swaps and clamps them.
+    pub fn browse(
+        &self,
+        query: &str,
+        min_cents: f64,
+        max_cents: f64,
+        sort: &str,
+    ) -> Result<JsValue, JsError> {
+        let sort = Sort::parse(sort).map_err(|e| JsError::new(&e))?;
+        // `as` saturates and turns NaN into 0, so no number can panic here.
+        to_js(
+            &self
+                .store
+                .browse(query, min_cents as i64, max_cents as i64, sort),
+        )
+    }
+
+    /// Apply one visitor event (viewed, cart change, undo, redo). An invalid
+    /// event throws and changes nothing.
+    pub fn apply(&mut self, event: JsValue) -> Result<JsValue, JsError> {
+        let event: Event = from_js(event)?;
+        let view = self.store.apply(event).map_err(|e| JsError::new(&e))?;
+        to_js(&view)
+    }
+
+    /// Rebuild the visitor's state from the saved event log; invalid events are skipped.
+    pub fn replay(&mut self, events: JsValue) -> Result<JsValue, JsError> {
+        let events: Vec<Event> = from_js(events)?;
+        to_js(&self.store.replay(events))
+    }
+
+    /// The visitor's state now.
+    #[wasm_bindgen(js_name = sessionView)]
+    pub fn session_view(&self) -> Result<JsValue, JsError> {
+        to_js(&self.store.session_view())
     }
 
     /// One Lab race: a structure against its naive version on synthetic data

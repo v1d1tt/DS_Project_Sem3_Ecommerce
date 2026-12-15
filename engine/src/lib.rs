@@ -4,6 +4,7 @@
 //! in a Web Worker (through `engine-wasm`) or behind a server.
 
 pub mod avl;
+pub mod browse;
 pub mod catalog;
 pub mod graph;
 pub mod heap;
@@ -12,6 +13,7 @@ pub mod lab;
 pub mod lab_data;
 pub mod lru;
 pub mod search;
+pub mod session;
 pub mod store;
 pub mod topk;
 pub mod trace;

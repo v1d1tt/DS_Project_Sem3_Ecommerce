@@ -3,6 +3,7 @@ import { ref } from "vue";
 import { RouterLink, RouterView } from "vue-router";
 import XrayPanel from "./xray/XrayPanel.vue";
 import { lastRun, stepsOf } from "./xray/xray";
+import { itemCount, memoryOnly } from "./shop/session";
 
 const sheetOpen = ref(false);
 </script>
@@ -18,6 +19,9 @@ const sheetOpen = ref(false);
       <nav aria-label="Main">
         <RouterLink to="/">Shelf</RouterLink>
         <RouterLink to="/lab">Lab</RouterLink>
+        <RouterLink to="/cart" class="cart-link" :aria-label="itemCount ? `Cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Cart'">
+          Cart<span v-if="itemCount" class="badge num" aria-hidden="true">{{ itemCount }}</span>
+        </RouterLink>
       </nav>
     </header>
     <div class="body">
@@ -31,6 +35,7 @@ const sheetOpen = ref(false);
     </div>
     <footer class="foot">
       <p>A demo shop: prices, stock and orders are made up and nothing is charged. Your cart and orders stay in this browser.</p>
+      <p v-if="memoryOnly" class="note" role="status">This browser blocks saving, so your cart will be lost when you close the tab.</p>
     </footer>
   </div>
   <button type="button" class="xray-fab mono" :aria-expanded="sheetOpen" @click="sheetOpen = !sheetOpen">
@@ -48,7 +53,9 @@ const sheetOpen = ref(false);
 .mark-sub { font-size: 12px; color: var(--ink-2); }
 nav { display: flex; gap: 20px; }
 nav a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 2px solid transparent; }
-nav a.router-link-exact-active { color: var(--ink); border-bottom-color: var(--ink); }
+nav a.router-link-exact-active, nav a.router-link-active:not([href="/"]) { color: var(--ink); border-bottom-color: var(--ink); }
+.badge { display: inline-block; margin-left: 6px; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; line-height: 1.6; text-align: center; }
+.note { margin: 6px 0 0; color: var(--danger); }
 .body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; padding: 28px 0 64px; }
 main { min-height: 60dvh; min-width: 0; }
 .side { position: sticky; top: 16px; align-self: start; }
