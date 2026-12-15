@@ -1,0 +1,54 @@
+// The page side of the worker protocol: one promise per request.
+import type { EngineApi, Method, Request, Response } from "./protocol";
+
+export interface Port {
+  postMessage(message: Request): void;
+  onmessage: ((event: MessageEvent<Response>) => void) | null;
+}
+
+export class EngineError extends Error {}
+
+export interface Timed<T> {
+  value: T;
+  /** Time spent inside the engine, measured in the worker. */
+  ms: number;
+}
+
+export function createClient(port: Port, timeoutMs = 10_000) {
+  let nextId = 1;
+  const pending = new Map<number, { resolve: (r: Timed<unknown>) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout> }>();
+
+  port.onmessage = (event) => {
+    const reply = event.data;
+    const waiter = pending.get(reply.id);
+    if (!waiter) return; // late reply after a timeout: drop it
+    pending.delete(reply.id);
+    clearTimeout(waiter.timer);
+    if (reply.ok) waiter.resolve({ value: reply.value, ms: reply.ms });
+    else waiter.reject(new EngineError(reply.error));
+  };
+
+  function call<M extends Method>(method: M, ...args: Parameters<EngineApi[M]>): Promise<Timed<ReturnType<EngineApi[M]>>> {
+    const id = nextId++;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new EngineError(`engine did not answer ${method} in ${timeoutMs} ms`));
+      }, timeoutMs);
+      pending.set(id, { resolve: resolve as (r: Timed<unknown>) => void, reject, timer });
+      port.postMessage({ id, method, args });
+    });
+  }
+
+  return { call };
+}
+
+export type EngineClient = ReturnType<typeof createClient>;
+
+let shared: EngineClient | undefined;
+
+/** The app-wide client, backed by one module worker. */
+export function engine(): EngineClient {
+  shared ??= createClient(new Worker(new URL("./worker.ts", import.meta.url), { type: "module" }) as unknown as Port);
+  return shared;
+}

@@ -1,0 +1,13 @@
+/target/
+/node_modules/
+/dist/
+/.tools/
+/web/src/wasm/pkg/
+/test-results/
+/playwright-report/
+/.vercel/
+.env
+.env.*
+!.env.example
+.DS_Store
+/.local/

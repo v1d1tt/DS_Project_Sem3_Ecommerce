@@ -1,43 +1,48 @@
-# Data Structures E-Commerce Project
+# Trie & True
 
-A basic end-to-end E-Commerce web application built using C++ for the backend and HTML/CSS/Vanilla JS for the frontend. Designed to demonstrate the practical use of fundamental data structures.
+A demo bookshop of myth and history where every feature runs on a data structure written by hand in Rust, and an X-ray panel shows that structure at work.
 
-## Prerequisites
-- `g++` compiler (supports C++11 or higher).
+The Rust engine is compiled to WebAssembly and runs in a Web Worker in your browser. There is no server: your cart and orders stay in your browser.
 
-## How to Run
+> This repo started as a semester-3 data structures project in C++ (kept at the tag [`v0-cpp`](../../tree/v0-cpp)). This version rewrites it so the structures are real, tested and visible. See [docs/AUDIT.md](docs/AUDIT.md).
 
-1. **Open a terminal** and navigate to this project folder.
-2. **Compile the server**:
-   - **For Linux, Mac, or Windows WSL:**
-     ```bash
-     g++ -std=c++11 -Wall -pthread -Ibackend backend/main.cpp -o server
-     ```
-   - **For Native Windows (MinGW/PowerShell):**
-     ```bash
-     g++ -std=c++11 -Wall -pthread -Ibackend backend/main.cpp -o server.exe -lws2_32
-     ```
+## Status
 
-3. **Run the server**:
-   - **For Linux, Mac, or Windows WSL:**
-     ```bash
-     ./server
-     ```
-   - **For Native Windows:**
-     ```bash
-     .\server.exe
-     ```
-4. **Open your web browser**:
-   - Web App (Customers & Admins): [http://localhost:8080](http://localhost:8080)
+| Slice | What it adds | State |
+|---|---|---|
+| 01 | Walking skeleton: Rust engine in WASM, Vue page, CI, Vercel | in progress |
+| 02 | Shelf and trie search | planned |
+| 03 | Price tree (AVL order-statistic tree) | planned |
+| 04 | Book page, LRU recently viewed, cart with undo/redo | planned |
+| 05 | Checkout and order desk (binary heap) | planned |
+| 06 | Readers also bought (graph) and bestsellers (top-k) | planned |
+| 07 | Lab: live benchmarks against naive versions | planned |
 
-## How to use the app
-1. Go to the web app (`http://localhost:8080`) and sign up / login as a customer.
-2. Add a few items to your cart from the storefront. Click a product to see details and leave reviews.
-3. Click "Checkout". This pushes your order to a **Queue**.
-4. Click "Logout", and then click "Admin Access" to login as an admin (Default: `admin` / `password123`).
-5. On the Admin Dashboard, click "Process Next Order" to process the orders in a First-In-First-Out (FIFO) manner.
-6. The processed order gets pushed to the Order History **Stack** (LIFO).
+## Run it
 
-## Third-Party Libraries Included
-- `cpp-httplib` (single header): For spinning up the C++ HTTP web server.
-- `nlohmann/json` (single header): For easy JSON parsing and generation in C++.
+Needs Node 24+, [rustup](https://rustup.rs) and `curl`. The Rust version comes from `rust-toolchain.toml`.
+
+```bash
+npm run setup   # pinned wasm-bindgen CLI, npm packages, Playwright's Chromium
+npm run dev     # builds the engine to WASM, then serves http://localhost:5173
+```
+
+| Command | Does |
+|---|---|
+| `npm run check` | Rust format, clippy, Rust tests, web lint and type check, web unit tests |
+| `npm run e2e` | Playwright against the production build, under the production CSP |
+| `npm run build` | Production build into `dist/` |
+
+## Layout
+
+| Path | What |
+|---|---|
+| `engine/` | The store engine: catalog and every data structure, with traces. Pure Rust. |
+| `engine-wasm/` | wasm-bindgen bridge, the only crate that knows about JavaScript |
+| `web/` | Vue 3 app; `web/src/engine/` talks to the worker |
+| `catalog/books.json` | Real public-domain works and their English editions |
+| `docs/` | PRD, ADRs, learning notes, audit |
+
+## Stack
+
+Rust 1.100 (edition 2024), wasm-bindgen 0.2.130, Vue 3.5, Vue Router 5, Vite 8, TypeScript, plain CSS; proptest, Vitest, Playwright; GitHub Actions; Vercel. Reasons for each choice: [docs/PRD.md](docs/PRD.md#stack).

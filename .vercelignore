@@ -1,0 +1,9 @@
+target
+node_modules
+dist
+.tools
+.local
+.env
+.env.*
+test-results
+playwright-report
