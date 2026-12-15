@@ -175,6 +175,37 @@ export interface ReplayReport {
   view: SessionView;
 }
 
+/** A book and a count: times bought with another book, or copies sold. */
+export interface Counted {
+  book: number;
+  count: number;
+}
+
+export interface AlsoBought {
+  book: number;
+  /** Up to 4 books, most often bought together first (ties by title). */
+  items: Counted[];
+  /** Up to 8 neighbours in the same order, for the X-ray. */
+  drawn: Counted[];
+  /** Every book that shares an order with this one. */
+  neighbours: number;
+  orders: number;
+  trace: Trace;
+  /** Steps counting pairs over every order would need. */
+  naive_steps: number;
+}
+
+export interface Bestsellers {
+  k: number;
+  /** Most copies sold first (ties by title); only books that sold. */
+  items: Counted[];
+  sold_books: number;
+  orders: number;
+  trace: Trace;
+  /** Steps a full sort of every sold book would need. */
+  naive_steps: number;
+}
+
 // The Lab: one structure against its naive version (engine/src/lab.rs).
 export type RaceKind = "trie_prefix" | "price_range" | "lru" | "undo" | "order_queue" | "bought_together" | "top_k";
 export type RaceSize = 1000 | 10000 | 100000;
@@ -202,6 +233,8 @@ export interface EngineApi {
   apply(event: SessionEvent): SessionView;
   replay(events: SessionEvent[]): ReplayReport;
   sessionView(): SessionView;
+  alsoBought(book: number): AlsoBought;
+  bestsellers(k: number): Bestsellers;
 }
 
 export type Method = keyof EngineApi;

@@ -13,6 +13,7 @@ pub mod lab;
 pub mod lab_data;
 pub mod lru;
 pub mod orders;
+pub mod recs;
 pub mod search;
 pub mod session;
 pub mod store;

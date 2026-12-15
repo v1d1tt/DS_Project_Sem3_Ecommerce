@@ -244,6 +244,11 @@ impl Session {
         }
     }
 
+    /// Every order placed so far, oldest first.
+    pub fn orders(&self) -> &[Order] {
+        self.queue.all()
+    }
+
     /// Every basket placed so far, visitor and simulated, oldest first, as
     /// lists of book indices. The co-purchase graph is built from these.
     pub fn baskets(&self) -> Vec<Vec<u32>> {

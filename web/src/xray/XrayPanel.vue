@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import HeapDiagram from "./HeapDiagram.vue";
+import NeighbourhoodDiagram from "./NeighbourhoodDiagram.vue";
 import LruDiagram from "./LruDiagram.vue";
 import StackDiagram from "./StackDiagram.vue";
 import StepLog from "./StepLog.vue";
@@ -47,6 +48,7 @@ const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
       <LruDiagram v-if="run.diagram.kind === 'lru'" v-bind="run.diagram" />
       <StackDiagram v-else-if="run.diagram.kind === 'stacks'" v-bind="run.diagram" />
       <HeapDiagram v-else-if="run.diagram.kind === 'heap'" v-bind="run.diagram" />
+      <NeighbourhoodDiagram v-else-if="run.diagram.kind === 'neighbourhood'" v-bind="run.diagram" />
       <TrieDiagram v-if="run.diagram.kind === 'trie'" v-bind="run.diagram" />
       <TreeDiagram v-else-if="run.diagram.kind === 'tree'" v-bind="run.diagram" />
 
