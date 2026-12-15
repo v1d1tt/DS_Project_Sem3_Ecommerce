@@ -33,6 +33,20 @@ describe("engine client", () => {
     vi.useRealTimers();
   });
 
+  it("gives a Lab race more time than other calls", async () => {
+    vi.useFakeTimers();
+    const client = createClient(fakePort(() => undefined), 50);
+    const settled = vi.fn();
+    const race = client.call("race", "lru", 100000);
+    race.then(settled, settled);
+    vi.advanceTimersByTime(60_000);
+    await Promise.resolve();
+    expect(settled).not.toHaveBeenCalled();
+    vi.advanceTimersByTime(61_000);
+    await expect(race).rejects.toThrow("did not answer race");
+    vi.useRealTimers();
+  });
+
   it("matches replies to requests by id when they arrive out of order", async () => {
     const held: Request[] = [];
     const port = fakePort((r) => {
