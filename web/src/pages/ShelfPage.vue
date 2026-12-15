@@ -4,6 +4,7 @@ import { useRoute, useRouter } from "vue-router";
 import { engine } from "../engine/client";
 import type { BrowseResult, Sort } from "../engine/protocol";
 import BookCard from "../shop/BookCard.vue";
+import RecentStrip from "../shop/RecentStrip.vue";
 import BrowseBar from "../shop/BrowseBar.vue";
 import SearchBox from "../shop/SearchBox.vue";
 import { buildQuery, dollarsToCents, normalizeRange, rangeLabel, rankText, readDollars, readSort, runTitle } from "../shop/browse";
@@ -138,6 +139,8 @@ const summary = computed(() => {
         written in Rust.
       </p>
     </div>
+
+    <RecentStrip />
 
     <SearchBox v-model="query" :completion="result?.completion ?? null" :count="result ? result.books.length : null" :total="books?.length ?? 0" />
     <BrowseBar v-if="bounds" v-model:sort="sort" v-model:min="min" v-model:max="max" :lo="bounds.lo" :hi="bounds.hi" :summary="summary" :active="active" @reset="reset" />

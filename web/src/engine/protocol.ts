@@ -93,9 +93,57 @@ export interface BrowseResult {
   tree: PrunedTree;
 }
 
+/** One thing the visitor did. `v` is the event format version (ADR 0002). */
+export type SessionEvent =
+  | { type: "viewed"; v: 1; book: number }
+  | { type: "cart_add"; v: 1; book: number; qty: number }
+  | { type: "cart_set_qty"; v: 1; book: number; qty: number }
+  | { type: "cart_remove"; v: 1; book: number }
+  | { type: "undo"; v: 1 }
+  | { type: "redo"; v: 1 };
+
+export interface CartLine {
+  book: number;
+  qty: number;
+  unit_cents: number;
+  line_cents: number;
+}
+
+export interface LruSlot {
+  book: number;
+  label: string;
+}
+
+export type SessionDiagram =
+  | { kind: "lru"; slots: LruSlot[]; capacity: number; touched: number | null; evicted: LruSlot | null }
+  | { kind: "stacks"; done: string[]; undone: string[]; moved_to: "done" | "undone" | null; dropped: number };
+
+export interface SessionView {
+  cart: CartLine[];
+  item_count: number;
+  subtotal_cents: number;
+  /** Book indices, most recent first. */
+  recent: number[];
+  can_undo: boolean;
+  can_redo: boolean;
+  undo_label: string | null;
+  redo_label: string | null;
+  trace: Trace;
+  diagram: SessionDiagram;
+}
+
+export interface ReplayReport {
+  applied: number;
+  skipped: number;
+  view: SessionView;
+}
+
 export interface EngineApi {
   books(): Book[];
   browse(query: string, min_cents: number, max_cents: number, sort: Sort): BrowseResult;
+  apply(event: SessionEvent): SessionView;
+  replay(events: SessionEvent[]): ReplayReport;
+  sessionView(): SessionView;
 }
 
 export type Method = keyof EngineApi;

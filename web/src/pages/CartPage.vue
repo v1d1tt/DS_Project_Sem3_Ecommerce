@@ -1,0 +1,137 @@
+<script setup lang="ts">
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { RouterLink } from "vue-router";
+import BookCover from "../shop/BookCover.vue";
+import QtyStepper from "../shop/QtyStepper.vue";
+import { formatPrice, useCatalog } from "../shop/catalog";
+import { dispatch, error, startSession, view } from "../shop/session";
+
+const { books, load } = useCatalog();
+
+type Phase = "loading" | "ready" | "failed";
+const phase = ref<Phase>("loading");
+const failure = ref("");
+
+async function start() {
+  phase.value = "loading";
+  try {
+    await Promise.all([load(), startSession()]);
+    phase.value = "ready";
+  } catch (err) {
+    failure.value = err instanceof Error ? err.message : String(err);
+    phase.value = "failed";
+  }
+}
+
+const lines = computed(() => {
+  const all = books.value;
+  if (!all) return [];
+  return view.value.cart.flatMap((l) => {
+    const book = all[l.book];
+    return book ? [{ ...l, book }] : [];
+  });
+});
+
+const undo = () => dispatch({ type: "undo", v: 1 });
+const redo = () => dispatch({ type: "redo", v: 1 });
+const setQty = (book: number, qty: number) => dispatch({ type: "cart_set_qty", v: 1, book, qty });
+const remove = (book: number) => dispatch({ type: "cart_remove", v: 1, book });
+
+// Cmd/Ctrl+Z undoes, Shift+Cmd/Ctrl+Z redoes. A text field keeps its own undo.
+function onKey(e: KeyboardEvent) {
+  if (!(e.metaKey || e.ctrlKey) || e.altKey || e.key.toLowerCase() !== "z") return;
+  const t = e.target as HTMLElement | null;
+  if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+  e.preventDefault();
+  void (e.shiftKey ? redo() : undo());
+}
+onMounted(() => {
+  window.addEventListener("keydown", onKey);
+  void start();
+});
+onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
+</script>
+
+<template>
+  <section class="cart" aria-labelledby="cart-title">
+    <h1 id="cart-title">Your cart</h1>
+
+    <div v-if="phase === 'loading'" class="loading" aria-busy="true">Loading your cart…</div>
+
+    <div v-else-if="phase === 'failed'" class="notice failed" role="alert">
+      <p>The engine did not answer: {{ failure }}</p>
+      <button type="button" class="btn" @click="start">Try again</button>
+    </div>
+
+    <template v-else>
+      <div class="history" role="group" aria-label="Undo and redo">
+        <button type="button" class="btn" :disabled="!view.can_undo" :aria-label="view.undo_label ? `Undo ${view.undo_label}` : 'Undo'" :title="view.undo_label ? `Undo: ${view.undo_label}` : 'Nothing to undo'" @click="undo">Undo</button>
+        <button type="button" class="btn" :disabled="!view.can_redo" :aria-label="view.redo_label ? `Redo ${view.redo_label}` : 'Redo'" :title="view.redo_label ? `Redo: ${view.redo_label}` : 'Nothing to redo'" @click="redo">Redo</button>
+        <span class="hint mono" aria-hidden="true">Cmd or Ctrl + Z</span>
+      </div>
+      <p v-if="error" class="err" role="alert">{{ error }}</p>
+
+      <div v-if="!lines.length" class="notice empty">
+        <p>Your cart is empty.</p>
+        <RouterLink to="/" class="btn primary">Browse the shelf</RouterLink>
+      </div>
+
+      <template v-else>
+        <ul class="lines" data-testid="cart-lines">
+          <li v-for="l in lines" :key="l.book.index" class="line">
+            <RouterLink :to="`/book/${l.book.id}`" class="thumb" tabindex="-1" aria-hidden="true"><BookCover :book="l.book" size="s" aria-hidden="true" /></RouterLink>
+            <div class="what">
+              <RouterLink :to="`/book/${l.book.id}`" class="name">{{ l.book.title }}</RouterLink>
+              <p class="by">{{ l.book.author }} · <span class="num">{{ formatPrice(l.unit_cents) }}</span> each</p>
+            </div>
+            <QtyStepper :id="`qty-${l.book.index}`" :model-value="l.qty" :label="`Quantity of ${l.book.title}`" hide-label @commit="(q) => setQty(l.book.index, q)" />
+            <p class="total num" :aria-label="`Line total ${formatPrice(l.line_cents)}`">{{ formatPrice(l.line_cents) }}</p>
+            <button type="button" class="remove" :aria-label="`Remove ${l.book.title}`" @click="remove(l.book.index)">Remove</button>
+          </li>
+        </ul>
+        <p class="subtotal">
+          <span>Subtotal, <span class="num">{{ view.item_count }}</span> {{ view.item_count === 1 ? "item" : "items" }}</span>
+          <strong class="num" data-testid="subtotal">{{ formatPrice(view.subtotal_cents) }}</strong>
+        </p>
+        <p class="demo">This is a demo shop. Prices are made up and nothing is charged.</p>
+      </template>
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.cart { display: grid; gap: 20px; }
+h1 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 44px); font-weight: 600; }
+.history { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.hint { font-size: 12px; color: var(--ink-3); }
+.btn { display: inline-block; text-decoration: none; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: var(--r-2); cursor: pointer; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { border-color: var(--rule); color: var(--ink-3); cursor: default; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.lines { list-style: none; margin: 0; padding: 0; display: grid; }
+.line { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto 7ch auto; gap: 8px 20px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); }
+.line:last-child { border-bottom: 1px solid var(--rule); }
+.thumb { display: block; }
+.name { font-family: var(--serif); font-weight: 600; font-size: 17px; overflow-wrap: anywhere; }
+.by { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.total { margin: 0; text-align: right; font-weight: 600; }
+.remove { border: 0; background: none; padding: 6px 4px; color: var(--ink-2); text-decoration: underline; cursor: pointer; justify-self: end; }
+.remove:hover { color: var(--danger); }
+.remove:active { transform: scale(0.97); }
+.subtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0; padding-top: 4px; font-size: 18px; }
+.subtotal strong { font-size: 26px; }
+.demo { margin: 0; font-size: 13px; color: var(--ink-2); }
+.notice { padding: 24px; border: 1px dashed var(--ink-3); border-radius: var(--r-2); display: grid; gap: 12px; justify-items: start; }
+.notice p { margin: 0; }
+.failed, .err { color: var(--danger); margin: 0; }
+.loading { color: var(--ink-2); min-height: 30dvh; }
+
+@media (max-width: 640px) {
+  .line { grid-template-columns: 48px minmax(0, 1fr) auto; grid-template-areas: "thumb what total" "qty qty remove"; gap: 10px 12px; }
+  .thumb { grid-area: thumb; }
+  .what { grid-area: what; }
+  .total { grid-area: total; }
+  .line > :nth-child(3) { grid-area: qty; }
+  .remove { grid-area: remove; align-self: start; padding-top: 28px; }
+}
+</style>

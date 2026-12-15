@@ -4,6 +4,7 @@ use crate::avl::OrderTree;
 use crate::browse::{self, BrowseResult, Sort};
 use crate::catalog::Catalog;
 use crate::search::{self, SearchResult};
+use crate::session::{Event, ReplayReport, Session, SessionView};
 use crate::trie::Trie;
 
 /// The real catalog, compiled into the engine.
@@ -12,6 +13,7 @@ pub const CATALOG_JSON: &str = include_str!("../../catalog/books.json");
 pub struct Store {
     catalog: Catalog,
     trie: Trie,
+    session: Session,
     tree: OrderTree,
 }
 
@@ -23,6 +25,7 @@ impl Store {
             catalog,
             trie,
             tree,
+            session: Session::new(),
         }
     }
 
@@ -59,5 +62,20 @@ impl Store {
             max_cents,
             sort,
         )
+    }
+
+    /// Apply one visitor event (slice 04). An invalid event is an error and changes nothing.
+    pub fn apply(&mut self, event: Event) -> Result<SessionView, String> {
+        self.session.apply(&self.catalog, event)
+    }
+
+    /// Rebuild the visitor's state from an event log (ADR 0002).
+    pub fn replay(&mut self, events: Vec<Event>) -> ReplayReport {
+        self.session.replay(&self.catalog, events)
+    }
+
+    /// The visitor's state now.
+    pub fn session_view(&self) -> SessionView {
+        self.session.snapshot(&self.catalog)
     }
 }
