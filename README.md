@@ -16,7 +16,7 @@ The Rust engine is compiled to WebAssembly and runs in a Web Worker in your brow
 | 02 | Shelf with typographic covers; search as you type on a trie, inline completion, X-ray of the walk | done |
 | 03 | Price tree: sort by price and a price range on an AVL order-statistic tree, "41st to 103rd cheapest" text, X-ray of the tree | done |
 | 04 | Book page, recently viewed (LRU), cart with undo and redo (two stacks), event log in IndexedDB replayed on load | done |
-| 05 | Checkout and order desk (binary heap) | planned |
+| 05 | Checkout and order desk: express then oldest first in a binary min-heap, served stack, simulated shoppers, heap X-ray | done |
 | 06 | Readers also bought (graph) and bestsellers (top-k) | planned |
 | 07 | Lab: live benchmarks against naive versions | planned |
 

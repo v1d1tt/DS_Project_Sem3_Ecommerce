@@ -5,6 +5,7 @@ export const router = createRouter({
   routes: [
     { path: "/", name: "shelf", component: () => import("./pages/ShelfPage.vue") },
     { path: "/book/:id", name: "book", component: () => import("./pages/BookPage.vue") },
+    { path: "/desk", name: "desk", component: () => import("./pages/DeskPage.vue") },
     { path: "/cart", name: "cart", component: () => import("./pages/CartPage.vue") },
     { path: "/:pathMatch(.*)*", name: "not-found", component: () => import("./pages/NotFoundPage.vue") },
   ],

@@ -10,6 +10,7 @@ pub mod graph;
 pub mod heap;
 pub mod history;
 pub mod lru;
+pub mod orders;
 pub mod search;
 pub mod session;
 pub mod store;

@@ -17,6 +17,11 @@ const emptyView: SessionView = {
   can_redo: false,
   undo_label: null,
   redo_label: null,
+  waiting: [],
+  served: [],
+  next_order: 1,
+  naive_steps: 0,
+  order_events: [],
   trace: { structure: "undo stack", operation: "view", steps: [] },
   diagram: { kind: "stacks", done: [], undone: [], moved_to: null, dropped: 0 },
 };
@@ -74,6 +79,10 @@ function describe(event: SessionEvent, books: Book[] | null): string {
     case "cart_remove": return `Removed “${title}”`;
     case "undo": return "Undid the last cart change";
     case "redo": return "Redid the last cart change";
+    case "checkout": return `Placed a demo order (${event.express ? "express" : "standard"})`;
+    case "serve": return "Served the next order";
+    case "unserve": return "Put the last served order back";
+    case "simulate": return `Added ${event.count} simulated ${event.count === 1 ? "shopper" : "shoppers"}`;
   }
 }
 
@@ -87,7 +96,14 @@ export async function dispatch(event: SessionEvent): Promise<boolean> {
     // An empty trace means the engine changed nothing (such as undo with nothing to undo): no need to log it.
     if (value.trace.steps.length > 0) {
       log.append(event, value);
-      record({ title: describe(event, useCatalog().books.value), trace: value.trace, ms, diagram: value.diagram });
+      const desk = value.diagram.kind === "heap";
+      record({
+        title: describe(event, useCatalog().books.value),
+        trace: value.trace,
+        ms,
+        diagram: value.diagram,
+        ...(desk ? { naiveSteps: value.naive_steps, naiveLabel: "list" } : {}),
+      });
     }
     return true;
   } catch (err) {

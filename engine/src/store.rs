@@ -74,6 +74,12 @@ impl Store {
         self.session.replay(&self.catalog, events)
     }
 
+    /// Every placed basket (the visitor's and the simulated ones), oldest first,
+    /// as lists of book indices. Slice 06 builds the co-purchase graph from these.
+    pub fn baskets(&self) -> Vec<Vec<u32>> {
+        self.session.baskets()
+    }
+
     /// The visitor's state now.
     pub fn session_view(&self) -> SessionView {
         self.session.snapshot(&self.catalog)

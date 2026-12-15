@@ -100,7 +100,11 @@ export type SessionEvent =
   | { type: "cart_set_qty"; v: 1; book: number; qty: number }
   | { type: "cart_remove"; v: 1; book: number }
   | { type: "undo"; v: 1 }
-  | { type: "redo"; v: 1 };
+  | { type: "redo"; v: 1 }
+  | { type: "checkout"; v: 1; express: boolean }
+  | { type: "serve"; v: 1 }
+  | { type: "unserve"; v: 1 }
+  | { type: "simulate"; v: 1; seed: number; count: number };
 
 export interface CartLine {
   book: number;
@@ -114,9 +118,32 @@ export interface LruSlot {
   label: string;
 }
 
+export interface HeapSlot {
+  seq: number;
+  label: string;
+  express: boolean;
+}
+
+export interface OrderLine {
+  book: number;
+  qty: number;
+}
+
+/** An order as the desk shows it. `label` is "You" or "Simulated shopper N". */
+export interface OrderView {
+  seq: number;
+  label: string;
+  source: "visitor" | "simulated";
+  express: boolean;
+  total_cents: number;
+  item_count: number;
+  lines: OrderLine[];
+}
+
 export type SessionDiagram =
   | { kind: "lru"; slots: LruSlot[]; capacity: number; touched: number | null; evicted: LruSlot | null }
-  | { kind: "stacks"; done: string[]; undone: string[]; moved_to: "done" | "undone" | null; dropped: number };
+  | { kind: "stacks"; done: string[]; undone: string[]; moved_to: "done" | "undone" | null; dropped: number }
+  | { kind: "heap"; slots: HeapSlot[]; served: string[]; path: number[]; direction: "up" | "down" };
 
 export interface SessionView {
   cart: CartLine[];
@@ -128,6 +155,16 @@ export interface SessionView {
   can_redo: boolean;
   undo_label: string | null;
   redo_label: string | null;
+  /** Waiting orders in serve order: express first, then oldest first. */
+  waiting: OrderView[];
+  /** Served orders, newest first. */
+  served: OrderView[];
+  /** The number the next order gets; the last one placed is one less. */
+  next_order: number;
+  /** Steps a sorted list would have needed for the last desk operation. */
+  naive_steps: number;
+  /** Events that rebuild every order and the served list; compaction keeps them. */
+  order_events: SessionEvent[];
   trace: Trace;
   diagram: SessionDiagram;
 }
