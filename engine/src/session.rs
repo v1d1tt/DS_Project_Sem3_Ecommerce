@@ -9,12 +9,17 @@
 //!   to the front.
 //! - Cart: lines in insertion order. Each change is a command on a
 //!   [`History`], so undo and redo are two stack moves.
+//! - Orders (slice 05): checkout empties the cart into the order desk, a
+//!   binary heap ([`OrderQueue`]). Serving and putting back move orders
+//!   between the heap and a stack. Simulated shoppers come from a seeded
+//!   generator, so a replay makes the same orders.
 
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::Catalog;
 use crate::history::History;
 use crate::lru::Lru;
+use crate::orders::{Draft, MAX_SIMULATE, Order, OrderLine, OrderQueue, Source};
 use crate::trace::{Trace, Tracer};
 
 /// The event format this engine writes and reads.
@@ -36,6 +41,10 @@ pub enum Event {
     CartRemove { v: u8, book: u32 },
     Undo { v: u8 },
     Redo { v: u8 },
+    Checkout { v: u8, express: bool },
+    Serve { v: u8 },
+    Unserve { v: u8 },
+    Simulate { v: u8, seed: u32, count: u32 },
 }
 
 impl Event {
@@ -46,7 +55,11 @@ impl Event {
             | Event::CartSetQty { v, .. }
             | Event::CartRemove { v, .. }
             | Event::Undo { v }
-            | Event::Redo { v } => *v,
+            | Event::Redo { v }
+            | Event::Checkout { v, .. }
+            | Event::Serve { v }
+            | Event::Unserve { v }
+            | Event::Simulate { v, .. } => *v,
         }
     }
 
@@ -59,6 +72,10 @@ impl Event {
             Event::CartRemove { .. } => "cart-remove",
             Event::Undo { .. } => "undo",
             Event::Redo { .. } => "redo",
+            Event::Checkout { .. } => "checkout",
+            Event::Serve { .. } => "serve",
+            Event::Unserve { .. } => "unserve",
+            Event::Simulate { .. } => "simulate",
         }
     }
 }
@@ -118,6 +135,36 @@ pub enum SessionDiagram {
         moved_to: Option<&'static str>,
         dropped: usize,
     },
+    /// The order heap as an array (slot order), the served stack (newest
+    /// first) and the slots the last operation touched. `direction` is `up`
+    /// when the last operation sifted an order up, `down` when it sifted one down.
+    Heap {
+        slots: Vec<HeapSlot>,
+        served: Vec<String>,
+        path: Vec<u32>,
+        direction: &'static str,
+    },
+}
+
+/// One slot of the order heap, for the diagram.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct HeapSlot {
+    pub seq: u32,
+    pub label: String,
+    pub express: bool,
+}
+
+/// An order as the desk page shows it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct OrderView {
+    pub seq: u32,
+    /// "You" or "Simulated shopper N".
+    pub label: String,
+    pub source: Source,
+    pub express: bool,
+    pub total_cents: u32,
+    pub item_count: u32,
+    pub lines: Vec<OrderLine>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -132,6 +179,16 @@ pub struct SessionView {
     /// What undo would take back, like "Remove The Iliad".
     pub undo_label: Option<String>,
     pub redo_label: Option<String>,
+    /// Waiting orders in serve order (express first, then oldest first).
+    pub waiting: Vec<OrderView>,
+    /// Served orders, newest on top.
+    pub served: Vec<OrderView>,
+    /// The number the next order gets; the last order placed is one less.
+    pub next_order: u32,
+    /// Steps the naive sorted list needed for the last operation.
+    pub naive_steps: u32,
+    /// Events that rebuild every order and the served stack. Compaction keeps them.
+    pub order_events: Vec<Event>,
     pub trace: Trace,
     pub diagram: SessionDiagram,
 }
@@ -149,6 +206,25 @@ pub struct Session {
     recent: Lru<u32, ()>,
     cart: Vec<(u32, u32)>,
     history: History<Cmd>,
+    queue: OrderQueue,
+    /// The order events that were accepted, with the lines each checkout took.
+    journal: Vec<Journal>,
+}
+
+/// An accepted order event. A checkout keeps its lines because the cart events
+/// that made them are not kept when the log is compacted.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Journal {
+    Checkout {
+        express: bool,
+        lines: Vec<(u32, u32)>,
+    },
+    Simulate {
+        seed: u32,
+        count: u32,
+    },
+    Serve,
+    Unserve,
 }
 
 impl Default for Session {
@@ -163,7 +239,19 @@ impl Session {
             recent: Lru::new(RECENT_CAPACITY),
             cart: Vec::new(),
             history: History::new(),
+            queue: OrderQueue::new(),
+            journal: Vec::new(),
         }
+    }
+
+    /// Every basket placed so far, visitor and simulated, oldest first, as
+    /// lists of book indices. The co-purchase graph is built from these.
+    pub fn baskets(&self) -> Vec<Vec<u32>> {
+        self.queue
+            .all()
+            .iter()
+            .map(|o| o.lines.iter().map(|l| l.book).collect())
+            .collect()
     }
 
     /// Apply one event. An invalid event returns an error and changes nothing.
@@ -294,6 +382,168 @@ impl Session {
                 let diagram = self.stacks_diagram(catalog, moved.and(Some("done")), 0);
                 Ok(self.view(catalog, trace, diagram))
             }
+            Event::Checkout { express, .. } => {
+                if self.cart.is_empty() {
+                    return Err("your cart is empty".to_string());
+                }
+                let lines = self.cart.clone();
+                let draft = self.draft(catalog, &lines, express, Source::Visitor);
+                let mut trace = Trace::new("heap", "checkout");
+                let before = self.queue.naive_total();
+                self.queue.place(draft, &mut trace)?;
+                // The order took the whole cart, and the undo history with it.
+                self.cart.clear();
+                self.history.clear();
+                self.journal.push(Journal::Checkout { express, lines });
+                Ok(self.order_view(catalog, trace, "up", before))
+            }
+            Event::Serve { .. } => {
+                let mut trace = Trace::new("heap", "serve");
+                let before = self.queue.naive_total();
+                if self.queue.serve(&mut trace).is_some() {
+                    self.journal.push(Journal::Serve);
+                }
+                Ok(self.order_view(catalog, trace, "down", before))
+            }
+            Event::Unserve { .. } => {
+                let mut trace = Trace::new("heap", "put back");
+                let before = self.queue.naive_total();
+                if self.queue.put_back(&mut trace)?.is_some() {
+                    self.journal.push(Journal::Unserve);
+                }
+                Ok(self.order_view(catalog, trace, "up", before))
+            }
+            Event::Simulate { seed, count, .. } => {
+                if !(1..=MAX_SIMULATE).contains(&count) {
+                    return Err(format!(
+                        "simulate 1 to {MAX_SIMULATE} shoppers, not {count}"
+                    ));
+                }
+                if catalog.is_empty() {
+                    return Err("the catalog is empty".to_string());
+                }
+                self.queue.check_room(count as usize)?;
+                let mut trace = Trace::new("heap", "simulate");
+                let before = self.queue.naive_total();
+                let mut rng = Rng::new(seed);
+                for _ in 0..count {
+                    let (express, lines) = random_basket(&mut rng, catalog.len() as u32);
+                    let draft = self.draft(catalog, &lines, express, Source::Simulated);
+                    self.queue.place(draft, &mut trace)?;
+                }
+                self.journal.push(Journal::Simulate { seed, count });
+                Ok(self.order_view(catalog, trace, "up", before))
+            }
+        }
+    }
+
+    /// An order from `(book, qty)` lines. Prices come from the catalog.
+    fn draft(
+        &self,
+        catalog: &Catalog,
+        lines: &[(u32, u32)],
+        express: bool,
+        source: Source,
+    ) -> Draft {
+        let total_cents = lines
+            .iter()
+            .filter_map(|&(book, qty)| Some(catalog.get(book)?.price_cents * qty))
+            .sum();
+        Draft {
+            lines: lines
+                .iter()
+                .map(|&(book, qty)| OrderLine { book, qty })
+                .collect(),
+            total_cents,
+            express,
+            source,
+        }
+    }
+
+    /// The view after an order operation, with the heap diagram.
+    fn order_view(
+        &self,
+        catalog: &Catalog,
+        trace: Trace,
+        direction: &'static str,
+        naive_before: u64,
+    ) -> SessionView {
+        let mut path: Vec<u32> = Vec::new();
+        for step in &trace.steps {
+            let heap_step = matches!(step.action, "place" | "compare" | "swap" | "move-last");
+            if heap_step && !path.contains(&step.node) {
+                path.push(step.node);
+            }
+        }
+        let slots = self
+            .queue
+            .heap_slots()
+            .into_iter()
+            .filter_map(|seq| {
+                let o = self.queue.order(seq)?;
+                Some(HeapSlot {
+                    seq,
+                    label: format!("#{seq}"),
+                    express: o.express,
+                })
+            })
+            .collect();
+        let served = self
+            .queue
+            .served()
+            .into_iter()
+            .map(|seq| format!("#{seq}"))
+            .collect();
+        let diagram = SessionDiagram::Heap {
+            slots,
+            served,
+            path,
+            direction,
+        };
+        let mut view = self.view(catalog, trace, diagram);
+        view.naive_steps = (self.queue.naive_total() - naive_before).min(u32::MAX as u64) as u32;
+        view
+    }
+
+    /// The order events that rebuild every order and the served stack: each
+    /// checkout gets the cart lines it took, so no cart history is needed.
+    fn order_events(&self) -> Vec<Event> {
+        let v = EVENT_VERSION;
+        let mut out = Vec::new();
+        for item in &self.journal {
+            match item {
+                Journal::Checkout { express, lines } => {
+                    out.extend(
+                        lines
+                            .iter()
+                            .map(|&(book, qty)| Event::CartAdd { v, book, qty }),
+                    );
+                    out.push(Event::Checkout {
+                        v,
+                        express: *express,
+                    });
+                }
+                Journal::Simulate { seed, count } => out.push(Event::Simulate {
+                    v,
+                    seed: *seed,
+                    count: *count,
+                }),
+                Journal::Serve => out.push(Event::Serve { v }),
+                Journal::Unserve => out.push(Event::Unserve { v }),
+            }
+        }
+        out
+    }
+
+    fn order_row(order: &Order) -> OrderView {
+        OrderView {
+            seq: order.seq,
+            label: order.label(),
+            source: order.source,
+            express: order.express,
+            total_cents: order.total_cents,
+            item_count: order.lines.iter().map(|l| l.qty).sum(),
+            lines: order.lines.clone(),
         }
     }
 
@@ -386,6 +636,12 @@ impl Session {
         }
     }
 
+    fn rows(&self, seqs: Vec<u32>) -> Vec<OrderView> {
+        seqs.into_iter()
+            .filter_map(|seq| self.queue.order(seq).map(Self::order_row))
+            .collect()
+    }
+
     fn view(&self, catalog: &Catalog, trace: Trace, diagram: SessionDiagram) -> SessionView {
         let cart: Vec<CartLine> = self
             .cart
@@ -409,6 +665,11 @@ impl Session {
             can_redo: self.history.can_redo(),
             undo_label: self.history.done().peek().map(|c| label(catalog, c)),
             redo_label: self.history.undone().peek().map(|c| label(catalog, c)),
+            waiting: self.rows(self.queue.waiting()),
+            served: self.rows(self.queue.served()),
+            next_order: self.queue.next_seq(),
+            naive_steps: 0,
+            order_events: self.order_events(),
             trace,
             diagram,
         }
@@ -454,8 +715,50 @@ fn describe(catalog: &Catalog, event: &Event) -> String {
         Event::CartAdd { book, qty, .. } | Event::CartSetQty { book, qty, .. } => {
             format!("{} x{qty}", title(catalog, book))
         }
-        Event::Undo { .. } | Event::Redo { .. } => String::new(),
+        Event::Undo { .. } | Event::Redo { .. } | Event::Serve { .. } | Event::Unserve { .. } => {
+            String::new()
+        }
+        Event::Checkout { express, .. } => if express { "express" } else { "standard" }.to_string(),
+        Event::Simulate { seed, count, .. } => format!("seed {seed}, {count} shoppers"),
     }
+}
+
+/// A small seeded random number generator (splitmix64). The same seed always
+/// gives the same numbers, which is what makes a replay repeat the same orders.
+struct Rng(u64);
+
+impl Rng {
+    fn new(seed: u32) -> Self {
+        Self(u64::from(seed))
+    }
+
+    fn next(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
+    }
+
+    /// A number in `0..n` (`n` above 0).
+    fn below(&mut self, n: u32) -> u32 {
+        (self.next() % u64::from(n)) as u32
+    }
+}
+
+/// One simulated basket: 1 to 4 different books, 1 to 3 copies each, and
+/// about one in four is express.
+fn random_basket(rng: &mut Rng, books: u32) -> (bool, Vec<(u32, u32)>) {
+    let express = rng.below(4) == 0;
+    let wanted = (1 + rng.below(4)).min(books);
+    let mut lines: Vec<(u32, u32)> = Vec::new();
+    while (lines.len() as u32) < wanted {
+        let book = rng.below(books);
+        if lines.iter().all(|l| l.0 != book) {
+            lines.push((book, 1 + rng.below(3)));
+        }
+    }
+    (express, lines)
 }
 
 #[cfg(test)]
@@ -635,7 +938,7 @@ mod tests {
                 assert_eq!(touched, Some(9));
                 assert_eq!(evicted.map(|e| e.book), Some(0));
             }
-            SessionDiagram::Stacks { .. } => panic!("expected the lru diagram"),
+            _ => panic!("expected the lru diagram"),
         }
     }
 
@@ -698,6 +1001,263 @@ mod tests {
                 .is_err()
         );
         assert!(serde_json::from_str::<Event>(r#"{"type":"nope","v":1}"#).is_err());
+    }
+
+    // ---- order desk ----
+
+    fn checkout(express: bool) -> Event {
+        Event::Checkout { v: 1, express }
+    }
+    const SERVE: Event = Event::Serve { v: 1 };
+    const UNSERVE: Event = Event::Unserve { v: 1 };
+    fn simulate(seed: u32, count: u32) -> Event {
+        Event::Simulate { v: 1, seed, count }
+    }
+
+    fn seqs(rows: &[OrderView]) -> Vec<u32> {
+        rows.iter().map(|o| o.seq).collect()
+    }
+
+    /// What the page does when it compacts: recent books, the order events, then the cart.
+    fn compacted(v: &SessionView) -> Vec<Event> {
+        let mut out: Vec<Event> = v
+            .recent
+            .iter()
+            .rev()
+            .map(|&book| Event::Viewed { v: 1, book })
+            .collect();
+        out.extend(v.order_events.clone());
+        out.extend(v.cart.iter().map(|l| Event::CartAdd {
+            v: 1,
+            book: l.book,
+            qty: l.qty,
+        }));
+        out
+    }
+
+    #[test]
+    fn checkout_takes_the_cart_and_the_undo_history() {
+        let c = catalog();
+        let mut s = Session::new();
+        assert!(s.apply(&c, checkout(false)).is_err(), "empty cart");
+        s.apply(&c, add(0, 2)).unwrap();
+        s.apply(&c, add(1, 1)).unwrap();
+        let v = s.apply(&c, checkout(false)).unwrap();
+        let (p0, p1) = (c.get(0).unwrap().price_cents, c.get(1).unwrap().price_cents);
+        assert!(v.cart.is_empty() && !v.can_undo && !v.can_redo);
+        assert_eq!(v.next_order, 2);
+        assert_eq!(v.waiting.len(), 1);
+        let o = &v.waiting[0];
+        assert_eq!((o.seq, o.label.as_str(), o.express), (1, "You", false));
+        assert_eq!(o.total_cents, 2 * p0 + p1);
+        assert_eq!(o.item_count, 3);
+        assert_eq!(v.trace.actions(), ["place"]);
+        assert!(matches!(v.diagram, SessionDiagram::Heap { .. }));
+        // Nothing left to undo, and the cart is empty again.
+        assert!(s.apply(&c, checkout(true)).is_err());
+    }
+
+    #[test]
+    fn express_is_served_before_standard_and_oldest_first() {
+        let c = catalog();
+        let mut s = Session::new();
+        for express in [false, false, true, false, true] {
+            s.apply(&c, add(0, 1)).unwrap();
+            s.apply(&c, checkout(express)).unwrap();
+        }
+        let v = s.snapshot(&c);
+        assert_eq!(seqs(&v.waiting), [3, 5, 1, 2, 4]);
+        let v = s.apply(&c, SERVE).unwrap();
+        assert_eq!(seqs(&v.served), [3]);
+        assert_eq!(seqs(&v.waiting), [5, 1, 2, 4]);
+        let v = s.apply(&c, SERVE).unwrap();
+        assert_eq!(seqs(&v.served), [5, 3]);
+        let v = s.apply(&c, UNSERVE).unwrap();
+        assert_eq!(seqs(&v.served), [3]);
+        assert_eq!(seqs(&v.waiting), [5, 1, 2, 4]);
+        assert!(v.trace.actions().starts_with(&["stack-pop"]));
+        let SessionDiagram::Heap {
+            slots,
+            served,
+            direction,
+            ..
+        } = v.diagram
+        else {
+            panic!("expected the heap diagram");
+        };
+        assert_eq!(slots.len(), 4);
+        assert_eq!(served, ["#3"]);
+        assert_eq!(direction, "up");
+    }
+
+    #[test]
+    fn serve_and_put_back_with_nothing_to_do_change_nothing() {
+        let c = catalog();
+        let mut s = Session::new();
+        for e in [SERVE, UNSERVE] {
+            let v = s.apply(&c, e).unwrap();
+            assert!(v.trace.is_empty() && v.waiting.is_empty() && v.served.is_empty());
+            assert!(v.order_events.is_empty());
+        }
+    }
+
+    #[test]
+    fn simulate_is_seeded_labelled_and_checked() {
+        let c = catalog();
+        let mut a = Session::new();
+        let mut b = Session::new();
+        let va = a.apply(&c, simulate(7, 5)).unwrap();
+        b.apply(&c, simulate(8, 5)).unwrap();
+        let vb = b.apply(&c, simulate(7, 5)).unwrap();
+        assert_eq!(va.waiting.len(), 5);
+        let labels: Vec<&str> = va.waiting.iter().map(|o| o.label.as_str()).collect();
+        assert!(labels.iter().all(|l| l.starts_with("Simulated shopper ")));
+        assert!(va.waiting.iter().all(|o| o.source == Source::Simulated));
+        // The same seed makes the same baskets, whatever came before.
+        let basket = |v: &SessionView, seq_from: u32| -> Vec<(Vec<OrderLine>, bool)> {
+            v.waiting
+                .iter()
+                .filter(|o| o.seq >= seq_from)
+                .map(|o| (o.lines.clone(), o.express))
+                .collect::<Vec<_>>()
+        };
+        let mut first = basket(&va, 1);
+        let mut second = basket(&vb, 6);
+        first.sort_by_key(|x| format!("{x:?}"));
+        second.sort_by_key(|x| format!("{x:?}"));
+        assert_eq!(first, second);
+        for o in &va.waiting {
+            let total: u32 = o
+                .lines
+                .iter()
+                .map(|l| c.get(l.book).unwrap().price_cents * l.qty)
+                .sum();
+            assert_eq!(total, o.total_cents);
+            assert!((1..=4).contains(&o.lines.len()));
+            assert!(o.lines.iter().all(|l| (1..=3).contains(&l.qty)));
+        }
+        // Shopper numbers keep counting.
+        let v = a.apply(&c, simulate(1, 2)).unwrap();
+        assert!(v.waiting.iter().any(|o| o.label == "Simulated shopper 7"));
+    }
+
+    #[test]
+    fn hostile_simulate_and_a_full_desk_are_errors_that_change_nothing() {
+        let c = catalog();
+        let mut s = Session::new();
+        s.apply(&c, add(0, 1)).unwrap();
+        for count in [0, 21, 999, u32::MAX] {
+            assert!(s.apply(&c, simulate(1, count)).is_err());
+        }
+        for _ in 0..25 {
+            s.apply(&c, simulate(3, 20)).unwrap();
+        }
+        let before = s.snapshot(&c);
+        assert_eq!(before.waiting.len(), 500);
+        for e in [simulate(1, 1), checkout(true)] {
+            assert!(s.apply(&c, e).is_err());
+            assert_eq!(s.snapshot(&c), before);
+        }
+        assert_eq!(before.cart.len(), 1, "a refused checkout keeps the cart");
+        // Serving frees room, but a put back into a full desk is refused.
+        s.apply(&c, SERVE).unwrap();
+        s.apply(&c, simulate(1, 1)).unwrap();
+        let before = s.snapshot(&c);
+        assert!(s.apply(&c, UNSERVE).is_err());
+        assert_eq!(s.snapshot(&c), before);
+    }
+
+    #[test]
+    fn baskets_list_every_order_as_book_indices() {
+        let c = catalog();
+        let mut s = Session::new();
+        s.apply(&c, add(4, 2)).unwrap();
+        s.apply(&c, add(9, 1)).unwrap();
+        s.apply(&c, checkout(true)).unwrap();
+        s.apply(&c, simulate(5, 3)).unwrap();
+        s.apply(&c, SERVE).unwrap();
+        let baskets = s.baskets();
+        assert_eq!(baskets.len(), 4);
+        assert_eq!(baskets[0], [4, 9]);
+        assert!(baskets.iter().all(|b| !b.is_empty()));
+    }
+
+    #[test]
+    fn a_compacted_log_replays_to_the_same_queue_and_served_list() {
+        let c = catalog();
+        let events = vec![
+            view(3),
+            add(1, 2),
+            add(2, 1),
+            checkout(false),
+            simulate(11, 6),
+            add(5, 1),
+            set(5, 3),
+            checkout(true),
+            SERVE,
+            SERVE,
+            UNSERVE,
+            add(7, 1),
+            checkout(false),
+            SERVE,
+            view(8),
+            add(9, 2),
+        ];
+        let mut s = Session::new();
+        let report = s.replay(&c, events);
+        assert_eq!(report.skipped, 0);
+        let want = s.snapshot(&c);
+        assert!(!want.served.is_empty() && !want.waiting.is_empty());
+
+        let log = compacted(&want);
+        assert!(log.len() < 30);
+        let mut t = Session::new();
+        let got = t.replay(&c, log);
+        assert_eq!(got.skipped, 0);
+        let got = t.snapshot(&c);
+        assert_eq!(got.waiting, want.waiting);
+        assert_eq!(got.served, want.served);
+        assert_eq!(got.next_order, want.next_order);
+        assert_eq!(got.order_events, want.order_events);
+        assert_eq!(got.cart, want.cart);
+        assert_eq!(got.recent, want.recent);
+        assert_eq!(t.baskets(), s.baskets());
+    }
+
+    #[test]
+    fn order_events_are_tagged_json() {
+        let e: Event =
+            serde_json::from_str(r#"{"type":"simulate","v":1,"seed":4294967295,"count":20}"#)
+                .unwrap();
+        assert_eq!(e, simulate(u32::MAX, 20));
+        assert_eq!(
+            serde_json::to_string(&checkout(true)).unwrap(),
+            r#"{"type":"checkout","v":1,"express":true}"#
+        );
+        assert!(
+            serde_json::from_str::<Event>(r#"{"type":"simulate","v":1,"seed":1,"count":-3}"#)
+                .is_err()
+        );
+        assert!(
+            serde_json::from_str::<Event>(r#"{"type":"checkout","v":1,"express":"yes"}"#).is_err()
+        );
+    }
+
+    // ---- property tests ----
+
+    /// Cart and order events, a few of them invalid.
+    fn desk_event_strategy() -> impl Strategy<Value = Event> {
+        prop_oneof![
+            6 => (0u32..8, 1u32..4).prop_map(|(book, qty)| Event::CartAdd { v: 1, book, qty }),
+            1 => (0u32..8).prop_map(|book| Event::CartRemove { v: 1, book }),
+            1 => Just(Event::Undo { v: 1 }),
+            1 => (0u32..12).prop_map(|book| Event::Viewed { v: 1, book }),
+            4 => any::<bool>().prop_map(|express| Event::Checkout { v: 1, express }),
+            4 => Just(Event::Serve { v: 1 }),
+            2 => Just(Event::Unserve { v: 1 }),
+            2 => (any::<u32>(), prop_oneof![8 => 1u32..=20, 1 => 21u32..100, 1 => Just(0u32)])
+                .prop_map(|(seed, count)| Event::Simulate { v: 1, seed, count }),
+        ]
     }
 
     // ---- property tests ----
@@ -765,6 +1325,43 @@ mod tests {
     }
 
     proptest! {
+        #[test]
+        fn desk_replay_equals_applying_one_by_one(
+            events in prop::collection::vec(desk_event_strategy(), 0..120)
+        ) {
+            let c = catalog();
+            let mut one_by_one = Session::new();
+            for e in &events {
+                let before = one_by_one.snapshot(&c);
+                if one_by_one.apply(&c, e.clone()).is_err() {
+                    prop_assert_eq!(one_by_one.snapshot(&c), before, "an error changed the state");
+                }
+            }
+            let mut replayed = Session::new();
+            replayed.replay(&c, events);
+            prop_assert_eq!(replayed.snapshot(&c), one_by_one.snapshot(&c));
+            prop_assert_eq!(replayed.baskets(), one_by_one.baskets());
+        }
+
+        #[test]
+        fn desk_compaction_replays_to_the_same_orders(
+            events in prop::collection::vec(desk_event_strategy(), 0..120)
+        ) {
+            let c = catalog();
+            let mut s = Session::new();
+            s.replay(&c, events);
+            let want = s.snapshot(&c);
+            let mut t = Session::new();
+            let report = t.replay(&c, compacted(&want));
+            prop_assert_eq!(report.skipped, 0);
+            let got = t.snapshot(&c);
+            prop_assert_eq!(&got.waiting, &want.waiting);
+            prop_assert_eq!(&got.served, &want.served);
+            prop_assert_eq!(got.next_order, want.next_order);
+            prop_assert_eq!(&got.cart, &want.cart);
+            prop_assert_eq!(&got.recent, &want.recent);
+        }
+
         #[test]
         fn cart_matches_a_replay_of_the_effective_commands(
             events in prop::collection::vec(event_strategy(), 0..120)

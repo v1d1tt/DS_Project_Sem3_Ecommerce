@@ -33,8 +33,8 @@ describe("event log write queue", () => {
     const fake = fakeStorage([50, 0]);
     const log = createEventLog(fake.storage);
     await log.load();
-    log.append(view(1), { cart: [], recent: [1] });
-    log.append(view(2), { cart: [], recent: [2, 1] });
+    log.append(view(1), { cart: [], recent: [1], order_events: [] });
+    log.append(view(2), { cart: [], recent: [2, 1], order_events: [] });
     await vi.advanceTimersByTimeAsync(100);
     await log.flush();
     expect(fake.finished).toEqual([0, 1]);
@@ -48,7 +48,7 @@ describe("event log write queue", () => {
     fake.storage.write([view(7)]);
     await new Promise((r) => setTimeout(r, 5));
     expect(await log.load()).toEqual([view(7)]);
-    log.append(view(8), { cart: [], recent: [] });
+    log.append(view(8), { cart: [], recent: [], order_events: [] });
     await log.flush();
     expect(fake.saved()).toEqual([view(7), view(8)]);
   });
@@ -67,8 +67,8 @@ describe("event log write queue", () => {
       },
       onError,
     );
-    log.append(view(1), { cart: [], recent: [] });
-    log.append(view(2), { cart: [], recent: [] });
+    log.append(view(1), { cart: [], recent: [], order_events: [] });
+    log.append(view(2), { cart: [], recent: [], order_events: [] });
     await log.flush();
     expect(onError).toHaveBeenCalledTimes(1);
     expect(saved).toEqual([[view(1), view(2)]]);
@@ -84,6 +84,7 @@ describe("event log write queue", () => {
 describe("compaction", () => {
   const state = {
     recent: [5, 4, 3], // newest first
+    order_events: [] as SessionEvent[],
     cart: [
       { book: 9, qty: 2, unit_cents: 999, line_cents: 1998 },
       { book: 2, qty: 1, unit_cents: 1999, line_cents: 1999 },
@@ -95,6 +96,24 @@ describe("compaction", () => {
       view(3),
       view(4),
       view(5),
+      { type: "cart_add", v: 1, book: 9, qty: 2 },
+      { type: "cart_add", v: 1, book: 2, qty: 1 },
+    ]);
+  });
+
+  it("keeps the orders between the shelf and the cart, in the engine's order", () => {
+    const orders: SessionEvent[] = [
+      { type: "cart_add", v: 1, book: 1, qty: 2 },
+      { type: "checkout", v: 1, express: true },
+      { type: "simulate", v: 1, seed: 7, count: 3 },
+      { type: "serve", v: 1 },
+      { type: "unserve", v: 1 },
+    ];
+    expect(compact({ ...state, order_events: orders })).toEqual([
+      view(3),
+      view(4),
+      view(5),
+      ...orders,
       { type: "cart_add", v: 1, book: 9, qty: 2 },
       { type: "cart_add", v: 1, book: 2, qty: 1 },
     ]);

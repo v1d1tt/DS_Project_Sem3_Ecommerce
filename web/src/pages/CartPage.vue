@@ -32,6 +32,17 @@ const lines = computed(() => {
   });
 });
 
+const express = ref(false);
+/** The number of the order just placed, for the confirmation. */
+const placed = ref<number | null>(null);
+async function placeOrder() {
+  placed.value = null;
+  if (await dispatch({ type: "checkout", v: 1, express: express.value })) {
+    placed.value = view.value.next_order - 1;
+    express.value = false;
+  }
+}
+
 const undo = () => dispatch({ type: "undo", v: 1 });
 const redo = () => dispatch({ type: "redo", v: 1 });
 const setQty = (book: number, qty: number) => dispatch({ type: "cart_set_qty", v: 1, book, qty });
@@ -71,6 +82,11 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
       </div>
       <p v-if="error" class="err" role="alert">{{ error }}</p>
 
+      <p v-if="placed !== null" class="notice placed" role="status" data-testid="order-placed">
+        Demo order <strong class="num">#{{ placed }}</strong> placed. Nothing was charged.
+        <RouterLink to="/desk">See it on the desk</RouterLink>
+      </p>
+
       <div v-if="!lines.length" class="notice empty">
         <p>Your cart is empty.</p>
         <RouterLink to="/" class="btn primary">Browse the shelf</RouterLink>
@@ -93,7 +109,16 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
           <span>Subtotal, <span class="num">{{ view.item_count }}</span> {{ view.item_count === 1 ? "item" : "items" }}</span>
           <strong class="num" data-testid="subtotal">{{ formatPrice(view.subtotal_cents) }}</strong>
         </p>
-        <p class="demo">This is a demo shop. Prices are made up and nothing is charged.</p>
+        <form class="checkout" aria-labelledby="checkout-title" @submit.prevent="placeOrder">
+          <h2 id="checkout-title">Place a demo order</h2>
+          <fieldset>
+            <legend>Shipping</legend>
+            <label><input v-model="express" type="radio" name="shipping" :value="false" /> Standard: served in the order received</label>
+            <label><input v-model="express" type="radio" name="shipping" :value="true" /> Express: served before standard orders</label>
+          </fieldset>
+          <p class="demo">This is a demo shop. Prices are made up and nothing is charged. Placing the order empties your cart and clears its undo history.</p>
+          <div><button type="submit" class="btn primary">Place demo order</button></div>
+        </form>
       </template>
     </template>
   </section>
@@ -120,6 +145,12 @@ h1 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 44px); font-weight
 .remove:active { transform: scale(0.97); }
 .subtotal { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0; padding-top: 4px; font-size: 18px; }
 .subtotal strong { font-size: 26px; }
+.checkout { display: grid; gap: 12px; border-top: 1px solid var(--ink); padding-top: 16px; }
+.checkout h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+legend { padding: 0; margin-bottom: 6px; font-size: 13px; color: var(--ink-2); }
+fieldset label { display: flex; gap: 8px; align-items: baseline; }
+.placed { margin: 0; display: flex; gap: 6px 14px; flex-wrap: wrap; align-items: baseline; }
 .demo { margin: 0; font-size: 13px; color: var(--ink-2); }
 .notice { padding: 24px; border: 1px dashed var(--ink-3); border-radius: var(--r-2); display: grid; gap: 12px; justify-items: start; }
 .notice p { margin: 0; }

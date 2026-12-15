@@ -19,6 +19,7 @@ const sheetOpen = ref(false);
       <nav aria-label="Main">
         <RouterLink to="/">Shelf</RouterLink>
         <RouterLink to="/lab">Lab</RouterLink>
+        <RouterLink to="/desk">Desk</RouterLink>
         <RouterLink to="/cart" class="cart-link" :aria-label="itemCount ? `Cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Cart'">
           Cart<span v-if="itemCount" class="badge num" aria-hidden="true">{{ itemCount }}</span>
         </RouterLink>

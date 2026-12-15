@@ -11,15 +11,20 @@ export interface LogStorage {
   write(events: SessionEvent[]): Promise<void>;
 }
 
+type Compactable = Pick<SessionView, "cart" | "recent" | "order_events">;
+
 /**
- * A log that rebuilds the current cart and recently viewed list, and nothing
- * else (the undo history is dropped). Views go oldest first so the newest ends
- * up at the front of the LRU; each cart line becomes one add.
+ * A log that rebuilds the current cart, the recently viewed list, every order
+ * and the served list, and nothing else (the cart's undo history is dropped).
+ * Views go oldest first so the newest ends up at the front of the LRU. The
+ * engine gives the order events in their original order, each checkout with
+ * the cart lines it took, so the same orders get the same numbers. The current
+ * cart comes last, because every checkout empties it.
  */
-export function compact(view: Pick<SessionView, "cart" | "recent">): SessionEvent[] {
+export function compact(view: Compactable): SessionEvent[] {
   const viewed = [...view.recent].reverse().map((book): SessionEvent => ({ type: "viewed", v: 1, book }));
   const adds = view.cart.map((l): SessionEvent => ({ type: "cart_add", v: 1, book: l.book, qty: l.qty }));
-  return [...viewed, ...adds];
+  return [...viewed, ...view.order_events, ...adds];
 }
 
 /** Keep only entries that look like events; the engine does the real validation. */
@@ -45,7 +50,7 @@ export function createEventLog(storage: LogStorage, onWriteError: (err: unknown)
       return events.slice();
     },
     /** Add an event that the engine accepted. `view` is the state after it, used if the log must be compacted. */
-    append(event: SessionEvent, view: Pick<SessionView, "cart" | "recent">) {
+    append(event: SessionEvent, view: Compactable) {
       events.push(event);
       if (events.length > cap) events = compact(view);
       enqueue();
