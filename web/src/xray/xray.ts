@@ -1,9 +1,11 @@
 // The last operation the engine ran, as the X-ray shows it.
 import { shallowRef } from "vue";
-import type { PathNode, Trace } from "../engine/protocol";
+import type { LruSlot, PathNode, Trace } from "../engine/protocol";
 
 export type Diagram =
   | { kind: "trie"; path: PathNode[]; terms: string[]; completion: string | null; nodes: number; words: number }
+  | { kind: "lru"; slots: LruSlot[]; capacity: number; touched: number | null; evicted: LruSlot | null }
+  | { kind: "stacks"; done: string[]; undone: string[]; moved_to: "done" | "undone" | null; dropped: number }
   | { kind: "none" };
 
 export interface XrayRun {

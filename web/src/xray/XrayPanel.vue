@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed } from "vue";
+import LruDiagram from "./LruDiagram.vue";
+import StackDiagram from "./StackDiagram.vue";
 import StepLog from "./StepLog.vue";
 import TrieDiagram from "./TrieDiagram.vue";
 import { lastRun } from "./xray";
@@ -38,6 +40,8 @@ const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
         <div class="bar"><span class="mono">{{ run.naiveLabel ?? "naive" }}</span><i :style="{ width: bar(run.naiveSteps, Math.max(run.naiveSteps, run.trace.steps.length)) }" /></div>
       </div>
 
+      <LruDiagram v-if="run.diagram.kind === 'lru'" v-bind="run.diagram" />
+      <StackDiagram v-else-if="run.diagram.kind === 'stacks'" v-bind="run.diagram" />
       <TrieDiagram v-if="run.diagram.kind === 'trie'" v-bind="run.diagram" />
 
       <details class="steps">
