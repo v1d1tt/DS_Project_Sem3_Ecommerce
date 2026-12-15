@@ -4,8 +4,10 @@
 //! in a Web Worker (through `engine-wasm`) or behind a server.
 
 pub mod catalog;
+pub mod search;
 pub mod store;
 pub mod trace;
+pub mod trie;
 
 pub use catalog::{Book, Catalog, Format};
 pub use store::Store;

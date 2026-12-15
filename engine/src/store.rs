@@ -1,17 +1,21 @@
 //! The store: the catalog plus every structure built over it.
 
 use crate::catalog::Catalog;
+use crate::search::{self, SearchResult};
+use crate::trie::Trie;
 
 /// The real catalog, compiled into the engine.
 pub const CATALOG_JSON: &str = include_str!("../../catalog/books.json");
 
 pub struct Store {
     catalog: Catalog,
+    trie: Trie,
 }
 
 impl Store {
     pub fn new(catalog: Catalog) -> Self {
-        Self { catalog }
+        let trie = search::build(&catalog);
+        Self { catalog, trie }
     }
 
     /// The store over the real catalog. Panics only if the bundled JSON is
@@ -22,5 +26,10 @@ impl Store {
 
     pub fn catalog(&self) -> &Catalog {
         &self.catalog
+    }
+
+    /// Search as you type (slice 02).
+    pub fn search(&self, query: &str) -> SearchResult {
+        search::search(&self.trie, &self.catalog, query)
     }
 }
