@@ -175,8 +175,29 @@ export interface ReplayReport {
   view: SessionView;
 }
 
+// The Lab: one structure against its naive version (engine/src/lab.rs).
+export type RaceKind = "trie_prefix" | "price_range" | "lru" | "undo" | "order_queue" | "bought_together" | "top_k";
+export type RaceSize = 1000 | 10000 | 100000;
+
+export interface RaceSide {
+  steps: number;
+  /** Time spent on the batch, in ms, measured in the worker. */
+  ms: number;
+}
+
+export interface RaceResult {
+  kind: RaceKind;
+  n: number;
+  ops: number;
+  ours: RaceSide;
+  naive: RaceSide;
+  explanation: string;
+  same_answer: boolean;
+}
+
 export interface EngineApi {
   books(): Book[];
+  race(kind: RaceKind, n: number): RaceResult;
   browse(query: string, min_cents: number, max_cents: number, sort: Sort): BrowseResult;
   apply(event: SessionEvent): SessionView;
   replay(events: SessionEvent[]): ReplayReport;

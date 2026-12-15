@@ -9,6 +9,8 @@ pub mod catalog;
 pub mod graph;
 pub mod heap;
 pub mod history;
+pub mod lab;
+pub mod lab_data;
 pub mod lru;
 pub mod orders;
 pub mod search;

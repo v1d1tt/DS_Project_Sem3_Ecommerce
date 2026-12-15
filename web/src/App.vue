@@ -2,7 +2,7 @@
 import { ref } from "vue";
 import { RouterLink, RouterView } from "vue-router";
 import XrayPanel from "./xray/XrayPanel.vue";
-import { lastRun } from "./xray/xray";
+import { lastRun, stepsOf } from "./xray/xray";
 import { itemCount, memoryOnly } from "./shop/session";
 
 const sheetOpen = ref(false);
@@ -18,6 +18,7 @@ const sheetOpen = ref(false);
       </RouterLink>
       <nav aria-label="Main">
         <RouterLink to="/">Shelf</RouterLink>
+        <RouterLink to="/lab">Lab</RouterLink>
         <RouterLink to="/desk">Desk</RouterLink>
         <RouterLink to="/cart" class="cart-link" :aria-label="itemCount ? `Cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Cart'">
           Cart<span v-if="itemCount" class="badge num" aria-hidden="true">{{ itemCount }}</span>
@@ -39,7 +40,7 @@ const sheetOpen = ref(false);
     </footer>
   </div>
   <button type="button" class="xray-fab mono" :aria-expanded="sheetOpen" @click="sheetOpen = !sheetOpen">
-    X-ray<span v-if="lastRun" class="num"> · {{ lastRun.trace.steps.length }} steps</span>
+    X-ray<span v-if="lastRun" class="num"> · {{ stepsOf(lastRun) }} steps</span>
   </button>
 </template>
 
