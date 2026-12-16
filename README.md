@@ -4,7 +4,7 @@ A demo bookshop of myth and history where every feature runs on a data structure
 
 Live: **https://trie-and-true.vercel.app**
 
-[![Demo video: search, undo and the Lab](docs/media/poster.jpg)](https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce/releases/download/v0.1.0/trie-and-true.mp4)
+https://github.com/user-attachments/assets/31ee914a-bc0d-44d3-b0ec-b9ec7b0099ba
 
 The Rust engine is compiled to WebAssembly and runs in a Web Worker in your browser. There is no server: your cart and orders stay in your browser.
 
