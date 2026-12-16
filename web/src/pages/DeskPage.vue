@@ -2,8 +2,9 @@
 import { computed, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import { formatPrice, useCatalog } from "../shop/catalog";
-import { newSeed, parseCount } from "../shop/desk";
-import { dispatch, error, startSession, view } from "../shop/session";
+import { newSeed, parseCount, SERVED_KEPT } from "../shop/desk";
+import RefusalNote from "../shop/RefusalNote.vue";
+import { dispatch, error, startError, startSession, view } from "../shop/session";
 import type { OrderView } from "../engine/protocol";
 
 const { books, load } = useCatalog();
@@ -54,10 +55,13 @@ const what = computed(() => {
 
     <div v-if="phase === 'loading'" class="loading" aria-busy="true">Loading the desk…</div>
 
-    <div v-else-if="phase === 'failed'" class="notice failed" role="alert">
-      <p>The engine did not answer: {{ failure }}</p>
-      <button type="button" class="btn" @click="start">Try again</button>
-    </div>
+    <!-- A failed session start is shown once, by the header banner with its reset. -->
+    <template v-else-if="phase === 'failed'">
+      <div v-if="!startError" class="notice failed" role="alert">
+        <p>The engine did not answer: {{ failure }}</p>
+        <button type="button" class="btn" @click="start">Try again</button>
+      </div>
+    </template>
 
     <template v-else>
       <div class="controls">
@@ -71,7 +75,7 @@ const what = computed(() => {
           <p id="shopper-hint" class="hint" :class="{ bad: countError }" role="status">{{ countError }}</p>
         </form>
       </div>
-      <p v-if="error" class="err" role="alert">{{ error }}</p>
+      <RefusalNote v-if="error" :message="error" />
 
       <section aria-labelledby="waiting-title">
         <h2 id="waiting-title">Waiting <span class="num count">{{ view.waiting.length }}</span></h2>
@@ -103,6 +107,7 @@ const what = computed(() => {
         <div class="put-back">
           <button type="button" class="btn" :disabled="!view.served.length" @click="putBack">Put back last served</button>
         </div>
+        <p v-if="view.served.length >= SERVED_KEPT" class="kept">The desk keeps the last {{ SERVED_KEPT }} served orders. Older ones cannot be put back.</p>
         <div v-if="!view.served.length" class="notice empty" data-testid="served-empty">
           <p>Nothing served yet.</p>
           <button v-if="view.waiting.length" type="button" class="btn" @click="serveNext">Serve the first order</button>
@@ -140,14 +145,14 @@ h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom
 .row input { width: 6ch; padding: 8px; border: 1.5px solid var(--ink-3); border-radius: var(--r-2); background: var(--card); text-align: center; }
 .row input[aria-invalid="true"] { border-color: var(--danger); }
 .hint { margin: 0; min-height: 1.4em; font-size: 13px; }
-.hint.bad, .err, .failed { color: var(--danger); }
-.err { margin: 0; }
+.hint.bad, .failed { color: var(--danger); }
 .btn { display: inline-block; text-decoration: none; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: var(--r-2); cursor: pointer; }
 .btn:active:not(:disabled) { transform: scale(0.97); }
 .btn:disabled { border-color: var(--rule); color: var(--ink-3); cursor: default; }
 .btn.primary { background: var(--ink); color: var(--paper); }
 .btn.primary:disabled { background: var(--paper-2); color: var(--ink-3); }
 .put-back { margin-bottom: 10px; }
+.kept { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); }
 .orders { list-style: none; margin: 0; padding: 0; display: grid; }
 .order { display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; padding: 12px 0; border-top: 1px solid var(--rule); }
 .order:last-child { border-bottom: 1px solid var(--rule); }

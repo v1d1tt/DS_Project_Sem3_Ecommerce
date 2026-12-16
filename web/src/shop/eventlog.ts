@@ -1,36 +1,47 @@
-// The visitor's event log (ADR 0002): an array of events kept in IndexedDB.
-// This file holds the parts that need no browser: the write queue and compaction.
-import type { SessionEvent, SessionView } from "../engine/protocol";
+// The visitor's event log (ADR 0002): the events, kept in IndexedDB with the
+// catalog they name books from. This file holds the parts that need no
+// browser: reading a saved log, the write queue and the compaction trigger.
+import type { SessionEvent } from "../engine/protocol";
 
 export const LOG_KEY = "trie-true:events:v1";
-/** When the log grows past this, it is replaced by a short log that rebuilds the same cart and shelf. */
+/** When the log grows past this, the engine gives a short log that rebuilds the same session. */
 export const LOG_CAP = 2000;
+
+/**
+ * What is saved. Events name books by catalog index, so a log is only valid
+ * for the catalog it was written with: `catalog` is the engine's fingerprint
+ * of the book ids. Entries stay `unknown` until the engine has read them.
+ */
+export interface SavedLog {
+  catalog: string;
+  events: unknown[];
+}
 
 export interface LogStorage {
   read(): Promise<unknown>;
-  write(events: SessionEvent[]): Promise<void>;
+  write(log: SavedLog): Promise<void>;
+  clear(): Promise<void>;
 }
 
-type Compactable = Pick<SessionView, "cart" | "recent" | "order_events">;
+export interface Loaded {
+  /** The saved entries as they are; the engine checks each one and skips the bad ones. */
+  events: unknown[];
+  /** True when a saved log was dropped because it was written for another catalog. */
+  catalogChanged: boolean;
+}
 
 /**
- * A log that rebuilds the current cart, the recently viewed list, every order
- * and the served list, and nothing else (the cart's undo history is dropped).
- * Views go oldest first so the newest ends up at the front of the LRU. The
- * engine gives the order events in their original order, each checkout with
- * the cart lines it took, so the same orders get the same numbers. The current
- * cart comes last, because every checkout empties it.
+ * Read what IndexedDB holds. Nothing saved is a new visitor. A log saved for
+ * another catalog is dropped, and so is a bare list (from before logs carried
+ * the catalog), because nobody can tell which books its indexes meant.
  */
-export function compact(view: Compactable): SessionEvent[] {
-  const viewed = [...view.recent].reverse().map((book): SessionEvent => ({ type: "viewed", v: 1, book }));
-  const adds = view.cart.map((l): SessionEvent => ({ type: "cart_add", v: 1, book: l.book, qty: l.qty }));
-  return [...viewed, ...view.order_events, ...adds];
-}
-
-/** Keep only entries that look like events; the engine does the real validation. */
-export function readEvents(raw: unknown): SessionEvent[] {
-  if (!Array.isArray(raw)) return [];
-  return raw.filter((e): e is SessionEvent => typeof e === "object" && e !== null && typeof (e as { type?: unknown }).type === "string");
+export function readLog(raw: unknown, catalog: string): Loaded {
+  if (raw === undefined || raw === null) return { events: [], catalogChanged: false };
+  if (Array.isArray(raw)) return { events: [], catalogChanged: true };
+  const saved = raw as Partial<SavedLog>;
+  if (typeof raw !== "object" || typeof saved.catalog !== "string") return { events: [], catalogChanged: false };
+  if (saved.catalog !== catalog) return { events: [], catalogChanged: true };
+  return { events: Array.isArray(saved.events) ? saved.events : [], catalogChanged: false };
 }
 
 /**
@@ -46,7 +57,8 @@ export function readEvents(raw: unknown): SessionEvent[] {
 export type LogStatus = "saving" | "write_failed" | "blocked";
 
 export function createEventLog(storage: LogStorage, onStatus: (status: LogStatus) => void = () => {}, cap = LOG_CAP) {
-  let events: SessionEvent[] = [];
+  let events: unknown[] = [];
+  let catalog = "";
   let status: LogStatus = "saving";
   // Every write waits for the one before it, so two quick clicks cannot lose an event.
   let chain: Promise<void> = Promise.resolve();
@@ -59,7 +71,7 @@ export function createEventLog(storage: LogStorage, onStatus: (status: LogStatus
 
   function enqueue() {
     if (status === "blocked") return;
-    const snapshot = events.slice();
+    const snapshot: SavedLog = { catalog, events: events.slice() };
     chain = chain.then(() => storage.write(snapshot)).then(
       () => moveTo("saving"),
       () => moveTo("write_failed"),
@@ -67,23 +79,46 @@ export function createEventLog(storage: LogStorage, onStatus: (status: LogStatus
   }
 
   return {
-    /** Read the saved log. A storage error is thrown to the caller, and the log stops writing. */
-    async load(): Promise<SessionEvent[]> {
+    /**
+     * Read the saved log for the catalog with this fingerprint. A storage error
+     * is thrown to the caller, and the log stops writing.
+     */
+    async load(fingerprint: string): Promise<Loaded> {
+      catalog = fingerprint;
+      let loaded: Loaded;
       try {
-        events = readEvents(await storage.read());
+        loaded = readLog(await storage.read(), fingerprint);
       } catch (err) {
         events = [];
         moveTo("blocked");
         throw err;
       }
       moveTo("saving");
-      return events.slice();
+      events = loaded.events.slice();
+      // Save the empty log at once, so the old one is gone and the visitor is told only once.
+      if (loaded.catalogChanged) enqueue();
+      return { events: events.slice(), catalogChanged: loaded.catalogChanged };
     },
-    /** Add an event that the engine accepted. `view` is the state after it, used if the log must be compacted. */
-    append(event: SessionEvent, view: Compactable) {
+    /**
+     * Add an event that the engine accepted. Returns true when the log is past
+     * the cap: then ask the engine to compact and pass its log to `replace`.
+     */
+    append(event: SessionEvent): boolean {
       events.push(event);
-      if (events.length > cap) events = compact(view);
       enqueue();
+      return events.length > cap;
+    },
+    /** Swap the log for the engine's compact log. */
+    replace(next: SessionEvent[]) {
+      events = next.slice();
+      enqueue();
+    },
+    /** Forget the saved log ("Reset saved session"). Waits for queued writes first. */
+    async reset() {
+      events = [];
+      await chain;
+      await storage.clear();
+      moveTo("saving");
     },
     /** Resolves when every queued write has finished. */
     flush: () => chain,

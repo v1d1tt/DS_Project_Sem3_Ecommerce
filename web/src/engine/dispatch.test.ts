@@ -22,7 +22,7 @@ describe("worker dispatch", () => {
   });
 
   it("lists exactly the engine API", () => {
-    expect([...ALLOWED_METHODS].sort()).toEqual(["alsoBought", "apply", "bestsellers", "books", "browse", "race", "replay", "sessionView"]);
+    expect([...ALLOWED_METHODS].sort()).toEqual(["alsoBought", "apply", "bestsellers", "books", "browse", "catalogFingerprint", "compact", "race", "replay", "sessionView"]);
   });
 
   it("turns a throw into an error reply", () => {

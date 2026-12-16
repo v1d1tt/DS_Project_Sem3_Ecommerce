@@ -3,6 +3,9 @@
 /** Most simulated shoppers one click can add. The engine checks the same limit. */
 export const MAX_SHOPPERS = 20;
 
+/** Most orders the served stack keeps (MAX_SERVED in engine/src/orders.rs); older ones cannot be put back. */
+export const SERVED_KEPT = 100;
+
 export type CountResult = { ok: true; count: number } | { ok: false; message: string };
 
 /** Read the "how many shoppers" field. Anything but a whole number from 1 to 20 is refused with a message. */

@@ -2,6 +2,7 @@
 //!
 //! `record` pushes a command on the "done" stack and empties the "undone"
 //! stack. `undo` moves the top command from done to undone; `redo` moves it back.
+//! A history can keep at most `limit` commands: past it, the oldest is forgotten.
 
 use crate::trace::Tracer;
 
@@ -53,33 +54,58 @@ impl<T> Stack<T> {
         self.items.iter().rev()
     }
 
+    /// Take the bottom (oldest) item off. O(n), used only on short stacks.
+    pub fn drop_bottom(&mut self) -> Option<T> {
+        (!self.items.is_empty()).then(|| self.items.remove(0))
+    }
+
     fn clear(&mut self) {
         self.items.clear();
     }
 }
 
 /// Undo and redo history of commands of type `C`.
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct History<C: Clone> {
     done: Stack<C>,
     undone: Stack<C>,
+    /// Most commands kept on the done stack.
+    limit: usize,
+}
+
+impl<C: Clone> Default for History<C> {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl<C: Clone> History<C> {
-    /// An empty history.
+    /// An empty history with no limit.
     pub fn new() -> Self {
+        Self::with_limit(usize::MAX)
+    }
+
+    /// An empty history that keeps at most `limit` commands (at least 1).
+    pub fn with_limit(limit: usize) -> Self {
         Self {
             done: Stack::new(),
             undone: Stack::new(),
+            limit: limit.max(1),
         }
     }
 
     /// Record a command that was just done. Steps: "push" on the done stack,
-    /// then "clear-redo" if there was anything to redo (it is lost now).
+    /// "forget-oldest" if the stack went past the limit, then "clear-redo" if
+    /// there was anything to redo (it is lost now).
     pub fn record(&mut self, cmd: C, tracer: &mut impl Tracer) {
         let slot = self.done.len();
         self.done.push(cmd);
         tracer.step(slot as u32, "push", || format!("done #{slot}"));
+        if self.done.len() > self.limit {
+            self.done.drop_bottom();
+            let limit = self.limit;
+            tracer.step(0, "forget-oldest", || format!("keeps {limit}"));
+        }
         if !self.undone.is_empty() {
             let lost = self.undone.len();
             self.undone.clear();
@@ -193,6 +219,28 @@ mod tests {
         assert!(!h.can_redo());
     }
 
+    #[test]
+    fn a_limited_history_forgets_the_oldest() {
+        let mut h = History::with_limit(3);
+        let mut t = Trace::new("history", "ops");
+        for x in 1..=5 {
+            h.record(x, &mut t);
+        }
+        assert_eq!(h.done().iter().copied().collect::<Vec<_>>(), [5, 4, 3]);
+        assert_eq!(
+            t.actions()
+                .iter()
+                .filter(|a| **a == "forget-oldest")
+                .count(),
+            2
+        );
+        for _ in 0..3 {
+            assert!(h.undo(&mut t).is_some());
+        }
+        assert_eq!(h.undo(&mut t), None);
+        assert_eq!(h.undone().len(), 3);
+    }
+
     #[derive(Debug, Clone)]
     enum Op {
         Record(u8),
@@ -202,14 +250,18 @@ mod tests {
 
     proptest! {
         #[test]
-        fn matches_replay_model(ops in prop::collection::vec(
-            prop_oneof![any::<u8>().prop_map(Op::Record), Just(Op::Undo), Just(Op::Redo)], 0..200)
+        fn matches_replay_model(
+            ops in prop::collection::vec(
+                prop_oneof![any::<u8>().prop_map(Op::Record), Just(Op::Undo), Just(Op::Redo)], 0..200),
+            limit in prop_oneof![Just(usize::MAX), 1usize..12],
         ) {
-            let mut mine = History::new();
+            let mut mine = History::with_limit(limit);
             let mut t = Trace::new("history", "op");
-            // Reference: all commands in order, plus a cursor between done and undone.
+            // Reference: all commands in order, a cursor between done and undone,
+            // and a floor below which commands are forgotten.
             let mut cmds: Vec<u8> = Vec::new();
             let mut cursor = 0usize;
+            let mut floor = 0usize;
             for op in ops {
                 match op {
                     Op::Record(x) => {
@@ -217,9 +269,10 @@ mod tests {
                         cmds.truncate(cursor);
                         cmds.push(x);
                         cursor += 1;
+                        if cursor - floor > limit { floor += 1; }
                     }
                     Op::Undo => {
-                        let expected = (cursor > 0).then(|| { cursor -= 1; cmds[cursor] });
+                        let expected = (cursor > floor).then(|| { cursor -= 1; cmds[cursor] });
                         prop_assert_eq!(mine.undo(&mut t), expected);
                     }
                     Op::Redo => {
@@ -229,9 +282,9 @@ mod tests {
                 }
                 let done: Vec<u8> = mine.done().iter().copied().collect();
                 let undone: Vec<u8> = mine.undone().iter().copied().collect();
-                prop_assert_eq!(done, cmds[..cursor].iter().rev().copied().collect::<Vec<_>>());
+                prop_assert_eq!(done, cmds[floor..cursor].iter().rev().copied().collect::<Vec<_>>());
                 prop_assert_eq!(undone, cmds[cursor..].to_vec());
-                prop_assert_eq!(mine.can_undo(), cursor > 0);
+                prop_assert_eq!(mine.can_undo(), cursor > floor);
                 prop_assert_eq!(mine.can_redo(), cursor < cmds.len());
             }
         }

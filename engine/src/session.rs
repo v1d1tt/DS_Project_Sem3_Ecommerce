@@ -13,12 +13,18 @@
 //!   binary heap ([`OrderQueue`]). Serving and putting back move orders
 //!   between the heap and a stack. Simulated shoppers come from a seeded
 //!   generator, so a replay makes the same orders.
+//!
+//! Limits keep the log and the view small (ADR 0002): a saved log has at most
+//! [`MAX_LOG`] entries, undo keeps [`UNDO_DEPTH`] changes, the served stack
+//! keeps [`MAX_SERVED`] orders and the order journal at most
+//! [`MAX_ORDER_EVENTS`] events, so a compacted log always fits under `MAX_LOG`.
 
 use serde::{Deserialize, Serialize};
 
 use crate::catalog::Catalog;
 use crate::history::History;
 use crate::lru::Lru;
+pub use crate::orders::MAX_SERVED;
 use crate::orders::{Draft, MAX_SIMULATE, Order, OrderLine, OrderQueue, Source};
 use crate::trace::{Trace, Tracer};
 
@@ -30,6 +36,28 @@ pub const RECENT_CAPACITY: usize = 6;
 pub const MAX_QTY: u32 = 99;
 /// Most different books in the cart.
 pub const MAX_LINES: usize = 50;
+/// Most entries in a saved log. A longer log is refused as a whole: the page
+/// never writes one (it compacts at 2,000), so it is damaged or hand-made.
+pub const MAX_LOG: usize = 5000;
+/// Most cart changes that undo can take back.
+pub const UNDO_DEPTH: usize = 100;
+/// Most order events the journal keeps (each checkout counts its cart lines
+/// too). Past it, new orders and serves are refused.
+pub const MAX_ORDER_EVENTS: usize = 4000;
+
+// A compacted log is the recent books, the order events and the cart.
+const _: () = assert!(RECENT_CAPACITY + MAX_ORDER_EVENTS + MAX_LINES <= MAX_LOG);
+
+/// Refuse a saved log that is longer than [`MAX_LOG`].
+pub fn check_log_len(len: usize) -> Result<(), String> {
+    if len > MAX_LOG {
+        Err(format!(
+            "the saved log has {len} events; the most is {MAX_LOG}"
+        ))
+    } else {
+        Ok(())
+    }
+}
 
 /// One thing the visitor did. `v` is the format version, so an old log stays readable.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -187,8 +215,6 @@ pub struct SessionView {
     pub next_order: u32,
     /// Steps the naive sorted list needed for the last operation.
     pub naive_steps: u32,
-    /// Events that rebuild every order and the served stack. Compaction keeps them.
-    pub order_events: Vec<Event>,
     pub trace: Trace,
     pub diagram: SessionDiagram,
 }
@@ -196,8 +222,39 @@ pub struct SessionView {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct ReplayReport {
     pub applied: u32,
+    /// Entries that were not events, or events the engine refused.
     pub skipped: u32,
     pub view: SessionView,
+}
+
+/// A short log that rebuilds the session, and the session's view after it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Compacted {
+    pub events: Vec<Event>,
+    pub view: SessionView,
+}
+
+/// What an accepted event did: its steps, and what the X-ray should draw.
+/// The view is built from this only when someone needs it, so a replay of
+/// thousands of events builds one view, not one per event.
+struct Outcome {
+    trace: Trace,
+    draw: Draw,
+}
+
+enum Draw {
+    Lru {
+        touched: u32,
+        evicted: Option<u32>,
+    },
+    Stacks {
+        moved_to: Option<&'static str>,
+        dropped: usize,
+    },
+    Heap {
+        direction: &'static str,
+        naive_before: u64,
+    },
 }
 
 /// The visitor's state.
@@ -209,6 +266,32 @@ pub struct Session {
     queue: OrderQueue,
     /// The order events that were accepted, with the lines each checkout took.
     journal: Vec<Journal>,
+    /// How many events `order_events` gives for the journal.
+    order_steps: usize,
+    /// How many views were built, so a test can check that replay builds one.
+    #[cfg(test)]
+    views_built: ViewCount,
+}
+
+#[cfg(test)]
+#[derive(Debug, Default)]
+struct ViewCount(std::sync::atomic::AtomicUsize);
+
+#[cfg(test)]
+impl ViewCount {
+    fn add(&self) {
+        self.0.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    }
+    fn get(&self) -> usize {
+        self.0.load(std::sync::atomic::Ordering::Relaxed)
+    }
+}
+
+#[cfg(test)]
+impl Clone for ViewCount {
+    fn clone(&self) -> Self {
+        Self(self.get().into())
+    }
 }
 
 /// An accepted order event. A checkout keeps its lines because the cart events
@@ -238,9 +321,12 @@ impl Session {
         Self {
             recent: Lru::new(RECENT_CAPACITY),
             cart: Vec::new(),
-            history: History::new(),
+            history: History::with_limit(UNDO_DEPTH),
             queue: OrderQueue::new(),
             journal: Vec::new(),
+            order_steps: 0,
+            #[cfg(test)]
+            views_built: Default::default(),
         }
     }
 
@@ -261,33 +347,79 @@ impl Session {
 
     /// Apply one event. An invalid event returns an error and changes nothing.
     pub fn apply(&mut self, catalog: &Catalog, event: Event) -> Result<SessionView, String> {
-        self.step(catalog, &event)
+        let outcome = self.step(catalog, &event)?;
+        Ok(self.render(catalog, outcome))
     }
 
     /// Rebuild the state from a log: start empty, apply each event in order and
-    /// skip the ones that are invalid.
-    pub fn replay(&mut self, catalog: &Catalog, events: Vec<Event>) -> ReplayReport {
+    /// skip the ones that are invalid. `None` is an entry the bridge could not
+    /// read as an event; it is skipped too. Events are applied without
+    /// building a view; one view is built at the end, so a replay is linear in
+    /// the log length. A log longer than [`MAX_LOG`] is an error and changes nothing.
+    pub fn replay(
+        &mut self,
+        catalog: &Catalog,
+        log: Vec<Option<Event>>,
+    ) -> Result<ReplayReport, String> {
+        check_log_len(log.len())?;
         *self = Self::new();
         let mut trace = Trace::new("event log", "replay");
         let (mut applied, mut skipped) = (0u32, 0u32);
-        for (i, event) in events.iter().enumerate() {
-            match self.step(catalog, event) {
-                Ok(_) => {
+        for (i, entry) in log.iter().enumerate() {
+            let i = i as u32;
+            match entry {
+                Some(event) if self.step(catalog, event).is_ok() => {
                     applied += 1;
-                    trace.step(i as u32, event.kind(), || describe(catalog, event));
+                    trace.step(i, event.kind(), || describe(catalog, event));
                 }
-                Err(_) => {
+                Some(event) => {
                     skipped += 1;
-                    trace.step(i as u32, "skipped", || describe(catalog, event));
+                    trace.step(i, "skipped", || describe(catalog, event));
+                }
+                None => {
+                    skipped += 1;
+                    trace.step(i, "skipped", || "not an event".to_string());
                 }
             }
         }
         let diagram = self.stacks_diagram(catalog, None, 0);
-        ReplayReport {
+        Ok(ReplayReport {
             applied,
             skipped,
             view: self.view(catalog, trace, diagram),
-        }
+        })
+    }
+
+    /// Replace the session with a replay of its shortest log, and give that
+    /// log. The log is the recent books (oldest first), every order event,
+    /// then the current cart. The undo history cannot be written as events,
+    /// so the session is rebuilt from the log: after this, the live session
+    /// and a reload of the log are the same, undo and redo included (ADR 0002).
+    pub fn compact(&mut self, catalog: &Catalog) -> Result<Compacted, String> {
+        let events = self.compact_log();
+        self.replay(catalog, events.iter().cloned().map(Some).collect())?;
+        Ok(Compacted {
+            events,
+            view: self.snapshot(catalog),
+        })
+    }
+
+    fn compact_log(&self) -> Vec<Event> {
+        let v = EVENT_VERSION;
+        let mut out: Vec<Event> = self
+            .recent
+            .keys_mru()
+            .into_iter()
+            .rev()
+            .map(|book| Event::Viewed { v, book })
+            .collect();
+        out.extend(self.order_events());
+        out.extend(
+            self.cart
+                .iter()
+                .map(|&(book, qty)| Event::CartAdd { v, book, qty }),
+        );
+        out
     }
 
     /// The current state with an empty trace.
@@ -296,7 +428,7 @@ impl Session {
         self.view(catalog, trace, self.stacks_diagram(catalog, None, 0))
     }
 
-    fn step(&mut self, catalog: &Catalog, event: &Event) -> Result<SessionView, String> {
+    fn step(&mut self, catalog: &Catalog, event: &Event) -> Result<Outcome, String> {
         if event.version() != EVENT_VERSION {
             return Err(format!("unknown event version {}", event.version()));
         }
@@ -304,17 +436,14 @@ impl Session {
             Event::Viewed { book, .. } => {
                 check_book(catalog, book)?;
                 let mut trace = Trace::new("lru", "view");
-                let evicted = self.recent.put(book, (), &mut trace).map(|(key, ())| Slot {
-                    book: key,
-                    label: title(catalog, key),
-                });
-                let diagram = SessionDiagram::Lru {
-                    slots: self.lru_slots(catalog),
-                    capacity: RECENT_CAPACITY,
-                    touched: Some(book),
-                    evicted,
-                };
-                Ok(self.view(catalog, trace, diagram))
+                let evicted = self.recent.put(book, (), &mut trace).map(|(key, ())| key);
+                Ok(Outcome {
+                    trace,
+                    draw: Draw::Lru {
+                        touched: book,
+                        evicted,
+                    },
+                })
             }
             Event::CartAdd { book, qty, .. } => {
                 check_book(catalog, book)?;
@@ -341,7 +470,7 @@ impl Session {
                         })
                     }
                 };
-                Ok(self.run(catalog, cmd, Trace::new("undo stack", "add")))
+                Ok(self.run(cmd, Trace::new("undo stack", "add")))
             }
             Event::CartSetQty { book, qty, .. } => {
                 check_book(catalog, book)?;
@@ -355,7 +484,7 @@ impl Session {
                     before,
                     after: qty,
                 });
-                Ok(self.run(catalog, cmd, Trace::new("undo stack", "set qty")))
+                Ok(self.run(cmd, Trace::new("undo stack", "set qty")))
             }
             Event::CartRemove { book, .. } => {
                 check_book(catalog, book)?;
@@ -367,7 +496,7 @@ impl Session {
                     qty: self.cart[pos].1,
                     pos,
                 });
-                Ok(self.run(catalog, cmd, Trace::new("undo stack", "remove")))
+                Ok(self.run(cmd, Trace::new("undo stack", "remove")))
             }
             Event::Undo { .. } => {
                 let mut trace = Trace::new("undo stack", "undo");
@@ -375,8 +504,13 @@ impl Session {
                 if let Some(cmd) = &moved {
                     self.change(cmd, false);
                 }
-                let diagram = self.stacks_diagram(catalog, moved.and(Some("undone")), 0);
-                Ok(self.view(catalog, trace, diagram))
+                Ok(Outcome {
+                    trace,
+                    draw: Draw::Stacks {
+                        moved_to: moved.and(Some("undone")),
+                        dropped: 0,
+                    },
+                })
             }
             Event::Redo { .. } => {
                 let mut trace = Trace::new("undo stack", "redo");
@@ -384,14 +518,21 @@ impl Session {
                 if let Some(cmd) = &moved {
                     self.change(cmd, true);
                 }
-                let diagram = self.stacks_diagram(catalog, moved.and(Some("done")), 0);
-                Ok(self.view(catalog, trace, diagram))
+                Ok(Outcome {
+                    trace,
+                    draw: Draw::Stacks {
+                        moved_to: moved.and(Some("done")),
+                        dropped: 0,
+                    },
+                })
             }
             Event::Checkout { express, .. } => {
                 if self.cart.is_empty() {
                     return Err("your cart is empty".to_string());
                 }
                 let lines = self.cart.clone();
+                // The journal keeps one cart_add per line and the checkout.
+                self.check_journal_room(lines.len() + 1)?;
                 let draft = self.draft(catalog, &lines, express, Source::Visitor);
                 let mut trace = Trace::new("heap", "checkout");
                 let before = self.queue.naive_total();
@@ -399,24 +540,30 @@ impl Session {
                 // The order took the whole cart, and the undo history with it.
                 self.cart.clear();
                 self.history.clear();
-                self.journal.push(Journal::Checkout { express, lines });
-                Ok(self.order_view(catalog, trace, "up", before))
+                self.record_order(Journal::Checkout { express, lines });
+                Ok(heap_outcome(trace, "up", before))
             }
             Event::Serve { .. } => {
+                if self.queue.waiting_len() > 0 {
+                    self.check_journal_room(1)?;
+                }
                 let mut trace = Trace::new("heap", "serve");
                 let before = self.queue.naive_total();
                 if self.queue.serve(&mut trace).is_some() {
-                    self.journal.push(Journal::Serve);
+                    self.record_order(Journal::Serve);
                 }
-                Ok(self.order_view(catalog, trace, "down", before))
+                Ok(heap_outcome(trace, "down", before))
             }
             Event::Unserve { .. } => {
+                if self.queue.served_len() > 0 {
+                    self.check_journal_room(1)?;
+                }
                 let mut trace = Trace::new("heap", "put back");
                 let before = self.queue.naive_total();
                 if self.queue.put_back(&mut trace)?.is_some() {
-                    self.journal.push(Journal::Unserve);
+                    self.record_order(Journal::Unserve);
                 }
-                Ok(self.order_view(catalog, trace, "up", before))
+                Ok(heap_outcome(trace, "up", before))
             }
             Event::Simulate { seed, count, .. } => {
                 if !(1..=MAX_SIMULATE).contains(&count) {
@@ -428,6 +575,7 @@ impl Session {
                     return Err("the catalog is empty".to_string());
                 }
                 self.queue.check_room(count as usize)?;
+                self.check_journal_room(1)?;
                 let mut trace = Trace::new("heap", "simulate");
                 let before = self.queue.naive_total();
                 let mut rng = Rng::new(seed);
@@ -436,8 +584,8 @@ impl Session {
                     let draft = self.draft(catalog, &lines, express, Source::Simulated);
                     self.queue.place(draft, &mut trace)?;
                 }
-                self.journal.push(Journal::Simulate { seed, count });
-                Ok(self.order_view(catalog, trace, "up", before))
+                self.record_order(Journal::Simulate { seed, count });
+                Ok(heap_outcome(trace, "up", before))
             }
         }
     }
@@ -473,8 +621,15 @@ impl Session {
         direction: &'static str,
         naive_before: u64,
     ) -> SessionView {
+        // After several placements (simulate), draw only the last one: the
+        // earlier sift-ups ran on an array that has changed since.
+        let from = trace
+            .steps
+            .iter()
+            .rposition(|s| s.action == "place")
+            .unwrap_or(0);
         let mut path: Vec<u32> = Vec::new();
-        for step in &trace.steps {
+        for step in &trace.steps[from..] {
             let heap_step = matches!(step.action, "place" | "compare" | "swap" | "move-last");
             if heap_step && !path.contains(&step.node) {
                 path.push(step.node);
@@ -508,6 +663,22 @@ impl Session {
         let mut view = self.view(catalog, trace, diagram);
         view.naive_steps = (self.queue.naive_total() - naive_before).min(u32::MAX as u64) as u32;
         view
+    }
+
+    /// Refuse an order event that would take the journal past [`MAX_ORDER_EVENTS`].
+    fn check_journal_room(&self, events: usize) -> Result<(), String> {
+        if self.order_steps + events > MAX_ORDER_EVENTS {
+            Err(format!(
+                "the demo desk is full: this browser keeps at most {MAX_ORDER_EVENTS} order steps"
+            ))
+        } else {
+            Ok(())
+        }
+    }
+
+    fn record_order(&mut self, item: Journal) {
+        self.order_steps += item.events();
+        self.journal.push(item);
     }
 
     /// The order events that rebuild every order and the served stack: each
@@ -554,7 +725,7 @@ impl Session {
 
     /// Do a cart command (if there is one) and record it for undo. A `None`
     /// command is a request that changes nothing, such as setting the quantity it already has.
-    fn run(&mut self, catalog: &Catalog, cmd: Option<Cmd>, mut trace: Trace) -> SessionView {
+    fn run(&mut self, cmd: Option<Cmd>, mut trace: Trace) -> Outcome {
         let mut moved_to = None;
         let mut dropped = 0;
         if let Some(cmd) = cmd {
@@ -563,8 +734,37 @@ impl Session {
             self.history.record(cmd, &mut trace);
             moved_to = Some("done");
         }
-        let diagram = self.stacks_diagram(catalog, moved_to, dropped);
-        self.view(catalog, trace, diagram)
+        Outcome {
+            trace,
+            draw: Draw::Stacks { moved_to, dropped },
+        }
+    }
+
+    /// The view after an accepted event, with its diagram.
+    fn render(&self, catalog: &Catalog, outcome: Outcome) -> SessionView {
+        let Outcome { trace, draw } = outcome;
+        match draw {
+            Draw::Lru { touched, evicted } => {
+                let diagram = SessionDiagram::Lru {
+                    slots: self.lru_slots(catalog),
+                    capacity: RECENT_CAPACITY,
+                    touched: Some(touched),
+                    evicted: evicted.map(|book| Slot {
+                        book,
+                        label: title(catalog, book),
+                    }),
+                };
+                self.view(catalog, trace, diagram)
+            }
+            Draw::Stacks { moved_to, dropped } => {
+                let diagram = self.stacks_diagram(catalog, moved_to, dropped);
+                self.view(catalog, trace, diagram)
+            }
+            Draw::Heap {
+                direction,
+                naive_before,
+            } => self.order_view(catalog, trace, direction, naive_before),
+        }
     }
 
     /// Carry a command out (`forward`) or take it back. Undo and redo run in
@@ -648,6 +848,8 @@ impl Session {
     }
 
     fn view(&self, catalog: &Catalog, trace: Trace, diagram: SessionDiagram) -> SessionView {
+        #[cfg(test)]
+        self.views_built.add();
         let cart: Vec<CartLine> = self
             .cart
             .iter()
@@ -674,9 +876,28 @@ impl Session {
             served: self.rows(self.queue.served()),
             next_order: self.queue.next_seq(),
             naive_steps: 0,
-            order_events: self.order_events(),
             trace,
             diagram,
+        }
+    }
+}
+
+fn heap_outcome(trace: Trace, direction: &'static str, naive_before: u64) -> Outcome {
+    Outcome {
+        trace,
+        draw: Draw::Heap {
+            direction,
+            naive_before,
+        },
+    }
+}
+
+impl Journal {
+    /// How many events this entry becomes in a compacted log.
+    fn events(&self) -> usize {
+        match self {
+            Journal::Checkout { lines, .. } => lines.len() + 1,
+            _ => 1,
         }
     }
 }
@@ -794,6 +1015,11 @@ mod tests {
 
     fn lines(s: &SessionView) -> Vec<(u32, u32)> {
         s.cart.iter().map(|l| (l.book, l.qty)).collect()
+    }
+
+    /// Replay a log in which every entry could be read.
+    fn replay(s: &mut Session, c: &Catalog, events: Vec<Event>) -> ReplayReport {
+        s.replay(c, events.into_iter().map(Some).collect()).unwrap()
     }
 
     #[test]
@@ -983,7 +1209,7 @@ mod tests {
         let mut s = Session::new();
         // Stale state from before the replay must be dropped.
         s.apply(&c, add(8, 1)).unwrap();
-        let r = s.replay(&c, events);
+        let r = replay(&mut s, &c, events);
         assert_eq!((r.applied, r.skipped), (4, 2));
         assert_eq!(lines(&r.view), [(2, 4)]);
         assert_eq!(r.view.recent, [3, 1]);
@@ -1021,23 +1247,6 @@ mod tests {
 
     fn seqs(rows: &[OrderView]) -> Vec<u32> {
         rows.iter().map(|o| o.seq).collect()
-    }
-
-    /// What the page does when it compacts: recent books, the order events, then the cart.
-    fn compacted(v: &SessionView) -> Vec<Event> {
-        let mut out: Vec<Event> = v
-            .recent
-            .iter()
-            .rev()
-            .map(|&book| Event::Viewed { v: 1, book })
-            .collect();
-        out.extend(v.order_events.clone());
-        out.extend(v.cart.iter().map(|l| Event::CartAdd {
-            v: 1,
-            book: l.book,
-            qty: l.qty,
-        }));
-        out
     }
 
     #[test]
@@ -1102,7 +1311,7 @@ mod tests {
         for e in [SERVE, UNSERVE] {
             let v = s.apply(&c, e).unwrap();
             assert!(v.trace.is_empty() && v.waiting.is_empty() && v.served.is_empty());
-            assert!(v.order_events.is_empty());
+            assert!(s.compact_log().is_empty());
         }
     }
 
@@ -1209,21 +1418,21 @@ mod tests {
             add(9, 2),
         ];
         let mut s = Session::new();
-        let report = s.replay(&c, events);
+        let report = replay(&mut s, &c, events);
         assert_eq!(report.skipped, 0);
         let want = s.snapshot(&c);
         assert!(!want.served.is_empty() && !want.waiting.is_empty());
 
-        let log = compacted(&want);
+        let log = s.compact_log();
         assert!(log.len() < 30);
         let mut t = Session::new();
-        let got = t.replay(&c, log);
+        let got = replay(&mut t, &c, log.clone());
         assert_eq!(got.skipped, 0);
         let got = t.snapshot(&c);
         assert_eq!(got.waiting, want.waiting);
         assert_eq!(got.served, want.served);
         assert_eq!(got.next_order, want.next_order);
-        assert_eq!(got.order_events, want.order_events);
+        assert_eq!(t.compact_log(), log);
         assert_eq!(got.cart, want.cart);
         assert_eq!(got.recent, want.recent);
         assert_eq!(t.baskets(), s.baskets());
@@ -1343,7 +1552,7 @@ mod tests {
                 }
             }
             let mut replayed = Session::new();
-            replayed.replay(&c, events);
+            replay(&mut replayed, &c, events);
             prop_assert_eq!(replayed.snapshot(&c), one_by_one.snapshot(&c));
             prop_assert_eq!(replayed.baskets(), one_by_one.baskets());
         }
@@ -1354,10 +1563,10 @@ mod tests {
         ) {
             let c = catalog();
             let mut s = Session::new();
-            s.replay(&c, events);
+            replay(&mut s, &c, events);
             let want = s.snapshot(&c);
             let mut t = Session::new();
-            let report = t.replay(&c, compacted(&want));
+            let report = replay(&mut t, &c, s.compact_log());
             prop_assert_eq!(report.skipped, 0);
             let got = t.snapshot(&c);
             prop_assert_eq!(&got.waiting, &want.waiting);
@@ -1374,9 +1583,11 @@ mod tests {
             let c = catalog();
             let n = c.len() as u32;
             let mut s = Session::new();
-            // Effective cart commands in order, and how many of them are currently done.
+            // Effective cart commands in order, how many of them are currently
+            // done, and how many are too old to undo (undo keeps UNDO_DEPTH).
             let mut cmds: Vec<Event> = Vec::new();
             let mut cursor = 0usize;
+            let mut floor = 0usize;
             for e in events {
                 let before = s.snapshot(&c);
                 let result = s.apply(&c, e.clone());
@@ -1388,11 +1599,12 @@ mod tests {
                             cmds.truncate(cursor);
                             cmds.push(e.clone());
                             cursor += 1;
+                            if cursor - floor > UNDO_DEPTH { floor += 1; }
                         }
                     }
                     Event::Undo { v: 1 } => {
                         prop_assert!(result.is_ok());
-                        cursor = cursor.saturating_sub(1);
+                        if cursor > floor { cursor -= 1; }
                     }
                     Event::Redo { v: 1 } => {
                         prop_assert!(result.is_ok());
@@ -1409,7 +1621,7 @@ mod tests {
                 }
                 let now = s.snapshot(&c);
                 prop_assert_eq!(lines(&now), fold_cart(&cmds[..cursor]));
-                prop_assert_eq!(now.can_undo, cursor > 0);
+                prop_assert_eq!(now.can_undo, cursor > floor);
                 prop_assert_eq!(now.can_redo, cursor < cmds.len());
                 prop_assert!(now.cart.len() <= MAX_LINES);
                 prop_assert!(now.cart.iter().all(|l| (1..=MAX_QTY).contains(&l.qty)));
@@ -1473,11 +1685,223 @@ mod tests {
                 }
             }
             let mut replayed = Session::new();
-            let report = replayed.replay(&c, events.clone());
+            let report = replay(&mut replayed, &c, events.clone());
             prop_assert_eq!(report.skipped, errors);
             prop_assert_eq!(report.applied + report.skipped, events.len() as u32);
             prop_assert_eq!(replayed.snapshot(&c), one_by_one.snapshot(&c));
             prop_assert_eq!(report.view.cart, one_by_one.snapshot(&c).cart);
+        }
+    }
+
+    // ---- log hardening (issues 21 to 24, 28) ----
+
+    #[test]
+    fn replay_builds_one_view_for_a_long_log() {
+        let c = catalog();
+        // Every kind of event, MAX_LOG of them: a replay must not build a view per event.
+        let kinds = [
+            add(3, 1),
+            view(4),
+            set(3, 2),
+            UNDO,
+            REDO,
+            simulate(5, 2),
+            SERVE,
+            UNSERVE,
+        ];
+        let events: Vec<Event> = (0..MAX_LOG)
+            .map(|i| kinds[i % kinds.len()].clone())
+            .collect();
+        let mut s = Session::new();
+        let report = replay(&mut s, &c, events);
+        assert_eq!(report.applied + report.skipped, MAX_LOG as u32);
+        assert!(report.applied > 4000);
+        assert_eq!(s.views_built.get(), 1);
+    }
+
+    #[test]
+    fn a_log_over_the_cap_is_refused_and_changes_nothing() {
+        let c = catalog();
+        let mut s = Session::new();
+        s.apply(&c, add(1, 1)).unwrap();
+        let before = s.snapshot(&c);
+        let long = vec![Some(view(2)); MAX_LOG + 1];
+        let err = s.replay(&c, long).unwrap_err();
+        assert!(err.contains("5001") && err.contains("5000"), "{err}");
+        assert_eq!(s.snapshot(&c), before);
+        assert!(s.replay(&c, vec![Some(view(2)); MAX_LOG]).is_ok());
+    }
+
+    #[test]
+    fn unreadable_entries_are_skipped_and_counted() {
+        let c = catalog();
+        let mut s = Session::new();
+        let r = s
+            .replay(
+                &c,
+                vec![
+                    Some(add(2, 1)),
+                    None,
+                    Some(add(9999, 1)),
+                    None,
+                    Some(view(5)),
+                ],
+            )
+            .unwrap();
+        assert_eq!((r.applied, r.skipped), (2, 3));
+        assert_eq!(lines(&r.view), [(2, 1)]);
+        assert_eq!(r.view.trace.steps[1].action, "skipped");
+        assert_eq!(r.view.trace.steps[1].label, "not an event");
+    }
+
+    #[test]
+    fn undo_keeps_the_last_100_changes() {
+        let c = catalog();
+        let mut s = Session::new();
+        s.apply(&c, add(0, 1)).unwrap();
+        for i in 0..150 {
+            s.apply(&c, set(0, 2 + (i % 2))).unwrap();
+        }
+        let mut undos = 0;
+        while s.snapshot(&c).can_undo {
+            s.apply(&c, UNDO).unwrap();
+            undos += 1;
+        }
+        assert_eq!(undos, UNDO_DEPTH);
+        // The add and the first 50 changes are kept for good.
+        assert_eq!(lines(&s.snapshot(&c)), [(0, 2 + (49 % 2))]);
+        let SessionDiagram::Stacks { undone, .. } = s.snapshot(&c).diagram else {
+            panic!("expected the stacks diagram");
+        };
+        assert_eq!(undone.len(), UNDO_DEPTH);
+    }
+
+    #[test]
+    fn the_view_does_not_grow_with_the_history() {
+        let c = catalog();
+        let mut s = Session::new();
+        // Each round places 20 orders, serves them, and changes one of five cart lines.
+        let size_after = |s: &mut Session, rounds: u32| {
+            for r in 0..rounds {
+                s.apply(&c, simulate(r, 20)).unwrap();
+                for _ in 0..20 {
+                    s.apply(&c, SERVE).unwrap();
+                }
+                s.apply(&c, set(r % 5, 1 + r % 7)).ok();
+                s.apply(&c, add(r % 5, 1)).unwrap();
+            }
+            serde_json::to_string(&s.snapshot(&c)).unwrap().len()
+        };
+        // By now the served stack and the undo stack are full.
+        let first = size_after(&mut s, 60);
+        let later = size_after(&mut s, 120);
+        let view = s.snapshot(&c);
+        assert_eq!(view.served.len(), MAX_SERVED);
+        assert!(view.can_undo);
+        assert!(later <= first + first / 20, "{first} bytes, then {later}");
+        assert!(later < 64 * 1024, "{later} bytes");
+    }
+
+    #[test]
+    fn the_order_journal_is_capped_so_a_compacted_log_fits() {
+        let c = catalog();
+        let mut s = Session::new();
+        // Each round is 21 order steps: one simulate and 20 serves.
+        let mut seed = 0;
+        let refused = loop {
+            seed += 1;
+            let round = s.apply(&c, simulate(seed, 20)).and_then(|_| {
+                for _ in 0..20 {
+                    s.apply(&c, SERVE)?;
+                }
+                Ok(())
+            });
+            if let Err(e) = round {
+                break e;
+            }
+        };
+        assert_eq!(s.order_steps, MAX_ORDER_EVENTS);
+        // The page knows this refusal by its start and offers "Start over".
+        assert!(refused.starts_with("the demo desk is full"), "{refused}");
+        assert!(refused.contains("4000"), "{refused}");
+        // A full desk still has a cart, and its log still replays in full.
+        for b in 0..MAX_LINES as u32 {
+            s.apply(&c, add(b, 99)).unwrap();
+        }
+        for b in 0..RECENT_CAPACITY as u32 {
+            s.apply(&c, view(b)).unwrap();
+        }
+        let log = s.compact_log();
+        assert!(log.len() <= MAX_LOG);
+        let mut t = Session::new();
+        assert_eq!(replay(&mut t, &c, log).skipped, 0);
+        assert_eq!(t.snapshot(&c), s.snapshot(&c));
+    }
+
+    #[test]
+    fn undo_after_compaction_matches_a_reload() {
+        // Issue 23: add book 0, add book 1, set book 0 to 5, compact, undo.
+        let c = catalog();
+        let mut live = Session::new();
+        for e in [add(0, 1), add(1, 1), set(0, 5)] {
+            live.apply(&c, e).unwrap();
+        }
+        let compacted = live.compact(&c).unwrap();
+        let mut reloaded = Session::new();
+        replay(&mut reloaded, &c, compacted.events);
+        assert_eq!(compacted.view, reloaded.snapshot(&c));
+        let a = live.apply(&c, UNDO).unwrap();
+        let b = reloaded.apply(&c, UNDO).unwrap();
+        assert_eq!(a, b);
+        assert_eq!(lines(&a), [(0, 5)]);
+    }
+
+    #[test]
+    fn the_heap_diagram_draws_only_the_last_placement() {
+        let c = catalog();
+        let mut s = Session::new();
+        let v = s.apply(&c, simulate(9, 20)).unwrap();
+        let SessionDiagram::Heap { path, slots, .. } = v.diagram else {
+            panic!("expected the heap diagram");
+        };
+        // The last order went into the last slot and sifted up one parent chain.
+        assert_eq!(path[0] as usize, slots.len() - 1);
+        for pair in path.windows(2) {
+            assert_eq!(pair[1], (pair[0] - 1) / 2, "{path:?}");
+        }
+        // The trace still has every step of the 20 placements.
+        assert_eq!(
+            v.trace.actions().iter().filter(|a| **a == "place").count(),
+            20
+        );
+    }
+
+    proptest! {
+        /// Issue 23: after a compaction the live session and a reload of the
+        /// compacted log are equal, and stay equal under the same later
+        /// events, undo and redo included.
+        #[test]
+        fn a_reload_after_compaction_equals_the_live_session(
+            before in prop::collection::vec(prop_oneof![event_strategy(), desk_event_strategy()], 0..120),
+            after in prop::collection::vec(prop_oneof![event_strategy(), desk_event_strategy()], 0..60),
+        ) {
+            let c = catalog();
+            let mut live = Session::new();
+            for e in before {
+                let _ = live.apply(&c, e);
+            }
+            let compacted = live.compact(&c).unwrap();
+            let mut reloaded = Session::new();
+            let report = replay(&mut reloaded, &c, compacted.events);
+            prop_assert_eq!(report.skipped, 0);
+            prop_assert_eq!(&reloaded.snapshot(&c), &compacted.view);
+            prop_assert_eq!(live.snapshot(&c), reloaded.snapshot(&c));
+            for e in after {
+                let a = live.apply(&c, e.clone());
+                let b = reloaded.apply(&c, e);
+                prop_assert_eq!(a, b);
+            }
+            prop_assert_eq!(live.baskets(), reloaded.baskets());
         }
     }
 }
