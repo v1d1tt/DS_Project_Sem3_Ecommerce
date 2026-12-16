@@ -96,7 +96,8 @@ function time(ms: number) {
   if (ms < 10) return `${ms.toFixed(1)} ms`;
   return `${fmt.format(Math.round(ms))} ms`;
 }
-function speedup(r: RaceResult) {
+/** How many times fewer steps ours took. It is a ratio of steps, not of time: the times sit in the columns before it. */
+function fewer(r: RaceResult) {
   const x = r.naive.steps / Math.max(r.ours.steps, 1);
   return `${x >= 10 ? fmt.format(Math.round(x)) : x.toFixed(1)}×`;
 }
@@ -153,7 +154,7 @@ function chart(r: RaceResult) {
             <th scope="col">What it does</th>
             <th scope="col" class="r">Ours</th>
             <th scope="col" class="r">Naive</th>
-            <th scope="col" class="r">Speed-up</th>
+            <th scope="col" class="r">Fewer steps</th>
             <th scope="col">Answers</th>
             <th scope="col"><span class="visually-hidden">Run</span></th>
           </tr>
@@ -164,9 +165,9 @@ function chart(r: RaceResult) {
             <td class="what">{{ row.what }}</td>
             <template v-if="cellOf(row.kind)?.phase === 'done'">
               <template v-for="r in [(cellOf(row.kind) as { result: RaceResult }).result]" :key="r.kind">
-                <td class="r num"><span class="big">{{ steps(r.ours.steps) }}</span> steps<br /><span class="dim">{{ time(r.ours.ms) }}</span></td>
-                <td class="r num"><span class="big">{{ steps(r.naive.steps) }}</span> steps<br /><span class="dim">{{ time(r.naive.ms) }}</span></td>
-                <td class="r num speed" data-testid="speedup">{{ speedup(r) }}</td>
+                <td class="r num nowrap"><span class="big">{{ steps(r.ours.steps) }}</span> steps<br /><span class="dim">{{ time(r.ours.ms) }}</span></td>
+                <td class="r num nowrap"><span class="big">{{ steps(r.naive.steps) }}</span> steps<br /><span class="dim">{{ time(r.naive.ms) }}</span></td>
+                <td class="r num speed" data-testid="fewer-steps">{{ fewer(r) }}</td>
                 <td class="same" :class="r.same_answer ? 'ok' : 'bad'">{{ r.same_answer ? "same answer" : "different!" }}</td>
               </template>
             </template>
@@ -251,6 +252,7 @@ table { border-collapse: collapse; width: 100%; min-width: 760px; }
 th, td { text-align: left; padding: 10px 8px; vertical-align: top; }
 thead th { font-size: 13px; font-weight: 600; color: var(--ink-2); border-bottom: 1px solid var(--ink); white-space: nowrap; }
 .r { text-align: right; }
+.nowrap { white-space: nowrap; }
 tbody { border-top: 1px solid var(--rule); }
 tbody:first-of-type { border-top: 0; }
 .name { font-weight: 600; white-space: nowrap; }
@@ -276,6 +278,10 @@ tbody:first-of-type { border-top: 0; }
 .note { margin: 0; color: var(--ink-2); font-size: 14px; max-width: 70ch; }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 640px) {
+  .btn, .seg label { min-height: 44px; }
+  .seg label { display: inline-flex; align-items: center; }
+}
 @media (prefers-reduced-motion: reduce) {
   .spinner { animation: none; border-right-color: currentColor; border-style: dotted; }
 }

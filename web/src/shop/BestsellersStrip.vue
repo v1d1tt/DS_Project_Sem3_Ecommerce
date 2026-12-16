@@ -47,7 +47,7 @@ const shown = computed(() => {
 <template>
   <section v-if="phase === 'failed'" class="best failed" role="alert">
     <p>The bestsellers did not load: {{ failure }}</p>
-    <button type="button" class="btn" @click="start">Try again</button>
+    <button type="button" class="btn primary" @click="start">Try again</button>
   </section>
   <section v-else-if="phase === 'ready' && shown.length" class="best" aria-labelledby="best-title" data-testid="bestsellers">
     <h2 id="best-title">Bestsellers</h2>

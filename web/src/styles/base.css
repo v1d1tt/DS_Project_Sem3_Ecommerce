@@ -6,7 +6,8 @@
   --card: oklch(99% 0.004 120);
   --ink: oklch(21% 0.012 260);
   --ink-2: oklch(42% 0.012 260);
-  --ink-3: oklch(60% 0.01 260);
+  /* 5.0:1 on paper, 5.4:1 on card (WCAG AA for small text). */
+  --ink-3: oklch(52% 0.012 260);
   --rule: oklch(86% 0.01 250);
   --signal: oklch(52% 0.22 268);
   --signal-soft: oklch(92% 0.05 268);
@@ -39,6 +40,12 @@ button, input, select { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: var(--r-1); }
 .num { font-variant-numeric: tabular-nums; }
+/* Hover for every page's .btn: plain buttons darken the paper, primary ones lighten the ink.
+   Only where a pointer can hover, so a tap on a phone does not leave a button grey. */
+@media (hover: hover) {
+  .btn:hover:not(:disabled):not(.primary) { background: var(--paper-2); }
+  .btn.primary:hover:not(:disabled):not(.done) { background: var(--ink-2); border-color: var(--ink-2); }
+}
 .mono { font-family: var(--mono); }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -46,5 +53,6 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  /* Delays too: a staggered diagram must show at once, not after a wait. */
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
 }

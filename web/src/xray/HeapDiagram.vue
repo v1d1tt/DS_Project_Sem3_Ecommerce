@@ -79,7 +79,7 @@ const label = computed(() => `Heap of ${props.slots.length} orders. The next ord
 .array .ix { font-size: 9px; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
 .array .v { padding: 2px 3px; }
 .array li.express { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.array li.express .ix { color: var(--ink-3); border-color: var(--ink-2); }
+.array li.express .ix { color: var(--rule); border-color: var(--ink-2); }
 .array li.on { border-color: var(--signal); background: var(--signal-soft); color: var(--ink); animation: ink 220ms both; animation-delay: var(--d); }
 .array li.more { border: 0; background: none; align-content: center; color: var(--ink-3); }
 .svg { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: var(--r-1); background: var(--card); }

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-// Search input with an inline completion from the trie. Tab or → at the end
-// accepts it. The completion is drawn behind the text, aligned by a mirror span.
+// Search input with an inline completion from the trie. → or End at the end
+// accepts it; Tab is left alone, so it always moves focus on. The completion
+// is drawn behind the text, aligned by a mirror span.
 import { computed } from "vue";
 
 const props = defineProps<{ completion: string | null; count: number | null; total: number }>();
@@ -19,7 +20,7 @@ const rest = computed(() => {
 function onKey(e: KeyboardEvent) {
   const input = e.target as HTMLInputElement;
   const atEnd = input.selectionStart === query.value.length;
-  if (rest.value && atEnd && (e.key === "Tab" || e.key === "ArrowRight")) {
+  if (rest.value && atEnd && (e.key === "ArrowRight" || e.key === "End")) {
     e.preventDefault();
     query.value += rest.value;
   } else if (e.key === "Escape" && query.value) {
@@ -46,7 +47,7 @@ function onKey(e: KeyboardEvent) {
       />
     </div>
     <p id="q-hint" class="hint">
-      <template v-if="rest">Press Tab to complete “{{ completion }}”.</template>
+      <template v-if="rest">Press → or End to complete “{{ completion }}”.</template>
       <template v-else>Title, author, translator, culture or theme. Try “saga”, “gods” or “ganguli”.</template>
     </p>
     <p id="q-count" class="count num" aria-live="polite">

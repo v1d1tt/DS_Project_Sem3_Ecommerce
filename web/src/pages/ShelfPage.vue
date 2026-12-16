@@ -149,13 +149,14 @@ const summary = computed(() => {
 
     <BestsellersStrip :record="!query.trim() && !active" />
 
-    <div v-if="shelf.state === 'loading'" class="grid" aria-busy="true" aria-label="Loading books">
-      <div v-for="i in 12" :key="i" class="skeleton" />
+    <div v-if="shelf.state === 'loading'" class="grid" aria-busy="true">
+      <span class="visually-hidden">Loading books…</span>
+      <div v-for="i in 12" :key="i" class="skeleton" aria-hidden="true" />
     </div>
 
     <div v-else-if="shelf.state === 'failed'" class="failed" role="alert">
       <p>The engine did not answer: {{ shelf.error }}</p>
-      <button type="button" class="btn" @click="start">Try again</button>
+      <button type="button" class="btn primary" @click="start">Try again</button>
     </div>
 
     <template v-else>
@@ -164,11 +165,11 @@ const summary = computed(() => {
       </ul>
       <div v-else-if="min !== null || max !== null" class="none">
         <p>No book{{ query.trim() ? ` matches “${query.trim()}”` : "" }} in this price range.</p>
-        <button type="button" class="btn" @click="reset">Reset sort and prices</button>
+        <button type="button" class="btn primary" @click="reset">Reset sort and prices</button>
       </div>
       <div v-else class="none">
         <p>No book matches every word of “{{ query.trim() }}”.</p>
-        <button type="button" class="btn" @click="query = ''">Clear the search</button>
+        <button type="button" class="btn primary" @click="query = ''">Clear the search</button>
       </div>
     </template>
   </section>
