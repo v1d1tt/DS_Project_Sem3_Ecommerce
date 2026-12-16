@@ -70,4 +70,7 @@ input { width: 52px; border: 0; border-inline: 1px solid var(--rule); text-align
 input[aria-invalid="true"] { color: var(--danger); }
 .hint { margin: 0; font-size: 13px; color: var(--ink-2); }
 .hint.bad { color: var(--danger); }
+@media (max-width: 640px) {
+  button { width: 44px; min-height: 44px; }
+}
 </style>

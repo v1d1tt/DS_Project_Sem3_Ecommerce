@@ -78,7 +78,7 @@ h2 { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
 .what { color: var(--ink); }
 .readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0; }
 .readout div { background: var(--card); border: 1px solid var(--rule); border-radius: var(--r-1); padding: 6px 8px; }
-dt { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
+dt { font-size: 11px; color: var(--ink-3); }
 dd { margin: 0; font-size: 15px; font-weight: 600; }
 .bars { display: grid; gap: 6px; }
 .bar { display: grid; grid-template-columns: 7ch 1fr; align-items: center; gap: 8px; font-size: 11px; }

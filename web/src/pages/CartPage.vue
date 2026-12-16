@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { RouterLink } from "vue-router";
 import BookCover from "../shop/BookCover.vue";
 import QtyStepper from "../shop/QtyStepper.vue";
@@ -55,7 +55,23 @@ async function placeOrder() {
 const undo = () => dispatch({ type: "undo", v: 1 });
 const redo = () => dispatch({ type: "redo", v: 1 });
 const setQty = (book: number, qty: number) => dispatch({ type: "cart_set_qty", v: 1, book, qty });
-const remove = (book: number) => dispatch({ type: "cart_remove", v: 1, book });
+
+// After Remove, focus goes to the next line's Remove, or to the heading when
+// no line follows, so it never falls back to the page body.
+const heading = ref<HTMLElement | null>(null);
+const list = ref<HTMLElement | null>(null);
+async function remove(book: number) {
+  const at = lines.value.findIndex((l) => l.book.index === book);
+  if (!(await dispatch({ type: "cart_remove", v: 1, book }))) return;
+  await nextTick();
+  const next = list.value?.querySelectorAll<HTMLButtonElement>("button.remove")[at];
+  (next ?? heading.value)?.focus();
+}
+
+// The shortcut hint names the keys of this platform; both keys work everywhere.
+const apple = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent);
+const undoKeys = apple ? "⌘Z" : "Ctrl+Z";
+const redoKeys = apple ? "Shift+⌘Z" : "Ctrl+Shift+Z";
 
 // Cmd/Ctrl+Z undoes, Shift+Cmd/Ctrl+Z redoes. A text field keeps its own undo.
 function onKey(e: KeyboardEvent) {
@@ -74,7 +90,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 
 <template>
   <section class="cart" aria-labelledby="cart-title">
-    <h1 id="cart-title">Your cart</h1>
+    <h1 id="cart-title" ref="heading" tabindex="-1">Your cart</h1>
 
     <div v-if="phase === 'loading'" class="loading" aria-busy="true">Loading your cart…</div>
 
@@ -88,9 +104,9 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 
     <template v-else>
       <div class="history" role="group" aria-label="Undo and redo">
-        <button type="button" class="btn" :disabled="!view.can_undo" :aria-label="view.undo_label ? `Undo ${view.undo_label}` : 'Undo'" :title="view.undo_label ? `Undo: ${view.undo_label}` : 'Nothing to undo'" @click="undo">Undo</button>
-        <button type="button" class="btn" :disabled="!view.can_redo" :aria-label="view.redo_label ? `Redo ${view.redo_label}` : 'Redo'" :title="view.redo_label ? `Redo: ${view.redo_label}` : 'Nothing to redo'" @click="redo">Redo</button>
-        <span class="hint mono" aria-hidden="true">Cmd or Ctrl + Z</span>
+        <button type="button" class="btn" :disabled="!view.can_undo" :aria-label="view.undo_label ? `Undo ${view.undo_label}` : 'Undo'" :title="view.undo_label ? `Undo: ${view.undo_label}` : 'Nothing to undo'" aria-keyshortcuts="Meta+Z Control+Z" @click="undo">Undo</button>
+        <button type="button" class="btn" :disabled="!view.can_redo" :aria-label="view.redo_label ? `Redo ${view.redo_label}` : 'Redo'" :title="view.redo_label ? `Redo: ${view.redo_label}` : 'Nothing to redo'" aria-keyshortcuts="Meta+Shift+Z Control+Shift+Z" @click="redo">Redo</button>
+        <span class="hint mono" aria-hidden="true" data-testid="undo-keys">{{ undoKeys }} undoes, {{ redoKeys }} redoes</span>
       </div>
       <RefusalNote v-if="error" :message="error" />
 
@@ -105,7 +121,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
       </div>
 
       <template v-else>
-        <ul class="lines" data-testid="cart-lines">
+        <ul ref="list" class="lines" data-testid="cart-lines">
           <li v-for="l in lines" :key="l.book.index" class="line">
             <RouterLink :to="`/book/${l.book.id}`" class="thumb" tabindex="-1" aria-hidden="true"><BookCover :book="l.book" size="s" aria-hidden="true" /></RouterLink>
             <div class="what">
@@ -113,7 +129,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
               <p class="by">{{ l.book.author }} · <span class="num">{{ formatPrice(l.unit_cents) }}</span> each</p>
             </div>
             <QtyStepper :id="`qty-${l.book.index}`" :model-value="l.qty" :label="`Quantity of ${l.book.title}`" hide-label @commit="(q) => setQty(l.book.index, q)" />
-            <p class="total num" :aria-label="`Line total ${formatPrice(l.line_cents)}`">{{ formatPrice(l.line_cents) }}</p>
+            <p class="total num"><span class="visually-hidden">Line total </span>{{ formatPrice(l.line_cents) }}</p>
             <button type="button" class="remove" :aria-label="`Remove ${l.book.title}`" @click="remove(l.book.index)">Remove</button>
           </li>
         </ul>
@@ -175,6 +191,9 @@ fieldset label { display: flex; gap: 8px; align-items: baseline; }
   .what { grid-area: what; }
   .total { grid-area: total; }
   .line > :nth-child(3) { grid-area: qty; }
-  .remove { grid-area: remove; align-self: start; padding-top: 28px; }
+  .remove { grid-area: remove; align-self: center; min-height: 44px; padding: 0 4px; }
+  .btn { min-height: 44px; }
 }
+/* No keyboard on a touch screen, so no shortcut hint. */
+@media (hover: none) { .hint { display: none; } }
 </style>

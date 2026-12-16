@@ -3,7 +3,7 @@ import { expect, expectNoSidewaysScroll, test } from "./fixtures";
 const KINDS = ["trie_prefix", "price_range", "lru", "undo", "order_queue", "bought_together", "top_k"];
 
 test.describe("lab", () => {
-  test("run all at 1,000: every row has the same answer and a speed-up", async ({ page }) => {
+  test("run all at 1,000: every row has the same answer and fewer steps", async ({ page }) => {
     await page.goto("/lab");
     await expect(page.getByRole("heading", { name: "The Lab" })).toBeVisible();
     // Idle: nothing has run, and each row says what Run does.
@@ -14,11 +14,12 @@ test.describe("lab", () => {
     await expect(page.getByText("same answer", { exact: true })).toHaveCount(7, { timeout: 20_000 });
     await expect(page.getByText("different!")).toHaveCount(0);
 
-    const speedups = await page.getByTestId("speedup").allTextContents();
-    expect(speedups).toHaveLength(7);
-    for (const s of speedups) expect(s).toMatch(/^\d[\d,.]*×$/);
-    // Ours took fewer steps than naive on every row, so every speed-up is above 1.
-    for (const s of speedups) expect(Number(s.replace(/[×,]/g, ""))).toBeGreaterThan(1);
+    await expect(page.getByRole("columnheader", { name: "Fewer steps" })).toBeVisible();
+    const ratios = await page.getByTestId("fewer-steps").allTextContents();
+    expect(ratios).toHaveLength(7);
+    for (const s of ratios) expect(s).toMatch(/^\d[\d,.]*×$/);
+    // Ours took fewer steps than naive on every row, so every ratio is above 1.
+    for (const s of ratios) expect(Number(s.replace(/[×,]/g, ""))).toBeGreaterThan(1);
 
     await expect(page.getByRole("img", { name: /^Trie: .* log scale$/ })).toBeVisible();
     await expect(page.getByText("steps (log scale)").first()).toBeVisible();
@@ -39,7 +40,7 @@ test.describe("lab", () => {
     await page.getByRole("button", { name: "Run LRU cache" }).click();
     const row = page.getByTestId("row-lru");
     await expect(row.getByText("same answer", { exact: true })).toBeVisible({ timeout: 20_000 });
-    await expect(row.getByTestId("speedup")).toHaveText(/^\d[\d,.]*×$/);
+    await expect(row.getByTestId("fewer-steps")).toHaveText(/^\d[\d,.]*×$/);
     await expect(row.getByText(/2,000 operations on 10,000 made-up items/)).toBeVisible();
     // The other rows did not run.
     await expect(page.getByText("not run yet")).toHaveCount(6);

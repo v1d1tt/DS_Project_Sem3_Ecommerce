@@ -13,14 +13,25 @@ test.describe("trie search", () => {
     await expect(xray.getByText(/^fewer than scan$/)).toBeVisible();
   });
 
-  test("Tab accepts the inline completion", async ({ page }) => {
+  test("→ or End accepts the inline completion, and Tab leaves the box at once", async ({ page }) => {
     await page.goto("/");
     const box = page.getByLabel("Search the catalogue");
     await box.fill("odys");
-    await expect(page.getByText(/Press Tab to complete/)).toBeVisible();
-    await box.press("Tab");
+    await expect(page.getByText(/Press → or End to complete “odyssey”/)).toBeVisible();
+    await box.press("ArrowRight");
     await expect(box).toHaveValue("odyssey");
     await expect(box).toBeFocused();
+
+    await box.fill("odys");
+    await box.press("End");
+    await expect(box).toHaveValue("odyssey");
+
+    // Tab does not take the completion: one press moves focus on.
+    await box.fill("odys");
+    await expect(page.getByText(/Press → or End to complete/)).toBeVisible();
+    await box.press("Tab");
+    await expect(box).not.toBeFocused();
+    await expect(box).toHaveValue("odys");
   });
 
   test("the query is kept in the URL and survives a reload", async ({ page }) => {

@@ -12,7 +12,7 @@ const paper = computed(() => `oklch(90% 0.035 ${hue.value})`);
 const band = computed(() => `oklch(36% 0.07 ${hue.value})`);
 const ink = computed(() => `oklch(22% 0.03 ${hue.value})`);
 
-/** Break the title into lines of about 13 characters. */
+/** Break the title into lines of about 13 characters, at most five. */
 const lines = computed(() => {
   const out: string[] = [];
   let line = "";
@@ -23,7 +23,9 @@ const lines = computed(() => {
     } else line = line ? line + " " + word : word;
   }
   if (line) out.push(line);
-  return out.slice(0, 5);
+  if (out.length <= 5) return out;
+  // A long title is cut after five lines and says so; the page shows it in full.
+  return [...out.slice(0, 4), `${out[4]!}…`];
 });
 // Fit the longest line into the 88-unit text width (serif glyphs average about 0.56 em).
 const titleSize = computed(() => {

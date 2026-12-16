@@ -87,7 +87,7 @@ const what = computed(() => {
         </div>
         <ol v-else class="orders" data-testid="waiting">
           <li v-for="(o, i) in view.waiting" :key="o.seq" class="order" :data-seq="o.seq">
-            <span class="pos num" aria-label="Place in the queue">{{ i + 1 }}</span>
+            <span class="pos num"><span class="visually-hidden">Place in the queue: </span>{{ i + 1 }}</span>
             <div class="who">
               <p class="head">
                 <strong class="num">#{{ o.seq }}</strong>
@@ -166,4 +166,7 @@ h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom
 .notice { padding: 20px; border: 1px dashed var(--ink-3); border-radius: var(--r-2); display: grid; gap: 12px; justify-items: start; }
 .notice p { margin: 0; }
 .loading { color: var(--ink-2); min-height: 30dvh; }
+@media (max-width: 640px) {
+  .btn, .row input { min-height: 44px; }
+}
 </style>

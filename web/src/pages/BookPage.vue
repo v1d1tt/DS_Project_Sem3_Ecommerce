@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch, watchEffect } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { engine } from "../engine/client";
 import type { AlsoBought } from "../engine/protocol";
+import { setTitle } from "../router";
 import { record } from "../xray/xray";
 import AlsoBoughtList from "../shop/AlsoBoughtList.vue";
 import BookCover from "../shop/BookCover.vue";
@@ -21,6 +22,7 @@ const failure = ref("");
 const qty = ref(1);
 
 const book = computed(() => books.value?.find((b) => b.id === route.params.id) ?? null);
+watchEffect(() => setTitle(phase.value !== "ready" ? "Book" : book.value ? book.value.title : "Book not found"));
 
 async function start() {
   phase.value = "loading";
@@ -160,7 +162,8 @@ h1 { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 44px); font-weight
 .blurb { margin: 0; max-width: 60ch; font-family: var(--serif); font-size: 18px; }
 .facts { margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px 20px; width: 100%; max-width: 520px; padding: 12px 0; border-block: 1px solid var(--rule); }
 dt { font-size: 12px; color: var(--ink-3); }
-dd { margin: 0; text-transform: capitalize; overflow-wrap: anywhere; }
+dd { margin: 0; overflow-wrap: anywhere; }
+dd::first-letter { text-transform: uppercase; }
 .price { margin: 0; font-size: 26px; font-weight: 600; }
 .price small { font-size: 13px; font-weight: 400; color: var(--ink-2); }
 .buy { display: flex; align-items: start; gap: 20px; flex-wrap: wrap; }
@@ -178,5 +181,6 @@ dd { margin: 0; text-transform: capitalize; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
   .book { grid-template-columns: minmax(0, 1fr); }
   .cover { position: static; max-width: 220px; }
+  .btn { min-height: 44px; }
 }
 </style>

@@ -61,7 +61,7 @@ async function reset() {
     </footer>
   </div>
   <button type="button" class="xray-fab mono" :aria-expanded="sheetOpen" @click="sheetOpen = !sheetOpen">
-    X-ray<span v-if="lastRun" class="num"> · {{ stepsOf(lastRun) }} steps</span>
+    X-ray<span v-if="lastRun" class="num"> · {{ stepsOf(lastRun) }} {{ stepsOf(lastRun) === 1 ? "step" : "steps" }}</span>
   </button>
 </template>
 
@@ -75,6 +75,7 @@ async function reset() {
 .mark-sub { font-size: 12px; color: var(--ink-2); }
 nav { display: flex; gap: 20px; }
 nav a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); }
 nav a.router-link-exact-active, nav a.router-link-active:not([href="/"]) { color: var(--ink); border-bottom-color: var(--ink); }
 .badge { display: inline-block; margin-left: 6px; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; line-height: 1.6; text-align: center; }
 .note { margin: 6px 0 0; color: var(--danger); }
@@ -107,5 +108,16 @@ main { min-height: 60dvh; min-width: 0; }
     box-shadow: var(--shadow);
   }
   .xray-fab:active { transform: scale(0.97); }
+}
+
+/* Phones: the name gets its own line and the nav sits under it, with 44 px tap targets. */
+@media (max-width: 640px) {
+  .top { flex-wrap: wrap; row-gap: 4px; padding-bottom: 0; }
+  .mark-name { font-size: 24px; }
+  nav { flex-basis: 100%; gap: 0; }
+  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
+  nav a:first-child { padding-left: 0; }
+  .close { min-height: 44px; padding: 0 16px; }
+  .xray-fab { min-height: 44px; }
 }
 </style>
