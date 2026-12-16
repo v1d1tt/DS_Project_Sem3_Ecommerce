@@ -16,15 +16,20 @@ const route = useRoute();
 const router = useRouter();
 const { books, load } = useCatalog();
 
-type Phase = "loading" | "ready" | "failed";
-const phase = ref<Phase>(books.value ? "ready" : "loading");
-const error = ref("");
+/**
+ * The shelf: loading until the first browse answers, then ready with that answer.
+ * Any browse can fail (failed, with "Try again"); any later browse that answers
+ * brings the shelf back to ready. The result lives inside "ready", so the page
+ * cannot be "ready" without one.
+ */
+type Shelf = { state: "loading" } | { state: "ready"; result: BrowseResult } | { state: "failed"; error: string };
+const shelf = shallowRef<Shelf>({ state: "loading" });
+const result = computed(() => (shelf.value.state === "ready" ? shelf.value.result : null));
 const query = ref(typeof route.query.q === "string" ? route.query.q : "");
 // Sort and range come from the URL but are checked: unknown values fall back to the defaults.
 const sort = ref<Sort>(readSort(route.query.sort));
 const min = ref<number | null>(readDollars(route.query.min));
 const max = ref<number | null>(readDollars(route.query.max));
-const result = shallowRef<BrowseResult | null>(null);
 
 /** The shop's price bounds in whole dollars, known once the catalog is loaded. */
 const bounds = computed(() => {
@@ -46,7 +51,7 @@ async function run() {
   try {
     const { value, ms } = await engine().call("browse", query.value, minC, maxC, sort.value);
     if (mine !== latest) return;
-    result.value = value;
+    shelf.value = { state: "ready", result: value };
     const trie = { label: "trie", trace: value.trie_trace };
     if (value.price_active) {
       const range = rangeLabel(minD, maxD);
@@ -71,10 +76,7 @@ async function run() {
       });
     }
   } catch (err) {
-    if (mine === latest) {
-      phase.value = "failed";
-      error.value = err instanceof Error ? err.message : String(err);
-    }
+    if (mine === latest) shelf.value = { state: "failed", error: err instanceof Error ? err.message : String(err) };
   }
 }
 
@@ -94,23 +96,22 @@ function reset() {
 }
 
 async function start() {
-  phase.value = "loading";
+  shelf.value = { state: "loading" };
   try {
     await load();
-    const b = bounds.value;
-    if (b) {
-      // Fit what the URL said to this shop (swap, clamp), then show the clean URL.
-      const fit = normalizeRange(min.value, max.value, b.lo, b.hi);
-      min.value = fit.min;
-      max.value = fit.max;
-    }
-    await run();
-    syncUrl();
-    phase.value = "ready";
   } catch (err) {
-    phase.value = "failed";
-    error.value = err instanceof Error ? err.message : String(err);
+    shelf.value = { state: "failed", error: err instanceof Error ? err.message : String(err) };
+    return;
   }
+  const b = bounds.value;
+  if (b) {
+    // Fit what the URL said to this shop (swap, clamp), then show the clean URL.
+    const fit = normalizeRange(min.value, max.value, b.lo, b.hi);
+    min.value = fit.min;
+    max.value = fit.max;
+  }
+  await run(); // moves the shelf to ready or failed
+  syncUrl();
 }
 onMounted(start);
 
@@ -148,12 +149,12 @@ const summary = computed(() => {
 
     <BestsellersStrip :record="!query.trim() && !active" />
 
-    <div v-if="phase === 'loading'" class="grid" aria-busy="true" aria-label="Loading books">
+    <div v-if="shelf.state === 'loading'" class="grid" aria-busy="true" aria-label="Loading books">
       <div v-for="i in 12" :key="i" class="skeleton" />
     </div>
 
-    <div v-else-if="phase === 'failed'" class="failed" role="alert">
-      <p>The engine did not answer: {{ error }}</p>
+    <div v-else-if="shelf.state === 'failed'" class="failed" role="alert">
+      <p>The engine did not answer: {{ shelf.error }}</p>
       <button type="button" class="btn" @click="start">Try again</button>
     </div>
 

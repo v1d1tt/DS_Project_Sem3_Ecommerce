@@ -4,6 +4,8 @@ import type { EngineApi, Method, Request, Response } from "./protocol";
 export interface Port {
   postMessage(message: Request): void;
   onmessage: ((event: MessageEvent<Response>) => void) | null;
+  /** Fires when the worker itself breaks (its script failed to load or threw at the top level). */
+  onerror?: ((event: ErrorEvent) => void) | null;
 }
 
 export class EngineError extends Error {}
@@ -17,9 +19,29 @@ export interface Timed<T> {
 /** A Lab race at 100,000 items can take a few seconds, so it gets more time. */
 const LONG_METHODS: Partial<Record<Method, number>> = { race: 120_000 };
 
+/**
+ * The worker's health: "up" until it reports an error, then "down" for good.
+ * Each request is its own small machine: pending, then resolved, rejected
+ * or timed out, whichever comes first; a late reply is dropped.
+ */
+type Health = { state: "up" } | { state: "down"; reason: string };
+
 export function createClient(port: Port, timeoutMs = 10_000) {
   let nextId = 1;
+  let health: Health = { state: "up" };
   const pending = new Map<number, { resolve: (r: Timed<unknown>) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout> }>();
+
+  // A broken worker never answers, so fail every waiting call now instead of after its timeout,
+  // and fail later calls at once. A new worker would not hold the replayed session, so a reload is the fix.
+  port.onerror = (event) => {
+    const reason = `the engine stopped (${event.message || "its worker did not load"}). Reload the page to start it again`;
+    health = { state: "down", reason };
+    for (const waiter of pending.values()) {
+      clearTimeout(waiter.timer);
+      waiter.reject(new EngineError(reason));
+    }
+    pending.clear();
+  };
 
   port.onmessage = (event) => {
     const reply = event.data;
@@ -32,6 +54,7 @@ export function createClient(port: Port, timeoutMs = 10_000) {
   };
 
   function call<M extends Method>(method: M, ...args: Parameters<EngineApi[M]>): Promise<Timed<ReturnType<EngineApi[M]>>> {
+    if (health.state === "down") return Promise.reject(new EngineError(health.reason));
     const id = nextId++;
     const limit = LONG_METHODS[method] ?? timeoutMs;
     return new Promise((resolve, reject) => {

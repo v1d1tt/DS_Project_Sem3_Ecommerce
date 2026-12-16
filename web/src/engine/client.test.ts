@@ -47,6 +47,21 @@ describe("engine client", () => {
     vi.useRealTimers();
   });
 
+  it("fails every waiting call at once when the worker breaks, and every later call too", async () => {
+    vi.useFakeTimers();
+    const port = fakePort(() => undefined);
+    const client = createClient(port, 10_000);
+    const settled = vi.fn();
+    const waiting = client.call("books");
+    waiting.catch(settled);
+    port.onerror?.({ message: "script failed" } as ErrorEvent);
+    await Promise.resolve();
+    expect(settled).toHaveBeenCalledWith(expect.any(EngineError)); // no 10 s wait
+    await expect(waiting).rejects.toThrow("the engine stopped (script failed)");
+    await expect(client.call("books")).rejects.toThrow("Reload the page");
+    vi.useRealTimers();
+  });
+
   it("matches replies to requests by id when they arrive out of order", async () => {
     const held: Request[] = [];
     const port = fakePort((r) => {
