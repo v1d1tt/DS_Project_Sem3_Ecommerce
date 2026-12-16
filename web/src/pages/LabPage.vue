@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, reactive, ref, watch } from "vue";
+import { computed, onBeforeUnmount, reactive, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import { engine } from "../engine/client";
+import { closeLabEngine, labEngine } from "../engine/client";
 import type { RaceKind, RaceResult, RaceSize } from "../engine/protocol";
 import { record } from "../xray/xray";
 
@@ -42,17 +42,24 @@ watch(size, (n) => void router.replace({ query: n === 1000 ? {} : { size: String
 // One cell per structure and size, so changing the size does not lose results.
 const cells = reactive(new Map<string, Cell>());
 const runningAll = ref(false);
+// The races run in a worker of their own. Leaving the page stops it, and any race still running with it.
+let left = false;
+onBeforeUnmount(() => {
+  left = true;
+  closeLabEngine();
+});
 
 const key = (kind: RaceKind, n: number) => `${kind}:${n}`;
 const cellOf = (kind: RaceKind) => cells.get(key(kind, size.value));
 const fmt = new Intl.NumberFormat("en-US");
 
 async function run(row: Row, n: RaceSize = size.value) {
+  if (left) return; // "Run all" was still going when the visitor left: do not start a new worker
   const k = key(row.kind, n);
   if (cells.get(k)?.phase === "running") return;
   cells.set(k, { phase: "running" });
   try {
-    const { value, ms } = await engine().call("race", row.kind, n);
+    const { value, ms } = await labEngine().call("race", row.kind, n);
     cells.set(k, { phase: "done", result: value });
     record({
       title: `Raced the ${row.name.toLowerCase()} against ${row.against} on ${fmt.format(n)} made-up items`,
@@ -72,7 +79,7 @@ async function runAll() {
   runningAll.value = true;
   const n = size.value;
   try {
-    // One after the other: the worker runs one race at a time, and each result shows as soon as it is done.
+    // One after the other: the Lab worker runs one race at a time, and each result shows as soon as it is done.
     for (const row of ROWS) await run(row, n);
   } finally {
     runningAll.value = false;

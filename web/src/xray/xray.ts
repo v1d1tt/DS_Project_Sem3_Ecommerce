@@ -25,7 +25,7 @@ export interface XrayRun {
   trace: Trace;
   /** Step count when the run is too big to keep a step list (a Lab race). */
   stepCount?: number;
-  /** Engine time measured in the worker, in ms. */
+  /** Time the worker spent on the call, in ms. It includes turning the result into JS values. */
   ms: number;
   /** Steps the naive version needed for the same answer, when known. */
   naiveSteps?: number;

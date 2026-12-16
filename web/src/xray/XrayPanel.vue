@@ -35,7 +35,7 @@ const bar = (n: number, max: number) => `${Math.max(2, (n / max) * 100)}%`;
       <p class="what">{{ run.title }}</p>
       <dl class="readout mono">
         <div><dt>steps</dt><dd class="num">{{ stepsOf(run) }}</dd></div>
-        <div><dt>engine time</dt><dd class="num">{{ run.ms < 0.1 ? "<0.1" : run.ms.toFixed(1) }} ms</dd></div>
+        <div><dt>worker time</dt><dd class="num">{{ run.ms < 0.1 ? "<0.1" : run.ms.toFixed(1) }} ms</dd></div>
         <div v-if="run.also"><dt>{{ run.also.label }} steps</dt><dd class="num">{{ run.also.trace.steps.length }}</dd></div>
         <div v-if="ratio"><dt>fewer than {{ run.naiveLabel ?? "naive" }}</dt><dd class="num">{{ ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1) }}×</dd></div>
       </dl>
