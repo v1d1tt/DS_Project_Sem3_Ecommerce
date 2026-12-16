@@ -11,6 +11,8 @@ const ALLOWED: Record<Method, true> = {
   sessionView: true,
   alsoBought: true,
   bestsellers: true,
+  compact: true,
+  catalogFingerprint: true,
 };
 export const ALLOWED_METHODS = Object.keys(ALLOWED) as Method[];
 
