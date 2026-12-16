@@ -71,9 +71,11 @@ test.describe("book page and cart", () => {
     const grid = page.getByTestId("shelf-grid");
     await grid.getByRole("article").first().waitFor();
     const slugs = await grid.getByRole("link").evaluateAll((a) => a.slice(0, 8).map((x) => x.getAttribute("href")!));
-    for (const href of slugs) {
+    for (const [i, href] of slugs.entries()) {
       await page.goto(href);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      // Each visit is saved to IndexedDB after the page shows; wait for it before the next full page load.
+      await waitForSavedEvents(page, i + 1);
     }
     await page.goto("/");
     const strip = page.locator("section[aria-labelledby=recent-title] a");
@@ -157,3 +159,23 @@ test.describe("book page and cart", () => {
     await expectNoSidewaysScroll(page);
   });
 });
+
+/** Resolves when the saved event log in IndexedDB holds at least `n` events. */
+async function waitForSavedEvents(page: import("@playwright/test").Page, n: number) {
+  await page.waitForFunction(
+    (want) =>
+      new Promise<boolean>((resolve) => {
+        const open = indexedDB.open("keyval-store");
+        open.onerror = () => resolve(false);
+        open.onsuccess = () => {
+          const get = open.result.transaction("keyval", "readonly").objectStore("keyval").get("trie-true:events:v1");
+          get.onerror = () => resolve(false);
+          get.onsuccess = () => {
+            const saved = get.result as { events?: unknown[] } | undefined;
+            resolve((saved?.events?.length ?? 0) >= want);
+          };
+        };
+      }),
+    n,
+  );
+}

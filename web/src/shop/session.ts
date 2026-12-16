@@ -4,7 +4,7 @@ import { del, get, set } from "idb-keyval";
 import { computed, ref, shallowRef } from "vue";
 import { engine } from "../engine/client";
 import type { Book, SessionEvent, SessionView } from "../engine/protocol";
-import { record } from "../xray/xray";
+import { lastRun, record } from "../xray/xray";
 import { createEventLog, LOG_KEY, type LogStatus } from "./eventlog";
 import { useCatalog } from "./catalog";
 
@@ -74,7 +74,8 @@ export function startSession(): Promise<void> {
       const { value, ms } = await engine().call("replay", events);
       view.value = value.view;
       startError.value = "";
-      if (value.applied + value.skipped > 0) {
+      // The replay runs in the background on every page load; it must not replace a run the visitor just started.
+      if (value.applied + value.skipped > 0 && lastRun.value === null) {
         record({
           title: `Replayed ${value.applied} ${value.applied === 1 ? "event" : "events"} from this browser's log` + (value.skipped ? ` (${value.skipped} skipped)` : ""),
           trace: value.view.trace,
