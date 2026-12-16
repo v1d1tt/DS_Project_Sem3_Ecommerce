@@ -125,6 +125,16 @@ impl Catalog {
         &self.books
     }
 
+    /// A short hash of the book ids in catalog order. Saved events name books
+    /// by index, so a saved log is only valid for the catalog it was written
+    /// with: the page stores this next to the log and starts fresh when it
+    /// changes. Prices and every other shop field come from the id, so the
+    /// ids in order are enough.
+    pub fn fingerprint(&self) -> String {
+        let ids: Vec<&str> = self.books.iter().map(|b| b.id.as_str()).collect();
+        format!("{:016x}", fnv1a(ids.join("\n").as_bytes()))
+    }
+
     /// Number of distinct cultures, for the shop header.
     pub fn culture_count(&self) -> usize {
         let mut c: Vec<&str> = self.books.iter().map(|b| b.culture.as_str()).collect();
@@ -166,6 +176,32 @@ mod tests {
     fn rejects_duplicate_ids() {
         let dup = TWO.replace("\"id\":\"b\"", "\"id\":\"a\"");
         assert!(Catalog::from_json(&dup).unwrap_err().contains("duplicate"));
+    }
+
+    #[test]
+    fn fingerprint_changes_when_a_book_is_added_removed_or_moved() {
+        const THREE: &str = r#"[
+          {"id":"a","title":"A","author":"X","translator":null,"culture":"Greek","kind":"epic","era":"old","edition_year":1900,"blurb":"b","tags":["t"]},
+          {"id":"b","title":"B","author":"Y","translator":"Z","culture":"Norse","kind":"saga","era":"old","edition_year":1901,"blurb":"b","tags":["t"]},
+          {"id":"c","title":"C","author":"Y","translator":null,"culture":"Norse","kind":"saga","era":"old","edition_year":1902,"blurb":"b","tags":["t"]}
+        ]"#;
+        let print = |json: &str| Catalog::from_json(json).unwrap().fingerprint();
+        let two = print(TWO);
+        assert_eq!(two.len(), 16);
+        assert_eq!(two, print(TWO), "the same catalog gives the same print");
+        // A new title or year for the same ids keeps every saved event valid.
+        assert_eq!(
+            two,
+            print(&TWO.replace("\"title\":\"A\"", "\"title\":\"A2\""))
+        );
+        assert_ne!(two, print(THREE), "added");
+        let swapped = TWO
+            .replace("\"id\":\"a\"", "\"id\":\"tmp\"")
+            .replace("\"id\":\"b\"", "\"id\":\"a\"")
+            .replace("\"id\":\"tmp\"", "\"id\":\"b\"");
+        assert_ne!(two, print(&swapped), "moved");
+        let one = r#"[{"id":"a","title":"A","author":"X","translator":null,"culture":"Greek","kind":"epic","era":"old","edition_year":1900,"blurb":"b","tags":["t"]}]"#;
+        assert_ne!(two, print(one), "removed");
     }
 
     #[test]

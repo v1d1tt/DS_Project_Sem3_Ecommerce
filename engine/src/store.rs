@@ -5,7 +5,7 @@ use crate::browse::{self, BrowseResult, Sort};
 use crate::catalog::Catalog;
 use crate::recs::{AlsoBought, Bestsellers, Sales};
 use crate::search::{self, SearchResult};
-use crate::session::{Event, ReplayReport, Session, SessionView};
+use crate::session::{Compacted, Event, ReplayReport, Session, SessionView};
 use crate::trie::Trie;
 
 /// The real catalog, compiled into the engine.
@@ -75,13 +75,32 @@ impl Store {
         Ok(view)
     }
 
-    /// Rebuild the visitor's state from an event log (ADR 0002).
-    pub fn replay(&mut self, events: Vec<Event>) -> ReplayReport {
-        let report = self.session.replay(&self.catalog, events);
-        // The session started over, so the graph and the counts do too.
+    /// Rebuild the visitor's state from an event log (ADR 0002). `None` is an
+    /// entry that could not be read as an event; it is skipped. A log longer
+    /// than [`MAX_LOG`](crate::session::MAX_LOG) is an error and changes nothing.
+    pub fn replay(&mut self, log: Vec<Option<Event>>) -> Result<ReplayReport, String> {
+        let report = self.session.replay(&self.catalog, log)?;
+        self.rebuild_sales();
+        Ok(report)
+    }
+
+    /// Replace the session with a replay of its shortest log, and give the
+    /// log for the page to save (ADR 0002).
+    pub fn compact(&mut self) -> Result<Compacted, String> {
+        let compacted = self.session.compact(&self.catalog)?;
+        self.rebuild_sales();
+        Ok(compacted)
+    }
+
+    /// The hash of the catalog's book ids that the page saves with the log.
+    pub fn catalog_fingerprint(&self) -> String {
+        self.catalog.fingerprint()
+    }
+
+    /// The session started over, so the graph and the counts do too.
+    fn rebuild_sales(&mut self) {
         self.sales = Sales::new(&self.catalog);
         self.sync_sales();
-        report
     }
 
     /// Feed the orders placed since the last call to the graph and the counts.
@@ -192,7 +211,7 @@ mod tests {
             // Start from a used store to prove a replay starts over.
             let _ = replayed.apply(add(0));
             let _ = replayed.apply(CHECKOUT);
-            replayed.replay(events);
+            replayed.replay(events.into_iter().map(Some).collect()).unwrap();
 
             let mut pairs: HashMap<(u32, u32), u32> = HashMap::new();
             for basket in one_by_one.baskets() {

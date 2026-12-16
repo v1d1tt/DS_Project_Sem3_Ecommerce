@@ -4,7 +4,8 @@ import { RouterLink } from "vue-router";
 import BookCover from "../shop/BookCover.vue";
 import QtyStepper from "../shop/QtyStepper.vue";
 import { formatPrice, useCatalog } from "../shop/catalog";
-import { dispatch, error, startSession, view } from "../shop/session";
+import RefusalNote from "../shop/RefusalNote.vue";
+import { dispatch, error, startError, startSession, view } from "../shop/session";
 
 const { books, load } = useCatalog();
 
@@ -77,10 +78,13 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 
     <div v-if="phase === 'loading'" class="loading" aria-busy="true">Loading your cart…</div>
 
-    <div v-else-if="phase === 'failed'" class="notice failed" role="alert">
-      <p>The engine did not answer: {{ failure }}</p>
-      <button type="button" class="btn" @click="start">Try again</button>
-    </div>
+    <!-- A failed session start is shown once, by the header banner with its reset. -->
+    <template v-else-if="phase === 'failed'">
+      <div v-if="!startError" class="notice failed" role="alert">
+        <p>The engine did not answer: {{ failure }}</p>
+        <button type="button" class="btn" @click="start">Try again</button>
+      </div>
+    </template>
 
     <template v-else>
       <div class="history" role="group" aria-label="Undo and redo">
@@ -88,7 +92,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
         <button type="button" class="btn" :disabled="!view.can_redo" :aria-label="view.redo_label ? `Redo ${view.redo_label}` : 'Redo'" :title="view.redo_label ? `Redo: ${view.redo_label}` : 'Nothing to redo'" @click="redo">Redo</button>
         <span class="hint mono" aria-hidden="true">Cmd or Ctrl + Z</span>
       </div>
-      <p v-if="error" class="err" role="alert">{{ error }}</p>
+      <RefusalNote v-if="error" :message="error" />
 
       <p v-if="checkout.state === 'placed'" class="notice placed" role="status" data-testid="order-placed">
         Demo order <strong class="num">#{{ checkout.order }}</strong> placed. Nothing was charged.
@@ -162,7 +166,7 @@ fieldset label { display: flex; gap: 8px; align-items: baseline; }
 .demo { margin: 0; font-size: 13px; color: var(--ink-2); }
 .notice { padding: 24px; border: 1px dashed var(--ink-3); border-radius: var(--r-2); display: grid; gap: 12px; justify-items: start; }
 .notice p { margin: 0; }
-.failed, .err { color: var(--danger); margin: 0; }
+.failed { color: var(--danger); margin: 0; }
 .loading { color: var(--ink-2); min-height: 30dvh; }
 
 @media (max-width: 640px) {

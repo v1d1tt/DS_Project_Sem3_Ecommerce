@@ -3,9 +3,23 @@ import { ref } from "vue";
 import { RouterLink, RouterView } from "vue-router";
 import XrayPanel from "./xray/XrayPanel.vue";
 import { lastRun, stepsOf } from "./xray/xray";
-import { itemCount, saveStatus } from "./shop/session";
+import { itemCount, notice, saveStatus, startError, startOver } from "./shop/session";
 
 const sheetOpen = ref(false);
+
+// "Reset saved session": forget the saved log, then reload to start empty.
+const resetting = ref(false);
+const resetFailed = ref("");
+async function reset() {
+  resetting.value = true;
+  resetFailed.value = "";
+  try {
+    await startOver();
+  } catch (err) {
+    resetFailed.value = err instanceof Error ? err.message : String(err);
+    resetting.value = false;
+  }
+}
 </script>
 
 <template>
@@ -25,6 +39,12 @@ const sheetOpen = ref(false);
         </RouterLink>
       </nav>
     </header>
+    <div v-if="startError" class="banner failed" role="alert">
+      <p>Your saved cart and orders could not be loaded: {{ startError }}.</p>
+      <button type="button" class="btn" :disabled="resetting" @click="reset">Reset saved session</button>
+      <p v-if="resetFailed" class="note">The reset did not work: {{ resetFailed }}.</p>
+    </div>
+    <p v-else-if="notice" class="banner" role="status">{{ notice }}</p>
     <div class="body">
       <main id="main">
         <RouterView />
@@ -58,6 +78,13 @@ nav a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-botto
 nav a.router-link-exact-active, nav a.router-link-active:not([href="/"]) { color: var(--ink); border-bottom-color: var(--ink); }
 .badge { display: inline-block; margin-left: 6px; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; line-height: 1.6; text-align: center; }
 .note { margin: 6px 0 0; color: var(--danger); }
+.banner { margin: 16px 0 0; padding: 12px 16px; border: 1.5px solid var(--ink); border-radius: var(--r-2); background: var(--card); }
+.banner.failed { border-color: var(--danger); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.banner.failed p { margin: 0; }
+.banner.failed .note { flex-basis: 100%; }
+.btn { border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: var(--r-2); cursor: pointer; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { border-color: var(--rule); color: var(--ink-3); cursor: default; }
 .body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; padding: 28px 0 64px; }
 main { min-height: 60dvh; min-width: 0; }
 .side { position: sticky; top: 16px; align-self: start; }

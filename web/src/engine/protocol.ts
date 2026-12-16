@@ -163,15 +163,20 @@ export interface SessionView {
   next_order: number;
   /** Steps a sorted list would have needed for the last desk operation. */
   naive_steps: number;
-  /** Events that rebuild every order and the served list; compaction keeps them. */
-  order_events: SessionEvent[];
   trace: Trace;
   diagram: SessionDiagram;
 }
 
 export interface ReplayReport {
   applied: number;
+  /** Entries that were not events, or events the engine refused. */
   skipped: number;
+  view: SessionView;
+}
+
+/** A short log that rebuilds the session, and the view after the engine replayed it. */
+export interface Compacted {
+  events: SessionEvent[];
   view: SessionView;
 }
 
@@ -231,7 +236,10 @@ export interface EngineApi {
   race(kind: RaceKind, n: number): RaceResult;
   browse(query: string, min_cents: number, max_cents: number, sort: Sort): BrowseResult;
   apply(event: SessionEvent): SessionView;
-  replay(events: SessionEvent[]): ReplayReport;
+  /** The saved log as read from IndexedDB; the engine checks every entry. */
+  replay(events: unknown[]): ReplayReport;
+  compact(): Compacted;
+  catalogFingerprint(): string;
   sessionView(): SessionView;
   alsoBought(book: number): AlsoBought;
   bestsellers(k: number): Bestsellers;

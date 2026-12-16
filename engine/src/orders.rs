@@ -18,6 +18,9 @@ use crate::trace::{Count, Tracer};
 pub const MAX_WAITING: usize = 500;
 /// Most simulated shoppers in one `simulate` event.
 pub const MAX_SIMULATE: u32 = 20;
+/// Most orders kept on the served stack. Past it the oldest served order
+/// leaves the stack for good and can no longer be put back.
+pub const MAX_SERVED: usize = 100;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -169,14 +172,24 @@ impl OrderQueue {
     }
 
     /// Take the next order off the heap and put it on the served stack.
-    /// Steps: the heap's, then "stack-push".
+    /// Steps: the heap's, then "stack-push", then "stack-forget" if the stack
+    /// went past [`MAX_SERVED`].
     pub fn serve(&mut self, tracer: &mut impl Tracer) -> Option<u32> {
         let (_, seq) = self.heap.pop(tracer)?;
         self.naive.pop_front(&mut self.naive_count);
         let slot = self.served.len();
         self.served.push(seq);
         tracer.step(slot as u32, "stack-push", || format!("served #{slot}"));
+        if self.served.len() > MAX_SERVED {
+            self.served.drop_bottom();
+            tracer.step(0, "stack-forget", || format!("keeps {MAX_SERVED}"));
+        }
         Some(seq)
+    }
+
+    /// Number of orders on the served stack.
+    pub fn served_len(&self) -> usize {
+        self.served.len()
     }
 
     /// Pop the last served order and push it back into the heap with its original key.
@@ -329,6 +342,25 @@ mod tests {
     }
 
     #[test]
+    fn the_served_stack_keeps_the_newest_100() {
+        let mut q = OrderQueue::new();
+        for _ in 0..150 {
+            place(&mut q, false);
+        }
+        for _ in 0..150 {
+            q.serve(&mut Count::default());
+        }
+        let served = q.served();
+        assert_eq!(served.len(), MAX_SERVED);
+        assert_eq!((served[0], served[MAX_SERVED - 1]), (150, 51));
+        for _ in 0..MAX_SERVED {
+            assert!(q.put_back(&mut Count::default()).unwrap().is_some());
+        }
+        assert_eq!(q.put_back(&mut Count::default()), Ok(None));
+        assert_eq!(q.waiting_len(), MAX_SERVED);
+    }
+
+    #[test]
     fn the_naive_list_costs_more_than_the_heap() {
         let mut q = OrderQueue::new();
         let mut heap_steps = Count::default();
@@ -385,6 +417,9 @@ mod tests {
                         let want = reference.pop().map(|r| r.0);
                         if let Some(k) = want {
                             stack.push(k);
+                            if stack.len() > MAX_SERVED {
+                                stack.remove(0);
+                            }
                         }
                         prop_assert_eq!(q.serve(&mut Count::default()), want.map(|k| k.1));
                     }
