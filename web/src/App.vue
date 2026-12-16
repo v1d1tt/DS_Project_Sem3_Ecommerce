@@ -3,7 +3,7 @@ import { ref } from "vue";
 import { RouterLink, RouterView } from "vue-router";
 import XrayPanel from "./xray/XrayPanel.vue";
 import { lastRun, stepsOf } from "./xray/xray";
-import { itemCount, memoryOnly } from "./shop/session";
+import { itemCount, saveStatus } from "./shop/session";
 
 const sheetOpen = ref(false);
 </script>
@@ -36,7 +36,8 @@ const sheetOpen = ref(false);
     </div>
     <footer class="foot">
       <p>A demo shop: prices, stock and orders are made up and nothing is charged. Your cart and orders stay in this browser.</p>
-      <p v-if="memoryOnly" class="note" role="status">This browser blocks saving, so your cart will be lost when you close the tab.</p>
+      <p v-if="saveStatus === 'blocked'" class="note" role="status">This browser blocks saving, so your cart will be lost when you close the tab.</p>
+      <p v-else-if="saveStatus === 'write_failed'" class="note" role="status">Your last change was not saved in this browser. It will be lost if you close the tab.</p>
     </footer>
   </div>
   <button type="button" class="xray-fab mono" :aria-expanded="sheetOpen" @click="sheetOpen = !sheetOpen">

@@ -53,9 +53,9 @@ describe("event log write queue", () => {
     expect(fake.saved()).toEqual([view(7), view(8)]);
   });
 
-  it("a failed write is reported and the next write still happens", async () => {
+  it("a failed write is reported, the next write still happens and clears it", async () => {
     let calls = 0;
-    const onError = vi.fn();
+    const onStatus = vi.fn();
     const saved: SessionEvent[][] = [];
     const log = createEventLog(
       {
@@ -65,13 +65,26 @@ describe("event log write queue", () => {
           saved.push(e);
         },
       },
-      onError,
+      onStatus,
     );
     log.append(view(1), { cart: [], recent: [], order_events: [] });
     log.append(view(2), { cart: [], recent: [], order_events: [] });
     await log.flush();
-    expect(onError).toHaveBeenCalledTimes(1);
+    expect(onStatus.mock.calls).toEqual([["write_failed"], ["saving"]]);
+    expect(log.status()).toBe("saving");
     expect(saved).toEqual([[view(1), view(2)]]);
+  });
+
+  it("never writes over a log it could not read", async () => {
+    const write = vi.fn(async () => {});
+    const onStatus = vi.fn();
+    const log = createEventLog({ read: async () => Promise.reject(new Error("blocked")), write }, onStatus);
+    await expect(log.load()).rejects.toThrow("blocked");
+    log.append(view(1), { cart: [], recent: [1], order_events: [] });
+    await log.flush();
+    expect(write).not.toHaveBeenCalled();
+    expect(log.status()).toBe("blocked");
+    expect(onStatus.mock.calls).toEqual([["blocked"]]);
   });
 
   it("treats a missing or damaged log as empty", async () => {
