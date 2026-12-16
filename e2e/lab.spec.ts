@@ -68,3 +68,22 @@ test.describe("lab", () => {
     expect(wider).toBe(true);
   });
 });
+
+test.describe("lab worker", () => {
+  test("races run in their own worker, which stops when the visitor leaves; the shelf still loads", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByTestId("shelf-grid").getByRole("article").first()).toBeVisible();
+    expect(page.workers()).toHaveLength(1); // the shop worker
+
+    await page.getByRole("link", { name: "Lab" }).click();
+    await page.getByRole("radio", { name: "100,000" }).check();
+    await page.getByRole("button", { name: "Run all" }).click();
+    // A second worker, made for the Lab. In one shared worker, the shop would wait behind these races.
+    await expect.poll(() => page.workers().length).toBe(2);
+
+    // Leave while the races run: the Lab worker is stopped, and the shelf answers at once.
+    await page.getByRole("link", { name: "Shelf" }).click();
+    await expect.poll(() => page.workers().length).toBe(1);
+    await expect(page.getByTestId("shelf-grid").getByRole("article").first()).toBeVisible({ timeout: 5_000 });
+  });
+});

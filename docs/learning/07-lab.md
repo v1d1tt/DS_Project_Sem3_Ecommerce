@@ -8,7 +8,7 @@ The seven pairs: trie prefix search vs scanning every word, price tree range vs 
 
 ## How it flows
 
-1. `web/src/pages/LabPage.vue` calls `engine().call("race", kind, n)`. The call goes to the worker (`web/src/engine/worker.ts`), so the page stays responsive. The client gives `race` a 120 s limit instead of 10 s (`LONG_METHODS` in `client.ts`) because 100,000 items can take a few seconds in WebAssembly. "Run all" runs the rows one after the other, so each result shows as soon as it is ready and the races do not disturb each other's timing.
+1. `web/src/pages/LabPage.vue` calls `engine().call("race", kind, n)`. The call goes to a worker of the Lab's own (`labEngine()` in `client.ts`), made when the page first races and stopped when the visitor leaves, so the page stays responsive and shop calls never wait behind a long race. The client gives `race` a 120 s limit instead of 10 s (`LONG_METHODS` in `client.ts`) because 100,000 items can take a few seconds in WebAssembly. "Run all" runs the rows one after the other, so each result shows as soon as it is ready and the races do not disturb each other's timing.
 2. `engine-wasm/src/lib.rs` `Engine::race()` builds a clock from `performance.now()` (falling back to `Date.now()`) and calls `engine::lab::race(kind, n, seed, clock)`. The seed is fixed, so a size always races the same data.
 3. `engine/src/lab.rs` `race()` rejects any size other than the three, then `run::<R>()` builds the data for pair `R` (not timed), runs the batch on the structure with a `Count` tracer, then runs it on the naive version with a plain step counter, timing each with the clock.
 4. Data comes from `engine/src/lab_data.rs`: a seeded xorshift generator and titles made of invented two-letter syllables. It is all labelled synthetic.
