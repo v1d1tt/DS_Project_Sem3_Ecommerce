@@ -33,13 +33,21 @@ const lines = computed(() => {
 });
 
 const express = ref(false);
-/** The number of the order just placed, for the confirmation. */
-const placed = ref<number | null>(null);
+/**
+ * Checkout: idle --submit--> placing --accepted--> placed (shows the order number)
+ *                            placing --refused--> idle (the error shows).
+ * While placing, more submits are ignored, so a double click places one order.
+ */
+type Checkout = { state: "idle" } | { state: "placing" } | { state: "placed"; order: number };
+const checkout = ref<Checkout>({ state: "idle" });
 async function placeOrder() {
-  placed.value = null;
+  if (checkout.value.state === "placing") return;
+  checkout.value = { state: "placing" };
   if (await dispatch({ type: "checkout", v: 1, express: express.value })) {
-    placed.value = view.value.next_order - 1;
+    checkout.value = { state: "placed", order: view.value.next_order - 1 };
     express.value = false;
+  } else {
+    checkout.value = { state: "idle" };
   }
 }
 
@@ -82,8 +90,8 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
       </div>
       <p v-if="error" class="err" role="alert">{{ error }}</p>
 
-      <p v-if="placed !== null" class="notice placed" role="status" data-testid="order-placed">
-        Demo order <strong class="num">#{{ placed }}</strong> placed. Nothing was charged.
+      <p v-if="checkout.state === 'placed'" class="notice placed" role="status" data-testid="order-placed">
+        Demo order <strong class="num">#{{ checkout.order }}</strong> placed. Nothing was charged.
         <RouterLink to="/desk">See it on the desk</RouterLink>
       </p>
 
@@ -117,7 +125,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
             <label><input v-model="express" type="radio" name="shipping" :value="true" /> Express: served before standard orders</label>
           </fieldset>
           <p class="demo">This is a demo shop. Prices are made up and nothing is charged. Placing the order empties your cart and clears its undo history.</p>
-          <div><button type="submit" class="btn primary">Place demo order</button></div>
+          <div><button type="submit" class="btn primary" :disabled="checkout.state === 'placing'">Place demo order</button></div>
         </form>
       </template>
     </template>

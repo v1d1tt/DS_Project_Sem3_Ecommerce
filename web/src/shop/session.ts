@@ -5,7 +5,7 @@ import { computed, ref, shallowRef } from "vue";
 import { engine } from "../engine/client";
 import type { Book, SessionEvent, SessionView } from "../engine/protocol";
 import { record } from "../xray/xray";
-import { createEventLog, LOG_KEY } from "./eventlog";
+import { createEventLog, LOG_KEY, type LogStatus } from "./eventlog";
 import { useCatalog } from "./catalog";
 
 const emptyView: SessionView = {
@@ -27,19 +27,21 @@ const emptyView: SessionView = {
 };
 
 export const view = shallowRef<SessionView>(emptyView);
-/** True when IndexedDB is not available: the shop works, but nothing is kept after a reload. */
-export const memoryOnly = ref(false);
+/**
+ * How the event log stands with IndexedDB; see `LogStatus` in eventlog.ts.
+ * Anything but "saving" means the shop works, but a reload may lose changes.
+ */
+export const saveStatus = ref<LogStatus>("saving");
 /** The engine's message for the last event it refused, if any. */
 export const error = ref("");
 export const itemCount = computed(() => view.value.item_count);
 
-const log = createEventLog(
-  { read: () => get(LOG_KEY), write: (events) => set(LOG_KEY, events) },
-  () => {
-    memoryOnly.value = true;
-  },
-);
+const log = createEventLog({ read: () => get(LOG_KEY), write: (events) => set(LOG_KEY, events) }, (status) => {
+  saveStatus.value = status;
+});
 
+// The session start: null means "not started" or "failed, try again"; a promise
+// means "starting" or "started". Every caller shares the same promise.
 let started: Promise<void> | null = null;
 
 /** Load the log and replay it into the engine. Safe to call more than once. */
@@ -49,7 +51,7 @@ export function startSession(): Promise<void> {
     try {
       events = await log.load();
     } catch {
-      memoryOnly.value = true; // private mode or blocked storage: keep going in memory
+      // Private mode or blocked storage: the log is now "blocked", so keep going in memory.
     }
     try {
       const { value, ms } = await engine().call("replay", events);
@@ -86,10 +88,13 @@ function describe(event: SessionEvent, books: Book[] | null): string {
   }
 }
 
-/** Send one event to the engine; if it accepts, publish the new state and log the event. */
+/**
+ * Send one event to the engine; if it accepts, publish the new state and log the event.
+ * Never throws: a failed start or a refused event sets `error` and returns false.
+ */
 export async function dispatch(event: SessionEvent): Promise<boolean> {
-  await startSession();
   try {
+    await startSession();
     const { value, ms } = await engine().call("apply", event);
     view.value = value;
     error.value = "";

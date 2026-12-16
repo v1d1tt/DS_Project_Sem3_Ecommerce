@@ -122,6 +122,20 @@ test.describe("checkout and order desk", () => {
     await expect(page.getByText("Use a whole number from 1 to 20.")).toBeHidden();
   });
 
+  test("a double click on Place demo order places one order and shows no error", async ({ page }) => {
+    await addToCart(page, /^The Odyssey$/);
+    // Two clicks in the same task: the second one lands before the first reply.
+    await page.getByRole("button", { name: "Place demo order" }).evaluate((b) => {
+      (b as HTMLButtonElement).click();
+      (b as HTMLButtonElement).click();
+    });
+    await expect(page.getByTestId("order-placed")).toContainText("#1");
+    await expect(page.getByText("Your cart is empty.")).toBeVisible();
+    await expect(page.getByRole("alert")).toHaveCount(0);
+    await page.getByRole("link", { name: "See it on the desk" }).click();
+    await expect(waiting(page)).toHaveCount(1);
+  });
+
   test("the cart page checkout has no personal or payment fields", async ({ page }) => {
     await addToCart(page, /^The Odyssey$/);
     const form = page.getByRole("form", { name: "Place a demo order" });
