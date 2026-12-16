@@ -48,3 +48,9 @@ npm run dev     # builds the engine to WASM, then serves http://localhost:5173
 ## Stack
 
 Rust 1.100 (edition 2024), wasm-bindgen 0.2.130, Vue 3.5, Vue Router 5, Vite 8, TypeScript, plain CSS; proptest, Vitest, Playwright; GitHub Actions; Vercel. Reasons for each choice: [docs/PRD.md](docs/PRD.md#stack).
+
+## License
+
+Apache License 2.0, see [LICENSE](LICENSE). Copyright 2026 Vidit Arora.
+
+The original C++ project at the tag `v0-cpp` was written with a classmate and is not part of this license; none of its code is used here. The book data in `catalog/books.json` lists public-domain editions; titles, blurbs and tags are written for this project. Fonts: Source Serif 4 and JetBrains Mono, both under the SIL Open Font License, served from the site itself.
