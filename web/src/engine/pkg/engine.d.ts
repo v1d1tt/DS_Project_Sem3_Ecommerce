@@ -20,6 +20,10 @@ export class Engine {
      */
     cards(items: any): any;
     /**
+     * An item number to `Choice[]`.
+     */
+    choices(item: number): any;
+    /**
      * The `Desk` at this time, in milliseconds since 1970.
      */
     desk(now: number): any;
@@ -58,25 +62,25 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly __wbg_engine_free: (a: number, b: number) => void;
-    readonly engine_apply: (a: number, b: number, c: any) => void;
-    readonly engine_browse: (a: number, b: number, c: any) => void;
-    readonly engine_cards: (a: number, b: number, c: any) => void;
-    readonly engine_desk: (a: number, b: number, c: number) => void;
-    readonly engine_load: (a: number, b: number, c: number, d: number) => void;
-    readonly engine_new: (a: number, b: number, c: number) => void;
-    readonly engine_popular: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => void;
-    readonly engine_related: (a: number, b: number, c: number) => void;
-    readonly engine_save: (a: number, b: number) => void;
-    readonly engine_shop: (a: number, b: number) => void;
-    readonly engine_suggest: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
-    readonly __wbindgen_export: (a: number, b: number) => number;
-    readonly __wbindgen_export2: (a: number, b: number, c: number, d: number) => number;
-    readonly __wbindgen_export3: (a: number, b: number, c: number) => void;
-    readonly __wbindgen_export4: (a: number) => void;
-    readonly __wbindgen_export5: () => number;
+    readonly engine_apply: (a: number, b: any) => [number, number, number];
+    readonly engine_browse: (a: number, b: any) => [number, number, number];
+    readonly engine_cards: (a: number, b: any) => [number, number, number];
+    readonly engine_choices: (a: number, b: number) => [number, number, number];
+    readonly engine_desk: (a: number, b: number) => [number, number, number];
+    readonly engine_load: (a: number, b: number, c: number) => [number, number, number];
+    readonly engine_new: (a: number, b: number) => [number, number, number];
+    readonly engine_popular: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
+    readonly engine_related: (a: number, b: number) => [number, number, number];
+    readonly engine_save: (a: number) => [number, number];
+    readonly engine_shop: (a: number) => [number, number, number];
+    readonly engine_suggest: (a: number, b: number, c: number, d: number, e: number) => [number, number, number];
+    readonly __wbindgen_malloc: (a: number, b: number) => number;
+    readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
+    readonly __wbindgen_free: (a: number, b: number, c: number) => void;
+    readonly __wbindgen_exn_store: (a: number) => void;
+    readonly __externref_table_alloc: () => number;
     readonly __wbindgen_externrefs: WebAssembly.Table;
-    readonly __wbindgen_add_to_stack_pointer: (a: number) => number;
-    readonly __wbindgen_export6: (a: number) => void;
+    readonly __externref_table_dealloc: (a: number) => void;
     readonly __wbindgen_start: () => void;
 }
 

@@ -317,6 +317,19 @@ shared! {
     /// Products to show beside a product.
     pub struct Related { pub together: Vec<Card>, pub similar: Vec<Card> }
 
+    /// One colour of a product in one size.
+    pub struct Choice {
+        pub sku: String,
+        /// Id of the colour.
+        pub colour: String,
+        /// Id of the size, none when there is one size only.
+        pub size: Option<String>,
+        pub price: u32,
+        pub was: Option<u32>,
+        /// Units left.
+        pub left: u32,
+    }
+
     /// One line of the cart or of an order.
     pub struct Line {
         pub sku: String,

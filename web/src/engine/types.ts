@@ -140,6 +140,19 @@ export type Listing = { total: number, page: number, pages: number, cards: Array
 partial: boolean, rescue: Array<Rescue>, near: Array<Card>, };
 export type Suggestions = { corrected: Array<{ from: string, to: string, }>, searches: Array<string>, categories: Array<{ department: string, category: string, name: string, count: number, }>, cards: Array<Card>, total: number, };
 export type Related = { together: Array<Card>, similar: Array<Card>, };
+export type Choice = { sku: string, 
+/**
+ * Id of the colour.
+ */
+colour: string, 
+/**
+ * Id of the size, none when there is one size only.
+ */
+size: string | null, price: number, was: number | null, 
+/**
+ * Units left.
+ */
+left: number, };
 export type Line = { sku: string, item: number, slug: string, name: string, maker: string, department: string, category: string, colour: string, colour_name: string, swatch: string, size_name: string | null, photo: Photo, size: Size, size_class: number, price: number, was: number | null, qty: number, 
 /**
  * The most that can be in the cart.

@@ -1,5 +1,5 @@
 {
-  "name": "trie-and-true",
+  "name": "yardstick",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -8,16 +8,17 @@
     "node": ">=24"
   },
   "scripts": {
-    "setup": "bash scripts/install-wasm-bindgen.sh && npm install && npx playwright install chromium",
-    "wasm": "node scripts/build-wasm.mjs",
-    "dev": "npm run wasm && vite",
-    "build": "npm run wasm && vue-tsc --noEmit -p tsconfig.app.json && vite build",
+    "dev": "vite",
+    "build": "node scripts/catalog/build.ts && vite build",
     "preview": "vite preview --port 4173 --strictPort",
-    "lint": "oxlint web/src e2e && vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.node.json",
+    "catalog": "node scripts/catalog/build.ts",
+    "photos": "node scripts/photos/build.ts",
+    "engine": "node scripts/engine/build.ts",
+    "lint": "oxlint --deny-warnings web/src scripts e2e && vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",
-    "test:rust": "cargo test --workspace",
+    "test:engine": "cargo test --workspace",
     "e2e": "playwright test",
-    "check": "cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && npm run test:rust && npm run lint && npm test"
+    "check": "npm run engine -- --check && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && npm run test:engine && npm run catalog && npm run lint && npm test"
   },
   "dependencies": {
     "@fontsource-variable/national-park": "5.3.1",

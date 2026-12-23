@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Installs the prebuilt wasm-bindgen CLI at the version pinned in
 # engine-wasm/Cargo.toml into ./.tools/bin, after checking its SHA-256.
-# Used by CI, the Vercel build and `npm run setup`.
+# Used by CI and by npm run engine.
 set -euo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 version=$(sed -n 's/^wasm-bindgen = "=\([0-9.]*\)"/\1/p' engine-wasm/Cargo.toml)
 # Expected SHA-256 values are committed here, for the version pinned in
 # engine-wasm/Cargo.toml. They were taken from the release assets and match the

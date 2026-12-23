@@ -59,6 +59,11 @@ impl Engine {
         to_js(&self.inner.related(item as u32).map_err(sentence)?)
     }
 
+    /// An item number to `Choice[]`.
+    pub fn choices(&self, item: f64) -> Answer {
+        to_js(&self.inner.choices(item as u32).map_err(sentence)?)
+    }
+
     /// Item numbers to `Card[]`; unknown numbers are left out.
     pub fn cards(&self, items: JsValue) -> Answer {
         let items: Vec<u32> = from_js(items)?;

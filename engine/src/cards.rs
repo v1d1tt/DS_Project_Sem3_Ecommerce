@@ -1,7 +1,8 @@
 //! From a product to the card that a list shows.
 
 use crate::catalog::{Catalog, Colour, Product};
-use crate::types::{Card, CardColour, Stock};
+use crate::engine::Engine;
+use crate::types::{Card, CardColour, Choice, Stock};
 
 impl Catalog {
     /// "in", "low" or "out" for a number of units.
@@ -67,5 +68,29 @@ impl Catalog {
             is_new: p.is_new,
             has_3d: p.colours.iter().any(|c| c.model),
         }
+    }
+}
+
+impl Engine {
+    /// Every colour and size of a product, with its price and what is left of it.
+    pub fn choices(&self, item: u32) -> Result<Vec<Choice>, String> {
+        let place = self.catalog.product(item);
+        let place = place.ok_or("This product is not in the store.")?;
+        let p = &self.catalog.products[place as usize];
+        let variants = &self.catalog.variants[p.variants().start as usize..];
+        let mine = variants.iter().take(p.variants().len());
+        Ok(mine
+            .map(|v| {
+                let size = &p.sizes[v.size];
+                Choice {
+                    sku: v.sku.clone(),
+                    colour: p.colours[v.colour].id.clone(),
+                    size: size.label.as_ref().map(|(id, _)| id.clone()),
+                    price: size.price,
+                    was: size.was,
+                    left: v.stock,
+                }
+            })
+            .collect())
     }
 }

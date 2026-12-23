@@ -34,15 +34,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: bash scripts/install-wasm-bindgen.sh
       - run: npm ci
+      - name: Built engine files match the Rust code
+        run: npm run engine -- --check
       - name: Rust format
         run: cargo fmt --all --check
       - name: Rust lint
         run: cargo clippy --workspace --all-targets -- -D warnings
       - name: Rust tests (unit + property)
         run: cargo test --workspace
-      - name: Build (wasm + type check + bundle)
+      - name: Build the engine
+        run: npm run engine
+      - name: Build the store
         run: npm run build
       - name: Web lint
         run: npm run lint

@@ -625,3 +625,27 @@ fn the_desk_counts_and_sorts() {
     // Made-up orders are not orders of the visitor.
     assert_eq!(e.shop().orders.len(), 1);
 }
+
+#[test]
+fn choices_are_every_colour_in_every_size_with_what_is_left() {
+    let mut engine = store();
+    let c = catalog();
+    for p in &c.products {
+        let choices = engine.choices(p.item).unwrap();
+        assert_eq!(choices.len(), p.colours.len() * p.sizes.len());
+        for (choice, v) in choices.iter().zip(p.variants()) {
+            let v = &c.variants[v as usize];
+            let size = &p.sizes[v.size];
+            assert_eq!(choice.sku, v.sku);
+            assert_eq!(choice.colour, p.colours[v.colour].id);
+            assert_eq!(choice.size, size.label.as_ref().map(|l| l.0.clone()));
+            assert_eq!((choice.price, choice.was), (size.price, size.was));
+            assert_eq!(choice.left, v.stock);
+        }
+    }
+    let first = &engine.choices(c.products[0].item).unwrap()[0];
+    let (sku, count) = (first.sku.clone(), first.left + 7);
+    engine.apply(Event::Stock { sku, count }).unwrap();
+    assert_eq!(engine.choices(c.products[0].item).unwrap()[0].left, count);
+    assert!(engine.choices(1).is_err());
+}
