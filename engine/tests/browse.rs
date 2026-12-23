@@ -486,16 +486,16 @@ fn an_own_review_counts_in_the_rating() {
 
 #[test]
 fn the_width_of_a_picture_reaches_card_and_line() {
-    let text = common::CATALOG.replacen(r#""note":"""#, r#""note":"","mm":1234"#, 1);
-    let mut engine = Engine::new(&text).unwrap();
-    let c = Catalog::from_json(&text).unwrap();
+    let mut engine = Engine::new(common::CATALOG).unwrap();
+    let c = Catalog::from_json(common::CATALOG).unwrap();
     let p = c
         .products
         .iter()
         .find(|p| p.colours[0].photo.mm.is_some())
         .unwrap();
+    let mm = p.colours[0].photo.mm;
     let card = &engine.cards(&[p.item])[0];
-    assert_eq!(card.colours[0].photo.mm, Some(1234));
+    assert_eq!(card.colours[0].photo.mm, mm);
     let v = &c.variants[p.first_variant as usize];
     let sku = v.sku.clone();
     engine
@@ -505,5 +505,5 @@ fn the_width_of_a_picture_reaches_card_and_line() {
         })
         .unwrap();
     let shop = engine.apply(Event::Add { sku, qty: 1 }).unwrap();
-    assert_eq!(shop.cart.lines[0].photo.mm, Some(1234));
+    assert_eq!(shop.cart.lines[0].photo.mm, mm);
 }

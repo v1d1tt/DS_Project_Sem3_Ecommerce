@@ -1,0 +1,68 @@
+<script setup lang="ts">
+// All products of the page on shelves at one scale. A small thing is small here.
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
+import Yardstick from "./Yardstick.vue";
+import { placed, scaleFor, shelves, type Placed } from "./shelf";
+import type { Card } from "../engine/types";
+import { length, money, longest } from "../shop/format";
+import { morph } from "../shop/morph";
+
+const { cards } = defineProps<{ cards: Card[] }>();
+const box = ref<HTMLElement>();
+const width = ref(1000);
+let watcher: ResizeObserver | undefined;
+onMounted(() => { watcher = new ResizeObserver(([e]) => { width.value = e!.contentRect.width; }); watcher.observe(box.value!); });
+onBeforeUnmount(() => watcher?.disconnect());
+
+const STICK = 76;
+const items = computed(() => cards.map(placed));
+const narrow = computed(() => width.value < 620);
+const scale = computed(() => scaleFor(items.value, (width.value - STICK) * (narrow.value ? 0.86 : 0.46), narrow.value ? 250 : 380));
+const gap = computed(() => (narrow.value ? 12 : 28));
+const least = computed(() => (narrow.value ? 100 : 136));
+const cell = (i: Placed) => Math.max(least.value, i.wide * scale.value);
+const rows = computed(() => shelves(items.value, width.value - STICK, scale.value, least.value, gap.value));
+const highest = (row: Placed[]) => Math.max(...row.map((i) => i.high));
+/** A shelf spreads its products, unless that would leave holes in it. */
+function between(row: Placed[]): number {
+  const spare = (width.value - STICK - row.reduce((sum, i) => sum + cell(i), 0)) / Math.max(1, row.length - 1);
+  return spare > 110 ? 64 : Math.floor(spare);
+}
+const to = (c: Card) => ({ path: `/p/${c.slug}`, query: c.colour ? { colour: c.colours[c.colour]!.id } : {} });
+const spot = (event: MouseEvent) => morph((event.currentTarget as HTMLElement).querySelector<HTMLElement>(".pic") ?? undefined);
+</script>
+
+<template>
+  <div ref="box" class="shelves">
+    <div v-for="(row, n) in rows" :key="n" class="shelf">
+      <Yardstick :high="highest(row)" :scale="scale" />
+      <ul :style="{ gap: `${between(row)}px` }">
+        <li v-for="i in row" :key="i.card.item" :style="{ width: `${cell(i)}px` }">
+          <RouterLink :to="to(i.card)" @click="spot">
+            <span class="pic"><img :src="`${i.photo.src}${Math.max(i.wide, i.high) * scale > 230 ? '' : '-s'}.avif`" :width="Math.max(2, i.wide * scale)" :height="Math.max(2, i.high * scale)" alt="" loading="lazy" decoding="async" /></span>
+            <span class="label" :class="`rod-${i.card.size_class}`"><span class="name">{{ i.card.name }}</span><span class="num"><b>{{ length(longest(i.card.size)) }}</b> {{ money(i.card.price) }}</span></span>
+          </RouterLink>
+        </li>
+      </ul>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.shelves { display: grid; gap: 2.25rem; }
+.shelf { display: flex; align-items: flex-end; gap: 8px; }
+.shelf > .stick { margin-bottom: 5.5rem; }
+ul { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; }
+ul::before { content: ""; position: absolute; left: -1.5rem; right: 0; bottom: 5.375rem; height: 2px; background: var(--ink); }
+li { flex: none; min-width: 0; }
+a { display: grid; justify-items: center; text-decoration: none; }
+.pic { display: flex; justify-content: center; align-items: flex-end; width: 100%; }
+.pic img { flex: none; max-width: none; transition: transform var(--move) var(--out); transform-origin: 50% 100%; }
+a:hover img { transform: translateY(-6px); }
+.label { position: relative; display: grid; align-content: start; gap: 0.125rem; width: 100%; height: 5.5rem; padding-top: 0.75rem; font-size: var(--t-2); line-height: 1.25; }
+.label::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 6px; background: var(--rod); border-radius: 0 0 1.5px 1.5px; }
+.rod-1::after { box-shadow: inset 0 0 0 1px var(--deep); }
+.name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 650; }
+a:hover .name { text-decoration: underline; }
+b { margin-right: 0.375rem; }
+</style>

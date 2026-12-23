@@ -20,7 +20,7 @@ const NEW_COUNT = 24;
 export function photo(catalog: Catalog, product: PlacedProduct, p: ProductPhoto) {
   const facts = catalog.photos[`${product.item}/${p.file}`];
   const wide = p.kind === "main" && facts ? pictureWidth(product, facts) : null;
-  return { src: `/photos/${product.item}/${p.file}`, w: facts?.w ?? 960, h: facts?.h ?? 960, box: facts?.box ?? null, mm: wide === null ? null : Math.round(wide * 100) / 10, tone: facts?.tone ?? null, kind: p.kind, note: p.note ?? "" };
+  return { src: `/photos/${product.item}/${p.file}`, w: facts?.w ?? 960, h: facts?.h ?? 960, box: facts?.box ?? null, mm: wide === null ? null : mm(wide), tone: facts?.tone ?? null, kind: p.kind, note: p.note ?? "" };
 }
 
 export function sizesOf(p: PlacedProduct) {

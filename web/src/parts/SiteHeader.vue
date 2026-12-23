@@ -51,7 +51,7 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
         <Icon :name="menu ? 'close' : 'menu'" /><span class="wide-only">Shop</span>
       </button>
       <RouterLink to="/" class="home" :aria-label="`${store.name}, home page`"><Logo /></RouterLink>
-      <SearchField class="field" />
+      <SearchField class="find" />
       <nav class="tools" aria-label="Your things">
         <RouterLink to="/account"><Icon name="user" /><span>Account</span></RouterLink>
         <RouterLink to="/saved"><Icon name="heart" /><span>Saved</span><b v-if="shop?.saved.length" class="num badge">{{ shop.saved.length }}</b></RouterLink>
@@ -109,7 +109,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .open { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0 1rem 0 0.75rem; font-weight: 700; border: 2px solid var(--ink); border-radius: var(--r); }
 .open:hover, .open[aria-expanded="true"] { background: var(--ink); color: #fff; }
 .home { text-decoration: none; padding: 0.375rem 0; }
-.field { max-width: 46rem; margin-inline: auto; }
+.find { max-width: 46rem; margin-inline: auto; }
 .tools { display: flex; gap: 0.25rem; }
 .tools a { position: relative; display: grid; justify-items: center; align-content: center; min-width: 4rem; min-height: 3rem; font-size: var(--t-1); font-weight: 650; text-decoration: none; border-radius: var(--r); }
 .tools a:hover { background: var(--ground-2); }
@@ -144,10 +144,10 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
   .demo { display: none; }
 }
 @media (max-width: 52rem) {
-  .wide-only { display: none; }
+  .wide-only, .right .wide-only { display: none; }
   .main { flex-wrap: wrap; gap: 0.625rem; padding-block: 0.625rem; }
   .open { border: 0; padding: 0; width: 2.75rem; justify-content: center; }
-  .field { order: 5; flex-basis: 100%; }
+  .find { order: 5; flex-basis: 100%; }
   .tools { margin-left: auto; }
   .tools a { min-width: 2.75rem; }
   .tools span { display: none; }

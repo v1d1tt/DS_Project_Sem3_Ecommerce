@@ -94,7 +94,7 @@ const TABLE: [(&str, &str); 84] = [
     ("yardstick hammer", "Claw hammer"),
     ("tilda voss", "Tilda Voss"),
     ("leather armchair", "leather"),
-    ("oak table", "desks-dining-tables"),
+    ("oak table", "table"), // No table here is oak: any table will do.
     ("cast iron pan", "Cast iron saute pan"),
     ("wool rug", "wool rug"),
     // More words, small words, accents.
