@@ -49,7 +49,8 @@ export const itemNumber = (item: number) => `${String(item).slice(0, 3)}-${Strin
 const day = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
 const date = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
 const stamp = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-export const dayText = (ms: number) => day.format(ms);
+/** For example 'Wed, Dec 30'. Its spaces do not break. */
+export const dayText = (ms: number) => day.format(ms).replaceAll(" ", "\u00a0");
 export const dateText = (ms: number) => date.format(ms);
 export const timeText = (ms: number) => stamp.format(ms);
 

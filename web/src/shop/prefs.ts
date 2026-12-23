@@ -20,11 +20,13 @@ function kept<T>(key: string, first: T): Ref<T> & { read: () => void } {
 
 export const units = kept<Units>("units", "cm");
 export const space = kept<Space>("space", { w: null, d: null, h: null });
-/** CSS pixels in one real millimetre of this screen, from the bank card test. Null until the visitor measures. */
-export const pxPerMm = kept<number | null>("screen", null);
+/** Screen dots in one real millimetre, from the bank card test. Null until the visitor measures the screen. */
+export const dotsPerMm = kept<number | null>("screen", null);
+/** The visitor's own height in mm, for the drawing that shows a product next to them. */
+export const bodyHeight = kept<number>("height", 1700);
 
 export const hasSpace = () => space.value.w !== null || space.value.d !== null || space.value.h !== null;
 
 export function readPrefs() {
-  for (const pref of [units, space, pxPerMm]) pref.read();
+  for (const pref of [units, space, dotsPerMm, bodyHeight]) pref.read();
 }

@@ -38,6 +38,8 @@ export const category = (id: string) => {
   }
   return undefined;
 };
+/** The size class of a length in mm, which is also the number of its rod. */
+export const classOf = (mm: number) => store.sizeClasses.find((c) => c.mm === null || mm <= c.mm)!.id;
 /** Address of a product, with its colour when that is not the first one. */
 export const productPath = (p: { slug: string; colour: string | null }) => `/p/${p.slug}${p.colour ? `?colour=${p.colour}` : ""}`;
 export const freeFrom = store.delivery.options.find((o) => o.id === "standard")!.freeFrom!;

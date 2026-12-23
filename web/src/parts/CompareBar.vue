@@ -10,7 +10,7 @@ import { shop } from "../shop/store";
 
 const route = useRoute();
 const cards = computed(() => shop.value?.compare ?? []);
-const shown = computed(() => cards.value.length > 0 && ["department", "category", "search", "deals", "new", "product", "saved"].includes(String(route.name)));
+const shown = computed(() => cards.value.length > 0 && ["department", "category", "search", "deals", "new", "saved"].includes(String(route.name)));
 </script>
 
 <template>
