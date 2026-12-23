@@ -1,0 +1,44 @@
+// The full record of one product (web/public/data/p/<slug>.json) and what its page tells search engines.
+import type { Photo, Size } from "../engine/types";
+import type { Head } from "./page";
+import type { ProductPage } from "../router";
+import { category, department, store } from "./catalogue";
+import { rich } from "./format";
+
+export interface DetailSize extends Size { id: string; name: string; price: number }
+export interface DetailReview { stars: number; fit: "smaller" | "expected" | "larger"; title: string; text: string; name: string; date: string }
+export interface ProductDetail {
+  item: number; slug: string; summary: string; description: string; highlights: string[]; size: Size; size_from: string | null;
+  measures: { name: string; mm: number }[]; materials: string[]; specs: { name: string; value: string }[]; care: string | null;
+  scale: "eu-women" | "eu-men" | "eu-kids" | null; sizes: DetailSize[];
+  colours: { id: string; photos: Photo[]; model: string | null }[];
+  reviews: DetailReview[];
+}
+
+export const sku = (item: number, colour: string, size?: string | null) => [item, colour, size].filter(Boolean).join("-");
+
+const cm = (mm: number) => ({ "@type": "QuantitativeValue", value: mm / 10, unitCode: "CMT" });
+
+export function productHead({ card, detail }: ProductPage): Head {
+  const url = `${store.url}/p/${card.slug}`;
+  const image = `${store.url}${card.colours[0]!.photo.src}.avif`;
+  const c = category(card.category)!;
+  return {
+    title: `${card.name} | ${store.name}`,
+    description: rich(detail.summary, "cm"),
+    image,
+    ld: [
+      {
+        "@context": "https://schema.org", "@type": "Product", name: card.name, sku: String(card.item), url, image: [image], description: rich(detail.description, "cm"),
+        brand: { "@type": "Brand", name: card.maker }, category: c.category.name, material: detail.materials.join(", "),
+        width: cm(detail.size.w), depth: cm(detail.size.d), height: cm(detail.size.h),
+        ...(detail.size.g ? { weight: { "@type": "QuantitativeValue", value: detail.size.g / 1000, unitCode: "KGM" } } : {}),
+        offers: { "@type": "Offer", price: (card.price / 100).toFixed(2), priceCurrency: store.currency, availability: `https://schema.org/${card.stock === "out" ? "OutOfStock" : "InStock"}`, url },
+      },
+      {
+        "@context": "https://schema.org", "@type": "BreadcrumbList",
+        itemListElement: [{ name: department(card.department)!.name, item: `${store.url}/d/${card.department}` }, { name: c.category.name, item: `${store.url}/d/${card.department}/${card.category}` }, { name: card.name, item: url }].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })),
+      },
+    ],
+  };
+}
