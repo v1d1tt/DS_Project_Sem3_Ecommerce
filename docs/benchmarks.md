@@ -1,26 +1,34 @@
 # Benchmarks
 
-Each hand-written structure against the naive version it replaces, on synthetic data of 10,000 items (see `engine/src/lab_data.rs`; the data is made up by a seeded generator). The same pairs run live in the browser on the Lab page, at 1,000, 10,000 and 100,000 items.
+How long the store takes for one answer, with the real catalogue (330 products) and with 100,000 made-up products. The made-up ones are the real products again and again, each with another name, price and size.
 
-- Machine: Apple M5 (macOS), `rustc 1.100.1`, release profile (`opt-level = 3`, LTO)
-- Date: 2026-12-16
-- Command: `cargo bench -p engine --bench structures -- --warm-up-time 1 --measurement-time 3 --sample-size 30`
-- Tool: criterion 0.8.2. The numbers are the median time for one batch of operations. The data is built before the timed part (`iter_batched_ref`), so only the batch is measured.
+- Machine: Apple M5 (macOS), `rustc 1.100.1`, release profile (`opt-level = "s"`, LTO)
+- Date: 2026-12-24
+- Command: `cargo bench -p engine --bench store -- --warm-up-time 0.5 --measurement-time 2`
+- Tool: criterion 0.8.2, 20 samples. The numbers are criterion's middle estimate for one call.
 
-| Pair | Batch | Ours (median) | Naive (median) | Faster by |
-| --- | --- | --- | --- | --- |
-| Trie prefix search vs scan of all words | 100 prefix queries | 36.1 µs | 3,996 µs | 111× |
-| Price tree range vs filter and sort | 100 price windows | 80.2 µs | 481 µs | 6.0× |
-| LRU cache vs deque with linear search | 2,000 reads | 74.2 µs | 3,485 µs | 47× |
-| Undo history vs replaying every command | 100 undos | 0.52 µs | 317 µs | 608× |
-| Order queue (min-heap) vs sorted list insert | 1,000 pushes, 1,000 pops | 40.0 µs | 408 µs | 10× |
-| Bought together (graph) vs counting over all baskets | 50 questions | 55.1 µs | 3,685 µs | 67× |
-| Top 10 (size-k heap) vs full sort | 10 runs | 61.1 µs | 1,525 µs | 25× |
+| Question | 330 products | 100,000 products |
+| --- | --- | --- |
+| Browse: everything | 66 µs | 1.19 ms |
+| Browse: a department and four filters | 28 µs | 1.73 ms |
+| Browse: "lamp" | 67 µs | 1.09 ms |
+| Browse: "black table lamp under $90 max 60 cm high" | 45 µs | 2.12 ms |
+| Browse: "sneekers for women" | 108 µs | 1.10 ms |
+| Browse: "kettle under $1" (nothing found, with help) | 22 µs | 1.46 ms |
+| Browse: the same question again | 15 µs | 14 µs |
+| Suggest: "s" | 84 µs | 2.75 ms |
+| Suggest: "table l" | 83 µs | 5.17 ms |
+| Suggest: "hedphones" | 81 µs | 1.07 ms |
+| All facet counts of one list | 17 µs | 0.85 ms |
+| A new price | 0.27 µs | 0.38 µs |
 
 Reading the table:
 
-- The price range gap is the smallest because each query returns about 1% of the books (100 at this size), so both sides must produce and hand over that many results; the tree only saves the scan and the sort.
-- The undo batch is tiny for the history because one undo pops one command; the naive version replays about 10,000.
-- These are wall-clock numbers from one machine. The Lab page shows step counts too, which do not depend on the machine.
+- A browse gives the cards, all facet counts, the readings and the help in one call.
+- 300 times more products take about 10 to 70 times longer, because much of the work does not depend on the size of the catalogue: making the cards, and reading the text.
+- "The same question again" comes from the cache. All other browse rows ask with another text each time, so the cache never has the answer.
+- A new price moves one key in a tree. It does not build the index again.
+
+In WebAssembly, measured in Node on the same machine with the real catalogue, and with the values passed to JavaScript: 26 ms to open the store, 0.25 ms to browse everything, 0.09 ms to browse "sofa", 0.13 ms to suggest. These are the middle values of 300 calls; opening was measured once.
 
 Benches are not part of CI. `cargo clippy --all-targets` compiles them, so they cannot rot.
