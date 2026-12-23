@@ -31,3 +31,20 @@ export function pictureWidth(p: Pick<Product, "size" | "scale" | "photoWidth">, 
   const wide = shownWidth(p, facts);
   return wide === null ? null : wide / (right - left);
 }
+
+type Side = "w" | "d" | "h";
+/**
+ * The side of the product that lies across a main photo and the one that goes up, when the photo shows them at
+ * their true length. The product page draws its measuring rods along them. A view from above makes things look
+ * a little higher than they are, so the height has more room.
+ */
+export function shownSides(p: Pick<Product, "size" | "scale" | "photoWidth">, facts: Facts): { across: Side | null; up: Side | null } {
+  const [left, top, right, bottom] = facts.box ?? [0, 0, 1, 1];
+  const wide = shownWidth(p, facts);
+  if (wide === null) return { across: null, up: null };
+  const high = (wide * (bottom - top) * facts.h) / ((right - left) * facts.w);
+  const near = (side: Side, shown: number, more: number) => shown / p.size[side] > 0.95 && shown / p.size[side] < 1 + more;
+  const across = (["w", "d"] as const).find((side) => near(side, wide, 0.05)) ?? null;
+  const up = (["h", "d"] as const).find((side) => side !== across && near(side, high, side === "h" ? 0.12 : 0.05)) ?? null;
+  return { across, up };
+}

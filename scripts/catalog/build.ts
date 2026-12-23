@@ -2,11 +2,11 @@
 //   web/src/generated/catalog.json   the index for the engine: search, filters, cart
 //   web/src/generated/shop.json      store settings and departments for the pages
 //   web/public/data/p/<slug>.json    one file per product for its page
-import { mkdirSync, rmSync, writeFileSync, existsSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, rmSync, writeFileSync, existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { readCatalog, type Catalog } from "./read.ts";
 import { sampleOrders, sampleRatings } from "./history.ts";
-import { pictureWidth } from "./scale.ts";
+import { pictureWidth, shownSides } from "./scale.ts";
 import { SHOE_SIZES, slugify, type PlacedProduct, type ProductPhoto, type StandingEntry } from "./files.ts";
 
 const cents = (dollars: number) => Math.round(dollars * 100);
@@ -75,7 +75,8 @@ export function engineCatalog(catalog: Catalog) {
   };
 }
 
-export function productDetail(catalog: Catalog, p: PlacedProduct) {
+/** `ratings`: how many people gave 1 to 5 stars. */
+export function productDetail(catalog: Catalog, p: PlacedProduct, ratings: number[]) {
   return {
     item: p.item,
     slug: p.slug,
@@ -90,7 +91,11 @@ export function productDetail(catalog: Catalog, p: PlacedProduct) {
     care: p.care ?? null,
     scale: p.scale ?? null,
     sizes: sizesOf(p),
-    colours: p.colours.map((c) => ({ id: slugify(c.name), photos: c.photos.map((x) => photo(catalog, p, x)), model: c.model ? `/models/${p.item}-${slugify(c.name)}.glb` : null })),
+    colours: p.colours.map((c) => {
+      const facts = catalog.photos[`${p.item}/${c.photos[0]!.file}`];
+      return { id: slugify(c.name), sides: facts ? shownSides(p, facts) : { across: null, up: null }, photos: c.photos.map((x) => photo(catalog, p, x)), model: c.model ? `/models/${p.item}-${slugify(c.name)}.glb` : null };
+    }),
+    ratings,
     reviews: p.reviews,
   };
 }
@@ -181,10 +186,13 @@ export function buildCatalog({ draft = false, quiet = false } = {}): string[] {
   const { catalog, problems } = readCatalog();
   const real = draft ? problems.filter((p) => !/photo ".*" is missing|does not exist/.test(p)) : problems;
   if (real.length) return real;
-  const bytes = write("web/src/generated/catalog.json", engineCatalog(catalog));
+  const index = engineCatalog(catalog);
+  const bytes = write("web/src/generated/catalog.json", index);
   write("web/src/generated/shop.json", shopFile(catalog));
-  if (!existsSync("web/public/data/p")) mkdirSync("web/public/data/p", { recursive: true });
-  for (const p of catalog.products) write(join("web/public/data/p", `${p.slug}.json`), productDetail(catalog, p));
+  // A product that is gone must not keep its page.
+  const pages = new Set(catalog.products.map((p) => `${p.slug}.json`));
+  for (const old of existsSync("web/public/data/p") ? readdirSync("web/public/data/p") : []) if (!pages.has(old)) rmSync(join("web/public/data/p", old));
+  for (const [i, p] of catalog.products.entries()) write(join("web/public/data/p", `${p.slug}.json`), productDetail(catalog, p, index.products[i]!.ratings));
   if (!quiet) console.log(`catalog ok: ${catalog.products.length} products, index ${(bytes / 1024).toFixed(0)} KB, ${Math.round(performance.now() - start)} ms`);
   return [];
 }
