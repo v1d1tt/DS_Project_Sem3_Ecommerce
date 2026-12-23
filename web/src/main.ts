@@ -4,7 +4,7 @@ import { createWebHistory } from "vue-router";
 import App from "./App.vue";
 import { makeRouter } from "./router";
 import { headOf, setHead } from "./shop/head";
-import { NotFound, pageData, pagePath, setPage, waiting, type Tools } from "./shop/page";
+import { NotFound, pageData, setPage, waiting, type Tools } from "./shop/page";
 import { readPrefs } from "./shop/prefs";
 import { engine } from "./shop/store";
 import { say } from "./shop/say";
@@ -12,7 +12,10 @@ import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 
-const block = document.getElementById("page");
+// Filters in the address change what a page shows, so such a page does not take over the ready-made
+// HTML: it starts anew. The product page reads its colour and size after the start.
+const asks = location.search !== "" && !location.pathname.startsWith("/p/");
+const block = asks ? null : document.getElementById("page");
 const first = block ? (JSON.parse(block.textContent!) as { path: string; data: unknown }) : null;
 const tools: Tools = {
   engine,
@@ -29,7 +32,6 @@ const app = (first ? createSSRApp : createApp)(App);
 app.use(router);
 if (first) setPage(first.path, first.data);
 
-/** The ready-made HTML of a list page knows nothing about filters in the address. */
 const trim = (path: string) => path.replace(/\/$/, "") || "/";
 let started = false;
 let finish: (() => void) | undefined;
@@ -72,12 +74,6 @@ started = true;
 readPrefs();
 // The ready-made HTML scrolls to a part of the page by itself. A page that starts empty has to do it now.
 if (!first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
-
-// Filters in the address of a list page: load the list again, now with them.
-const now = router.currentRoute.value;
-if (first && pagePath() === trim(now.path) && Object.keys(now.query).length && now.meta.load) {
-  void now.meta.load(now, tools).then((data) => { setPage(trim(now.path), data); setHead(headOf(now, data), trim(now.path)); });
-}
 
 // The engine loads after the first paint, when the browser has time.
 const soon = "requestIdleCallback" in window ? (f: () => void) => requestIdleCallback(f, { timeout: 1500 }) : (f: () => void) => setTimeout(f, 300);

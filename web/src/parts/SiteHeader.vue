@@ -64,7 +64,7 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
       <RouterLink to="/fit" class="fit"><Icon name="ruler" :size="20" />Will it fit?</RouterLink>
     </nav>
 
-    <div v-show="menu" id="menu" ref="panel" class="menu">
+    <div :hidden="!menu" id="menu" ref="panel" class="menu">
       <div class="wrap">
         <ul class="stairs">
           <li v-for="(d, i) in departments" :key="d.id" :class="[`rod-${d.rod}`, { on: at === i }]">

@@ -35,6 +35,8 @@ summary { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff; border-radius: var(--r); }
 [tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
 
+/* Not v-show: it writes a style into the finished pages, and the security rules block that. */
+[hidden] { display: none !important; }
 .wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
 .num { font-variant-numeric: tabular-nums lining-nums; }
 .soft { color: var(--soft); }

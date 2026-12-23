@@ -4,7 +4,10 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/((?!assets/|favicon.svg|robots.txt|sitemap.xml).*)", "destination": "/index.html" }],
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [{ "source": "/desk", "destination": "/manager", "permanent": true }],
+  "rewrites": [{ "source": "/orders/:number", "destination": "/shell" }],
   "headers": [
     {
       "source": "/(.*)",

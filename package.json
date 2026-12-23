@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/catalog/build.ts && vite build",
+    "build": "node scripts/site/build.ts",
     "preview": "vite preview --port 4173 --strictPort",
     "catalog": "node scripts/catalog/build.ts",
     "photos": "node scripts/photos/build.ts",

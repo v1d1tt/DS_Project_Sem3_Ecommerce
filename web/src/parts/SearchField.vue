@@ -72,7 +72,7 @@ const shown = computed(() => open.value && options.value.length > 0);
       @focus="open = true; engine()" @input="open = true" @keydown="key"
     />
     <button type="submit" aria-label="Search"><Icon name="search" :size="22" /></button>
-    <div v-show="shown" class="panel">
+    <div :hidden="!shown" class="panel">
       <p v-if="found?.corrected.length" class="fixed">Showing results for <strong>{{ found.corrected.map((c) => c.to).join(" ") }}</strong></p>
       <ul id="found" role="listbox" aria-label="Suggestions">
         <li

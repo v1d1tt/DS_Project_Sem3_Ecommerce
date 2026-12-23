@@ -28,7 +28,6 @@ const state = shallowRef<PageState>({ path: "", data: null });
 export const waiting = shallowRef(false);
 
 export const setPage = (path: string, data: unknown) => { state.value = { path, data }; };
-export const pagePath = () => state.value.path;
 export const pageData = () => state.value.data;
 
 /**
