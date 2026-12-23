@@ -553,12 +553,14 @@ fn the_desk_counts_and_sorts() {
             .queue
             .is_sorted_by_key(|o| (o.delivery.id != "express", o.promise[1], o.at))
     );
-    assert!(first.low.len() <= 24 && first.top.len() == 10);
-    assert!(
-        first
-            .low
-            .is_sorted_by_key(|l| l.days_left.unwrap_or(u32::MAX))
-    );
+    assert!(first.low.len() <= 80 && first.top.len() == 10);
+    assert!(first.low.is_sorted_by_key(|l| (
+        l.days_left.unwrap_or(u32::MAX),
+        std::cmp::Reverse(l.sold_30)
+    )));
+    let empty = c.variants.iter().filter(|v| v.stock == 0).count();
+    assert_eq!(first.counts.sold_out as usize, empty);
+    assert!(first.counts.soon > 0);
     assert!(
         first
             .departments
@@ -621,6 +623,8 @@ fn the_desk_counts_and_sorts() {
             .any(|o| o.number == "Y-10482" && !o.sample)
     );
     assert_eq!(desk.counts.on_the_way, 1);
+    assert_eq!(desk.moving.len(), 1);
+    assert_eq!(desk.moving[0].number, sample);
     assert_eq!(desk.days[29].units, first.days[29].units + 3);
     // Made-up orders are not orders of the visitor.
     assert_eq!(e.shop().orders.len(), 1);

@@ -528,6 +528,10 @@ shared! {
         pub to_send: u32,
         pub on_the_way: u32,
         pub returns: u32,
+        /// Colours and sizes with nothing left.
+        pub sold_out: u32,
+        /// Colours and sizes that will be sold out in two weeks.
+        pub soon: u32,
     }
 
     /// Something that will be sold out soon.
@@ -558,7 +562,10 @@ shared! {
 
     /// The view of the people who run the store.
     pub struct Desk {
+        /// To pack and to send, the most urgent first.
         pub queue: Vec<Order>,
+        /// On the way to the customer or back to the store, the latest change first.
+        pub moving: Vec<Order>,
         #[cfg_attr(feature = "types", ts(inline))]
         pub counts: DeskCounts,
         #[cfg_attr(feature = "types", ts(inline))]

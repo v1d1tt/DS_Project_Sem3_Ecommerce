@@ -194,7 +194,23 @@ sample: boolean, };
 export type Review = { item: number, stars: number, fit: "smaller" | "expected" | "larger", title: string, text: string, name: string, at: number, };
 export type Shop = { cart: Cart, saved: Array<Card>, recent: Array<Card>, compare: Array<Card>, orders: Array<Order>, reviews: Array<Review>, notices: Array<string>, };
 export type Event = { "type": "add", sku: string, qty: number, } | { "type": "qty", sku: string, qty: number, } | { "type": "remove", sku: string, } | { "type": "later", sku: string, } | { "type": "to-cart", sku: string, } | { "type": "remove-later", sku: string, } | { "type": "empty" } | { "type": "undo" } | { "type": "redo" } | { "type": "promo", code: string, } | { "type": "no-promo" } | { "type": "delivery", id: string, } | { "type": "place", at: number, email: string, address: Address, note: string, } | { "type": "step", number: string, to: Step, at: number, } | { "type": "reorder", number: string, } | { "type": "save", item: number, on: boolean, } | { "type": "compare", item: number, on: boolean, } | { "type": "no-compare" } | { "type": "view", item: number, } | { "type": "forget-views" } | { "type": "review", item: number, stars: number, fit: string, title: string, text: string, name: string, at: number, } | { "type": "remove-review", item: number, } | { "type": "stock", sku: string, count: number, } | { "type": "price", item: number, price: number, was: number | null, };
-export type Desk = { queue: Array<Order>, counts: { to_pack: number, to_send: number, on_the_way: number, returns: number, }, low: Array<{ sku: string, item: number, slug: string, name: string, 
+export type Desk = { 
+/**
+ * To pack and to send, the most urgent first.
+ */
+queue: Array<Order>, 
+/**
+ * On the way to the customer or back to the store, the latest change first.
+ */
+moving: Array<Order>, counts: { to_pack: number, to_send: number, on_the_way: number, returns: number, 
+/**
+ * Colours and sizes with nothing left.
+ */
+sold_out: number, 
+/**
+ * Colours and sizes that will be sold out in two weeks.
+ */
+soon: number, }, low: Array<{ sku: string, item: number, slug: string, name: string, 
 /**
  * Colour and size.
  */
