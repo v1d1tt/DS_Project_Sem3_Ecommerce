@@ -2,18 +2,15 @@
 //! list, kept in an arena, for recency order.
 //!
 //! The list runs from the most recently used entry (head) to the least
-//! recently used one (tail). Nodes link to each other by arena index.
+//! recently used one (tail). Nodes link to each other by arena index. The shop
+//! uses it twice: for the products a visitor looked at last, and for listings that
+//! were just asked for.
 
 use std::collections::HashMap;
 use std::hash::Hash;
 
-use crate::trace::Tracer;
-
 /// Marks "no node" in the list links.
 const NIL: usize = usize::MAX;
-
-/// Node index reported for a "miss", since no node was touched.
-pub const NO_NODE: u32 = u32::MAX;
 
 #[derive(Debug, Clone)]
 struct Node<K, V> {
@@ -48,37 +45,29 @@ impl<K: Eq + Hash + Clone, V> Lru<K, V> {
         }
     }
 
-    /// Look up a key and make it the most recent. Steps: "hit" and, if it was
-    /// not already first, "move-to-front"; or "miss" (node `NO_NODE`).
-    pub fn get(&mut self, key: &K, tracer: &mut impl Tracer) -> Option<&V> {
-        let Some(&i) = self.map.get(key) else {
-            tracer.step(NO_NODE, "miss", || "miss".to_string());
-            return None;
-        };
-        tracer.step(i as u32, "hit", || slot_label(i));
-        self.touch(i, tracer);
+    /// Look up a key and make it the most recent.
+    pub fn get(&mut self, key: &K) -> Option<&V> {
+        let &i = self.map.get(key)?;
+        self.touch(i);
         Some(&self.node(i).value)
     }
 
-    /// Look up a key without changing the order. No trace.
+    /// Look up a key without changing the order.
     pub fn peek(&self, key: &K) -> Option<&V> {
         self.map.get(key).map(|&i| &self.node(i).value)
     }
 
     /// Insert or update an entry and make it the most recent. Returns the
-    /// entry that was evicted to make room, if any. Steps: "update" (and
-    /// "move-to-front") for an existing key; otherwise "evict" when full, then "insert".
-    pub fn put(&mut self, key: K, value: V, tracer: &mut impl Tracer) -> Option<(K, V)> {
+    /// entry that was evicted to make room, if any.
+    pub fn put(&mut self, key: K, value: V) -> Option<(K, V)> {
         if let Some(&i) = self.map.get(&key) {
-            tracer.step(i as u32, "update", || slot_label(i));
             self.node_mut(i).value = value;
-            self.touch(i, tracer);
+            self.touch(i);
             return None;
         }
         let mut evicted = None;
         if self.map.len() == self.capacity {
             let t = self.tail;
-            tracer.step(t as u32, "evict", || slot_label(t));
             self.unlink(t);
             let old = self.release(t);
             self.map.remove(&old.key);
@@ -102,17 +91,12 @@ impl<K: Eq + Hash + Clone, V> Lru<K, V> {
         };
         self.map.insert(key, i);
         self.push_front(i);
-        tracer.step(i as u32, "insert", || slot_label(i));
         evicted
     }
 
-    /// Remove an entry. Step: "remove", or "miss" if the key is absent.
-    pub fn remove(&mut self, key: &K, tracer: &mut impl Tracer) -> Option<V> {
-        let Some(i) = self.map.remove(key) else {
-            tracer.step(NO_NODE, "miss", || "miss".to_string());
-            return None;
-        };
-        tracer.step(i as u32, "remove", || slot_label(i));
+    /// Remove an entry.
+    pub fn remove(&mut self, key: &K) -> Option<V> {
+        let i = self.map.remove(key)?;
         self.unlink(i);
         Some(self.release(i).value)
     }
@@ -125,11 +109,6 @@ impl<K: Eq + Hash + Clone, V> Lru<K, V> {
     /// True when the cache holds nothing.
     pub fn is_empty(&self) -> bool {
         self.map.is_empty()
-    }
-
-    /// The most entries the cache holds.
-    pub fn capacity(&self) -> usize {
-        self.capacity
     }
 
     /// All keys, most recently used first.
@@ -151,10 +130,9 @@ impl<K: Eq + Hash + Clone, V> Lru<K, V> {
         self.nodes[i].as_mut().expect("linked node is live")
     }
 
-    /// Move node `i` to the front, tracing "move-to-front" if it moved.
-    fn touch(&mut self, i: usize, tracer: &mut impl Tracer) {
+    /// Move node `i` to the front.
+    fn touch(&mut self, i: usize) {
         if self.head != i {
-            tracer.step(i as u32, "move-to-front", || slot_label(i));
             self.unlink(i);
             self.push_front(i);
         }
@@ -196,67 +174,32 @@ impl<K: Eq + Hash + Clone, V> Lru<K, V> {
     }
 }
 
-/// Keys can be any `Hash` type, so labels name the arena slot, not the key.
-fn slot_label(i: usize) -> String {
-    format!("slot {i}")
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::trace::{Count, Trace};
     use proptest::prelude::*;
     use std::collections::VecDeque;
 
     #[test]
     fn evicts_least_recently_used() {
-        let mut c = Count::default();
         let mut lru = Lru::new(2);
-        assert_eq!(lru.put("a", 1, &mut c), None);
-        assert_eq!(lru.put("b", 2, &mut c), None);
-        assert_eq!(lru.get(&"a", &mut c), Some(&1));
-        assert_eq!(lru.put("c", 3, &mut c), Some(("b", 2)));
+        assert_eq!(lru.put("a", 1), None);
+        assert_eq!(lru.put("b", 2), None);
+        assert_eq!(lru.get(&"a"), Some(&1));
+        assert_eq!(lru.put("c", 3), Some(("b", 2)));
         assert_eq!(lru.keys_mru(), ["c", "a"]);
         assert_eq!(lru.peek(&"b"), None);
-        assert_eq!(lru.remove(&"a", &mut c), Some(1));
-        assert_eq!((lru.len(), lru.capacity(), lru.is_empty()), (1, 2, false));
+        assert_eq!(lru.remove(&"a"), Some(1));
+        assert_eq!((lru.len(), lru.is_empty()), (1, false));
     }
 
     #[test]
     fn capacity_one_replaces_the_only_entry() {
-        let mut c = Count::default();
         let mut lru = Lru::new(1);
-        lru.put(1, 'x', &mut c);
-        assert_eq!(lru.put(2, 'y', &mut c), Some((1, 'x')));
-        assert_eq!(lru.put(2, 'z', &mut c), None);
+        lru.put(1, 'x');
+        assert_eq!(lru.put(2, 'y'), Some((1, 'x')));
+        assert_eq!(lru.put(2, 'z'), None);
         assert_eq!(lru.peek(&2), Some(&'z'));
-    }
-
-    #[test]
-    fn trace_of_known_operations() {
-        let mut lru = Lru::new(2);
-        let mut t = Trace::new("lru", "ops");
-        lru.put("a", 1, &mut t);
-        lru.put("b", 2, &mut t);
-        lru.get(&"a", &mut t);
-        lru.put("c", 3, &mut t);
-        assert_eq!(
-            t.actions(),
-            [
-                "insert",
-                "insert",
-                "hit",
-                "move-to-front",
-                "evict",
-                "insert"
-            ]
-        );
-        let mut t = Trace::new("lru", "more");
-        lru.get(&"zzz", &mut t);
-        lru.put("c", 9, &mut t);
-        lru.remove(&"a", &mut t);
-        assert_eq!(t.actions(), ["miss", "update", "remove"]);
-        assert_eq!(t.steps[0].node, NO_NODE);
     }
 
     #[derive(Debug, Clone)]
@@ -279,7 +222,6 @@ mod tests {
             ], 0..300),
         ) {
             let mut mine = Lru::new(cap);
-            let mut t = Trace::new("lru", "op");
             // Front of the deque is the most recently used entry.
             let mut model: VecDeque<(u8, u8)> = VecDeque::new();
             for op in ops {
@@ -291,7 +233,7 @@ mod tests {
                             model.push_front(e);
                             e.1
                         });
-                        prop_assert_eq!(mine.get(&k, &mut t).copied(), expected);
+                        prop_assert_eq!(mine.get(&k).copied(), expected);
                     }
                     Op::Put(k, v) => {
                         let mut evicted = None;
@@ -301,12 +243,12 @@ mod tests {
                             evicted = model.pop_back();
                         }
                         model.push_front((k, v));
-                        prop_assert_eq!(mine.put(k, v, &mut t), evicted);
+                        prop_assert_eq!(mine.put(k, v), evicted);
                     }
                     Op::Remove(k) => {
                         let expected = model.iter().position(|e| e.0 == k)
                             .map(|p| model.remove(p).unwrap().1);
-                        prop_assert_eq!(mine.remove(&k, &mut t), expected);
+                        prop_assert_eq!(mine.remove(&k), expected);
                     }
                     Op::Peek(k) => {
                         let expected = model.iter().find(|e| e.0 == k).map(|e| e.1);

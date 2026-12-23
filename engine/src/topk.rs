@@ -1,42 +1,27 @@
 //! Top-k selection with a bounded min-heap.
 //!
 //! The heap holds the best `k` items seen so far. Its root is the worst of
-//! them, so a new item only needs one comparison with the root.
+//! them, so a new item only needs one comparison with the root. A result page
+//! never sorts more than it shows.
 
 use crate::heap::MinHeap;
-use crate::trace::{Count, Tracer};
 use std::cmp::Reverse;
 
 /// Return the `k` best `(score, id)` pairs: higher score first, and for equal
 /// scores the lower id first.
-///
-/// Steps, one group per item: "offer", then "keep" (heap not full yet),
-/// "replace" (beat the worst kept item) or "skip". The node is the item id.
-/// The heap's own sift steps are not traced here.
-pub fn top_k(
-    items: impl IntoIterator<Item = (u32, u32)>,
-    k: usize,
-    tracer: &mut impl Tracer,
-) -> Vec<(u32, u32)> {
+pub fn top_k<S: Ord + Copy>(items: impl IntoIterator<Item = (S, u32)>, k: usize) -> Vec<(S, u32)> {
     // A bigger key is a better item: high score, then low id.
-    let mut heap: MinHeap<(u32, Reverse<u32>)> = MinHeap::new();
-    let mut quiet = Count::default();
+    let mut heap: MinHeap<(S, Reverse<u32>)> = MinHeap::new();
     for (score, id) in items {
-        let label = || format!("id {id} score {score}");
-        tracer.step(id, "offer", label);
         let key = (score, Reverse(id));
         if heap.len() < k {
-            heap.push(key, &mut quiet);
-            tracer.step(id, "keep", label);
+            heap.push(key);
         } else if heap.peek().is_some_and(|worst| key > *worst) {
-            heap.pop(&mut quiet);
-            heap.push(key, &mut quiet);
-            tracer.step(id, "replace", label);
-        } else {
-            tracer.step(id, "skip", label);
+            heap.pop();
+            heap.push(key);
         }
     }
-    let mut best: Vec<(u32, u32)> = heap
+    let mut best: Vec<(S, u32)> = heap
         .into_sorted_vec()
         .into_iter()
         .map(|(score, Reverse(id))| (score, id))
@@ -48,36 +33,19 @@ pub fn top_k(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::trace::Trace;
     use proptest::prelude::*;
 
     #[test]
     fn picks_best_with_ties_to_lower_id() {
-        let mut c = Count::default();
         let items = [(5, 4), (9, 7), (5, 2), (1, 0), (9, 3)];
-        assert_eq!(top_k(items, 3, &mut c), vec![(9, 3), (9, 7), (5, 2)]);
+        assert_eq!(top_k(items, 3), vec![(9, 3), (9, 7), (5, 2)]);
     }
 
     #[test]
     fn k_zero_and_k_larger_than_input() {
-        let mut c = Count::default();
-        assert!(top_k([(1, 1)], 0, &mut c).is_empty());
-        assert_eq!(top_k([(1, 1), (2, 2)], 9, &mut c), vec![(2, 2), (1, 1)]);
-        assert!(top_k(std::iter::empty(), 3, &mut c).is_empty());
-    }
-
-    #[test]
-    fn trace_of_known_run() {
-        let mut t = Trace::new("topk", "top_k");
-        let out = top_k([(5, 1), (3, 2), (9, 3), (1, 4)], 2, &mut t);
-        assert_eq!(out, vec![(9, 3), (5, 1)]);
-        assert_eq!(
-            t.actions(),
-            [
-                "offer", "keep", "offer", "keep", "offer", "replace", "offer", "skip"
-            ]
-        );
-        assert_eq!(t.steps[5].node, 3);
+        assert!(top_k([(1, 1)], 0).is_empty());
+        assert_eq!(top_k([(1, 1), (2, 2)], 9), vec![(2, 2), (1, 1)]);
+        assert!(top_k(std::iter::empty::<(u8, u32)>(), 3).is_empty());
     }
 
     proptest! {
@@ -92,9 +60,7 @@ mod tests {
             let mut expected = items.clone();
             expected.sort_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
             expected.truncate(k);
-            let mut c = Count::default();
-            prop_assert_eq!(top_k(items.clone(), k, &mut c), expected);
-            prop_assert_eq!(c.0 as usize, items.len() * 2);
+            prop_assert_eq!(top_k(items, k), expected);
         }
     }
 }

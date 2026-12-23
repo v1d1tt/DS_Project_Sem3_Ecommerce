@@ -4,16 +4,21 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
-description = "Trie & True store engine: hand-written data structures with traces."
+description = "Store engine: catalogue, search, filters, cart, orders and desk on hand-written data structures."
+
+[features]
+# Writes the TypeScript types of the bridge. Developer tooling only.
+types = ["dep:ts-rs"]
 
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
+ts-rs = { version = "12", optional = true }
 
 [dev-dependencies]
 proptest = "1.12.0"
 criterion = "0.8.2"
 
-[[bench]]
-name = "structures"
-harness = false
+[[example]]
+name = "types"
+required-features = ["types"]
