@@ -150,6 +150,9 @@ export interface StoreFile {
 /** What the photo script measured. Keys are "<item>/<file>". */
 export type PhotoFacts = Record<string, { w: number; h: number; box?: [number, number, number, number]; tone?: string; cut?: ProductPhoto["cut"] }>;
 
+/** The 3D models that the shop wants, by "<item>-<colour id>". scripts/models/build.ts adds the facts. */
+export type ModelFacts = Record<string, { bytes?: number; mm?: { w: number; d: number; h: number }; triangles?: number }>;
+
 /** Shoe sizes by scale. Kept here because three scripts need them. */
 export const SHOE_SIZES: Record<NonNullable<Product["scale"]>, string[]> = {
   "eu-women": ["36", "37", "38", "39", "40", "41"],
@@ -159,3 +162,6 @@ export const SHOE_SIZES: Record<NonNullable<Product["scale"]>, string[]> = {
 
 export const slugify = (text: string) =>
   text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** The name of a 3D model: its key in catalog/models.json and its file in web/public/models/. */
+export const modelKey = (item: number, colour: string) => `${item}-${slugify(colour)}`;

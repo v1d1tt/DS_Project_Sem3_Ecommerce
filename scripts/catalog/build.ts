@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { readCatalog, type Catalog } from "./read.ts";
 import { sampleOrders, sampleRatings } from "./history.ts";
 import { pictureWidth, shownSides } from "./scale.ts";
-import { SHOE_SIZES, slugify, type PlacedProduct, type ProductPhoto, type StandingEntry } from "./files.ts";
+import { SHOE_SIZES, modelKey, slugify, type PlacedProduct, type ProductPhoto, type StandingEntry } from "./files.ts";
 
 const cents = (dollars: number) => Math.round(dollars * 100);
 const mm = (cm: number) => Math.round(cm * 10);
@@ -68,7 +68,7 @@ export function engineCatalog(catalog: Catalog) {
       sizes: sizesOf(p),
       colours: p.colours.map((c) => {
         const scene = c.photos.find((x) => x.kind === "scene");
-        return { id: slugify(c.name), name: c.name, family: c.family, swatch: c.swatch, stock: [c.stock].flat(), photo: photo(catalog, p, c.photos[0]!), scene: scene ? photo(catalog, p, scene) : null, model: Boolean(c.model) };
+        return { id: slugify(c.name), name: c.name, family: c.family, swatch: c.swatch, stock: [c.stock].flat(), photo: photo(catalog, p, c.photos[0]!), scene: scene ? photo(catalog, p, scene) : null, model: Boolean(catalog.models[modelKey(p.item, c.name)]?.bytes) };
       }),
     })),
     orders,
@@ -93,7 +93,7 @@ export function productDetail(catalog: Catalog, p: PlacedProduct, ratings: numbe
     sizes: sizesOf(p),
     colours: p.colours.map((c) => {
       const facts = catalog.photos[`${p.item}/${c.photos[0]!.file}`];
-      return { id: slugify(c.name), sides: facts ? shownSides(p, facts) : { across: null, up: null }, photos: c.photos.map((x) => photo(catalog, p, x)), model: c.model ? `/models/${p.item}-${slugify(c.name)}.glb` : null };
+      return { id: slugify(c.name), sides: facts ? shownSides(p, facts) : { across: null, up: null }, photos: c.photos.map((x) => photo(catalog, p, x)), model: catalog.models[modelKey(p.item, c.name)]?.bytes ? `/models/${modelKey(p.item, c.name)}.glb` : null };
     }),
     ratings,
     reviews: p.reviews,

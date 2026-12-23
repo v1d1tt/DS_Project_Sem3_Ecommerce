@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // One product. The address holds the chosen colour and size, so a link shows the same thing.
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch, type Component } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import CardRow from "../parts/CardRow.vue";
 import Crumbs from "../parts/Crumbs.vue";
@@ -11,6 +11,7 @@ import BuyBox from "../product/BuyBox.vue";
 import Details from "../product/Details.vue";
 import LifeSize from "../product/LifeSize.vue";
 import NextTo from "../product/NextTo.vue";
+import Rod from "../product/Rod.vue";
 import Reviews from "../product/Reviews.vue";
 import Stage from "../product/Stage.vue";
 import type { ProductPage } from "../router";
@@ -43,7 +44,7 @@ const pick = (change: { colour?: string; size?: string }) => { at.value = 0; voi
 const choices = shallowRef<Choice[] | null>(null);
 const load = async () => { choices.value = await (await engine()).choices(detail.value.item); };
 
-const view = ref<"photo" | "next" | "life">("photo");
+const view = ref<"photo" | "next" | "3d" | "life">("photo");
 const at = ref(0);
 const shown = computed(() => detail.value.colours[colour.value]!);
 const photo = computed(() => shown.value.photos[at.value] ?? shown.value.photos[0]!);
@@ -52,10 +53,16 @@ const altOf = (i: number) => { const p = shown.value.photos[i]!; return `${card.
 /** Real size on a screen makes sense for things that fit on a desk. */
 const VIEWS = computed(() => {
   const all: { id: typeof view.value; name: string }[] = [{ id: "photo", name: "Photo" }, { id: "next", name: "Next to…" }];
+  if (shown.value.model) all.push({ id: "3d", name: "3D" });
   if (longest(detail.value.size) <= 450 && main.value.mm! <= 450) all.push({ id: "life", name: "Real size" });
   return all;
 });
 const show = (i: number) => { view.value = "photo"; at.value = i; };
+// The 3D view and its library load only when a visitor opens it. defineAsyncComponent would add bytes to every page.
+const ModelView = shallowRef<Component>();
+watch(view, async (v) => { if (v === "3d") ModelView.value ??= (await import("../product/ModelView.vue")).default; });
+// A colour without a model goes back to the photo.
+watch(shown, (c) => { if (view.value === "3d" && !c.model) view.value = "photo"; });
 
 const box = useTemplateRef<InstanceType<typeof BuyBox>>("box");
 const buying = ref(true);
@@ -82,6 +89,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
             <div class="stage">
               <Stage v-if="view === 'photo'" :photo="photo" :size="own ?? detail.size" :sides="shown.sides" :alt="altOf(at)" />
               <NextTo v-else-if="view === 'next'" :photo="main" :size="own ?? detail.size" :name="card.name" />
+              <component :is="ModelView" v-else-if="view === '3d' && shown.model" :key="shown.model" :src="shown.model" :name="card.name" :size="own ?? detail.size" :photo="main" :rod="Rod" />
               <LifeSize v-else :photo="main" :name="card.name" />
               <div class="views" role="group" aria-label="View">
                 <button v-for="v in VIEWS" :key="v.id" type="button" :aria-pressed="view === v.id" @click="view = v.id">{{ v.name }}</button>

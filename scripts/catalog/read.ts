@@ -2,8 +2,8 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join, basename } from "node:path";
 import { Ajv } from "ajv";
-import type { Departments, StandingEntry, PhotoFacts, RoomEntry, PlacedProduct, Product, StoreFile } from "./files.ts";
-import { SHOE_SIZES, slugify } from "./files.ts";
+import type { Departments, StandingEntry, PhotoFacts, RoomEntry, ModelFacts, PlacedProduct, Product, StoreFile } from "./files.ts";
+import { SHOE_SIZES, modelKey, slugify } from "./files.ts";
 import { shownWidth } from "./scale.ts";
 
 export interface Catalog {
@@ -13,6 +13,7 @@ export interface Catalog {
   lineup: StandingEntry[];
   rooms: RoomEntry[];
   photos: PhotoFacts;
+  models: ModelFacts;
   products: PlacedProduct[];
 }
 
@@ -34,7 +35,7 @@ export function checkDigit(first: string): number {
   return (10 - (sum % 10)) % 10;
 }
 
-export function readCatalog(root = "catalog", photosRoot = "web/public/photos"): { catalog: Catalog; problems: string[] } {
+export function readCatalog(root = "catalog", photosRoot = "web/public/photos", modelsRoot = "web/public/models"): { catalog: Catalog; problems: string[] } {
   const store = json<StoreFile>(join(root, "store.json"));
   const departments = json<Departments>(join(root, "departments.json"));
   const synonyms = json<string[][]>(join(root, "synonyms.json"));
@@ -42,6 +43,8 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos"):
   const rooms = json<RoomEntry[]>(join(root, "rooms.json"));
   const photosFile = join(root, "photos.json");
   const photos = existsSync(photosFile) ? json<PhotoFacts>(photosFile) : {};
+  const modelsFile = join(root, "models.json");
+  const models = existsSync(modelsFile) ? json<ModelFacts>(modelsFile) : {};
   const valid = new Ajv({ allErrors: true, allowUnionTypes: true, strictTypes: false }).compile<Product>(json<object>(join(root, "schema/product.schema.json")));
 
   const problems: string[] = [];
@@ -123,5 +126,10 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos"):
     const p = products.find((x) => x.item === s.item);
     if (!p?.colours.some((c) => slugify(c.name) === s.colour)) problems.push(`${join(root, s.file)}: there is no product ${s.item} in the colour ${s.colour}`);
   }
-  return { catalog: { store, departments, synonyms, lineup, rooms, photos, products }, problems };
+  const known = new Set(products.flatMap((p) => p.colours.filter((c) => c.model).map((c) => modelKey(p.item, c.name))));
+  for (const [key, model] of Object.entries(models)) {
+    if (!known.has(key)) problems.push(`${modelsFile}: there is no product with a 3D model called ${key}`);
+    else if (!model.bytes || !existsSync(join(modelsRoot, `${key}.glb`))) problems.push(`${modelsFile}: ${join(modelsRoot, `${key}.glb`)} does not exist. Run: npm run models`);
+  }
+  return { catalog: { store, departments, synonyms, lineup, rooms, photos, models, products }, problems };
 }

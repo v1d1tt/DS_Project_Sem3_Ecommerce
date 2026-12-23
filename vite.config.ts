@@ -10,7 +10,8 @@ const siteHeaders = Object.fromEntries(vercel.headers[0]!.headers.map((h) => [h.
 export default defineConfig({
   root: "web",
   publicDir: "public",
-  plugins: [catalogue(), vue()],
+  // <model-viewer> is a web component, not a Vue one.
+  plugins: [catalogue(), vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "model-viewer" } } })],
   // assetsInlineLimit 0: no data: URLs, so the CSP can stay at font-src 'self'.
   build: { outDir: "../dist", emptyOutDir: true, target: "es2023", assetsInlineLimit: 0 },
   worker: { format: "es" },
