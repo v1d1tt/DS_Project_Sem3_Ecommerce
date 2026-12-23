@@ -48,10 +48,8 @@ impl<T: Ord + Clone> MinHeap<T> {
                 break;
             }
             let mut child = left;
-            if left + 1 < len {
-                if self.items[left + 1] < self.items[left] {
-                    child = left + 1;
-                }
+            if left + 1 < len && self.items[left + 1] < self.items[left] {
+                child = left + 1;
             }
             if self.items[child] >= self.items[i] {
                 break;

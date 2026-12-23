@@ -5,12 +5,21 @@
 
 pub mod avl;
 pub mod bits;
+pub mod browse;
+pub mod cards;
 pub mod catalog;
+pub mod engine;
+pub mod facets;
+pub mod filters;
 pub mod graph;
 pub mod heap;
 pub mod history;
+pub mod index;
 pub mod lru;
+pub mod related;
 pub mod text;
 pub mod topk;
 pub mod trie;
 pub mod types;
+
+pub use engine::Engine;
