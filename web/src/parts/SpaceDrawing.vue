@@ -28,12 +28,15 @@ const standing = computed(() => {
   for (const card of cards) {
     const photo = card.colours[card.colour]!.photo;
     if (used.has(card.category) || !photo.box || HANGS.has(card.category)) continue;
-    const s = Math.min(card.size.w / photo.w, card.size.h / photo.h);
-    const w = photo.w * s;
-    if (x + w > room.value.w) continue;
+    const [left, top, right, bottom] = photo.box;
+    // The true scale. A photo from the side can look a little larger than the front: it must not leave the space.
+    const s = Math.min((photo.mm ?? card.size.w) / photo.w, room.value.h / (photo.h * (bottom - top)), room.value.w / (photo.w * (right - left)));
+    const [w, h] = [photo.w * s, photo.h * s];
+    const wide = w * (right - left);
+    if (x + wide > room.value.w + 1) continue;
     used.add(card.category);
-    out.push({ card, src: `${photo.src}${Math.max(w, photo.h * s) * scale.value > 200 ? "" : "-s"}.avif`, x, y: photo.h * s, w, h: photo.h * s });
-    x += w + gap;
+    out.push({ card, src: `${photo.src}${Math.max(w, h) * scale.value > 200 ? "" : "-s"}.avif`, x: x - w * left, y: h * bottom, w, h });
+    x += wide + gap;
     if (out.length === 5) break;
   }
   const rest = room.value.w - (x - gap);

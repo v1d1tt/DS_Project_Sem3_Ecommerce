@@ -38,17 +38,25 @@ const shopText = computed(() => (picked.value ? `Shop ${plural(sizeCounts[picked
 const photoOf = (i: LineupItem) => `${i.photo.src}${large.value.has(i.item) ? "" : "-s"}.avif`;
 const textOf = (i: LineupItem) => `${i.name}, ${length(i.side)}, ${money(i.price)}`;
 
-/** Lines with the real measure, like in a drawing. In the wide view only four products have one. */
+/** Lines with the real measure, like in a drawing. In the wide view only three products have one, on a phone one. */
 interface Mark { id: number; line: string; y: number; text: string; name: string; at: number; anchor: "start" | "middle" | "end" }
 const marks = computed<Mark[]>(() => {
   if (moving.value) return [];
   const f = frame.value;
   const own = picked.value ? lineup.filter((i) => i.rod === picked.value) : [];
-  const wide = live.value ? [lineup[0]!, lineup[lineup.length - 1]!, ...lineup.filter((i) => i.rod === 8)] : [lineup[0]!];
+  const last = lineup[lineup.length - 1]!;
+  const wide = !live.value ? [lineup[0]!] : f.w < 700 ? [last] : [lineup[0]!, last, ...lineup.filter((i) => i.rod === 8)];
   const list = new Set(own.length ? own : wide);
   if (pointed.value) list.add(pointed.value);
   return [...list].filter((i) => !behind.value.has(i.item)).map((i) => {
     const r = place(i, camera.value, f);
+    if (r.right - r.left < 20) {
+      // Too small for a line along it: the text goes above its neighbours, with a line down to it.
+      const beside = lineup.map((o) => place(o, camera.value, f)).filter((o) => o.left < r.left + 120 && o.right > r.left);
+      const y = Math.min(...beside.map((o) => o.top)) - 14;
+      const x = (r.left + r.right) / 2;
+      return { id: i.item, line: `M${x} ${y - 4}V${r.top - 5}`, y, text: length(i.side), name: i.name, at: r.left, anchor: "start" };
+    }
     const y = i.upright ? Math.max(38, r.top - 2) : Math.max(46, r.top - 16);
     // The line follows the side that it measures.
     const line = i.upright ? `M${r.left - 15} ${r.top}h10M${r.left - 15} ${r.bottom - 1}h10M${r.left - 10} ${r.top}V${r.bottom}` : `M${r.left} ${y - 5}v10M${r.right} ${y - 5}v10M${r.left} ${y}H${r.right}`;
@@ -143,7 +151,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
       <g :transform="`translate(${camera.x.toFixed(2)} ${frame.h}) scale(${camera.s.toFixed(4)})`">
         <a
           v-for="i in lineup" :key="i.item" class="thing" :class="{ behind: behind.has(i.item) }" :href="productPath(i)" :aria-label="textOf(i)" :tabindex="behind.has(i.item) ? -1 : 0"
-          @click.prevent="router.push(productPath(i))" @pointerenter="pointed = i" @pointerleave="pointed = null" @focus="pointed = i" @blur="pointed = null"
+          @click.exact.prevent="router.push(productPath(i))" @pointerenter="pointed = i" @pointerleave="pointed = null" @focus="pointed = i" @blur="pointed = null"
         >
           <svg v-if="i.crop" :x="i.x" :y="-i.high" :width="i.wide" :height="i.high" :viewBox="`${i.x} ${-i.high} ${i.wide} ${i.high}`"><image :href="photoOf(i)" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" /></svg>
           <image v-else :href="photoOf(i)" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" />

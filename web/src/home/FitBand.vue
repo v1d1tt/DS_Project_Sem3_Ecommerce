@@ -53,5 +53,5 @@ onMounted(() => { if (hasSpace()) space.value = { ...kept.value }; });
 h2 { font-size: var(--t-8); font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; }
 p { max-width: 26rem; font-size: var(--t-4); }
 .drawing { width: 100%; height: clamp(20rem, 36vw, 32rem); }
-@media (max-width: 52rem) { .wrap { grid-template-columns: 1fr; gap: 0; } .ask { padding-bottom: 1.5rem; } .drawing { height: 20rem; } }
+@media (max-width: 52rem) { .wrap { grid-template-columns: 1fr; gap: 0; } .ask { padding-bottom: 1.5rem; } .drawing { height: auto; aspect-ratio: 700 / 460; } }
 </style>
