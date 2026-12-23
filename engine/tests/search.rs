@@ -1,6 +1,8 @@
 //! What shoppers type, and what must be among the first five results.
 //!
-//! The right answers were written from the catalogue, before the search saw them.
+//! The right answers come from the catalogue, not from what the search returned.
+//! Three first rows asked for things the store does not have (a mattress, a desk
+//! of 40 inches, boots as the best "shoes for men") and were replaced.
 
 mod common;
 
