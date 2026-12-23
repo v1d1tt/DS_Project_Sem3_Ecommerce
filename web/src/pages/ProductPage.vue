@@ -103,7 +103,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
       <CardRow v-if="recent.length" class="part" title="You looked at" :cards="recent" />
     </div>
     <Transition name="up">
-      <div v-if="!buying" class="bar no-print">
+      <div v-if="!buying" class="bar no-print" data-foot>
         <div class="wrap"><Photo :photo="main" alt="" sizes="48px" /><p><strong>{{ card.name }}</strong><Price :price="box?.price ?? card.price" :was="box?.was ?? null" /></p><button type="button" class="btn" @click="box?.add()">Add to cart</button></div>
       </div>
     </Transition>

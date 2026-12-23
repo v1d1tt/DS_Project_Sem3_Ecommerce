@@ -152,8 +152,11 @@ const rooms = (catalog: Catalog) => catalog.rooms.map((r) => {
 /** Data for menus and page heads: names, counts, one photo for each category. */
 export function shopFile(catalog: Catalog) {
   const { store, departments, products } = catalog;
+  // Cents, mm and grams, as in the index.
+  const { large, options } = store.delivery;
+  const delivery = { large: { side: mm(large.side), g: large.kg * 1000 }, options: options.map((o) => ({ ...o, price: cents(o.price), freeFrom: o.freeFrom === null ? null : cents(o.freeFrom) })) };
   return {
-    store: { name: store.name, tagline: store.tagline, description: store.description, url: store.url, email: store.email, currency: store.currency, returnsDays: store.returns.days, sizeClasses: store.sizeClasses.map((c) => ({ id: c.id, mm: c.upTo === null ? null : mm(c.upTo) })), delivery: store.delivery, promos: store.promos },
+    store: { name: store.name, tagline: store.tagline, description: store.description, url: store.url, email: store.email, currency: store.currency, returnsDays: store.returns.days, sizeClasses: store.sizeClasses.map((c) => ({ id: c.id, mm: c.upTo === null ? null : mm(c.upTo) })), delivery, promos: store.promos },
     makers: [...new Set(products.map((p) => (p.maker === "store" ? store.ownLabel : p.maker)))].sort(),
     products: products.length,
     sizes: store.sizeClasses.map((c) => products.filter((p) => rodOf(catalog, longest(p.size)) === c.id).length),

@@ -16,7 +16,8 @@ export interface ShopFile {
   store: {
     name: string; tagline: string; description: string; url: string; email: string; currency: string; returnsDays: number;
     sizeClasses: { id: number; mm: number | null }[];
-    delivery: { large: { side: number; kg: number }; options: DeliveryInfo[] };
+    /** Money in cents, lengths in mm, weights in g, as everywhere. */
+    delivery: { large: { side: number; g: number }; options: DeliveryInfo[] };
     promos: { code: string; text: string }[];
   };
   makers: string[];

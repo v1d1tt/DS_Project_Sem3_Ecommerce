@@ -67,7 +67,7 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
 .measure { font-size: var(--t-1); color: var(--soft); }
 .flag { position: absolute; left: 0; top: 0; padding: 0.25rem 0.625rem; font-size: var(--t-2); font-weight: 750; background: var(--ink); color: #fff; border-radius: 0 0 var(--r) 0; }
 .keep { position: absolute; z-index: 2; right: 0.125rem; top: 0.125rem; }
-.second { top: 3rem; }
+.second { inset: auto auto 0.5rem 0.5rem; }
 .second:not(.on) { display: none; }
 .add { position: absolute; z-index: 2; right: 0.5rem; bottom: 0.5rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 2.75rem; height: 2.75rem; padding: 0 0.625rem; background: var(--ink); color: #fff; font-weight: 700; font-size: var(--t-2); border-radius: var(--r); transition: background var(--quick), transform var(--move) var(--out), opacity var(--quick); }
 .add:hover { background: var(--ink-2); }
@@ -78,6 +78,7 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
 .colours [aria-pressed="true"] { border-color: var(--ink); }
 .out .cut { opacity: 0.55; }
 @media (hover: hover) and (min-width: 48rem) {
+  .second { inset: 3rem 0.125rem auto auto; }
   .second:not(.on) { display: grid; opacity: 0; }
   .card:hover .second, .second:focus-visible { opacity: 1; }
   .add { opacity: 0; transform: translateY(0.375rem); }

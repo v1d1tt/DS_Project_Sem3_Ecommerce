@@ -47,9 +47,9 @@ const now = ref<number | null>(null);
 onMounted(() => { now.value = Date.now(); });
 const delivery = computed(() => {
   const { option, free } = deliveryOf(real.value, price.value * qty.value);
-  const cost = free ? "Free delivery" : `${money(option.price * 100)} delivery`;
+  const cost = free ? "Free delivery" : `${money(option.price)} delivery`;
   const when = now.value === null ? `in ${option.days[0]} to ${option.days[1]} working days` : arrival(now.value, option.days).map(dayText).join(" to ");
-  return { cost, when, hint: free || option.freeFrom === null ? "" : `Free from ${money(option.freeFrom * 100).replace(".00", "")}.` };
+  return { cost, when, hint: free || option.freeFrom === null ? "" : `Free from ${money(option.freeFrom).replace(".00", "")}.` };
 });
 
 const missing = ref(false);

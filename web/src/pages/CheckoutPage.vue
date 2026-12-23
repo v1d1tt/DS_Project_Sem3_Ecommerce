@@ -1,3 +1,112 @@
+<script setup lang="ts">
+// The checkout on one page: who, where, how, and the sum next to it. The store takes no money, so
+// there is no field for a card.
+import { computed, ref } from "vue";
+import { useRouter } from "vue-router";
+import AddressFields from "../cart/AddressFields.vue";
+import DeliveryChoices from "../cart/DeliveryChoices.vue";
+import PromoCode from "../cart/PromoCode.vue";
+import Sums from "../cart/Sums.vue";
+import { SAMPLE } from "../cart/address";
+import { largest, standing } from "../cart/lines";
+import Icon from "../parts/Icon.vue";
+import PageHead from "../parts/PageHead.vue";
+import Photo from "../parts/Photo.vue";
+import { money, plural } from "../shop/format";
+import { buyer } from "../shop/prefs";
+import { apply, shop } from "../shop/store";
+
+const router = useRouter();
+const cart = computed(() => shop.value?.cart);
+const lines = computed(() => cart.value?.lines.filter((l) => l.qty > 0) ?? []);
+const fields = ref<InstanceType<typeof AddressFields>>();
+const note = ref("");
+const refused = ref("");
+const busy = ref(false);
+const fill = () => { buyer.value = { ...SAMPLE }; fields.value!.reset(); };
+
+async function place() {
+  refused.value = "";
+  if (!(await fields.value!.check())) return;
+  busy.value = true;
+  try {
+    const { email, ...address } = buyer.value;
+    const next = await apply({ type: "place", at: Date.now(), email: email.trim(), address: { ...address }, note: note.value.trim() });
+    await router.push({ path: `/orders/${next.orders[0]!.number}`, state: { fresh: true } });
+  } catch (error) { refused.value = (error as Error).message; } finally { busy.value = false; }
+}
+</script>
+
 <template>
-  <div class="wrap"><h1>CheckoutPage</h1></div>
+  <div>
+    <PageHead v-if="shop && !lines.length" :rod="5" title="Nothing to pay for yet" line="Your cart is empty. Put something in it first.">
+      <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink></p>
+    </PageHead>
+    <template v-else>
+      <PageHead :rod="lines.length ? largest(lines) : 5" title="Checkout" low :row="lines.length ? standing(lines) : undefined" :pair="lines.length ? standing(lines, 2, 1.7) : undefined" />
+      <form class="wrap split" novalidate @submit.prevent="place">
+        <div class="main">
+          <div class="demo">
+            <p><strong>This is a demonstration store.</strong> It sells nothing and takes no money. What you type stays in this browser.</p>
+            <button type="button" class="btn slim" @click="fill">Use sample details</button>
+          </div>
+
+          <section aria-labelledby="who">
+            <h2 id="who">Who gets it, and where</h2>
+            <AddressFields ref="fields" />
+          </section>
+
+          <section aria-labelledby="how">
+            <h2 id="how">How it comes</h2>
+            <DeliveryChoices v-if="cart" :cart="cart" />
+            <details class="note"><summary class="link">Add a note for the driver</summary><textarea v-model="note" class="input" rows="3" maxlength="200" aria-label="Note for the driver"></textarea></details>
+          </section>
+
+          <section aria-labelledby="pay">
+            <h2 id="pay">Payment</h2>
+            <p class="pay"><Icon name="card" />Nothing to pay. There is no field for a card on this page, and you should never type a card number into a demonstration store.</p>
+          </section>
+        </div>
+
+        <aside class="side" aria-label="Your order">
+          <h2>{{ plural(cart?.count ?? 0, "thing") }}</h2>
+          <ul>
+            <li v-for="l in lines" :key="l.sku" :class="`rod-${l.size_class}`">
+              <span class="pic"><Photo :photo="l.photo" alt="" sizes="56px" /></span>
+              <p><strong>{{ l.name }}</strong><span class="soft">{{ [l.colour_name, l.size_name, l.qty > 1 ? `${l.qty} pieces` : ""].filter(Boolean).join(", ") }}</span></p>
+              <span class="num">{{ money(l.total) }}</span>
+            </li>
+          </ul>
+          <RouterLink to="/cart" class="link small">Change the cart</RouterLink>
+          <PromoCode v-if="cart" :cart="cart" />
+          <Sums v-if="cart" :sums="cart" :delivery="cart.delivery.find((d) => d.on)?.name ?? 'Delivery'" />
+          <p v-if="refused" class="wrong" role="alert">{{ refused }}</p>
+          <button type="submit" class="btn wide go" :disabled="busy || !lines.length">{{ busy ? "One moment" : "Place demo order" }}</button>
+        </aside>
+      </form>
+    </template>
+  </div>
 </template>
+
+<style scoped>
+.start { margin-top: 1.25rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; margin-top: 2rem; }
+.main { display: grid; gap: 2.5rem; max-width: 40rem; }
+h2 { font-size: var(--t-5); margin-bottom: 1rem; }
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 1rem 1.125rem; background: var(--wash-5); border-radius: var(--r); }
+.demo p { flex: 1 1 18rem; }
+.note { margin-top: 0.75rem; }
+.note summary { list-style: none; }
+.note textarea { margin-top: 0.5rem; }
+.pay { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; }
+.side { position: sticky; top: 1.25rem; display: grid; gap: 1.25rem; padding: 1.375rem; background: var(--ground-2); border-radius: var(--r); }
+.side h2 { margin: 0; }
+.side ul { display: grid; gap: 0.75rem; max-height: 19rem; overflow-y: auto; }
+.side li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; }
+.pic { width: 3.5rem; height: 3.5rem; padding: 0.25rem; background: var(--wash); border-radius: var(--r); }
+.pic img { width: 100%; height: 100%; object-fit: contain; }
+.side li p { display: grid; line-height: 1.3; font-size: var(--t-2); }
+.side li > .num { font-weight: 700; }
+.go { min-height: 3.5rem; font-size: var(--t-4); }
+@media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } .main { max-width: none; } .side { position: static; margin-top: 2.5rem; margin-inline: calc(var(--side) * -1); padding: 1.5rem var(--side); border-radius: 0; } }
+</style>

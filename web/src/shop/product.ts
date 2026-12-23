@@ -20,6 +20,12 @@ export interface ProductDetail {
 
 export const sku = (item: number, colour: string, size?: string | null) => [item, colour, size].filter(Boolean).join("-");
 
+export async function loadDetail(slug: string): Promise<ProductDetail> {
+  const reply = await fetch(`/data/p/${slug}.json`);
+  if (!reply.ok) throw new Error("The details did not load. Check your connection and try again.");
+  return (await reply.json()) as ProductDetail;
+}
+
 const cm = (mm: number) => ({ "@type": "QuantitativeValue", value: mm / 10, unitCode: "CMT" });
 
 export function productHead({ card, detail }: ProductPage): Head {

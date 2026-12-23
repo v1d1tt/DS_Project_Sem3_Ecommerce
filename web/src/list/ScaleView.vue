@@ -2,7 +2,7 @@
 // All products of the page on shelves at one scale. A small thing is small here.
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import Yardstick from "./Yardstick.vue";
-import { placed, scaleFor, shelves, type Placed } from "./shelf";
+import { placed, scaleFor, shelves, type Placed } from "../shop/shelf";
 import type { Card } from "../engine/types";
 import { length, money, longest } from "../shop/format";
 import { morph } from "../shop/morph";

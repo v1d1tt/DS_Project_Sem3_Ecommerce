@@ -12,7 +12,13 @@ export const dismiss = (id: number) => { messages.value = messages.value.filter(
 export function say(text: string, action?: Message["action"], tone: Message["tone"] = "plain") {
   const id = next++;
   messages.value = [...messages.value.slice(-1), action ? { id, text, tone, action } : { id, text, tone }];
-  setTimeout(() => dismiss(id), action ? 8000 : 5000);
+  fade(id, action ? 8000 : 5000);
+}
+/** A message stays while someone points at it or has the focus in it. */
+let held = false;
+export const hold = (on: boolean) => { held = on; };
+function fade(id: number, ms: number) {
+  setTimeout(() => { if (held) fade(id, 2000); else dismiss(id); }, ms);
 }
 
 /** Runs a change, tells the shopper what happened, and offers to take it back when that is possible. */

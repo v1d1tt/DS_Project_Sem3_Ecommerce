@@ -1,15 +1,17 @@
 // Products at one scale: how large each photo is, and which ones stand together on a shelf.
-import type { Card, Photo } from "../engine/types";
-import type { StandingRow } from "../shop/catalogue";
+import type { Card, Photo, Size } from "../engine/types";
+import type { StandingRow } from "./catalogue";
 
-export interface Placed { card: Card; photo: Photo; /** Size of the picture in mm. */ wide: number; high: number }
+export interface Shown { photo: Photo; /** Size of the picture in mm. */ wide: number; high: number }
+export interface Placed extends Shown { card: Card }
 
-/** The photo that a card shows, with its true size. */
-export function placed(card: Card): Placed {
-  const photo = card.colours[card.colour]!.photo;
-  const wide = photo.mm ?? card.size.w;
-  return { card, photo, wide, high: (wide * photo.h) / photo.w };
+/** A photo with its true size. */
+export function shown(photo: Photo, size: Size): Shown {
+  const wide = photo.mm ?? size.w;
+  return { photo, wide, high: (wide * photo.h) / photo.w };
 }
+/** The photo that a card shows. */
+export const placed = (card: Card): Placed => ({ card, ...shown(card.colours[card.colour]!.photo, card.size) });
 
 /** Pixels in one mm, so that the highest and the widest product fit. */
 export const scaleFor = (items: Placed[], widest: number, highest: number) =>
@@ -28,10 +30,9 @@ export function shelves(items: Placed[], width: number, scale: number, least: nu
   return out;
 }
 
-/** The first cards on one floor, for the head of a list. In cm, like the rows in the shop file. */
-export function floor(cards: Card[], most: number, ratio: number): StandingRow {
-  const all = cards.slice(0, 16).map(placed);
-  const items: (Placed & { x: number })[] = [];
+/** The first things on one floor, for the head of a page. In cm, like the rows in the shop file. */
+export function floor(all: Shown[], most: number, ratio: number): StandingRow {
+  const items: (Shown & { x: number })[] = [];
   let x = 0;
   for (const p of all) {
     const gap = items.length ? Math.max(20, Math.min(120, p.wide * 0.12)) : 0;

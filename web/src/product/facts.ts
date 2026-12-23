@@ -24,8 +24,8 @@ export function fitIn(size: Size, space: Space): Fit | null {
 /** The usual delivery for one product. Large and heavy things come with two people. */
 export function deliveryOf(size: Size, price: number) {
   const { large, options } = store.delivery;
-  const big = Math.max(size.w, size.d, size.h) > large.side * 10 || (size.g ?? 0) > large.kg * 1000;
+  const big = Math.max(size.w, size.d, size.h) > large.side || (size.g ?? 0) > large.g;
   const option = options.find((o) => o.for === (big ? "large" : "parcel"))!;
-  return { option, free: option.freeFrom !== null && price >= option.freeFrom * 100 };
+  return { option, free: option.freeFrom !== null && price >= option.freeFrom };
 }
 export const arrival = (now: number, days: [number, number]) => [workingDay(now, days[0]), workingDay(now, days[1])] as const;

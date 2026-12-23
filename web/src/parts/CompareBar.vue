@@ -15,7 +15,7 @@ const shown = computed(() => cards.value.length > 0 && ["department", "category"
 
 <template>
   <Transition name="bar">
-    <section v-if="shown" class="compare no-print" aria-label="Products to compare">
+    <section v-if="shown" class="compare no-print" data-foot aria-label="Products to compare">
       <div class="wrap">
         <ul>
           <li v-for="c in cards" :key="c.item" :class="`rod-${c.size_class}`">

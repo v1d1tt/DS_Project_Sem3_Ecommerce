@@ -1,6 +1,6 @@
 // The address holds the whole search: /search?q=lamp&colour=red,blue&width=-900&sort=price-up
 import type { LocationQuery, LocationQueryRaw } from "vue-router";
-import type { Filters, Query, Range, Sort } from "../engine/types";
+import type { Filters, Query, Range, Sort, Space } from "../engine/types";
 
 export const PER_PAGE = 24;
 export const SORTS: { id: Sort; name: string }[] = [
@@ -13,6 +13,9 @@ export const SORTS: { id: Sort; name: string }[] = [
   { id: "small-first", name: "Smallest first" },
   { id: "large-first", name: "Largest first" },
 ];
+
+/** The space that the drawings start with: a free wall next to a door. */
+export const START_SPACE: Space = { w: 1800, d: 500, h: 1900 };
 
 export const noFilters = (): Filters => ({
   category: [], maker: [], colour: [], material: [], size_class: [],

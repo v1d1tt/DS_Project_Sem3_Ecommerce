@@ -1,6 +1,6 @@
 // Choices the browser remembers: units, the visitor's own space, the size of the screen.
-import { ref, watch, type Ref } from "vue";
-import type { Space } from "../engine/types";
+import { onMounted, ref, watch, type Ref } from "vue";
+import type { Address, Space } from "../engine/types";
 
 export type Units = "cm" | "in";
 
@@ -25,8 +25,17 @@ export const dotsPerMm = kept<number | null>("screen", null);
 /** The visitor's own height in mm, for the drawing that shows a product next to them. */
 export const bodyHeight = kept<number>("height", 1700);
 
+/** Who gets the next order. It stays on this device. */
+export const buyer = kept<Address & { email: string }>("buyer", { email: "", name: "", line1: "", line2: "", city: "", region: "", postcode: "", country: "" });
+
 export const hasSpace = () => space.value.w !== null || space.value.d !== null || space.value.h !== null;
 
+const read = ref(false);
 export function readPrefs() {
-  for (const pref of [units, space, dotsPerMm, bodyHeight]) pref.read();
+  for (const pref of [units, space, dotsPerMm, bodyHeight, buyer]) pref.read();
+  read.value = true;
+}
+/** Runs `work` when the part is mounted and the browser's copy is read. On the first page that is a moment after onMounted. */
+export function onPrefs(work: () => void) {
+  onMounted(() => { if (read.value) work(); else watch(read, work, { once: true }); });
 }

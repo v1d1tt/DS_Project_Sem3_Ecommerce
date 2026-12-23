@@ -34,7 +34,7 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
   <header class="no-print" @keydown.esc="escape">
     <div class="line on-dark">
       <div class="wrap">
-        <p>Free standard delivery from {{ money(freeFrom * 100).replace(".00", "") }}</p>
+        <p>Free standard delivery from {{ money(freeFrom).replace(".00", "") }}</p>
         <p class="demo">Demo store. Nothing is sold or charged.</p>
         <div class="right">
           <button type="button" class="units" :aria-label="`Units: ${units === 'cm' ? 'centimetres' : 'inches'}. Change units`" @click="flip">
