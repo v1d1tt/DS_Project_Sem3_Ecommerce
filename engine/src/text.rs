@@ -143,9 +143,11 @@ pub fn words(text: &str) -> Vec<String> {
 pub fn stem(word: &str) -> String {
     let cut = |n: usize| word[..word.len() - n].to_string();
     match word {
-        "shelves" | "halves" | "calves" | "wolves" | "elves" => return cut(3) + "f",
+        "halves" | "calves" | "wolves" | "elves" => return cut(3) + "f",
         "leaves" | "loaves" | "scarves" | "hooves" | "thieves" => return cut(3) + "f",
         "knives" | "wives" | "lives" => return cut(3) + "fe",
+        // Bookshelves too.
+        _ if word.ends_with("shelves") => return cut(3) + "f",
         _ => {}
     }
     if word.len() < 4 || !word.is_ascii() {
@@ -209,6 +211,7 @@ mod tests {
     fn cuts_simple_plurals() {
         for (many, one) in [
             ("shelves", "shelf"),
+            ("bookshelves", "bookshelf"),
             ("glasses", "glass"),
             ("knives", "knife"),
             ("benches", "bench"),

@@ -208,8 +208,10 @@ fn event(dice: &mut Dice, c: &Catalog, shelf: &[String], shop: &Shop, at: i64) -
     }
 }
 
+type Held = Vec<(String, u32)>;
+
 /// What a cart holds, without the words around it.
-fn held(cart: &Cart) -> (Vec<(String, u32)>, Vec<(String, u32)>, Option<String>) {
+fn held(cart: &Cart) -> (Held, Held, Option<String>) {
     let list =
         |lines: &[engine::types::Line]| lines.iter().map(|l| (l.sku.clone(), l.qty)).collect();
     (
@@ -533,7 +535,7 @@ fn a_product_that_is_gone_is_dropped_by_name() {
     assert_eq!(shop.cart.lines.len(), 1);
     assert_eq!(shop.cart.undo, None);
     let sentence = format!("{} is no longer sold.", gone.name);
-    assert_eq!(shop.cart.notices, [sentence.clone()]);
+    assert_eq!(shop.cart.notices, std::slice::from_ref(&sentence));
     assert_eq!(shop.notices, [sentence]);
 }
 

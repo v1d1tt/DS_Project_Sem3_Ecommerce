@@ -22,3 +22,7 @@ criterion = "0.8.2"
 [[example]]
 name = "types"
 required-features = ["types"]
+
+[[bench]]
+name = "store"
+harness = false

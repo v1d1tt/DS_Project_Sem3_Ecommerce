@@ -593,3 +593,73 @@ fn longest_run(query: &[Option<u32>], name: &[u32]) -> usize {
     }
     best
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use proptest::prelude::*;
+    use std::sync::LazyLock;
+
+    static STORE: LazyLock<(Catalog, Search)> = LazyLock::new(|| {
+        let text = include_str!("../tests/data/catalog.json");
+        let catalog = Catalog::from_json(text).unwrap();
+        let search = Search::new(&catalog);
+        (catalog, search)
+    });
+
+    /// The reference: read all texts of all products again.
+    fn scan(catalog: &Catalog, has: impl Fn(&Field) -> bool) -> Vec<u32> {
+        let kinds = kinds(catalog);
+        let products = (0u32..).zip(&catalog.products);
+        let found = products.filter(|(_, p)| fields(catalog, &kinds, p).iter().any(&has));
+        found.map(|(i, _)| i).collect()
+    }
+
+    fn places(postings: &[Posting]) -> Vec<u32> {
+        postings.iter().map(|p| p.product).collect()
+    }
+
+    proptest! {
+        #![proptest_config(ProptestConfig::with_cases(80))]
+        #[test]
+        fn the_lists_match_a_scan_of_all_texts(word in any::<prop::sample::Index>(), cut in 1usize..9) {
+            let (catalog, search) = &*STORE;
+            let word = &word.get(&search.written).text;
+            let want = scan(catalog, |f| f.words.iter().any(|w| !is_filler(w) && stem(w) == stem(word)));
+            // The scan goes from the first product to the last, so this also says
+            // that a list is sorted.
+            prop_assert_eq!(places(search.exact(word)), want);
+
+            // The start of a word, or the word itself.
+            let start: String = word.chars().take(cut).collect();
+            if !start.starts_with(|c: char| c.is_ascii_digit()) {
+                let own = places(search.exact(&start));
+                let mut found: Vec<u32> = search.longer(&start, true).iter()
+                    .flat_map(|(term, _)| places(&search.postings[*term as usize]))
+                    .chain(own)
+                    .collect();
+                found.sort_unstable();
+                found.dedup();
+                // A list belongs to a stem, so all forms of a word count together.
+                let stems: HashSet<String> = search.written.iter()
+                    .filter(|w| w.text.starts_with(&start) || stem(&w.text) == stem(&start))
+                    .map(|w| stem(&w.text))
+                    .collect();
+                let want = scan(catalog, |f| f.words.iter().any(|w| !is_filler(w) && stems.contains(&stem(w))));
+                prop_assert_eq!(found, want);
+            }
+        }
+
+        #[test]
+        fn a_synonym_finds_the_same_as_every_word_of_its_group(group in any::<prop::sample::Index>()) {
+            let (catalog, search) = &*STORE;
+            let g = group.index(catalog.synonyms.len());
+            let phrases: Vec<String> = catalog.synonyms[g].iter().map(|p| format!(" {} ", phrase_key(&words(p)))).collect();
+            let want = scan(catalog, |f| {
+                let text = format!(" {} ", phrase_key(&f.words));
+                f.synonyms && phrases.iter().any(|p| text.contains(p))
+            });
+            prop_assert_eq!(places(&search.group_postings[g]), want);
+        }
+    }
+}

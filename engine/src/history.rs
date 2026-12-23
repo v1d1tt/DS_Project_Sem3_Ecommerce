@@ -135,16 +135,6 @@ impl<C: Clone> History<C> {
         Some(cmd)
     }
 
-    /// True when there is a command to undo.
-    pub fn can_undo(&self) -> bool {
-        !self.done.is_empty()
-    }
-
-    /// True when there is a command to redo.
-    pub fn can_redo(&self) -> bool {
-        !self.undone.is_empty()
-    }
-
     /// The done stack (top is the newest command).
     pub fn done(&self) -> &Stack<C> {
         &self.done
@@ -185,12 +175,9 @@ mod tests {
         h.record("a");
         h.record("b");
         assert_eq!(h.undo(), Some("b"));
-        assert!(h.can_undo() && h.can_redo());
         assert_eq!(h.redo(), Some("b"));
-        assert!(!h.can_redo());
         assert_eq!(h.redo(), None);
         h.clear();
-        assert!(!h.can_undo() && !h.can_redo());
         assert_eq!(h.undo(), None);
     }
 
@@ -250,8 +237,6 @@ mod tests {
                 let undone: Vec<u8> = mine.undone().iter().copied().collect();
                 prop_assert_eq!(done, cmds[floor..cursor].iter().rev().copied().collect::<Vec<_>>());
                 prop_assert_eq!(undone, cmds[cursor..].to_vec());
-                prop_assert_eq!(mine.can_undo(), cursor > floor);
-                prop_assert_eq!(mine.can_redo(), cursor < cmds.len());
             }
         }
     }
