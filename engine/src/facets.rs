@@ -4,7 +4,7 @@
 use crate::bits::Bits;
 use crate::catalog::{AttributeKind, Catalog};
 use crate::filters::{Key, Limits, Sets, attribute_range};
-use crate::index::{Column, Index, Value, ends};
+use crate::index::{Column, Index, Value};
 use crate::types::{Facet, FacetKind, FacetRange, FacetValue, Unit};
 
 /// Makers and materials: more than this many is a wall of names.
@@ -43,7 +43,7 @@ pub fn facets(catalog: &Catalog, index: &Index, sets: &Sets, limits: &Limits) ->
             ("price", "Price", Unit::Cents),
             &index.price,
             &sets.without(Key::Price),
-            ends(f.price),
+            limits.ends(Key::Price),
         ),
     ];
     let mut wanted = vec![false; catalog.attributes.len()];

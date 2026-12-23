@@ -4,36 +4,17 @@
 //! set, the facets count, and a small heap picks the page.
 
 use crate::bits::Bits;
-use crate::catalog::Colour;
 use crate::engine::Engine;
 use crate::facets::facets;
-use crate::filters::{Limits, Sets, sets};
-use crate::text;
+use crate::find::Found;
 use crate::topk::top_k;
-use crate::types::{Card, Correction, Listing, Query, Reading, Sort, Space};
+use crate::types::{Card, Listing, Query, Sort, Space};
 
 /// The most products on one page.
 const MOST_PER_PAGE: u32 = 200;
-
-/// What a query means, before it is cut into pages.
-pub(crate) struct Found {
-    pub limits: Limits,
-    pub sort: Sort,
-    pub sets: Sets,
-    /// How well each product matches the words; none without words.
-    pub scores: Option<Vec<u32>>,
-    pub readings: Vec<Reading>,
-    pub corrected: Vec<Correction>,
-    pub partial: bool,
-    /// Words that can name a colour, for the choice of the photo.
-    pub words: Vec<String>,
-}
-
-/// Does a colour carry one of these filter values: its family or a word of its name?
-fn is_colour(colour: &Colour, wanted: &[String]) -> bool {
-    wanted.contains(&colour.family)
-        || (!wanted.is_empty() && text::words(&colour.name).iter().any(|w| wanted.contains(w)))
-}
+/// Points that the best seller gets on top of its match with the words. One
+/// exact word in a name is worth 8,000, so this only decides near ties.
+const POPULAR: u64 = 800;
 
 impl Engine {
     /// One page of products with facets, readings and help when nothing is found.
@@ -57,6 +38,11 @@ impl Engine {
         let first = ((page - 1) * per_page) as usize;
         let best = self.ranked(&found, first + per_page as usize);
         let cards = best.iter().skip(first);
+        let (rescue, near) = if total == 0 {
+            (self.rescue(query, &found), self.near(query, &found))
+        } else {
+            (Vec::new(), Vec::new())
+        };
         Listing {
             total,
             page,
@@ -66,38 +52,8 @@ impl Engine {
             readings: found.readings,
             corrected: found.corrected,
             partial: found.partial,
-            rescue: Vec::new(),
-            near: Vec::new(),
-        }
-    }
-
-    /// What the text, the department and the filters of a query give.
-    pub(crate) fn find(&self, query: &Query) -> Found {
-        let base = self.in_department(query.department.as_deref());
-        let limits = Limits {
-            filters: query.filters.clone(),
-            longest: None,
-        };
-        Found {
-            sets: sets(&self.catalog, &self.index, base, &limits),
-            limits,
-            sort: query.sort,
-            scores: None,
-            readings: Vec::new(),
-            corrected: Vec::new(),
-            partial: false,
-            words: Vec::new(),
-        }
-    }
-
-    /// The products of a department; all products without one.
-    pub(crate) fn in_department(&self, department: Option<&str>) -> Bits {
-        match department {
-            None => Bits::all(self.index.size),
-            Some(id) => {
-                let known = self.index.department.get(id).cloned();
-                known.unwrap_or_else(|| Bits::none(self.index.size))
-            }
+            rescue,
+            near,
         }
     }
 
@@ -124,7 +80,10 @@ impl Engine {
         let units = self.units[p as usize];
         let low_first = |v: u32| u32::MAX - v;
         let key = match sort {
-            Sort::Best => scores.map_or(units, |s| s[p as usize]),
+            Sort::Best => scores.map_or(units, |s| {
+                let share = u64::from(units) * POPULAR / u64::from(self.most_units.max(1));
+                s[p as usize] + share as u32
+            }),
             Sort::Popular => units,
             Sort::PriceUp => low_first(product.cheapest().price),
             Sort::PriceDown => product.cheapest().price,
@@ -136,14 +95,6 @@ impl Engine {
         let filled = fits.map_or(0.0, |space| self.index.fill(p, &space));
         let filled = (filled * 1_000_000.0) as u64;
         u64::from(self.index.in_stock.has(p)) << 63 | filled << 32 | u64::from(key)
-    }
-
-    /// A card with the colour in front that the shopper asked for.
-    pub(crate) fn found_card(&self, found: &Found, product: u32) -> Card {
-        let filter = &found.limits.filters.colour;
-        self.catalog.card(product, &|c| {
-            is_colour(c, filter) || is_colour(c, &found.words)
-        })
     }
 
     /// The products that sell best, in a department or a category if one is given.

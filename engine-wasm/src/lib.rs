@@ -48,6 +48,11 @@ impl Engine {
         to_js(&self.inner.browse(&query))
     }
 
+    /// The text so far to `Suggestions`.
+    pub fn suggest(&self, text: &str, department: Option<String>) -> Answer {
+        to_js(&self.inner.suggest(text, department.as_deref()))
+    }
+
     /// An item number to `Related`.
     pub fn related(&self, item: f64) -> Answer {
         // `as` stops at the ends of u32 and makes 0 of NaN: no such item.

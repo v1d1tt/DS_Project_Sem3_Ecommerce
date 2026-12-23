@@ -35,8 +35,26 @@ pub enum Key {
 #[derive(Debug, Clone, Default)]
 pub struct Limits {
     pub filters: Filters,
-    /// The longest side; only the text can ask for it.
-    pub longest: Option<Range>,
+    /// Ranges that were read in the text. They count together with the filters:
+    /// "under $60" in the text does not undo a price filter of $20 to $40.
+    pub text: Vec<(Key, (u32, u32))>,
+}
+
+impl Limits {
+    /// The lowest and highest number that pass, for prices and lengths.
+    pub fn ends(&self, key: Key) -> Option<(u32, u32)> {
+        let f = &self.filters;
+        let filter = match key {
+            Key::Price => f.price,
+            Key::Width => f.width,
+            Key::Depth => f.depth,
+            Key::Height => f.height,
+            _ => None,
+        };
+        let text = self.text.iter().filter(|(k, _)| *k == key).map(|t| t.1);
+        let all = ends(filter).into_iter().chain(text);
+        all.reduce(|a, b| (a.0.max(b.0), a.1.min(b.1)))
+    }
 }
 
 /// One set per active filter, and what they share.
@@ -107,14 +125,14 @@ pub fn sets(catalog: &Catalog, index: &Index, base: Bits, limits: &Limits) -> Se
         active.push((Key::Colour, bits));
     }
     let ranges = [
-        (Key::Price, &index.price, f.price),
-        (Key::Width, &index.width, f.width),
-        (Key::Depth, &index.depth, f.depth),
-        (Key::Height, &index.height, f.height),
-        (Key::Longest, &index.longest, limits.longest),
+        (Key::Price, &index.price),
+        (Key::Width, &index.width),
+        (Key::Depth, &index.depth),
+        (Key::Height, &index.height),
+        (Key::Longest, &index.longest),
     ];
-    for (key, column, range) in ranges {
-        if let Some(ends) = ends(range) {
+    for (key, column) in ranges {
+        if let Some(ends) = limits.ends(key) {
             active.push((key, column.between(ends)));
         }
     }
