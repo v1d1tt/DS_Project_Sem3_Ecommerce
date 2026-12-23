@@ -1,0 +1,149 @@
+{
+  "item": 141051,
+  "name": "Reversible comforter bed set",
+  "maker": "store",
+  "category": "bedding",
+  "price": 44,
+  "added": "2026-03-05",
+  "summary": "A filled comforter with a check on each side, a sham, two sheets and a pillowcase.",
+  "description": "Everything for one bed comes in one bag, which suits a first flat or a student room. The fitted sheet has an elastic pocket on each side for a phone or a remote. Turn the comforter over for a change. All of it is polyester microfibre.",
+  "highlights": [
+    "Comforter, sham, sheets and case",
+    "Side pockets on the fitted sheet",
+    "Fits mattresses up to {40cm} deep"
+  ],
+  "size": {
+    "w": 168,
+    "d": 229,
+    "h": 4,
+    "kg": 2.63
+  },
+  "photoWidth": 60,
+  "sizeFrom": "bullets",
+  "materials": [
+    "microfibre",
+    "polyester"
+  ],
+  "specs": {
+    "Comforter": "{168cm} by {229cm}",
+    "Fabric": "Polyester microfibre",
+    "Care": "Machine wash warm, tumble dry low"
+  },
+  "keywords": [
+    "bed in a bag",
+    "dorm bedding",
+    "student bedding",
+    "comforter set",
+    "duvet",
+    "bedding set",
+    "kids room"
+  ],
+  "sizes": [
+    {
+      "name": "Single",
+      "w": 168,
+      "d": 229,
+      "h": 4,
+      "price": 44
+    },
+    {
+      "name": "Double",
+      "w": 218,
+      "d": 229,
+      "h": 4,
+      "price": 56
+    }
+  ],
+  "colours": [
+    {
+      "name": "Gold grid",
+      "family": "yellow",
+      "swatch": "#f0c043",
+      "stock": [
+        8,
+        1
+      ],
+      "source": "B0835DVYS7",
+      "photos": [
+        {
+          "file": "gold-grid-1",
+          "kind": "main",
+          "source": "8e/8e41172c.jpg"
+        },
+        {
+          "file": "gold-grid-2",
+          "kind": "scene",
+          "note": "on a made bed",
+          "source": "96/96771f9a.jpg"
+        },
+        {
+          "file": "gold-grid-3",
+          "kind": "detail",
+          "note": "close view of a corner of the comforter",
+          "source": "b5/b503259f.jpg"
+        },
+        {
+          "file": "gold-grid-4",
+          "kind": "angle",
+          "note": "showing the pillow sham from the front",
+          "source": "50/505382ae.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy grid",
+      "family": "blue",
+      "swatch": "#23304c",
+      "stock": [
+        6,
+        5
+      ],
+      "source": "B0835FK68F",
+      "photos": [
+        {
+          "file": "navy-grid-1",
+          "kind": "main",
+          "source": "5b/5bce92d5.jpg"
+        },
+        {
+          "file": "navy-grid-2",
+          "kind": "scene",
+          "note": "on a made bed",
+          "source": "ca/ca1a4f43.jpg"
+        },
+        {
+          "file": "navy-grid-3",
+          "kind": "detail",
+          "note": "close view of a corner of the comforter",
+          "source": "54/54410876.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Moved in with this",
+      "text": "Slept under it the first night in the new room. Warm enough and cheerful.",
+      "name": "Kerry A.",
+      "date": "2026-09-03"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Pockets are great",
+      "text": "My glasses and phone live in the side pocket now.",
+      "name": "Devon L.",
+      "date": "2026-10-14"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Thin sheets",
+      "text": "The comforter is good. The sheets are thin and crackle with static.",
+      "name": "Ola B.",
+      "date": "2026-11-21"
+    }
+  ]
+}

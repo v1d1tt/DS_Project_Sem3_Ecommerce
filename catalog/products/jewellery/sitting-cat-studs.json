@@ -1,0 +1,94 @@
+{
+  "item": 181032,
+  "name": "Sitting cat studs",
+  "maker": "Small Orbit",
+  "category": "earrings",
+  "price": 48,
+  "added": "2025-05-14",
+  "summary": "Small cat shaped studs covered in black cubic zirconia, with tails that come off.",
+  "description": "Each cat is silver set all over with tiny black stones, seen from behind with its ears up. The tail is a separate piece, so they can be worn short as plain cats or long with the tail hanging. They are very small, which is the point.",
+  "highlights": [
+    "Black cubic zirconia",
+    "Detachable tail",
+    "950 silver, rhodium plated"
+  ],
+  "size": {
+    "w": 0.5,
+    "d": 0.4,
+    "h": 1.1
+  },
+  "photoWidth": 1,
+  "materials": [
+    "silver",
+    "crystal"
+  ],
+  "specs": {
+    "Metal": "950 sterling silver, rhodium plated",
+    "Stones": "Black cubic zirconia",
+    "Cat alone": "{0.5cm} high and wide",
+    "With tail": "{1.1cm} long"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "cat earrings",
+    "animal studs",
+    "black studs",
+    "cat lover gift",
+    "tiny earrings",
+    "cat jewellery"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141318",
+      "stock": 4,
+      "source": "B07D7PG1FG",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "e2/e26e12be.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen with the tails, one showing its post",
+          "source": "e8/e881678f.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "scene",
+          "note": "shown on a grey head outline for scale",
+          "source": "31/3119bf93.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Tiny cats",
+      "text": "People only notice when close, then they laugh.",
+      "name": "Sofie L.",
+      "date": "2026-04-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Watch the tails",
+      "text": "Easy to drop while fitting. I do it over a towel.",
+      "name": "Rahul V.",
+      "date": "2026-11-03"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Smaller than I thought",
+      "text": "Check the size in the listing. On me they read as two dark dots.",
+      "name": "Gemma T.",
+      "date": "2026-06-28"
+    }
+  ]
+}

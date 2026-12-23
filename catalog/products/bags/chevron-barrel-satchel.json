@@ -1,0 +1,123 @@
+{
+  "item": 172056,
+  "name": "Chevron barrel satchel",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 139,
+  "added": "2025-09-25",
+  "summary": "A leather satchel with a suede chevron and rolled handles.",
+  "description": "The pointed bands of suede and leather across the lower half are what set this one apart. It is a firm barrel shape that stands on its own, zips along the top and carries by two rolled handles. A removable strap clips to rings tucked under them. Inside are two slip pockets and one zip pocket.",
+  "highlights": [
+    "Stands up by itself",
+    "Removable crossbody strap",
+    "Three pockets inside"
+  ],
+  "size": {
+    "w": 28,
+    "d": 13,
+    "h": 21
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "leather",
+    "suede"
+  ],
+  "specs": {
+    "Outer": "Leather with suede panels",
+    "Closure": "Top zip",
+    "Strap": "Removable"
+  },
+  "keywords": [
+    "top handle bag",
+    "satchel",
+    "colour block bag",
+    "barrel bag",
+    "leather handbag"
+  ],
+  "colours": [
+    {
+      "name": "Navy and fuchsia",
+      "family": "multi",
+      "swatch": "#1f2756",
+      "stock": 7,
+      "source": "B06XPGTKD8",
+      "photos": [
+        {
+          "file": "navy-and-fuchsia-1",
+          "kind": "main",
+          "source": "92/9279780a.jpg"
+        },
+        {
+          "file": "navy-and-fuchsia-2",
+          "kind": "angle",
+          "note": "seen at an angle without the strap",
+          "source": "5f/5fcdf838.jpg"
+        },
+        {
+          "file": "navy-and-fuchsia-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "78/78c4081b.jpg"
+        },
+        {
+          "file": "navy-and-fuchsia-4",
+          "kind": "detail",
+          "note": "seen from above with the zip open",
+          "source": "4a/4a437461.jpg"
+        },
+        {
+          "file": "navy-and-fuchsia-5",
+          "kind": "detail",
+          "note": "the base with its metal feet",
+          "source": "3a/3a52a033.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black and blue",
+      "family": "black",
+      "swatch": "#1b1c22",
+      "stock": 8,
+      "source": "B06XPF6V5G",
+      "photos": [
+        {
+          "file": "black-and-blue-1",
+          "kind": "main",
+          "source": "9f/9fbec3bb.jpg"
+        },
+        {
+          "file": "black-and-blue-2",
+          "kind": "angle",
+          "note": "seen at an angle without the strap",
+          "source": "15/15e302d1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks sharp at work",
+      "text": "The stripes make a plain suit look intended. It holds a small notebook and all the usual things.",
+      "name": "Ayesha M.",
+      "date": "2026-11-27"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "No laptop",
+      "text": "It is a neat bag and will not take anything flat and wide. I knew that and still tried once.",
+      "name": "Carla N.",
+      "date": "2026-06-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Feet on the base help",
+      "text": "It goes on cafe floors without worry. The zip was stiff at first.",
+      "name": "Ruth O.",
+      "date": "2026-03-09"
+    }
+  ]
+}

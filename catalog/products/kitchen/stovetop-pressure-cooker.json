@@ -1,0 +1,101 @@
+{
+  "item": 135053,
+  "name": "Stovetop pressure cooker",
+  "maker": "Hearthmoor",
+  "category": "small-appliances",
+  "price": 33,
+  "added": "2026-10-16",
+  "summary": "A small outer-lid pressure cooker with a whistle weight and two cool handles.",
+  "description": "Lentils, chickpeas and rice for two or three people cook in a fraction of the usual time. The weight on top lifts and whistles as pressure builds. Read the instructions before the first use and check the gasket each time.",
+  "highlights": [
+    "Sized for two or three people",
+    "Whistle weight on the lid",
+    "Handles stay cool to hold"
+  ],
+  "size": {
+    "w": 30,
+    "d": 18,
+    "h": 17
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "aluminium"
+  ],
+  "attributes": {
+    "capacity": 3
+  },
+  "specs": {
+    "Capacity": "{3L}",
+    "Diameter": "{17.5cm}",
+    "Lid": "Outer lid with gasket",
+    "In the box": "Pot, lid, weight and gasket"
+  },
+  "keywords": [
+    "cooker",
+    "whistle cooker",
+    "dal cooker",
+    "rice cooker stovetop",
+    "pressure pot"
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "family": "silver",
+      "swatch": "#c3c5c7",
+      "stock": 36,
+      "source": "B07P6X2V2G",
+      "photos": [
+        {
+          "file": "silver-1",
+          "kind": "main",
+          "source": "d1/d161308e.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "silver-2",
+          "kind": "scene",
+          "note": "open with cooked rice on a counter",
+          "source": "85/85bcab19.jpg"
+        },
+        {
+          "file": "silver-3",
+          "kind": "angle",
+          "note": "with the lid off beside the pot",
+          "source": "25/25b13f68.jpg"
+        },
+        {
+          "file": "silver-4",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "95/955de869.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Chickpeas in no time",
+      "text": "No more planning a day ahead for supper. It whistles clearly.",
+      "name": "Kavya I.",
+      "date": "2026-04-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good small size",
+      "text": "Right for two. Do not fill past the line or it spits.",
+      "name": "Louis R.",
+      "date": "2026-07-10"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Smaller than family size",
+      "text": "Three litres sounds a lot until you cook for five.",
+      "name": "Nasrin J.",
+      "date": "2026-09-25"
+    }
+  ]
+}

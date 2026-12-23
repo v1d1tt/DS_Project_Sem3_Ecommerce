@@ -1,0 +1,133 @@
+{
+  "item": 101030,
+  "name": "Lindell loveseat",
+  "maker": "Larkwell",
+  "category": "sofas",
+  "price": 649,
+  "added": "2026-05-29",
+  "summary": "A two seater in velvet with flared arms and bright angled legs.",
+  "description": "Lindell is a small sofa with a deep seat, so two people can sit back without their knees meeting the coffee table. The loose cushions turn over. Chrome legs raise it enough to see the floor underneath, which helps in a narrow flat.",
+  "highlights": [
+    "Hardwood frame with mortise and tenon joints",
+    "Reversible cushions",
+    "Ready in about 15 minutes"
+  ],
+  "size": {
+    "w": 160,
+    "d": 88.9,
+    "h": 86.4,
+    "kg": 39.5
+  },
+  "sizeFrom": "bullets",
+  "measures": {
+    "Seat height": 49.5,
+    "Seat depth": 71.1,
+    "Arm height": 69.9,
+    "Leg height": 15.2
+  },
+  "materials": [
+    "velvet",
+    "polyester",
+    "hardwood",
+    "metal"
+  ],
+  "attributes": {
+    "seats": 2
+  },
+  "specs": {
+    "Cover": "Polyester velvet",
+    "Frame": "Hardwood",
+    "Legs": "Metal, chrome finish",
+    "Assembly": "About 15 minutes"
+  },
+  "keywords": [
+    "small sofa",
+    "two seater",
+    "velvet couch",
+    "love seat",
+    "flat sofa",
+    "green sofa"
+  ],
+  "colours": [
+    {
+      "name": "Emerald",
+      "family": "green",
+      "swatch": "#0f3322",
+      "stock": 10,
+      "source": "B07HZ7TKSV",
+      "model": "B07HZ7TKSV",
+      "photos": [
+        {
+          "file": "emerald-1",
+          "kind": "main",
+          "source": "88/883acc6b.jpg"
+        },
+        {
+          "file": "emerald-2",
+          "kind": "scene",
+          "note": "against a white brick wall with an arched lamp",
+          "source": "07/076ade67.jpg"
+        },
+        {
+          "file": "emerald-3",
+          "kind": "detail",
+          "note": "close view of the arm and velvet",
+          "source": "80/8032deca.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#0c1630",
+      "stock": 17,
+      "source": "B073ZNVMSV",
+      "model": "B073ZNVMSV",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "f8/f8f826c8.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "scene",
+          "note": "against a white brick wall beside a plant",
+          "source": "d9/d9aa1799.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "detail",
+          "note": "close view of one chrome leg",
+          "source": "ca/ca11fc6a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Right for a studio",
+      "text": "It came through a narrow stairwell without trouble and takes up less room than I feared. The green looks rich in daylight.",
+      "name": "Sofia R.",
+      "date": "2026-04-18"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Deep",
+      "text": "I am not tall and I sit with a cushion behind me. My partner stretches out and says it is the best seat in the house.",
+      "name": "Kofi A.",
+      "date": "2026-09-02"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Marks show",
+      "text": "Velvet shows where you have been sitting. I smooth it by hand each evening, which I did not plan on doing.",
+      "name": "Ingrid L.",
+      "date": "2026-11-05"
+    }
+  ]
+}

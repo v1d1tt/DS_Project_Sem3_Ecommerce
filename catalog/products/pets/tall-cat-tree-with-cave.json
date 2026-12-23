@@ -1,0 +1,103 @@
+{
+  "item": 212035,
+  "name": "Tall cat tree with cave",
+  "maker": "Burrow & Bone",
+  "category": "cat-trees",
+  "price": 95,
+  "was": 119,
+  "added": "2025-07-18",
+  "summary": "A grey plush cat tree with a round den, three perches and jute posts.",
+  "description": "The den sits halfway up, with flat platforms above and beside it, so one to three cats can each claim a level. Six posts are partly wrapped in jute for claws. It is a heavy piece and the wide base helps it stay put.",
+  "highlights": [
+    "Round den and several perches",
+    "Jute wrapped posts",
+    "For one to three cats"
+  ],
+  "size": {
+    "w": 61,
+    "d": 72,
+    "h": 128,
+    "kg": 16.72
+  },
+  "materials": [
+    "mdf",
+    "jute",
+    "polyester"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Cover": "Carpet plush",
+    "Posts": "Natural jute wrap",
+    "Suits": "Cats up to {13.6kg}"
+  },
+  "keywords": [
+    "cat tower",
+    "large cat tree",
+    "cat condo",
+    "climbing frame",
+    "scratching tree",
+    "cat furniture"
+  ],
+  "colours": [
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#8d8d8f",
+      "stock": 31,
+      "source": "B07FW7NLP5",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "c6/c6b60adf.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "angle",
+          "note": "seen from one corner",
+          "source": "af/af07f00a.jpg"
+        },
+        {
+          "file": "grey-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "00/000883c8.jpg"
+        },
+        {
+          "file": "grey-4",
+          "kind": "detail",
+          "note": "close view of the den and posts",
+          "source": "d5/d5db1d0f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Three cats, no arguments",
+      "text": "There is a level for each. The top one is the prize.",
+      "name": "Jasmin E.",
+      "date": "2026-06-22"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Long build",
+      "text": "Sort the posts by length before you start screwing.",
+      "name": "Mateusz G.",
+      "date": "2026-03-15"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Sheds a little",
+      "text": "Grey fluff on the rug for the first week or so.",
+      "name": "Clare N.",
+      "date": "2026-11-18"
+    }
+  ]
+}

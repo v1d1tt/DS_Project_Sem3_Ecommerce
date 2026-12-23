@@ -1,0 +1,101 @@
+{
+  "item": 213033,
+  "name": "Grey plastic pet pen with gate",
+  "maker": "store",
+  "category": "crates-gates",
+  "price": 89,
+  "added": "2025-05-01",
+  "summary": "Eight moulded grey panels with a latched gate, for small dogs.",
+  "description": "Heavier and smoother than wire, with no sharp tips. The panels join at the sides and one holds a hinged gate that locks. The maker recommends it for very small and small breeds and says it is not for children.",
+  "highlights": [
+    "Lockable hinged gate",
+    "Indoor or outdoor plastic",
+    "Small breeds only"
+  ],
+  "size": {
+    "w": 149.8,
+    "d": 148.1,
+    "h": 71.6,
+    "kg": 8.42
+  },
+  "photoWidth": 150,
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Panels": "8 interlocking",
+    "Gate": "Hinged, lockable",
+    "Suits": "Extra small and small breeds"
+  },
+  "keywords": [
+    "dog playpen",
+    "puppy enclosure",
+    "plastic fence",
+    "pet gate",
+    "indoor pen"
+  ],
+  "colours": [
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#8f9296",
+      "stock": 8,
+      "source": "B07FD9ZHS8",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "8a/8abb75dc.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "in a room with a young dog inside",
+          "source": "32/32c7a5af.jpg"
+        },
+        {
+          "file": "grey-3",
+          "kind": "angle",
+          "note": "with the gate open",
+          "source": "a9/a9e06eaa.jpg"
+        },
+        {
+          "file": "grey-4",
+          "kind": "detail",
+          "note": "close view of a panel joint",
+          "source": "4e/4e5591d3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Easy to wipe",
+      "text": "Accidents clean off with a cloth. No rust to think about.",
+      "name": "Kayla D.",
+      "date": "2026-04-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stiff joints",
+      "text": "Takes some push to link. It then stays linked.",
+      "name": "Arvid N.",
+      "date": "2026-10-08"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Takes real floor",
+      "text": "It makes a big circle once it is up. Measure the room before you order.",
+      "name": "Pilar R.",
+      "date": "2026-07-30"
+    }
+  ]
+}

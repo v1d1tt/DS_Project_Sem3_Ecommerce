@@ -1,0 +1,94 @@
+{
+  "item": 126037,
+  "name": "Red sun mountain canvas",
+  "maker": "Tilda Voss",
+  "category": "wall-art",
+  "price": 85,
+  "added": "2026-02-03",
+  "summary": "An unframed canvas of a blue mountain, a red sun and grey ridges drawn in fine lines.",
+  "description": "Flat shapes and pale ground make it calm enough for a bedroom, while the sun gives the eye somewhere to land. Some details are painted by hand over the print. Hanging hardware is not included.",
+  "highlights": [
+    "Hand painted details",
+    "Unframed canvas",
+    "Hanging materials not included"
+  ],
+  "size": {
+    "w": 91.4,
+    "d": 3.8,
+    "h": 61,
+    "kg": 2.27
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "canvas",
+    "wood"
+  ],
+  "specs": {
+    "Surface": "Printed canvas with hand painted details",
+    "Frame": "None",
+    "Fixings": "Not included"
+  },
+  "keywords": [
+    "canvas art",
+    "mountain print",
+    "abstract landscape",
+    "mid century art",
+    "above bed art"
+  ],
+  "colours": [
+    {
+      "name": "Blue and red",
+      "family": "blue",
+      "swatch": "#9cc3da",
+      "stock": 39,
+      "source": "B075HXBCMC",
+      "model": "B075HXBCMC",
+      "photos": [
+        {
+          "file": "blue-and-red-1",
+          "kind": "main",
+          "source": "8f/8f8c7573.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "blue-and-red-2",
+          "kind": "scene",
+          "note": "on a white wall above a shelf with a plant",
+          "source": "4e/4e7f483c.jpg"
+        },
+        {
+          "file": "blue-and-red-3",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "37/378c64f2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Calm over the bed",
+      "text": "The texture of the paint shows up close. I did not expect that at this price.",
+      "name": "Elena Z.",
+      "date": "2026-05-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Buy hooks",
+      "text": "Nothing to hang it with. Two picture hooks and it was level.",
+      "name": "Moses K.",
+      "date": "2026-07-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Plain edges",
+      "text": "The sides are plain canvas, visible from the doorway. Not a problem for me.",
+      "name": "Saskia B.",
+      "date": "2026-11-17"
+    }
+  ]
+}

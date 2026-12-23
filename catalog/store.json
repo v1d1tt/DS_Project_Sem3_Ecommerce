@@ -1,0 +1,37 @@
+{
+  "name": "Yardstick",
+  "tagline": "Everything at its true size",
+  "description": "A general store that shows every product at its true size: furniture, lighting, kitchen, shoes, bags, tools and more.",
+  "url": "https://yardstick-store.vercel.app",
+  "email": "hello@yardstick.example",
+  "currency": "USD",
+  "ownLabel": "Yardstick",
+  "sizeClasses": [
+    { "id": 1, "upTo": 5, "name": "up to 5 cm" },
+    { "id": 2, "upTo": 10, "name": "up to 10 cm" },
+    { "id": 3, "upTo": 20, "name": "up to 20 cm" },
+    { "id": 4, "upTo": 30, "name": "up to 30 cm" },
+    { "id": 5, "upTo": 50, "name": "up to 50 cm" },
+    { "id": 6, "upTo": 75, "name": "up to 75 cm" },
+    { "id": 7, "upTo": 100, "name": "up to 1 m" },
+    { "id": 8, "upTo": 150, "name": "up to 1.5 m" },
+    { "id": 9, "upTo": 200, "name": "up to 2 m" },
+    { "id": 10, "upTo": null, "name": "over 2 m" }
+  ],
+  "delivery": {
+    "large": { "side": 120, "kg": 25 },
+    "options": [
+      { "id": "standard", "name": "Standard", "days": [3, 5], "price": 6.5, "freeFrom": 75, "for": "parcel" },
+      { "id": "express", "name": "Express", "days": [1, 2], "price": 16, "freeFrom": null, "for": "parcel" },
+      { "id": "two-person", "name": "Two-person delivery", "days": [6, 9], "price": 49, "freeFrom": 900, "for": "large" }
+    ]
+  },
+  "returns": { "days": 60 },
+  "promos": [
+    { "code": "FIRSTINCH", "text": "10 % off your first order over $50", "kind": "percent", "value": 10, "from": 50, "firstOrder": true },
+    { "code": "BIGFIT", "text": "$40 off orders over $400", "kind": "amount", "value": 40, "from": 400 },
+    { "code": "POSTFREE", "text": "Free standard delivery", "kind": "delivery", "value": 0, "from": 25 }
+  ],
+  "lowStock": 4,
+  "maxPerLine": 20
+}

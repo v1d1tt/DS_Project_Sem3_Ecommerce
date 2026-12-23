@@ -1,0 +1,99 @@
+{
+  "item": 125047,
+  "name": "Patchwork leather cushion",
+  "maker": "Tilda Voss",
+  "category": "cushions",
+  "price": 59,
+  "was": 72,
+  "added": "2026-10-04",
+  "summary": "A square cushion with a front of real leather pieced in four panels.",
+  "description": "Seams cross in the middle of the face and give the leather something to do besides shine. The back is plain cotton, so it does not stick to you or slide off a chair. Expect the hide to darken and soften where it is handled.",
+  "highlights": [
+    "Real leather front",
+    "Cotton back, hidden zip",
+    "Filling included"
+  ],
+  "size": {
+    "w": 45.7,
+    "d": 7.6,
+    "h": 45.7
+  },
+  "materials": [
+    "leather",
+    "cotton"
+  ],
+  "specs": {
+    "Front": "Pieced leather",
+    "Back": "Cotton canvas",
+    "Care": "Spot clean only"
+  },
+  "keywords": [
+    "leather pillow",
+    "tan cushion",
+    "throw pillow",
+    "mid century",
+    "cognac cushion"
+  ],
+  "colours": [
+    {
+      "name": "Camel",
+      "family": "brown",
+      "swatch": "#a85a22",
+      "stock": 39,
+      "source": "B07JLGCKPV",
+      "model": "B07JLGCKPV",
+      "photos": [
+        {
+          "file": "camel-1",
+          "kind": "main",
+          "source": "a7/a7faa76c.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "camel-2",
+          "kind": "scene",
+          "note": "on a dark sofa beside a round side table",
+          "source": "9a/9a4af4cc.jpg"
+        },
+        {
+          "file": "camel-3",
+          "kind": "detail",
+          "note": "close view of the crossed seams",
+          "source": "4e/4e2c9069.jpg"
+        },
+        {
+          "file": "camel-4",
+          "kind": "angle",
+          "note": "seen from the cotton back",
+          "source": "bb/bbf1dcc8.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Smells like a satchel",
+      "text": "Real leather, with small marks in it. Looks better than in the picture.",
+      "name": "Theo K.",
+      "date": "2026-04-06"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Stiff at first",
+      "text": "Not one to nap on. After a month it has relaxed somewhat.",
+      "name": "Abena O.",
+      "date": "2026-07-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Cat left marks",
+      "text": "Claws show. A bit of leather balm mostly hid them.",
+      "name": "Marco G.",
+      "date": "2026-10-30"
+    }
+  ]
+}

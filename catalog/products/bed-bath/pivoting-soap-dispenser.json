@@ -1,0 +1,138 @@
+{
+  "item": 144014,
+  "name": "Pivoting soap dispenser",
+  "maker": "store",
+  "category": "bathroom",
+  "price": 14.5,
+  "added": "2026-05-13",
+  "summary": "A refillable soap pump whose head you press down with the back of one hand.",
+  "description": "The whole top tips to push soap out, so there is no small plunger to grip with wet fingers. The clear base shows when it is running low. A rubber foot keeps it from walking across the basin.",
+  "highlights": [
+    "Works with one hand",
+    "Clear base shows the level",
+    "Rubber base"
+  ],
+  "size": {
+    "w": 9.5,
+    "d": 9.4,
+    "h": 16,
+    "kg": 0.2
+  },
+  "materials": [
+    "plastic",
+    "rubber"
+  ],
+  "specs": {
+    "Body": "Plastic",
+    "Base": "Rubber, non slip",
+    "Use": "Refillable, bathroom or kitchen"
+  },
+  "keywords": [
+    "soap pump",
+    "hand soap",
+    "lotion dispenser",
+    "kitchen soap",
+    "sink accessory",
+    "refillable bottle"
+  ],
+  "colours": [
+    {
+      "name": "Aqua",
+      "family": "blue",
+      "swatch": "#63d2dc",
+      "stock": 20,
+      "source": "B07FFSKF65",
+      "photos": [
+        {
+          "file": "aqua-1",
+          "kind": "main",
+          "source": "ef/ef83e871.jpg"
+        },
+        {
+          "file": "aqua-2",
+          "kind": "scene",
+          "note": "beside a basin tap",
+          "source": "f0/f0117f3a.jpg"
+        },
+        {
+          "file": "aqua-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "d2/d239a7fe.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#222222",
+      "stock": 41,
+      "source": "B07FFTT4SP",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "4d/4d235f5a.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "beside a basin tap",
+          "source": "48/48e7961c.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "with a hand pressing the top",
+          "source": "74/74f817ee.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Nickel",
+      "family": "silver",
+      "swatch": "#b9bab8",
+      "stock": 5,
+      "source": "B07FFTT6DD",
+      "photos": [
+        {
+          "file": "nickel-1",
+          "kind": "main",
+          "source": "f1/f1c2448b.jpg"
+        },
+        {
+          "file": "nickel-2",
+          "kind": "scene",
+          "note": "beside a basin tap",
+          "source": "08/085d899d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Children manage it",
+      "text": "My four year old can work it, which ends the soap arguments.",
+      "name": "Elin F.",
+      "date": "2026-04-03"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fill slowly",
+      "text": "The opening is small. Use a jug with a spout.",
+      "name": "Raj G.",
+      "date": "2026-06-20"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Drips a bit",
+      "text": "A drop collects at the nozzle and lands on the counter.",
+      "name": "Paola V.",
+      "date": "2026-10-10"
+    }
+  ]
+}

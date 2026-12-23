@@ -1,0 +1,135 @@
+{
+  "item": 161083,
+  "name": "Scout strap high-top",
+  "maker": "Cobbe",
+  "category": "trainers",
+  "price": 38,
+  "added": "2026-01-05",
+  "summary": "A children's high-top with four touch straps and a heel loop.",
+  "description": "Four straps run from the toe to above the ankle, so the fit can be loosened over a thick sock or a high instep and there is no lace to come undone. The padded collar sits above the ankle bone. A loop at the back gives small fingers something to pull.",
+  "highlights": [
+    "Four touch-fastening straps",
+    "Padded ankle collar",
+    "Back loop for pulling on"
+  ],
+  "size": {
+    "w": 8,
+    "d": 21,
+    "h": 12
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "faux leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "kids"
+  },
+  "specs": {
+    "Fastening": "Four straps",
+    "Height": "Above the ankle",
+    "Sole": "Flat white"
+  },
+  "care": "Wipe clean. Pick fluff out of the straps.",
+  "keywords": [
+    "boys trainers",
+    "kids high tops",
+    "strap shoes",
+    "hi top sneakers",
+    "children shoes",
+    "chukka"
+  ],
+  "scale": "eu-kids",
+  "colours": [
+    {
+      "name": "Chestnut",
+      "family": "brown",
+      "swatch": "#96502a",
+      "stock": [
+        14,
+        10,
+        7,
+        13,
+        16,
+        1,
+        12
+      ],
+      "source": "B072QCS1NC",
+      "photos": [
+        {
+          "file": "chestnut-1",
+          "kind": "main",
+          "source": "e7/e778b7cc.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "chestnut-2",
+          "kind": "angle",
+          "note": "as a pair, seen from the front",
+          "source": "10/10ce2b89.jpg"
+        },
+        {
+          "file": "chestnut-3",
+          "kind": "detail",
+          "note": "showing the sole",
+          "source": "bf/bfd96996.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy splash",
+      "family": "blue",
+      "swatch": "#1d2436",
+      "stock": [
+        0,
+        6,
+        6,
+        1,
+        0,
+        1,
+        8
+      ],
+      "source": "B071WK8B36",
+      "photos": [
+        {
+          "file": "navy-splash-1",
+          "kind": "main",
+          "source": "cb/cb64d319.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "navy-splash-2",
+          "kind": "angle",
+          "note": "as a pair, seen from the front",
+          "source": "32/32523dcc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Looks smart for a trainer",
+      "text": "The brown passes for a proper shoe at family things. Straps are still sticking well.",
+      "name": "Ines C.",
+      "date": "2026-10-22"
+    },
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Room to grow",
+      "text": "A bit of space at the toe, which I wanted. He calls them his big boots.",
+      "name": "Ravi P.",
+      "date": "2026-04-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Straps collect fluff",
+      "text": "The hooks pick up carpet fibres and need cleaning now and then.",
+      "name": "Helen W.",
+      "date": "2026-08-28"
+    }
+  ]
+}

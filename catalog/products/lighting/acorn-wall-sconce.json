@@ -1,0 +1,95 @@
+{
+  "item": 114025,
+  "name": "Acorn wall sconce",
+  "maker": "store",
+  "category": "wall-lights",
+  "price": 48,
+  "added": "2025-08-17",
+  "summary": "A small plug-in sconce with a faux wood cap over an opal glass shade.",
+  "description": "The light hangs like an acorn from a bent nickel arm: wood look on top, milky glass below. It gives a low, warm glow meant for a bedside or a corridor, not for reading small print. A rotary switch sits on the wall plate.",
+  "highlights": [
+    "Plug in, with rotary switch",
+    "Opal glass shade",
+    "Faux wood cap, nickel arm"
+  ],
+  "size": {
+    "w": 10.8,
+    "d": 21.6,
+    "h": 33
+  },
+  "materials": [
+    "glass",
+    "metal"
+  ],
+  "attributes": {
+    "place": "indoor"
+  },
+  "specs": {
+    "Power": "Plug in",
+    "Switch": "Rotary, on the wall plate",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "bedside sconce",
+    "plug in wall light",
+    "night light",
+    "wood sconce",
+    "mid century sconce",
+    "hallway light"
+  ],
+  "colours": [
+    {
+      "name": "Walnut look and nickel",
+      "family": "brown",
+      "swatch": "#8a4b2e",
+      "stock": 0,
+      "source": "B075HR1XB1",
+      "model": "B075HR1XB1",
+      "photos": [
+        {
+          "file": "walnut-look-and-nickel-1",
+          "kind": "main",
+          "source": "6d/6daac4cc.jpg"
+        },
+        {
+          "file": "walnut-look-and-nickel-2",
+          "kind": "detail",
+          "note": "close view of the wood grain cap",
+          "source": "87/87933732.jpg"
+        },
+        {
+          "file": "walnut-look-and-nickel-3",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "dc/dc9d55f3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Gentle light",
+      "text": "Enough to get up at night without waking anyone.",
+      "name": "Sami R.",
+      "date": "2026-06-06"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Wood is printed",
+      "text": "From the bed you would never know. Up close you can tell.",
+      "name": "Carmen Z.",
+      "date": "2026-10-24"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "A pair by the bed",
+      "text": "Small, cheap and they look good off as well as on.",
+      "name": "Ade F.",
+      "date": "2026-03-30"
+    }
+  ]
+}

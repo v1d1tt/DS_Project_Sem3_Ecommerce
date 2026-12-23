@@ -1,0 +1,97 @@
+{
+  "item": 102053,
+  "name": "Kestrel leather wingback",
+  "maker": "Osterby",
+  "category": "armchairs",
+  "price": 699,
+  "was": 829,
+  "added": "2026-11-07",
+  "summary": "A slim, high wingback in top grain leather with a lumbar pillow.",
+  "description": "The wings and tall back are kept narrow, so Kestrel gives the shape of an old fireside chair without the bulk. The leather pillow fills the small of the back. Long birch legs keep it light on its feet.",
+  "highlights": [
+    "Top grain leather, pillow to match",
+    "Hardwood frame, birch legs",
+    "No assembly"
+  ],
+  "size": {
+    "w": 77.5,
+    "d": 89.5,
+    "h": 101.6,
+    "kg": 25.6
+  },
+  "materials": [
+    "leather",
+    "hardwood",
+    "foam"
+  ],
+  "specs": {
+    "Cover": "Top grain leather",
+    "Frame": "Hardwood",
+    "Legs": "Birch, tapered",
+    "Assembly": "None"
+  },
+  "care": "Wipe with a dry cloth.",
+  "keywords": [
+    "wingback",
+    "high back chair",
+    "leather chair",
+    "fireside chair",
+    "reading chair",
+    "mid century wingback"
+  ],
+  "colours": [
+    {
+      "name": "Saddle",
+      "family": "brown",
+      "swatch": "#9c5f38",
+      "stock": 15,
+      "source": "B075X5445L",
+      "model": "B075X5445L",
+      "photos": [
+        {
+          "file": "saddle-1",
+          "kind": "main",
+          "source": "a7/a7d04036.jpg"
+        },
+        {
+          "file": "saddle-2",
+          "kind": "detail",
+          "note": "close view of the arm and stitching",
+          "source": "0f/0f3bef0b.jpg"
+        },
+        {
+          "file": "saddle-3",
+          "kind": "detail",
+          "note": "close view of one birch leg",
+          "source": "a0/a04709fb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Neck support at last",
+      "text": "The head rest is where my head is. I am tall and that has not happened often.",
+      "name": "Sven O.",
+      "date": "2026-08-24"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Tall in a low room",
+      "text": "It stands higher than the windowsill. It looks fine, just more present than I planned.",
+      "name": "Isabel C.",
+      "date": "2026-05-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Leather marks easily",
+      "text": "A fingernail leaves a line that rubs out with a thumb. I like that. Some people may not.",
+      "name": "Rahul S.",
+      "date": "2026-11-28"
+    }
+  ]
+}

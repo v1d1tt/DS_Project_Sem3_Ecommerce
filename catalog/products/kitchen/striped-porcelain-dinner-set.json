@@ -1,0 +1,107 @@
+{
+  "item": 132068,
+  "name": "Striped porcelain dinner set",
+  "maker": "store",
+  "category": "dinnerware",
+  "price": 58,
+  "added": "2026-05-26",
+  "summary": "White porcelain for six with bright stripes around the plates and down the bowls.",
+  "description": "Thinner and lighter than stoneware, with a broad striped rim on the dinner plates and fine lines on everything else. It suits a table that already has some white in it. The stripes are on the rim, clear of where the knife works.",
+  "highlights": [
+    "Six dinner plates, side plates and bowls",
+    "Light porcelain, easy to stack",
+    "Dishwasher, microwave and freezer safe"
+  ],
+  "size": {
+    "w": 26.7,
+    "d": 26.7,
+    "h": 2.5,
+    "kg": 7.98
+  },
+  "photoWidth": 51,
+  "sizeFrom": "bullets",
+  "measures": {
+    "Side plate across": 19,
+    "Bowl across": 14
+  },
+  "materials": [
+    "porcelain"
+  ],
+  "attributes": {
+    "pieces": 18
+  },
+  "specs": {
+    "Dinner plate": "{27cm} across",
+    "Side plate": "{19cm} across",
+    "Bowl": "{14cm} across",
+    "Service": "Six people"
+  },
+  "keywords": [
+    "crockery",
+    "dinnerware set",
+    "colourful plates",
+    "tableware",
+    "striped plates",
+    "family dinner set"
+  ],
+  "colours": [
+    {
+      "name": "Multi stripe",
+      "family": "multi",
+      "swatch": "#e07b24",
+      "stock": 18,
+      "source": "B07F7TZGV8",
+      "photos": [
+        {
+          "file": "multi-stripe-1",
+          "kind": "main",
+          "source": "05/05cad3aa.jpg"
+        },
+        {
+          "file": "multi-stripe-2",
+          "kind": "angle",
+          "note": "one plate, side plate and bowl",
+          "source": "5e/5e0bb832.jpg"
+        },
+        {
+          "file": "multi-stripe-3",
+          "kind": "detail",
+          "note": "close view of the striped rim",
+          "source": "47/47d7c365.jpg"
+        },
+        {
+          "file": "multi-stripe-4",
+          "kind": "angle",
+          "note": "the three pieces stacked",
+          "source": "bb/bb203f0f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cheerful breakfasts",
+      "text": "The children argue over who gets the orange stripe at the top. Survived a month of the dishwasher.",
+      "name": "Dana P.",
+      "date": "2026-04-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light in the hand",
+      "text": "Easy for my father to carry. Bowls are a cereal size.",
+      "name": "Victor S.",
+      "date": "2026-06-18"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Two arrived broken",
+      "text": "A plate and a bowl were cracked in the box. The replacements were fine.",
+      "name": "Helen O.",
+      "date": "2026-10-01"
+    }
+  ]
+}

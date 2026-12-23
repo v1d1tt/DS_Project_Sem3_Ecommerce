@@ -1,0 +1,428 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Product",
+  "description": "One product of the shop. Measures are in cm and kg, prices in dollars.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item",
+    "name",
+    "maker",
+    "category",
+    "price",
+    "added",
+    "summary",
+    "description",
+    "highlights",
+    "size",
+    "materials",
+    "keywords",
+    "colours",
+    "reviews"
+  ],
+  "definitions": {
+    "text": {
+      "type": "string",
+      "pattern": "^[^\"\\u2014\\u2013!]*$"
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "kind"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "File name in web/public/photos/<item>/, without ending."
+        },
+        "kind": {
+          "enum": [
+            "main",
+            "angle",
+            "detail",
+            "scene"
+          ],
+          "description": "main: whole product, cut out. scene: in a room or in use."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "What the photo shows. Follows the product name, lower case."
+        },
+        "source": {
+          "type": "string",
+          "description": "Photo id in the source data set."
+        },
+        "cut": {
+          "enum": [
+            "object",
+            "solid",
+            "whole",
+            "glass",
+            "outline",
+            "fine"
+          ],
+          "description": "How the main photo is cut out. Leave it away: the default fits most photos. See scripts/photos/cutout.py."
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "item": {
+      "type": "integer",
+      "minimum": 100000,
+      "maximum": 999999,
+      "description": "Item number. Two digits department, one digit category, two digits running number, one check digit."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 48
+    },
+    "maker": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Dollars."
+    },
+    "was": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Earlier price in dollars. Leave out if there is no offer."
+    },
+    "added": {
+      "type": "string",
+      "pattern": "^20\\d\\d-\\d\\d-\\d\\d$"
+    },
+    "summary": {
+      "$ref": "#/definitions/text",
+      "maxLength": 130
+    },
+    "description": {
+      "$ref": "#/definitions/text",
+      "minLength": 100,
+      "maxLength": 520
+    },
+    "highlights": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "maxLength": 70
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "w",
+        "d",
+        "h"
+      ],
+      "properties": {
+        "w": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Left to right, cm."
+        },
+        "d": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Front to back, cm."
+        },
+        "h": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Floor to top, cm."
+        },
+        "kg": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "photoWidth": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Width in cm of what the main photos show. Only needed when a photo shows a set, a folded blanket or a part: npm run catalog asks for it."
+    },
+    "sizeFrom": {
+      "enum": [
+        "bullets",
+        "photo"
+      ],
+      "description": "Set if the size does not come from the size fields of the source."
+    },
+    "measures": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "description": "More lengths in cm, for example Seat height."
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "acrylic",
+          "aluminium",
+          "bamboo",
+          "brass",
+          "canvas",
+          "cast iron",
+          "ceramic",
+          "cork",
+          "cotton",
+          "crystal",
+          "down",
+          "fabric",
+          "faux leather",
+          "foam",
+          "glass",
+          "gold plated",
+          "hardwood",
+          "iron",
+          "jute",
+          "leather",
+          "linen",
+          "marble",
+          "mdf",
+          "memory foam",
+          "mesh",
+          "metal",
+          "microfibre",
+          "neoprene",
+          "nylon",
+          "paper",
+          "plastic",
+          "plywood",
+          "polyester",
+          "porcelain",
+          "rattan",
+          "resin",
+          "rubber",
+          "silicone",
+          "silver",
+          "stainless steel",
+          "steel",
+          "stone",
+          "stoneware",
+          "suede",
+          "synthetic",
+          "velvet",
+          "vinyl",
+          "wicker",
+          "wood",
+          "wool",
+          "zinc"
+        ]
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number"
+        ]
+      },
+      "description": "Values for filters. See catalog/departments.json."
+    },
+    "specs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "care": {
+      "type": "string"
+    },
+    "keywords": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": {
+        "type": "string",
+        "pattern": "^[^A-Z]+$"
+      }
+    },
+    "scale": {
+      "enum": [
+        "eu-women",
+        "eu-men",
+        "eu-kids"
+      ],
+      "description": "Shoe size range."
+    },
+    "sizes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "price"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "w": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "d": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "h": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "kg": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "price": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "colours": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "family",
+          "swatch",
+          "stock",
+          "photos"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "family": {
+            "enum": [
+              "black",
+              "white",
+              "grey",
+              "beige",
+              "brown",
+              "red",
+              "orange",
+              "yellow",
+              "green",
+              "blue",
+              "purple",
+              "pink",
+              "gold",
+              "silver",
+              "clear",
+              "multi"
+            ]
+          },
+          "swatch": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "stock": {
+            "description": "One number, or one number for each size.",
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "description": "3D model id in the source data set."
+          },
+          "photos": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/definitions/photo"
+            }
+          }
+        }
+      }
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "stars",
+          "fit",
+          "title",
+          "text",
+          "name",
+          "date"
+        ],
+        "properties": {
+          "stars": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "fit": {
+            "enum": [
+              "smaller",
+              "expected",
+              "larger"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 400
+          },
+          "name": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

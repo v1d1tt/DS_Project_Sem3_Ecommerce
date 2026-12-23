@@ -1,0 +1,100 @@
+{
+  "item": 212019,
+  "name": "Scratching tunnel cave",
+  "maker": "Burrow & Bone",
+  "category": "cat-trees",
+  "price": 24,
+  "added": "2026-08-09",
+  "summary": "A low grey tunnel with a jute scratching band and a fleece floor.",
+  "description": "A kitten or small cat can hide inside, nap on the fleece and claw the woven band over the top. It sits flat on the floor and takes up little room. The colours are quiet enough to leave in a living room.",
+  "highlights": [
+    "Cave and scratcher in one",
+    "Jute scratching band",
+    "For small cats and kittens"
+  ],
+  "size": {
+    "w": 32,
+    "d": 50,
+    "h": 20,
+    "kg": 1.33
+  },
+  "materials": [
+    "jute",
+    "fabric"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Suits": "One cat up to {3.6kg}",
+    "Scratching": "Natural jute fibre",
+    "Floor": "Pale fleece"
+  },
+  "keywords": [
+    "cat cave",
+    "cat tunnel bed",
+    "kitten scratcher",
+    "hideaway",
+    "jute scratcher"
+  ],
+  "colours": [
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#77705f",
+      "stock": 32,
+      "source": "B07FVXZ4C5",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "04/042b98dc.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "with a cat lying inside",
+          "source": "81/81888a52.jpg"
+        },
+        {
+          "file": "grey-3",
+          "kind": "angle",
+          "note": "looking into the opening",
+          "source": "e6/e65abdb9.jpg"
+        },
+        {
+          "file": "grey-4",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "a6/a6fc2b93.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Kitten fort",
+      "text": "She hides inside and ambushes our feet whenever we walk past it.",
+      "name": "Vanessa T.",
+      "date": "2026-04-06"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light and a bit mobile",
+      "text": "It scoots on the wooden floor when clawed hard.",
+      "name": "Owen R.",
+      "date": "2026-09-03"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small inside",
+      "text": "Our adult cat only gets halfway in. Order knowing that.",
+      "name": "Meera S.",
+      "date": "2026-07-17"
+    }
+  ]
+}

@@ -1,127 +1,73 @@
-# PRD: Trie & True
+# PRD: Yardstick
 
-A bookshop of myth and history where every feature runs on a data structure written by hand, and an X-ray panel shows that structure at work.
+A general online store that shows every product at its true size. Colour means size: each product gets one of ten colours by its longest side, so a shopper can walk the shop from a ring to a sofa.
 
-Owner: Vidit Arora. Written 2026-12-16. The owner gave a free hand for this upgrade ("decide everything, show me at the end"), so the choices below were made without an interview; each has a written reason so the owner can change it.
+Owner: Vidit Arora. Version 2 of this plan, written 2026-12-23. It replaces the bookshop plan of version 0.1.0 (see the git history). The owner gave a free hand, so the choices below were made without an interview. Each one has a written reason, and the owner can change it.
 
 ## Problem
 
-The semester-3 project claimed to teach data structures, but it only called the C++ standard library, kept plain-text passwords, and lost every order on restart. A recruiter or a student could not see any data structure do anything.
+1. Version 0.1.0 sold only books and explained its own data structures on the page. A visitor saw a study project, not a shop.
+2. Online shops hide the fact that decides many returns: the size. Dimensions sit in a table far down the page, and photos show a ring and a sofa at the same width.
 
 ## Users
 
-1. **Reader (shopper):** finds a book, compares prices, fills a cart, checks out.
-2. **Desk clerk (back office):** works the order queue, express orders first.
-3. **Student or recruiter:** opens the X-ray on any action to see which structure ran, which nodes it touched and how many steps it took, and compares it with a naive version in the Lab.
+1. **Shopper**, often on a phone with a tape measure in the other hand. Wants to know: does it fit, what does it cost, when does it come.
+2. **Store manager**. Packs orders, watches stock, changes prices.
+3. **Developer** who opens the repository. Wants to run it, change one product or one button, and see the result in seconds.
+4. **Recruiter** with three minutes. Wants proof that this is a complete product with sound engineering.
 
-## Goals
+## What makes it different
 
-- Every store feature is backed by a hand-written structure in Rust, tested against a reference (the Rust standard library or a brute-force version) with property tests.
-- The X-ray shows the real trace of the operation the user just did, not an animation made up in the browser.
-- The live site works instantly for anyone: no sign-up, no server cold start, no cost.
-- One command to run, test and build. CI checks every PR.
+- **Colour means size.** Ten size classes from 'up to 5 cm' to 'over 2 m', one colour each. The colour is always shown together with the measure in text, never alone.
+- **The line-up.** The home page puts products from all departments on one floor line at the same scale. Pick a size and the camera zooms there.
+- **Fits my space.** Type the width, depth and height of a gap. The shop shows what fits, best fit first.
+- **To scale.** Any listing can switch from photos to true relative size. A product page draws the product next to a person, a door or a coin.
+- **One unit switch.** cm or inches, in the header, for the whole shop, text included.
 
-## Non-goals
+## Scope
 
-- Real payments, real accounts, shipping. The shop is a demo and says so on every page.
-- A multi-user server. Each visitor gets a private store in their own browser (see ADR 0001).
+A visitor can: browse 12 departments, search with typos, synonyms and limits ('black lamp under $60'), filter with live counts, compare, save, see stock, choose colour and size, use a cart with undo, use promo codes, check out as a guest, follow, cancel and return an order, buy again, write a review, look at products in 3D. A manager can pack orders, change stock and prices, and read sales.
 
-## Features and the structure behind each
+Pages that a shop needs: help, delivery, returns, size guide, privacy, terms, photo credits.
 
-| # | Feature | Structure (hand-written) | Reference it is tested against |
-|---|---|---|---|
-| 2 | Search as you type over titles, authors and cultures | Trie with ranked completions | Linear scan with `starts_with` |
-| 3 | Sort by price, price range filter, "cheaper than N% of the shop" | AVL tree with subtree sizes (order-statistic tree) | `BTreeMap` + sort |
-| 4 | Recently viewed books, fast book pages | LRU cache (hash map + doubly linked list in an arena) | `VecDeque` model |
-| 4 | Cart with undo and redo | Two stacks of cart commands | Replaying the command list |
-| 5 | Order desk: express first, then oldest first | Binary min-heap with a stable sequence number | `BinaryHeap` + sort |
-| 5 | Order history, newest on top | Stack | `Vec` |
-| 6 | "Readers also bought" | Weighted undirected graph (adjacency lists) | Pair counting by brute force |
-| 6 | Bestsellers | Top-k with a size-k heap | Full sort |
-| 7 | Lab | Benchmarks of each structure against its naive version, run live in the browser | n/a |
+## Not in scope
 
-Every operation returns a `Trace` (steps with node ids and actions) and an operation count, which the X-ray draws.
+- Payments. The shop is a demo and says so on every page. It never asks for a card number.
+- Accounts on a server. Each visitor has a private store in their own browser (ADR 0001). The privacy page says it in one paragraph.
+- Names of data structures or algorithms on the site. They belong in `docs/engine.md`.
 
 ## Data
 
-`catalog/books.json`: about 180 real public-domain works (epics, sagas, histories) from more than 15 cultures, with the English edition and its year (all before 1929). Price, format and stock are made up by a seeded script and are labelled as demo data. Covers are drawn as typography in SVG, so the repo has no third-party images. The Lab also uses a generated catalog of up to 100,000 synthetic titles, labelled as synthetic.
+About 330 products with real photos and real sizes from Amazon Berkeley Objects (CC BY 4.0, credit page and `catalog/CREDITS.md`). Maker names, product names, prices, stock, reviews and the order history are made up. Reviews are marked as sample reviews on the site.
 
 ## Stack
 
-```
-Part: core language
-AI default: TypeScript everywhere
-Options: TypeScript | Rust | C++ (old)
-Pick: Rust (stable 1.100, edition 2024)
-Reason: Data structures with ownership rules (arena indices instead of pointers) teach more than in a garbage-collected language. Fills the owner's Rust gap.
-Ledger: no project uses Rust yet.
+| Part | Usual default | Options looked at | Pick and reason |
+|---|---|---|---|
+| Store logic | TypeScript in the page, or a hosted search service | TypeScript, Rust, Algolia or Meilisearch | Rust, compiled to WebAssembly, in a worker. The engine exists, has property tests, and the page never blocks on a filter. No service, no key, no cost |
+| Screens | React with Next.js | Next.js, Nuxt, Vue with Vite | Vue 3 with Vite, already here. Pages are prerendered by a small script, so there is no server to run |
+| Styling | Tailwind | Tailwind, UnoCSS, plain CSS | Plain CSS with design tokens and cascade layers. The design system is a set of rules about length and colour, and tokens say that directly |
+| Typeface | Inter | 17 open typefaces drawn on the same screen | National Park (OFL): letters made for a router bit in wood, with tabular digits and true fractions for inches |
+| Photos | Unsplash links | Unsplash, generated images, ABO | ABO: the only open set with real measures and 3D models for the same products |
+| 3D | three.js by hand | three.js, model-viewer | `<model-viewer>`: AR on phones and hotspots come built in |
+| Host | Vercel | Vercel, Netlify, Cloudflare | Vercel, already connected to the repository |
 
-Part: runtime of the core
-AI default: a Node or Python API server
-Options: server (Axum) | WebAssembly in the browser | both
-Pick: WebAssembly in a Web Worker, built with wasm-bindgen 0.2.130 (ADR 0001)
-Reason: Instant demo with no host account, no cold start and no running cost; the X-ray can trace every step without network calls. The engine crate stays pure Rust and could be put behind a server later.
-Ledger: Shrinkr used C++ to WASM (Emscripten); this one uses the Rust toolchain.
+## Metrics
 
-Part: frontend framework
-AI default: React / Next.js
-Options: React | Vue 3 | Lit | Angular
-Pick: Vue 3.5 with `<script setup>` and TypeScript, Vite 8, Vue Router 5
-Reason: Not used in the portfolio yet (Svelte, Solid and plain TS are). Single-file components keep a diagram's template, logic and style in one place.
-Ledger: none.
-
-Part: styling
-AI default: Tailwind + shadcn/ui
-Options: Tailwind | plain CSS with custom properties | UnoCSS
-Pick: plain CSS with custom properties, nesting and OKLCH colours, scoped per component
-Reason: The owner can read every rule; the look is hand-made, not a component kit.
-Ledger: Talent-Bridge and Shrinkr also use plain CSS.
-
-Part: persistence
-AI default: a hosted database
-Options: hosted Postgres | IndexedDB snapshot | IndexedDB event log
-Pick: IndexedDB event log (idb-keyval 6.3), replayed into the engine on load (ADR 0002)
-Reason: Replaying a log into in-memory structures is how databases rebuild indexes; it shows that idea and needs no server.
-Ledger: Sports Insight Bot used IndexedDB as a snapshot store.
-
-Part: host
-AI default: Vercel
-Options: Vercel | Cloudflare Pages | GitHub Pages
-Pick: Vercel static deploy (owner's Hobby team is signed in)
-Reason: A static site needs no server; Vercel gives a preview per PR. Cloudflare and GitHub Pages would need new setup by the owner.
-Ledger: Sports Insight Bot.
-
-Part: tests
-AI default: Jest
-Options: cargo test + proptest + criterion | Vitest | Playwright
-Pick: all of: proptest 1.12 (differential property tests), criterion 0.8 (benchmarks), Vitest 5.1, Playwright 1.66
-Reason: Property tests against a reference are the right proof for a data structure; Playwright checks the real page.
-Ledger: Vitest and Playwright are in other projects; proptest and criterion are new.
-
-Part: lint and format
-AI default: ESLint + Prettier
-Options: ESLint | oxlint | Biome
-Pick: rustfmt + clippy (deny warnings); oxlint 1.98 + vue-tsc for the web app
-Reason: oxlint is fast and needs almost no config.
-Ledger: none.
-```
-
-## Security
-
-There is no server and no account, so the endpoint table is replaced by a browser threat table in `docs/security/browser.md`: user text is rendered as text only, a strict Content-Security-Policy (no inline scripts, `wasm-unsafe-eval` only), no third-party requests, and input limits enforced in the engine (quantities, text length, event log size).
+Targets and results are in [metrics.md](metrics.md). Each number has a script that measures it again.
 
 ## Slices
 
-1. Walking skeleton: engine crate, WASM build, Vue page that shows the catalog size from the engine, CI, Vercel deploy.
-2. Shelf and search: catalog grid with typographic covers, trie search as you type, X-ray of the trie path.
-3. Price tree: sort and price range with the AVL tree, rank text, X-ray of the tree and its rotations.
-4. Book page and cart: LRU recently viewed, cart with undo/redo stacks, event log in IndexedDB.
-5. Checkout and order desk: express-first heap, history stack, simulated shoppers.
-6. Recommendations: co-purchase graph and top-k bestsellers.
-7. Lab: live benchmarks against naive versions, criterion results in the docs.
+Each slice is one branch, one pull request and one GitHub issue, and it ships to the live site.
 
-Then: state-machine pass, architecture pass, review (code, security, edge cases), UI pass, demo video and finish.
-
-## Merge policy
-
-The owner granted merge rights for this project (free-hand brief, 2026-12-16). Each slice is a branch and a PR into `main`, merged automatically when the required CI check passes.
+| Slice | What the visitor gets |
+|---|---|
+| 08 General store | New name, new look, 12 departments, listings with filters, product pages, cart |
+| 09 Search | Typos, synonyms, limits in the query, suggestions, no dead ends |
+| 10 Cart | Save for later, undo, promo codes, delivery options |
+| 11 Orders | Checkout, confirmation, tracking, cancel, return, buy again |
+| 12 Account | Saved items, compare, reviews, recently viewed, address book |
+| 13 True size | Fits my space, to-scale views, 3D and AR |
+| 14 Store manager | Packing queue, stock, prices, sales |
+| 15 Developer experience | One-command start, no Rust needed for UI work, product wizard, component page, docs |
+| 16 Release | Quality pass, metrics, README, demo video, version 1.0.0 |

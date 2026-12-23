@@ -1,0 +1,144 @@
+{
+  "item": 143024,
+  "name": "Cotton towel set, six pieces",
+  "maker": "store",
+  "category": "towels-mats",
+  "price": 29,
+  "was": 36,
+  "added": "2025-08-01",
+  "summary": "Two bath towels, two hand towels and two face cloths in cotton dyed to resist fading.",
+  "description": "A full set for one bathroom at a modest weight, so it dries quickly and takes little space in the machine. The dye is chosen to hold its colour through washing. A flat band runs across each piece.",
+  "highlights": [
+    "Six pieces in one colour",
+    "Fade resistant cotton",
+    "Dries quickly"
+  ],
+  "size": {
+    "w": 70,
+    "d": 137,
+    "h": 1
+  },
+  "photoWidth": 38,
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Pieces": "2 bath, 2 hand, 2 face",
+    "Fibre": "100% cotton",
+    "Care": "Machine wash"
+  },
+  "keywords": [
+    "towel bale",
+    "hand towel",
+    "face cloth",
+    "bathroom set",
+    "guest towels",
+    "student towels"
+  ],
+  "colours": [
+    {
+      "name": "Teal",
+      "family": "green",
+      "swatch": "#00878a",
+      "stock": 0,
+      "source": "B014IID1P0",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "6e/6e9ef188.jpg"
+        },
+        {
+          "file": "teal-2",
+          "kind": "angle",
+          "note": "with one towel folded back",
+          "source": "5d/5d667a9a.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "detail",
+          "note": "close view of the band",
+          "source": "d3/d3db0925.jpg"
+        },
+        {
+          "file": "teal-4",
+          "kind": "angle",
+          "note": "seen laid flat",
+          "source": "7f/7f821ce5.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#1c2a63",
+      "stock": 8,
+      "source": "B00Q7JFDKK",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "fc/fccc9eb3.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "angle",
+          "note": "with one towel folded back",
+          "source": "78/788714f5.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "detail",
+          "note": "close view of the band",
+          "source": "e0/e0d9344c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f0f0ee",
+      "stock": 27,
+      "source": "B00Q7JEEF0",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "9d/9ddb4955.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "angle",
+          "note": "with one towel folded back",
+          "source": "52/527f170b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good value",
+      "text": "Not fluffy like a spa, but they wash well and match.",
+      "name": "Joanna T.",
+      "date": "2026-03-17"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Colour held",
+      "text": "Twenty washes in and the teal looks as it did.",
+      "name": "Femi O.",
+      "date": "2026-09-07"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Bath towels are small",
+      "text": "The big ones do not wrap all the way round me. The rest are fine.",
+      "name": "Hugo M.",
+      "date": "2026-11-14"
+    }
+  ]
+}

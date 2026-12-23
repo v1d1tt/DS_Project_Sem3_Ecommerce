@@ -1,0 +1,108 @@
+{
+  "item": 107037,
+  "name": "Thistle iron bed",
+  "maker": "Fennick",
+  "category": "beds-headboards",
+  "price": 549,
+  "added": "2025-08-29",
+  "summary": "A queen metal bed with arched spindle ends in dark bronze.",
+  "description": "Head and foot are both open arches filled with thin turned spindles, so light and wall colour show through. It suits a cottage room or a loft. Building it is a job for two people.",
+  "highlights": [
+    "Queen size",
+    "Metal frame in dark bronze",
+    "Two people, 30 to 60 minutes"
+  ],
+  "size": {
+    "w": 163.8,
+    "d": 217.2,
+    "h": 139.7,
+    "kg": 39.9
+  },
+  "materials": [
+    "metal",
+    "iron"
+  ],
+  "specs": {
+    "Size": "Queen, mattress not included",
+    "Material": "Metal",
+    "Finish": "Dark bronze",
+    "Assembly": "Two people, 30 to 60 minutes"
+  },
+  "care": "Dust with a dry cloth.",
+  "keywords": [
+    "metal bed",
+    "queen bed",
+    "iron style bed",
+    "bed frame",
+    "vintage bed",
+    "spindle bed"
+  ],
+  "colours": [
+    {
+      "name": "Dark bronze",
+      "family": "brown",
+      "swatch": "#3f322a",
+      "stock": 7,
+      "source": "B07B4XK5V7",
+      "model": "B07B4XK5V7",
+      "photos": [
+        {
+          "file": "dark-bronze-1",
+          "kind": "main",
+          "source": "8f/8fa9fb20.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "dark-bronze-2",
+          "kind": "scene",
+          "note": "made up with a red checked throw",
+          "source": "ce/ce0a13db.jpg"
+        },
+        {
+          "file": "dark-bronze-3",
+          "kind": "angle",
+          "note": "seen from the foot end",
+          "source": "46/46fc9691.jpg"
+        },
+        {
+          "file": "dark-bronze-4",
+          "kind": "detail",
+          "note": "close view of a turned spindle",
+          "source": "f8/f8af39c0.jpg"
+        },
+        {
+          "file": "dark-bronze-5",
+          "kind": "detail",
+          "note": "close view of the curved rail",
+          "source": "49/497dbe91.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks old, stays quiet",
+      "text": "I expected a metal bed to clank. Tightened well, it does not.",
+      "name": "Ottilie B.",
+      "date": "2026-07-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Many small bolts",
+      "text": "Sort them before you start. The finish is a warm brown, nicer than black.",
+      "name": "Chidi M.",
+      "date": "2026-05-11"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Takes floor space",
+      "text": "The curved ends stick out further than our old divan. Measure first.",
+      "name": "Pia H.",
+      "date": "2026-11-25"
+    }
+  ]
+}

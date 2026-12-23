@@ -1,0 +1,124 @@
+{
+  "item": 193045,
+  "name": "Arched drawer pull",
+  "maker": "Gripstone",
+  "category": "handles-knobs",
+  "price": 26,
+  "added": "2025-06-28",
+  "summary": "A gently arched handle with squared feet. Sold as ten.",
+  "description": "The wide middle gives a comfortable hold, and the stepped feet sit well on panelled doors. Two screws fix each one from behind. Measure hole to hole on the old handles, since that figure decides the fit.",
+  "highlights": [
+    "Ten handles with screws",
+    "Broad arched grip",
+    "Stepped feet"
+  ],
+  "size": {
+    "w": 11.1,
+    "d": 2.7,
+    "h": 1.5,
+    "kg": 0.08
+  },
+  "photoWidth": 8,
+  "measures": {
+    "Hole spacing": 9.5
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "pack": 10
+  },
+  "specs": {
+    "Pack": "10 handles",
+    "Length": "{11cm}",
+    "Hole spacing": "{9.5cm}",
+    "Stands out": "{2.7cm}"
+  },
+  "keywords": [
+    "cabinet handle",
+    "arch pull",
+    "classic handle",
+    "cupboard door",
+    "drawer handle"
+  ],
+  "colours": [
+    {
+      "name": "Brushed brass",
+      "family": "gold",
+      "swatch": "#e3c46b",
+      "stock": 25,
+      "source": "B07S9SQHSQ",
+      "photos": [
+        {
+          "file": "brushed-brass-1",
+          "kind": "main",
+          "source": "84/84b7adc4.jpg"
+        },
+        {
+          "file": "brushed-brass-2",
+          "kind": "scene",
+          "note": "upright on a pair of white doors",
+          "source": "2c/2cf47fea.jpg"
+        },
+        {
+          "file": "brushed-brass-3",
+          "kind": "scene",
+          "note": "level on a white drawer",
+          "source": "05/058de048.jpg"
+        },
+        {
+          "file": "brushed-brass-4",
+          "kind": "angle",
+          "note": "seen from the side to show the arch",
+          "source": "f0/f0b737f6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Polished chrome",
+      "family": "silver",
+      "swatch": "#8f8a94",
+      "stock": 36,
+      "source": "B01N1364HX",
+      "photos": [
+        {
+          "file": "polished-chrome-1",
+          "kind": "main",
+          "source": "14/14561f5a.jpg"
+        },
+        {
+          "file": "polished-chrome-2",
+          "kind": "angle",
+          "note": "side view of the arch",
+          "source": "47/47933339.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Nice to hold",
+      "text": "Rounded where the hand goes. No sharp corners.",
+      "name": "Fatima Z.",
+      "date": "2026-03-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Pale brass",
+      "text": "The gold is lighter than my tap. Still pleased.",
+      "name": "George T.",
+      "date": "2026-06-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Matched the holes",
+      "text": "Went straight on where the old ones were.",
+      "name": "Ana C.",
+      "date": "2026-12-07"
+    }
+  ]
+}

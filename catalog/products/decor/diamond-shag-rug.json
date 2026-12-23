@@ -1,0 +1,132 @@
+{
+  "item": 121095,
+  "name": "Diamond shag rug",
+  "maker": "store",
+  "category": "rugs",
+  "price": 279,
+  "was": 329,
+  "added": "2026-02-28",
+  "summary": "A deep cream shag with a charcoal diamond trellis and tasselled ends.",
+  "description": "The pile is about {3cm} deep, so this is a rug for sitting and lying on rather than for dining chairs or a tight door. The dark lines are woven into the cream and stay readable even when the pile leans. Vacuum without a beater bar.",
+  "highlights": [
+    "Deep pile, soft to sit on",
+    "Power loomed polypropylene",
+    "Tassels on the short ends"
+  ],
+  "size": {
+    "w": 238.8,
+    "d": 320,
+    "h": 3.2,
+    "kg": 20.41
+  },
+  "materials": [
+    "synthetic"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Pile": "100% polypropylene",
+    "Weave": "Power loomed",
+    "Pile height": "High, {3cm}",
+    "Origin": "India"
+  },
+  "keywords": [
+    "shag rug",
+    "moroccan rug",
+    "fluffy rug",
+    "berber style",
+    "cream rug",
+    "high pile",
+    "bedroom carpet"
+  ],
+  "sizes": [
+    {
+      "name": "Large",
+      "w": 238.8,
+      "d": 320,
+      "h": 3.2,
+      "price": 279
+    },
+    {
+      "name": "Medium",
+      "w": 160,
+      "d": 241.3,
+      "h": 3.2,
+      "price": 159
+    },
+    {
+      "name": "Small",
+      "w": 119.4,
+      "d": 200.7,
+      "h": 3.2,
+      "price": 99
+    }
+  ],
+  "colours": [
+    {
+      "name": "Cream and charcoal",
+      "family": "beige",
+      "swatch": "#ddd0b8",
+      "stock": [
+        0,
+        16,
+        12
+      ],
+      "source": "B075ZBLWCD",
+      "model": "B075ZBLWCD",
+      "photos": [
+        {
+          "file": "cream-and-charcoal-1",
+          "kind": "main",
+          "source": "fc/fcb1a09e.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "cream-and-charcoal-2",
+          "kind": "detail",
+          "note": "close view of the diamonds",
+          "source": "b8/b8ec2614.jpg"
+        },
+        {
+          "file": "cream-and-charcoal-3",
+          "kind": "detail",
+          "note": "with one corner rolled to show the back",
+          "source": "f3/f31c54ce.jpg"
+        },
+        {
+          "file": "cream-and-charcoal-4",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "4b/4bffff1a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Floor is now a seat",
+      "text": "We stopped using the sofa for films. The deep pile is the whole point.",
+      "name": "Isabel G.",
+      "date": "2026-03-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Door catches",
+      "text": "It will not go under the balcony door, so I turned it a quarter. Otherwise very happy.",
+      "name": "Sanjay I.",
+      "date": "2026-07-02"
+    },
+    {
+      "stars": 2,
+      "fit": "larger",
+      "title": "Hard to clean",
+      "text": "Crumbs sink to the bottom and stay there. Beautiful, but not for a house with small children.",
+      "name": "Olga P.",
+      "date": "2026-11-29"
+    }
+  ]
+}

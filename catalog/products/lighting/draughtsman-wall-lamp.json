@@ -1,0 +1,103 @@
+{
+  "item": 114017,
+  "name": "Draughtsman wall lamp",
+  "maker": "Lumley",
+  "category": "wall-lights",
+  "price": 79,
+  "added": "2026-05-03",
+  "summary": "A copper task light on a jointed arm, to plug in or wire in.",
+  "description": "The arm folds flat against the wall or reaches out over a bed or desk, and the cone shade turns to aim the light. You can plug it into a socket, so no electrician is needed for that, or hardwire it for a clean wall. The inside of the shade glows orange.",
+  "highlights": [
+    "Jointed arm folds and reaches",
+    "Plug in or hardwire",
+    "Bulb included"
+  ],
+  "size": {
+    "w": 19.1,
+    "d": 48.3,
+    "h": 31.8,
+    "kg": 1.22
+  },
+  "photoWidth": 36,
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "place": "indoor"
+  },
+  "specs": {
+    "Power": "Plug in or hardwired",
+    "Cord": "Up to {304.8cm}",
+    "Bulb": "Included",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "wall sconce",
+    "swing arm lamp",
+    "bedside wall light",
+    "copper lamp",
+    "reading light",
+    "plug in sconce"
+  ],
+  "colours": [
+    {
+      "name": "Copper",
+      "family": "orange",
+      "swatch": "#c07a5c",
+      "stock": 12,
+      "source": "B07B4YVXC7",
+      "model": "B07B4YVXC7",
+      "photos": [
+        {
+          "file": "copper-1",
+          "kind": "main",
+          "source": "03/03de38ef.jpg"
+        },
+        {
+          "file": "copper-2",
+          "kind": "scene",
+          "note": "over an armchair by a window",
+          "source": "91/91bc35e8.jpg"
+        },
+        {
+          "file": "copper-3",
+          "kind": "detail",
+          "note": "close view of the lit cone shade",
+          "source": "28/28d691a7.jpg"
+        },
+        {
+          "file": "copper-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "4d/4d274793.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Replaced my bedside table lamp",
+      "text": "The table is clear now and the light goes right onto the book.",
+      "name": "Dana W.",
+      "date": "2026-04-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Cord shows",
+      "text": "If you plug it in the cord runs down the wall. I painted a cable cover.",
+      "name": "Jonas H.",
+      "date": "2026-09-05"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good for the easel",
+      "text": "I paint in the evenings and can pull it close to the canvas.",
+      "name": "Mireille L.",
+      "date": "2026-11-16"
+    }
+  ]
+}

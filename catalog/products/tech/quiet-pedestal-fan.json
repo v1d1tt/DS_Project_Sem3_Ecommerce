@@ -1,0 +1,93 @@
+{
+  "item": 155028,
+  "name": "Quiet pedestal fan",
+  "maker": "Voltry",
+  "category": "fans-air",
+  "price": 55,
+  "added": "2025-03-11",
+  "summary": "A white standing fan with an oscillating head and a quiet DC motor.",
+  "description": "The head turns from side to side on a slim adjustable stand, run by a DC motor meant to keep the noise down in a bedroom. A remote saves you getting up to change it. The blades are {40cm} across and the fan stands about {135cm} high on a flat round base that fits close to a bed.",
+  "highlights": [
+    "{40cm} blades",
+    "Oscillating head",
+    "Remote control"
+  ],
+  "size": {
+    "w": 40,
+    "d": 45,
+    "h": 135,
+    "kg": 5.38
+  },
+  "materials": [
+    "plastic",
+    "steel"
+  ],
+  "specs": {
+    "Blade size": "{40cm}",
+    "Motor": "DC",
+    "Height": "About {135cm}"
+  },
+  "keywords": [
+    "pedestal fan",
+    "standing fan",
+    "oscillating fan",
+    "quiet fan",
+    "bedroom fan",
+    "floor fan"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f1f1ef",
+      "stock": 43,
+      "source": "B07BNK6T5Q",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "1e/1e43b365.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "standing beside a curtained window",
+          "source": "29/297bee13.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "detail",
+          "note": "the head shown at several tilt angles",
+          "source": "b4/b4e5577c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Can sleep with it on",
+      "text": "On the lower speeds I hear air and nothing else.",
+      "name": "Yuki M.",
+      "date": "2026-08-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Easy to put together",
+      "text": "Ten minutes. The remote is small, so give it a home.",
+      "name": "Ben C.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Wanted it taller",
+      "text": "It does not quite clear the top of my mattress and headboard.",
+      "name": "Asha K.",
+      "date": "2026-09-03"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "item": 154054,
+  "name": "Soft-close pedal bin",
+  "maker": "store",
+  "category": "office",
+  "price": 55,
+  "was": 65,
+  "added": "2026-06-30",
+  "summary": "A brushed steel pedal bin with a lid that closes quietly.",
+  "description": "Press the pedal to open it and the lid settles back without a bang. The stainless steel shell is finished to resist fingerprints and a plastic bucket lifts out for emptying and washing. The lid can also stay open while you fit a fresh bag or clear the counter. It holds {50L}.",
+  "highlights": [
+    "{50L} with lift-out bucket",
+    "Soft-close lid",
+    "Fingerprint resistant steel"
+  ],
+  "size": {
+    "w": 37.2,
+    "d": 42.5,
+    "h": 65.7,
+    "kg": 5.99
+  },
+  "materials": [
+    "stainless steel",
+    "plastic"
+  ],
+  "specs": {
+    "Capacity": "{50L}",
+    "Opening": "Foot pedal",
+    "Shell": "Stainless steel"
+  },
+  "keywords": [
+    "pedal bin",
+    "trash can",
+    "kitchen bin",
+    "office bin",
+    "steel bin",
+    "soft close"
+  ],
+  "colours": [
+    {
+      "name": "Brushed steel",
+      "family": "silver",
+      "swatch": "#b9b6b1",
+      "stock": 13,
+      "source": "B07PCXYSY8",
+      "photos": [
+        {
+          "file": "brushed-steel-1",
+          "kind": "main",
+          "source": "ab/abde59f6.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "brushed-steel-2",
+          "kind": "scene",
+          "note": "standing beside a kitchen cabinet",
+          "source": "ec/ecad8d30.jpg"
+        },
+        {
+          "file": "brushed-steel-3",
+          "kind": "detail",
+          "note": "lid open showing the bucket",
+          "source": "19/191d7199.jpg"
+        },
+        {
+          "file": "brushed-steel-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "af/afea46ab.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Quiet at night",
+      "text": "No clang when someone throws something away after midnight.",
+      "name": "Ruth A.",
+      "date": "2026-03-01"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Tall",
+      "text": "Comes higher than I thought, about level with my hip. Holds plenty.",
+      "name": "Owen S.",
+      "date": "2026-05-07"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Dents easily",
+      "text": "A chair knocked it and left a small dent. Pedal is fine.",
+      "name": "Dana M.",
+      "date": "2026-09-24"
+    }
+  ]
+}

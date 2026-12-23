@@ -1,0 +1,104 @@
+{
+  "item": 125054,
+  "name": "Navy floral cushion",
+  "maker": "store",
+  "category": "cushions",
+  "price": 27,
+  "added": "2025-11-15",
+  "summary": "A large square cushion with white and blue flowers on a dark navy ground.",
+  "description": "The print covers the front and the back is a plain pale fabric, so turn it over for a quieter sofa. At {50.8cm} it is big enough to lean on. The dark ground keeps small marks from showing.",
+  "highlights": [
+    "Printed front, plain back",
+    "{50.8cm} square",
+    "Spot clean"
+  ],
+  "size": {
+    "w": 50.8,
+    "d": 15.2,
+    "h": 50.8,
+    "kg": 0.32
+  },
+  "materials": [
+    "polyester"
+  ],
+  "specs": {
+    "Cover": "Polyester",
+    "Filling": "Polyester",
+    "Care": "Spot clean, do not iron"
+  },
+  "keywords": [
+    "flower cushion",
+    "blue pillow",
+    "throw pillow",
+    "botanical",
+    "large cushion"
+  ],
+  "colours": [
+    {
+      "name": "Navy floral",
+      "family": "blue",
+      "swatch": "#173b50",
+      "stock": 30,
+      "source": "B07MF1SVV1",
+      "model": "B07MF1SVV1",
+      "photos": [
+        {
+          "file": "navy-floral-1",
+          "kind": "main",
+          "source": "81/8138075e.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "navy-floral-2",
+          "kind": "scene",
+          "note": "on the arm of a cream chair",
+          "source": "4c/4c31c47f.jpg"
+        },
+        {
+          "file": "navy-floral-3",
+          "kind": "detail",
+          "note": "close view of the flowers",
+          "source": "27/27e38503.jpg"
+        },
+        {
+          "file": "navy-floral-4",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "de/de7e8527.jpg"
+        },
+        {
+          "file": "navy-floral-5",
+          "kind": "angle",
+          "note": "seen from the plain back",
+          "source": "a8/a8d4b29f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Big and soft",
+      "text": "Large enough to prop up a laptop in bed. The navy is deep.",
+      "name": "Phoebe N.",
+      "date": "2026-05-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Print is flat",
+      "text": "It is printed, not woven, which you can tell close up. Still pretty.",
+      "name": "Arjun D.",
+      "date": "2026-08-14"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Porch chair",
+      "text": "It lives on the chair by the door and brings it indoors at night.",
+      "name": "Lotte H.",
+      "date": "2026-09-08"
+    }
+  ]
+}

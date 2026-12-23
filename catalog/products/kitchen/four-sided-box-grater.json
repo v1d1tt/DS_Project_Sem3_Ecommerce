@@ -1,0 +1,96 @@
+{
+  "item": 134049,
+  "name": "Four-sided box grater",
+  "maker": "store",
+  "category": "cutlery-tools",
+  "price": 17.5,
+  "added": "2025-05-28",
+  "summary": "A tapered steel grater with four faces, a top handle and a non-slip rim.",
+  "description": "Coarse, medium, fine and slicing faces cover cheese, carrots, zest and cucumber. The wide base stands firmly on a board while you push down. A clip-on box underneath catches what you grate and doubles as a tub for the fridge.",
+  "highlights": [
+    "Four grating faces",
+    "Handle stays above the food",
+    "Clip-on catching box included"
+  ],
+  "size": {
+    "w": 12,
+    "d": 10,
+    "h": 25
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "stainless steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 2
+  },
+  "specs": {
+    "Faces": "4",
+    "Body": "Stainless steel",
+    "Extra": "Catching box with lid"
+  },
+  "care": "Brush from the back of the holes and dry well.",
+  "keywords": [
+    "cheese grater",
+    "zester",
+    "slicer",
+    "vegetable grater",
+    "tower grater"
+  ],
+  "colours": [
+    {
+      "name": "Steel and black",
+      "family": "silver",
+      "swatch": "#b9bbbd",
+      "stock": 35,
+      "source": "B07VXW1522",
+      "photos": [
+        {
+          "file": "steel-and-black-1",
+          "kind": "main",
+          "source": "9f/9f5ece27.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "steel-and-black-2",
+          "kind": "scene",
+          "note": "on a board with grated cheese",
+          "source": "b9/b9d524ad.jpg"
+        },
+        {
+          "file": "steel-and-black-3",
+          "kind": "detail",
+          "note": "close view of the handle and top",
+          "source": "77/7754fcb7.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Stays put",
+      "text": "The rubber rim really holds. I grate potatoes for rosti without chasing it around.",
+      "name": "Dmitri V.",
+      "date": "2026-06-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Box is useful",
+      "text": "Grate, snap the lid on, into the fridge. The fine side is hard to clean.",
+      "name": "Josie R.",
+      "date": "2026-09-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Very sharp",
+      "text": "Took the edge off a knuckle on the first day. Treat it with respect.",
+      "name": "Kwame A.",
+      "date": "2026-11-04"
+    }
+  ]
+}

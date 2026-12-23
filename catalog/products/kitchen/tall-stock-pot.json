@@ -1,0 +1,99 @@
+{
+  "item": 131078,
+  "name": "Tall stock pot",
+  "maker": "store",
+  "category": "cookware",
+  "price": 46,
+  "added": "2025-12-07",
+  "summary": "Tall stainless steel pot with a glass lid, for stock, pasta and batch cooking.",
+  "description": "The height is the point: bones stay under water and long pasta goes in whole. A thick base with an aluminium core spreads the heat, and the glass lid lets you check the simmer. It takes a lot of cupboard height.",
+  "highlights": [
+    "Glass lid with a steam vent",
+    "Layered base works on induction",
+    "Welded loop handles"
+  ],
+  "size": {
+    "w": 35,
+    "d": 24,
+    "h": 27
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Diameter": 24,
+    "Pot height": 20
+  },
+  "materials": [
+    "stainless steel",
+    "glass"
+  ],
+  "attributes": {
+    "capacity": 8.0
+  },
+  "specs": {
+    "Capacity": "{8L}",
+    "Base": "Steel with an aluminium core",
+    "Lid": "Toughened glass"
+  },
+  "keywords": [
+    "soup pot",
+    "pasta pot",
+    "large saucepan",
+    "boiling pot",
+    "batch cooking pot"
+  ],
+  "colours": [
+    {
+      "name": "Steel",
+      "family": "silver",
+      "swatch": "#bfc1c3",
+      "stock": 13,
+      "source": "B07HKMSZQC",
+      "photos": [
+        {
+          "file": "steel-1",
+          "kind": "main",
+          "source": "85/8552ba20.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "steel-2",
+          "kind": "scene",
+          "note": "full of tomato soup with the lid lifted",
+          "source": "e7/e7a8f820.jpg"
+        },
+        {
+          "file": "steel-3",
+          "kind": "scene",
+          "note": "on a gas flame with steam rising",
+          "source": "a0/a059cd66.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Stock day",
+      "text": "Two carcasses and a bag of peelings fit with water to spare. Washes up bright.",
+      "name": "Chloe M.",
+      "date": "2026-03-30"
+    },
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Bigger than expected",
+      "text": "I had not pictured how tall eight litres is. Now I cook chilli for the whole week.",
+      "name": "Tunde A.",
+      "date": "2026-07-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Handles get warm",
+      "text": "The loops are small and warm up on gas. Otherwise a solid pot.",
+      "name": "Ingrid S.",
+      "date": "2026-09-09"
+    }
+  ]
+}

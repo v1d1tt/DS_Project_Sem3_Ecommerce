@@ -1,0 +1,97 @@
+{
+  "item": 124065,
+  "name": "Amber ombre bud vase",
+  "maker": "Merrow",
+  "category": "vases-planters",
+  "price": 19,
+  "added": "2025-10-13",
+  "summary": "A small round stoneware vase with a narrow neck and a glaze that runs from amber to brown.",
+  "description": "The narrow neck holds one to three stems upright without any arranging. The glaze is reactive, so the line where the cream breaks into the brown falls differently on each one. It also looks complete standing empty on a shelf.",
+  "highlights": [
+    "Narrow neck for a few stems",
+    "Reactive glaze",
+    "Holds fresh or dried flowers"
+  ],
+  "size": {
+    "w": 10.8,
+    "d": 10.8,
+    "h": 15.2,
+    "kg": 0.43
+  },
+  "materials": [
+    "stoneware"
+  ],
+  "specs": {
+    "Material": "Stoneware",
+    "Shape": "Round body, narrow neck",
+    "Use": "Fresh, dried or artificial stems"
+  },
+  "keywords": [
+    "bud vase",
+    "small vase",
+    "single stem vase",
+    "glazed vase",
+    "shelf decor"
+  ],
+  "colours": [
+    {
+      "name": "Amber",
+      "family": "orange",
+      "swatch": "#b4501a",
+      "stock": 15,
+      "source": "B07B8VJBCL",
+      "model": "B07B8VJBCL",
+      "photos": [
+        {
+          "file": "amber-1",
+          "kind": "main",
+          "source": "67/67e9f339.jpg"
+        },
+        {
+          "file": "amber-2",
+          "kind": "scene",
+          "note": "between two taller vases on a wooden table",
+          "source": "71/716dd33b.jpg"
+        },
+        {
+          "file": "amber-3",
+          "kind": "detail",
+          "note": "close view of the body",
+          "source": "07/07e5cbba.jpg"
+        },
+        {
+          "file": "amber-4",
+          "kind": "detail",
+          "note": "close view of the running glaze",
+          "source": "e8/e8482714.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Like autumn",
+      "text": "The orange glows when the lamp is on. One eucalyptus sprig is all it needs.",
+      "name": "Mona L.",
+      "date": "2026-09-05"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Tiny",
+      "text": "Sweet but small, about a hand high. Two would suit a mantel better.",
+      "name": "Joel B.",
+      "date": "2026-06-14"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No leaks",
+      "text": "I was wary of water with a glaze like this. It has sat full for weeks without a ring.",
+      "name": "Sima G.",
+      "date": "2026-11-19"
+    }
+  ]
+}

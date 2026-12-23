@@ -1,0 +1,166 @@
+{
+  "item": 101014,
+  "name": "Sorrel tufted sofa",
+  "maker": "Fennick",
+  "category": "sofas",
+  "price": 749,
+  "was": 899,
+  "added": "2026-09-23",
+  "summary": "A mid-century three seater with a buttoned back and splayed wooden legs.",
+  "description": "Sorrel has a straight back with two rows of buttons and narrow arms that take little of the width from the seat. The splayed legs lift it off the floor, so a robot vacuum or a low box fits underneath. It suits a room where the sofa stands clear of the wall and shows its profile.",
+  "highlights": [
+    "Buttoned back",
+    "Solid wood frame and legs",
+    "Assembly takes about 15 minutes"
+  ],
+  "size": {
+    "w": 202.9,
+    "d": 90.9,
+    "h": 84.1,
+    "kg": 47.6
+  },
+  "materials": [
+    "polyester",
+    "wood",
+    "foam"
+  ],
+  "attributes": {
+    "seats": 3
+  },
+  "specs": {
+    "Cover": "Polyester weave",
+    "Frame": "Solid wood",
+    "Legs": "Solid wood, tapered",
+    "Assembly": "About 15 minutes"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "couch",
+    "three seater",
+    "mid century sofa",
+    "retro sofa",
+    "tufted couch",
+    "yellow sofa"
+  ],
+  "colours": [
+    {
+      "name": "Mustard",
+      "family": "yellow",
+      "swatch": "#b08a1e",
+      "stock": 11,
+      "source": "B07P8ST3G9",
+      "model": "B07P8ST3G9",
+      "photos": [
+        {
+          "file": "mustard-1",
+          "kind": "main",
+          "source": "69/69f8f3a8.jpg"
+        },
+        {
+          "file": "mustard-2",
+          "kind": "scene",
+          "note": "in a grey room with framed prints above it",
+          "source": "06/06bce230.jpg"
+        },
+        {
+          "file": "mustard-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "d2/d2290cc3.jpg"
+        },
+        {
+          "file": "mustard-4",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "c5/c5d35f06.jpg"
+        },
+        {
+          "file": "mustard-5",
+          "kind": "detail",
+          "note": "close view of the woven cover",
+          "source": "9c/9cacd7d3.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Forest green",
+      "family": "green",
+      "swatch": "#31493a",
+      "stock": 18,
+      "source": "B07PBZVP19",
+      "model": "B07PBZVP19",
+      "photos": [
+        {
+          "file": "forest-green-1",
+          "kind": "main",
+          "source": "cf/cfc32ba4.jpg"
+        },
+        {
+          "file": "forest-green-2",
+          "kind": "scene",
+          "note": "in a grey room beside a small side table",
+          "source": "fc/fc51ddc2.jpg"
+        },
+        {
+          "file": "forest-green-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "1a/1abd255d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Denim",
+      "family": "blue",
+      "swatch": "#2f4556",
+      "stock": 5,
+      "source": "B07BWL4C41",
+      "model": "B07BWL4C41",
+      "photos": [
+        {
+          "file": "denim-1",
+          "kind": "main",
+          "source": "91/91863e48.jpg"
+        },
+        {
+          "file": "denim-2",
+          "kind": "scene",
+          "note": "under a framed print, on a patterned rug",
+          "source": "f4/f4f30b7c.jpg"
+        },
+        {
+          "file": "denim-3",
+          "kind": "detail",
+          "note": "close view of one arm",
+          "source": "ec/ec3c2e79.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The yellow is a real mustard",
+      "text": "I was afraid of a lemon colour. It is deep and a bit brown, and it sits well with our oak floor.",
+      "name": "Aoife K.",
+      "date": "2026-09-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Firm, which we like",
+      "text": "Two of us put the legs on in ten minutes. The seat is firm and holds its shape. A third adult is a squeeze on a long film.",
+      "name": "Marek D.",
+      "date": "2026-07-03"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Shallower than our old one",
+      "text": "It looks good but you sit upright in it. If you like to lie curled up, try it against the depth of what you have now.",
+      "name": "Priya N.",
+      "date": "2026-05-21"
+    }
+  ]
+}

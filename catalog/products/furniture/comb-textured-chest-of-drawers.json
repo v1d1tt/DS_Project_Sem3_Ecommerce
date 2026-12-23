@@ -1,0 +1,104 @@
+{
+  "item": 108027,
+  "name": "Comb textured chest of drawers",
+  "maker": "Larkwell",
+  "category": "storage-shelving",
+  "price": 329,
+  "was": 389,
+  "added": "2025-07-24",
+  "summary": "A low white chest with patterned drawer fronts and gold-colour legs.",
+  "description": "The fronts are pressed with a small geometric pattern, set off by short gold pulls and thin legs. The three wide drawers run on ball bearing slides. It is low enough to stand under a window or beside a sofa.",
+  "highlights": [
+    "Ball bearing drawer slides",
+    "Raised pattern on the fronts",
+    "Assembly takes 15 minutes or less"
+  ],
+  "size": {
+    "w": 89.9,
+    "d": 45,
+    "h": 74.9,
+    "kg": 37
+  },
+  "materials": [
+    "wood",
+    "mdf",
+    "metal"
+  ],
+  "specs": {
+    "Material": "Engineered hardwood and fibreboard",
+    "Legs": "Metal, gold finish",
+    "Drawers": "Side-mounted slides",
+    "Assembly": "15 minutes or less"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "dresser",
+    "chest of drawers",
+    "white dresser",
+    "sideboard",
+    "bedroom storage",
+    "gold leg cabinet"
+  ],
+  "colours": [
+    {
+      "name": "White and gold",
+      "family": "white",
+      "swatch": "#dedcd8",
+      "stock": 8,
+      "source": "B07HSL4TS1",
+      "model": "B07HSL4TS1",
+      "photos": [
+        {
+          "file": "white-and-gold-1",
+          "kind": "main",
+          "source": "b6/b66dab7c.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "white-and-gold-2",
+          "kind": "scene",
+          "note": "in a corner beside a round grey pouffe",
+          "source": "8b/8b64fe37.jpg"
+        },
+        {
+          "file": "white-and-gold-3",
+          "kind": "angle",
+          "note": "with the drawers open",
+          "source": "23/23b0a60d.jpg"
+        },
+        {
+          "file": "white-and-gold-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "c5/c5a55711.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Neat and bright",
+      "text": "The pattern is subtle in person. Jumpers fit two deep.",
+      "name": "Hanne J.",
+      "date": "2026-05-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Handles go on straight",
+      "text": "Quick to set up. The top marks if you drag things, so I put a tray there.",
+      "name": "Rafael M.",
+      "date": "2026-10-23"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Low for a dresser",
+      "text": "I stoop to use it. It is better as a side cabinet in our room.",
+      "name": "Yvonne D.",
+      "date": "2026-07-30"
+    }
+  ]
+}

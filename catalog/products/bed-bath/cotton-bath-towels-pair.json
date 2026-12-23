@@ -1,0 +1,123 @@
+{
+  "item": 143016,
+  "name": "Cotton bath towels, pair",
+  "maker": "Linden Fold",
+  "category": "towels-mats",
+  "price": 36,
+  "added": "2025-10-02",
+  "summary": "Two bath towels in long fibre cotton with a ribbed band near each end.",
+  "description": "Supima is a long fibre cotton grown in the United States. Longer fibres shed less and stay soft through more washes. These are thick loop towels, so give them room to dry between uses. The set is the two bath size pieces shown.",
+  "highlights": [
+    "Two bath towels",
+    "Long fibre Supima cotton",
+    "Ribbed end bands"
+  ],
+  "size": {
+    "w": 70,
+    "d": 137,
+    "h": 1
+  },
+  "photoWidth": 37,
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Pack": "2 bath towels",
+    "Fibre": "Supima cotton",
+    "Weave": "Loop terry"
+  },
+  "keywords": [
+    "bath towel",
+    "towel set",
+    "cotton towels",
+    "bathroom linen",
+    "thick towel",
+    "shower towel"
+  ],
+  "colours": [
+    {
+      "name": "Deep green",
+      "family": "green",
+      "swatch": "#0f5a4d",
+      "stock": 21,
+      "source": "B07K7N8R3F",
+      "photos": [
+        {
+          "file": "deep-green-1",
+          "kind": "main",
+          "source": "f9/f9a4583e.jpg"
+        },
+        {
+          "file": "deep-green-2",
+          "kind": "scene",
+          "note": "hanging on a rail against dark tiles",
+          "source": "3b/3be787f6.jpg"
+        },
+        {
+          "file": "deep-green-3",
+          "kind": "detail",
+          "note": "close view of the edge",
+          "source": "8e/8e209ee0.jpg"
+        },
+        {
+          "file": "deep-green-4",
+          "kind": "detail",
+          "note": "close view of the ribbed band",
+          "source": "bb/bbdedc51.jpg"
+        }
+      ]
+    },
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f2f2f0",
+      "stock": 11,
+      "source": "B07KMGDWFQ",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "eb/ebced806.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "detail",
+          "note": "close view of the edge",
+          "source": "dd/dddcd1ea.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "detail",
+          "note": "close view of the ribbed band",
+          "source": "ce/ce73d31f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Thick",
+      "text": "Feels like a proper hotel towel. The green bled once, then stopped.",
+      "name": "Greta W.",
+      "date": "2026-05-26"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Slow to dry",
+      "text": "So thick that it is still damp next morning in our small bathroom.",
+      "name": "Nikhil J.",
+      "date": "2026-08-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Little lint",
+      "text": "Hardly any fluff after the first wash, which I did not expect.",
+      "name": "Siobhan C.",
+      "date": "2026-10-23"
+    }
+  ]
+}

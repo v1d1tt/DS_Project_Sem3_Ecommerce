@@ -1,0 +1,142 @@
+{
+  "item": 171058,
+  "name": "Morrow flap backpack",
+  "maker": "Carraway",
+  "category": "backpacks",
+  "price": 59,
+  "added": "2026-02-22",
+  "summary": "A square flap backpack with a cooler pocket and a trolley sleeve.",
+  "description": "Morrow keeps a flat, upright shape under a buckled flap. Inside are a padded laptop pocket and a small insulated one that keeps a drink or a lunch cool. A band across the back slides over a suitcase handle. The fabric is water resistant, which is enough for rain between the station and the door.",
+  "highlights": [
+    "Insulated pocket for food or drink",
+    "Sleeve that fits over a case handle",
+    "Padded laptop pocket"
+  ],
+  "size": {
+    "w": 28,
+    "d": 12,
+    "h": 42,
+    "kg": 0.93
+  },
+  "materials": [
+    "polyester"
+  ],
+  "specs": {
+    "Closure": "Flap with a clip over the opening",
+    "Lining": "Fully lined",
+    "Outer": "Water-resistant fabric"
+  },
+  "keywords": [
+    "laptop backpack",
+    "flap backpack",
+    "office backpack",
+    "commuter rucksack",
+    "work bag"
+  ],
+  "colours": [
+    {
+      "name": "Olive",
+      "family": "green",
+      "swatch": "#4b4a32",
+      "stock": 34,
+      "source": "B07JB682F3",
+      "photos": [
+        {
+          "file": "olive-1",
+          "kind": "main",
+          "source": "b1/b12f4a00.jpg"
+        },
+        {
+          "file": "olive-2",
+          "kind": "angle",
+          "note": "seen at an angle from the front",
+          "source": "ba/ba681d24.jpg"
+        },
+        {
+          "file": "olive-3",
+          "kind": "detail",
+          "note": "slid over the handle of a suitcase",
+          "source": "36/367d8a21.jpg"
+        },
+        {
+          "file": "olive-4",
+          "kind": "detail",
+          "note": "seen from above with the flap open",
+          "source": "6c/6c141111.jpg"
+        },
+        {
+          "file": "olive-5",
+          "kind": "angle",
+          "note": "seen from the side with a bottle in the pocket",
+          "source": "b9/b9236a8a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#262b45",
+      "stock": 15,
+      "source": "B07J9X7112",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "27/27af0ad6.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "angle",
+          "note": "seen at an angle from the front",
+          "source": "0b/0b499d3a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#76737a",
+      "stock": 32,
+      "source": "B07JB6343C",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "90/9023810e.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "angle",
+          "note": "seen at an angle, with a tan strap",
+          "source": "75/75a379db.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The cooler pocket earns its place",
+      "text": "My yoghurt is still cold at one o'clock. Everything else about the bag is calm and ordinary, which I wanted.",
+      "name": "Nadia R.",
+      "date": "2026-10-23"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Flap is slow at the gate",
+      "text": "Looks very good. Opening the clip to find a travel card gets old, so the card lives in my coat.",
+      "name": "Oskar N.",
+      "date": "2026-07-14"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Holds less than it suggests",
+      "text": "The depth is shallow. A laptop and a book are comfortable, a second pair of shoes is not.",
+      "name": "Grace M.",
+      "date": "2026-03-29"
+    }
+  ]
+}

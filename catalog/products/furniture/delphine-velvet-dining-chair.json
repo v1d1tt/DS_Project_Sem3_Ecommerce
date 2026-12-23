@@ -1,0 +1,138 @@
+{
+  "item": 103044,
+  "name": "Delphine velvet dining chair",
+  "maker": "Osterby",
+  "category": "dining-chairs",
+  "price": 219,
+  "was": 259,
+  "added": "2026-02-25",
+  "summary": "A velvet chair with sloping arms and gold-tipped wooden legs.",
+  "description": "Low arms slope down from a shaped back, with an open slot above the seat. The tapered legs end in gold-tone caps. It works at a dining table and just as well alone beside a sideboard or a dressing table.",
+  "highlights": [
+    "Solid wood frame",
+    "Padded back, seat and arms",
+    "No assembly"
+  ],
+  "size": {
+    "w": 59.9,
+    "d": 63,
+    "h": 89.9,
+    "kg": 9
+  },
+  "measures": {
+    "Seat height": 48.8,
+    "Seat depth": 45
+  },
+  "materials": [
+    "velvet",
+    "wood",
+    "foam",
+    "metal"
+  ],
+  "attributes": {
+    "seat-height": 48.8
+  },
+  "specs": {
+    "Cover": "Velvet",
+    "Frame": "Solid wood",
+    "Leg caps": "Gold-tone metal",
+    "Assembly": "None"
+  },
+  "care": "Brush with a soft brush. Blot spills.",
+  "keywords": [
+    "velvet chair",
+    "dining chair",
+    "armchair for table",
+    "dressing table chair",
+    "green chair",
+    "retro chair"
+  ],
+  "colours": [
+    {
+      "name": "Hunter green",
+      "family": "green",
+      "swatch": "#19301f",
+      "stock": 17,
+      "source": "B07B79WTSL",
+      "model": "B07B79WTSL",
+      "photos": [
+        {
+          "file": "hunter-green-1",
+          "kind": "main",
+          "source": "43/43acf886.jpg"
+        },
+        {
+          "file": "hunter-green-2",
+          "kind": "scene",
+          "note": "between a wooden sideboard and a table",
+          "source": "19/19352743.jpg"
+        },
+        {
+          "file": "hunter-green-3",
+          "kind": "detail",
+          "note": "close view of the arm and back slot",
+          "source": "e1/e1210335.jpg"
+        },
+        {
+          "file": "hunter-green-4",
+          "kind": "detail",
+          "note": "close view of one gold-tipped leg",
+          "source": "5c/5ca74aa4.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Deep blue",
+      "family": "blue",
+      "swatch": "#0e2740",
+      "stock": 8,
+      "source": "B07B7BDFPR",
+      "model": "B07B7BDFPR",
+      "photos": [
+        {
+          "file": "deep-blue-1",
+          "kind": "main",
+          "source": "1f/1f97ea34.jpg"
+        },
+        {
+          "file": "deep-blue-2",
+          "kind": "scene",
+          "note": "between a wooden sideboard and a table",
+          "source": "bb/bb3f4480.jpg"
+        },
+        {
+          "file": "deep-blue-3",
+          "kind": "detail",
+          "note": "close view of the velvet arm",
+          "source": "d6/d6789f17.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Feels like a restaurant",
+      "text": "Deep seat, soft arms, and the gold feet catch the light. Came ready to use.",
+      "name": "Nia C.",
+      "date": "2026-09-30"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Tall back",
+      "text": "They stand above our table more than the old ones did. It looks deliberate, so we kept them.",
+      "name": "Henrik S.",
+      "date": "2026-05-05"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Crumbs collect in the slot",
+      "text": "The gap at the back of the seat catches everything a toddler drops. Pretty chair for a house without one.",
+      "name": "Ana M.",
+      "date": "2026-11-22"
+    }
+  ]
+}

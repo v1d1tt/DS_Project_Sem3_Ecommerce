@@ -1,0 +1,105 @@
+{
+  "item": 112045,
+  "name": "Soundstage spotlight floor lamp",
+  "maker": "Lumley",
+  "category": "floor-lamps",
+  "price": 159,
+  "added": "2025-05-27",
+  "summary": "A black studio-style spotlight on a tripod, which tilts and turns.",
+  "description": "The head is shaped like an old film light and has a glass lens that softens the beam. Point it at a wall to light a room gently or at a chair to read. The three thin legs spread wide, so leave it a clear patch of floor.",
+  "highlights": [
+    "Head tilts and swivels",
+    "Glass diffuser lens",
+    "LED bulb included"
+  ],
+  "size": {
+    "w": 64.8,
+    "d": 64.8,
+    "h": 152.4
+  },
+  "materials": [
+    "metal",
+    "glass"
+  ],
+  "specs": {
+    "Head": "Adjusts up, down and sideways",
+    "Lens": "Glass diffuser",
+    "Bulb": "LED, included",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "spotlight lamp",
+    "industrial floor lamp",
+    "tripod light",
+    "studio lamp",
+    "film light",
+    "black floor lamp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141416",
+      "stock": 16,
+      "source": "B075X2YJHZ",
+      "model": "B075X2YJHZ",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "6b/6bcc53d0.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "in a living room with a leather sofa",
+          "source": "73/736c6b6b.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "scene",
+          "note": "beside a cream sofa against wood slats",
+          "source": "ec/ec657ed1.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "4e/4ee72bbf.jpg"
+        },
+        {
+          "file": "black-5",
+          "kind": "detail",
+          "note": "close view of the back of the head",
+          "source": "fc/fc9824dd.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Everyone asks about it",
+      "text": "I aim it at the brick wall and the whole room goes warm.",
+      "name": "Theo M.",
+      "date": "2026-12-03"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Narrow beam",
+      "text": "It is a spot, so do not expect it to light the whole room by itself.",
+      "name": "Ilse V.",
+      "date": "2026-08-21"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Legs slide on tiles",
+      "text": "On my floor the feet creep apart. A rug under it solved that.",
+      "name": "Pooja R.",
+      "date": "2026-04-16"
+    }
+  ]
+}

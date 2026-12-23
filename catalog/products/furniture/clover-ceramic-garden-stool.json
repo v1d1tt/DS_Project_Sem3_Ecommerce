@@ -1,0 +1,128 @@
+{
+  "item": 105056,
+  "name": "Clover ceramic garden stool",
+  "maker": "store",
+  "category": "coffee-side-tables",
+  "price": 79,
+  "was": 95,
+  "added": "2026-08-15",
+  "summary": "A pierced stoneware drum that serves as a side table or spare seat.",
+  "description": "Clover shapes are cut right through the glazed sides. It stands on a patio, in a sunroom or beside a sofa, and the flat top takes a drink or a plant pot. Indoors it is a spot of colour that needs no building.",
+  "highlights": [
+    "Glazed stoneware",
+    "For indoors or outdoors",
+    "No assembly"
+  ],
+  "size": {
+    "w": 33,
+    "d": 33,
+    "h": 40.6
+  },
+  "measures": {
+    "Seat height": 40.6
+  },
+  "materials": [
+    "stoneware",
+    "ceramic"
+  ],
+  "attributes": {
+    "shape": "round"
+  },
+  "specs": {
+    "Material": "Stoneware",
+    "Finish": "Glaze",
+    "Use": "Indoors or outdoors",
+    "Assembly": "None"
+  },
+  "care": "Wipe with a soft, damp cloth.",
+  "keywords": [
+    "garden stool",
+    "ceramic stool",
+    "side table",
+    "plant stand",
+    "patio table",
+    "outdoor stool"
+  ],
+  "colours": [
+    {
+      "name": "Light blue",
+      "family": "blue",
+      "swatch": "#98c6c6",
+      "stock": 4,
+      "source": "B07MF1RP2K",
+      "model": "B07MF1RP2K",
+      "photos": [
+        {
+          "file": "light-blue-1",
+          "kind": "main",
+          "source": "6a/6a280928.jpg"
+        },
+        {
+          "file": "light-blue-2",
+          "kind": "scene",
+          "note": "beside a tufted armchair under a staircase",
+          "source": "5c/5c2ead49.jpg"
+        },
+        {
+          "file": "light-blue-3",
+          "kind": "detail",
+          "note": "close view of the clover cut-outs",
+          "source": "fb/fbdd9b7c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#66646a",
+      "stock": 13,
+      "source": "B07MBFDHRY",
+      "model": "B07MBFDHRY",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "e1/e1d773f7.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "beside a tufted armchair under a staircase",
+          "source": "0b/0b5ad456.jpg"
+        },
+        {
+          "file": "grey-3",
+          "kind": "detail",
+          "note": "close view of the clover cut-outs",
+          "source": "02/02759c2f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lives on the balcony",
+      "text": "The glaze has kept its colour through a summer. I rest my coffee on it each morning.",
+      "name": "Hugo B.",
+      "date": "2026-09-23"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Low",
+      "text": "It is below the arm of our sofa. Better as a plant stand in our room, and it looks lovely as one.",
+      "name": "Farah H.",
+      "date": "2026-04-29"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Arrived with a glaze pit",
+      "text": "There is a bare spot near the base. I turned it to the wall, but I had hoped for better.",
+      "name": "Dylan W.",
+      "date": "2026-11-20"
+    }
+  ]
+}

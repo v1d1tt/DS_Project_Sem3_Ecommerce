@@ -1,0 +1,101 @@
+{
+  "item": 212027,
+  "name": "Nesting cube scratcher",
+  "maker": "store",
+  "category": "cat-trees",
+  "price": 39,
+  "added": "2026-02-03",
+  "summary": "Two square cardboard blocks that slot together or stand apart.",
+  "description": "The smaller block sits inside the larger one, so you can have a step, two seats or one solid cube. Every outer edge of corrugated card is a scratching face, and the flat ends are a glossy dark brown. It is heavy enough to stay where it is.",
+  "highlights": [
+    "Two pieces, several layouts",
+    "Heavy corrugated cardboard",
+    "Indoor use"
+  ],
+  "size": {
+    "w": 46,
+    "d": 27,
+    "h": 46,
+    "kg": 7.4
+  },
+  "photoWidth": 80,
+  "sizeFrom": "photo",
+  "materials": [
+    "paper"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Material": "Cardboard",
+    "Pieces": "2 nesting blocks",
+    "Use": "Indoors, not washable"
+  },
+  "keywords": [
+    "cat scratcher",
+    "cardboard cube",
+    "cat step",
+    "scratching block",
+    "cat furniture"
+  ],
+  "colours": [
+    {
+      "name": "Dark brown",
+      "family": "brown",
+      "swatch": "#2d2124",
+      "stock": 14,
+      "source": "B07FVTB3GN",
+      "photos": [
+        {
+          "file": "dark-brown-1",
+          "kind": "main",
+          "source": "51/513123ad.jpg"
+        },
+        {
+          "file": "dark-brown-2",
+          "kind": "scene",
+          "note": "stacked, with a cat on top",
+          "source": "6d/6d2161ce.jpg"
+        },
+        {
+          "file": "dark-brown-3",
+          "kind": "angle",
+          "note": "stepped, with a cat on top",
+          "source": "f3/f33fbb56.jpg"
+        },
+        {
+          "file": "dark-brown-4",
+          "kind": "detail",
+          "note": "close view of the cardboard face",
+          "source": "5d/5d6b68b1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Heavier than it looks",
+      "text": "It does not skid when the cat launches off it.",
+      "name": "Paolo C.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Smart enough for the lounge",
+      "text": "The dark ends look tidy. The rest is plainly cardboard.",
+      "name": "Ines Q.",
+      "date": "2026-10-25"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "They use both",
+      "text": "One sleeps in the big frame, one on the small block.",
+      "name": "Amal H.",
+      "date": "2026-12-06"
+    }
+  ]
+}

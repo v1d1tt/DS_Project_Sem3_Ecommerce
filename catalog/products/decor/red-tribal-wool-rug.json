@@ -1,0 +1,129 @@
+{
+  "item": 121053,
+  "name": "Red tribal wool rug",
+  "maker": "Tilda Voss",
+  "category": "rugs",
+  "price": 229,
+  "added": "2026-09-28",
+  "summary": "A red wool rug with a central diamond and a band of small squares at each end.",
+  "description": "The border on the two short ends is different from the sides, which gives the rug a clear top and bottom. The wool is tufted by hand onto a canvas back and stands a little higher than most printed rugs. A good choice for a room with pale walls and plain furniture.",
+  "highlights": [
+    "Wool pile on a canvas back",
+    "Tufted by hand in India",
+    "Thick, medium pile"
+  ],
+  "size": {
+    "w": 152.4,
+    "d": 243.8,
+    "h": 1.7,
+    "kg": 15.42
+  },
+  "materials": [
+    "wool",
+    "canvas"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Pile": "100% wool",
+    "Backing": "Canvas",
+    "Pile height": "{1.7cm}",
+    "Origin": "India"
+  },
+  "keywords": [
+    "red rug",
+    "tribal rug",
+    "kilim style",
+    "wool carpet",
+    "boho rug",
+    "area rug"
+  ],
+  "sizes": [
+    {
+      "name": "Medium",
+      "w": 152.4,
+      "d": 243.8,
+      "h": 1.7,
+      "price": 229
+    },
+    {
+      "name": "Large",
+      "w": 238.8,
+      "d": 335.3,
+      "h": 1.7,
+      "price": 449
+    }
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#9c2430",
+      "stock": [
+        14,
+        18
+      ],
+      "source": "B072PW7DXX",
+      "model": "B072PW7DXX",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "ce/ce2206e1.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "under a grey armchair",
+          "source": "30/30a853cd.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "scene",
+          "note": "in a living room with a blue armchair",
+          "source": "e8/e82f2f54.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "close view of the pattern",
+          "source": "29/29e79b3c.jpg"
+        },
+        {
+          "file": "red-5",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "24/24c30f6c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Warms a white room",
+      "text": "Everything else in the flat is white or pine and this does all the work. Thick under bare feet.",
+      "name": "Lina H.",
+      "date": "2026-03-29"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Bigger presence",
+      "text": "The size is right but the red makes it feel larger. I moved the bookcase to give it room.",
+      "name": "Thabo N.",
+      "date": "2026-08-16"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Corner lift",
+      "text": "One corner needed weighting for a month. Shedding was heavy too, though it has slowed.",
+      "name": "Grace P.",
+      "date": "2026-10-12"
+    }
+  ]
+}

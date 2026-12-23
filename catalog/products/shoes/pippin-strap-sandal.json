@@ -1,0 +1,105 @@
+{
+  "item": 164079,
+  "name": "Pippin strap sandal",
+  "maker": "Cobbe",
+  "category": "sandals",
+  "price": 32,
+  "added": "2026-01-15",
+  "summary": "A bright pink children's sandal with two touch straps on a white platform.",
+  "description": "Two wide pink straps, a silver heel and a thick white sole with a saw-tooth edge. Both straps open fully, so little feet go in flat instead of being pushed. The raised sole keeps toes out of shallow puddles and makes the whole thing look like a treat.",
+  "highlights": [
+    "Two touch straps",
+    "Silver heel panel",
+    "Thick serrated sole"
+  ],
+  "size": {
+    "w": 8,
+    "d": 19,
+    "h": 9
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "kids"
+  },
+  "specs": {
+    "Fastening": "Two straps",
+    "Sole": "Serrated platform"
+  },
+  "care": "Wipe with a damp cloth.",
+  "keywords": [
+    "girls sandals",
+    "pink sandals",
+    "platform sandals",
+    "summer shoes",
+    "kids shoes",
+    "velcro sandals"
+  ],
+  "scale": "eu-kids",
+  "colours": [
+    {
+      "name": "Hot pink",
+      "family": "pink",
+      "swatch": "#f0147c",
+      "stock": [
+        0,
+        3,
+        19,
+        7,
+        3,
+        15,
+        17
+      ],
+      "source": "B01N4OPP4O",
+      "photos": [
+        {
+          "file": "hot-pink-1",
+          "kind": "main",
+          "source": "5a/5a132887.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "hot-pink-2",
+          "kind": "detail",
+          "note": "showing the sole and heel",
+          "source": "14/14268383.jpg"
+        },
+        {
+          "file": "hot-pink-3",
+          "kind": "detail",
+          "note": "the straps seen from above",
+          "source": "fc/fc9d6a8b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Very pink",
+      "text": "Exactly what was asked for. Straps still hold after a full summer.",
+      "name": "Noor A.",
+      "date": "2026-09-10"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sturdy",
+      "text": "Heavier than I expected but she runs in them fine.",
+      "name": "Klara J.",
+      "date": "2026-06-18"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Wide for a slim foot",
+      "text": "Straps close right to the end and still feel loose.",
+      "name": "Femi O.",
+      "date": "2026-04-27"
+    }
+  ]
+}

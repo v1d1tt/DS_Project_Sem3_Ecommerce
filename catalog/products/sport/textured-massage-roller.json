@@ -1,0 +1,112 @@
+{
+  "item": 202051,
+  "name": "Textured massage roller",
+  "maker": "store",
+  "category": "yoga-stretching",
+  "price": 18,
+  "added": "2026-05-16",
+  "summary": "A short hollow roller with raised blocks that press into tight muscles.",
+  "description": "A rigid core with foam moulded round it in ridges and knobs, so the pressure changes as you roll. It is {46cm} long, wide enough for both calves at once, and fits in a gym bag. The open ends are also a handy place to stuff a band or socks.",
+  "highlights": [
+    "Ridged surface",
+    "Hollow rigid core",
+    "Fits a gym bag"
+  ],
+  "size": {
+    "w": 45.5,
+    "d": 15.2,
+    "h": 15
+  },
+  "photoWidth": 43,
+  "materials": [
+    "foam",
+    "plastic"
+  ],
+  "specs": {
+    "Length": "{46cm}",
+    "Diameter": "{15cm}",
+    "Core": "Hollow"
+  },
+  "keywords": [
+    "foam roller",
+    "muscle roller",
+    "trigger point",
+    "running recovery",
+    "deep tissue",
+    "gym"
+  ],
+  "colours": [
+    {
+      "name": "Orange",
+      "family": "orange",
+      "swatch": "#f58a1f",
+      "stock": 42,
+      "source": "B07GK7DFP3",
+      "photos": [
+        {
+          "file": "orange-1",
+          "kind": "main",
+          "source": "d4/d4f5d6b2.jpg"
+        },
+        {
+          "file": "orange-2",
+          "kind": "detail",
+          "note": "the raised diamond pattern",
+          "source": "20/208b6199.jpg"
+        },
+        {
+          "file": "orange-3",
+          "kind": "detail",
+          "note": "the hollow end",
+          "source": "74/744cab91.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Lime",
+      "family": "green",
+      "swatch": "#b5cf1c",
+      "stock": 34,
+      "source": "B07GKFT4W4",
+      "photos": [
+        {
+          "file": "lime-1",
+          "kind": "main",
+          "source": "2d/2d9e020a.jpg"
+        },
+        {
+          "file": "lime-2",
+          "kind": "detail",
+          "note": "the hollow end",
+          "source": "7f/7fccd0db.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Runner's friend",
+      "text": "The blocks get into my calves better than a smooth one.",
+      "name": "Siobhan M.",
+      "date": "2026-05-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Holds up",
+      "text": "No squashing at all after months of daily use.",
+      "name": "Andre L.",
+      "date": "2026-09-07"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Too sharp for me",
+      "text": "The ridges are a lot on the spine. I use it on legs only.",
+      "name": "Olivia N.",
+      "date": "2026-12-02"
+    }
+  ]
+}

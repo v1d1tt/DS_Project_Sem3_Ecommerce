@@ -1,0 +1,94 @@
+{
+  "item": 183020,
+  "name": "Three pearl open ring",
+  "maker": "Ines Marr",
+  "category": "rings",
+  "price": 420,
+  "added": "2025-04-28",
+  "summary": "Three akoya pearls on an open yellow gold band.",
+  "description": "The band stops short and lets one large pearl sit on one side of the finger and two smaller ones on the other, with bare skin between. It is 18 karat gold and very fine. The largest pearl is under a centimetre across.",
+  "highlights": [
+    "Akoya pearls",
+    "18 karat yellow gold",
+    "Open front"
+  ],
+  "size": {
+    "w": 2,
+    "d": 0.9,
+    "h": 2.1
+  },
+  "photoWidth": 2.2,
+  "sizeFrom": "photo",
+  "materials": [
+    "metal"
+  ],
+  "specs": {
+    "Metal": "18 karat yellow gold",
+    "Pearls": "3 akoya pearls",
+    "Band width": "{0.2cm}",
+    "Largest pearl": "{0.9cm}"
+  },
+  "care": "Wipe the pearls with a soft cloth. No perfume or cleaner on them.",
+  "keywords": [
+    "pearl ring",
+    "gold ring",
+    "open ring",
+    "akoya",
+    "modern pearl",
+    "stacking ring"
+  ],
+  "colours": [
+    {
+      "name": "Gold and white",
+      "family": "white",
+      "swatch": "#f1ede4",
+      "stock": 11,
+      "source": "B01LYW5WEV",
+      "photos": [
+        {
+          "file": "gold-and-white-1",
+          "kind": "main",
+          "source": "f9/f99283bd.jpg"
+        },
+        {
+          "file": "gold-and-white-2",
+          "kind": "angle",
+          "note": "seen from above at an angle",
+          "source": "ea/ea821f25.jpg"
+        },
+        {
+          "file": "gold-and-white-3",
+          "kind": "scene",
+          "note": "shown on a grey hand outline for scale",
+          "source": "94/94e13c9c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks like floating pearls",
+      "text": "From a step away you cannot see the band at all.",
+      "name": "Elisa M.",
+      "date": "2026-06-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Handle gently",
+      "text": "The band is slim and I would not squeeze it to resize.",
+      "name": "Nisha K.",
+      "date": "2026-09-28"
+    },
+    {
+      "stars": 2,
+      "fit": "larger",
+      "title": "Turns round the finger",
+      "text": "The big pearl keeps sliding under. A half size smaller would help.",
+      "name": "Jo R.",
+      "date": "2026-03-31"
+    }
+  ]
+}

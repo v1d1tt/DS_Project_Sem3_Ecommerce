@@ -1,0 +1,96 @@
+{
+  "item": 131045,
+  "name": "Cast iron saute pan",
+  "maker": "Hearthmoor",
+  "category": "cookware",
+  "price": 36,
+  "added": "2025-07-12",
+  "summary": "A wide enamelled cast iron pan with two pouring lips and a hollow-ended handle.",
+  "description": "This is a frying pan with enough depth for a sauce. The lips on both sides let you pour left or right handed, and the pale inside shows the colour of onions as they cook. It goes under a grill or into the oven with the food still in it.",
+  "highlights": [
+    "Pouring lip on each side",
+    "Cream enamel inside shows browning",
+    "Works on induction and in the oven"
+  ],
+  "size": {
+    "w": 42.7,
+    "d": 31.5,
+    "h": 6.6,
+    "kg": 2.8
+  },
+  "photoWidth": 42.7,
+  "sizeFrom": "bullets",
+  "materials": [
+    "cast iron"
+  ],
+  "attributes": {
+    "capacity": 2.75
+  },
+  "specs": {
+    "Diameter": "{30cm}",
+    "Capacity": "{2.8L}",
+    "Inside": "Cream enamel"
+  },
+  "care": "Wash by hand. Dry the unglazed rim so it does not rust.",
+  "keywords": [
+    "skillet",
+    "frying pan",
+    "enamel pan",
+    "shallow casserole",
+    "paella pan"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#b01018",
+      "stock": 28,
+      "source": "B07P8VWJ6M",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "23/23ae2ea5.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "full of chopped vegetables on a table",
+          "source": "e3/e3d0db4f.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "detail",
+          "note": "close view of the handle",
+          "source": "0a/0a30d05a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Table to oven",
+      "text": "I make shakshuka in it and carry it straight to the table on a board. It stays warm to the last egg.",
+      "name": "Samir K.",
+      "date": "2026-03-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wants gentle heat",
+      "text": "Food caught the first time on high. Medium is plenty for this much iron.",
+      "name": "Hannah P.",
+      "date": "2026-07-02"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Wider than my drawer",
+      "text": "Cooks nicely. The handle pushes it past the depth of my pan drawer, so it lives on the hob.",
+      "name": "Ruben D.",
+      "date": "2026-09-27"
+    }
+  ]
+}

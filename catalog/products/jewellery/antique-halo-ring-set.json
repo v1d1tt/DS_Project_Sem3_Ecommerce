@@ -1,0 +1,121 @@
+{
+  "item": 183038,
+  "name": "Antique halo ring set",
+  "maker": "Small Orbit",
+  "category": "rings",
+  "price": 49,
+  "was": 62,
+  "added": "2025-03-18",
+  "summary": "An Asscher cut stone in an engraved halo setting, with its own band.",
+  "description": "The shoulders split in two and the sides are engraved, after old cut jewellery. The centre stone is a square cubic zirconia with clipped corners, ringed by small ones. The second ring follows the same line and sits against the first.",
+  "highlights": [
+    "Engraved band and matching ring",
+    "Asscher cut cubic zirconia",
+    "Plated sterling silver"
+  ],
+  "size": {
+    "w": 2.1,
+    "d": 0.7,
+    "h": 2.4
+  },
+  "photoWidth": 2.3,
+  "materials": [
+    "silver",
+    "gold plated",
+    "crystal"
+  ],
+  "specs": {
+    "Metal": "Sterling silver, rose or yellow gold plate",
+    "Stones": "Cubic zirconia",
+    "Pieces": "2 rings"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "vintage ring",
+    "halo ring set",
+    "rose gold ring",
+    "wedding set",
+    "travel ring",
+    "art deco"
+  ],
+  "colours": [
+    {
+      "name": "Rose gold",
+      "family": "pink",
+      "swatch": "#d69582",
+      "stock": 4,
+      "source": "B01EL6781W",
+      "photos": [
+        {
+          "file": "rose-gold-1",
+          "kind": "main",
+          "source": "71/71460001.jpg"
+        },
+        {
+          "file": "rose-gold-2",
+          "kind": "detail",
+          "note": "the two rings laid apart",
+          "source": "6c/6c0f2c21.jpg"
+        },
+        {
+          "file": "rose-gold-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "90/9079eacf.jpg"
+        },
+        {
+          "file": "rose-gold-4",
+          "kind": "scene",
+          "note": "shown on a grey hand outline for scale",
+          "source": "bf/bfa8a43b.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Yellow gold",
+      "family": "gold",
+      "swatch": "#d9bb6a",
+      "stock": 35,
+      "source": "B00NFSE0K0",
+      "photos": [
+        {
+          "file": "yellow-gold-1",
+          "kind": "main",
+          "source": "39/391776ae.jpg"
+        },
+        {
+          "file": "yellow-gold-2",
+          "kind": "angle",
+          "note": "side view through the band",
+          "source": "3f/3ffe3d78.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My holiday ring",
+      "text": "I leave the real one at home and take this.",
+      "name": "Carla J.",
+      "date": "2026-07-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Tall setting",
+      "text": "It stands proud of the finger. Pretty from the side.",
+      "name": "Mei H.",
+      "date": "2026-10-06"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Plating on the underside",
+      "text": "Some wear inside the band after months of daily use.",
+      "name": "Dora K.",
+      "date": "2026-12-09"
+    }
+  ]
+}

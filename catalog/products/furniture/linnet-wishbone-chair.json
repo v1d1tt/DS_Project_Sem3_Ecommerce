@@ -1,0 +1,133 @@
+{
+  "item": 103010,
+  "name": "Linnet wishbone chair",
+  "maker": "store",
+  "category": "dining-chairs",
+  "price": 249,
+  "added": "2026-10-09",
+  "summary": "A light beech chair with a curved arm rail and a woven paper cord seat.",
+  "description": "One bent rail forms the back and short arms, held up by a Y-shaped splat. The seat is woven by the yard from paper cord over a beech frame. At about {5kg} it moves easily, and the short arms slide under most table tops.",
+  "highlights": [
+    "Solid beech frame",
+    "Woven paper cord seat",
+    "Arrives assembled"
+  ],
+  "size": {
+    "w": 56.9,
+    "d": 57.9,
+    "h": 73,
+    "kg": 4.95
+  },
+  "measures": {
+    "Seat height": 45.7
+  },
+  "materials": [
+    "hardwood",
+    "paper"
+  ],
+  "attributes": {
+    "seat-height": 45.7
+  },
+  "specs": {
+    "Frame": "Solid beech",
+    "Seat": "Woven paper rattan",
+    "Assembly": "None"
+  },
+  "care": "Keep dry. Dust with a soft, dry cloth.",
+  "keywords": [
+    "dining chair",
+    "kitchen chair",
+    "cord seat chair",
+    "scandinavian chair",
+    "wooden chair",
+    "desk chair"
+  ],
+  "colours": [
+    {
+      "name": "Natural",
+      "family": "beige",
+      "swatch": "#c98f55",
+      "stock": 6,
+      "source": "B084T7WS8J",
+      "model": "B084T7WS8J",
+      "photos": [
+        {
+          "file": "natural-1",
+          "kind": "main",
+          "source": "30/30581333.jpg"
+        },
+        {
+          "file": "natural-2",
+          "kind": "scene",
+          "note": "beside a round wooden table by a window",
+          "source": "bf/bf2c4258.jpg"
+        },
+        {
+          "file": "natural-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "80/80bcc8f8.jpg"
+        },
+        {
+          "file": "natural-4",
+          "kind": "detail",
+          "note": "close view of the woven seat",
+          "source": "6b/6b8a971f.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#161412",
+      "stock": 7,
+      "source": "B084T7TZDG",
+      "model": "B084T7TZDG",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "e4/e46dac26.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "beside a round wooden table by a window",
+          "source": "6f/6f05f289.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "90/90e3420d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Light and solid",
+      "text": "No creaks at all. The cord seat is kinder than a wooden one over a long dinner.",
+      "name": "Elena B.",
+      "date": "2026-07-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Keep sauce away",
+      "text": "Lovely chair. Tomato on the cord takes work to get out, so ours sit at the clean end of the table.",
+      "name": "Josh W.",
+      "date": "2026-03-18"
+    },
+    {
+      "stars": 5,
+      "fit": "smaller",
+      "title": "Lower than I guessed",
+      "text": "It is a compact chair and that suits our small kitchen. Four fit where three did.",
+      "name": "Aisha N.",
+      "date": "2026-10-07"
+    }
+  ]
+}

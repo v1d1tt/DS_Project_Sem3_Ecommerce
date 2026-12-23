@@ -1,0 +1,110 @@
+{
+  "item": 163022,
+  "name": "Lyceum flat loafer",
+  "maker": "Harbour Lane",
+  "category": "smart-shoes",
+  "price": 39,
+  "added": "2026-07-09",
+  "summary": "A slim burgundy loafer with a suede-look upper and a very low heel.",
+  "description": "A flat that reads smarter than a ballet pump, thanks to the tongue that rises over the front of the foot. The toe is softly squared and the heel is barely there. It suits narrow trousers that stop above the ankle. The sole is thin, so you will feel cobbles.",
+  "highlights": [
+    "Raised loafer tongue",
+    "Soft square toe",
+    "Near-flat heel"
+  ],
+  "size": {
+    "w": 8,
+    "d": 25,
+    "h": 8
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "synthetic",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Finish": "Suede look",
+    "Toe": "Rounded square",
+    "Fastening": "Slip on"
+  },
+  "care": "Brush gently. Dab spills at once.",
+  "keywords": [
+    "loafers",
+    "flat shoes",
+    "office flats",
+    "slip ons",
+    "work shoes",
+    "smoking slipper"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Burgundy",
+      "family": "red",
+      "swatch": "#6e1423",
+      "stock": [
+        16,
+        10,
+        12,
+        2,
+        13,
+        10
+      ],
+      "source": "B082MV25V3",
+      "photos": [
+        {
+          "file": "burgundy-1",
+          "kind": "main",
+          "source": "59/59725a99.jpg"
+        },
+        {
+          "file": "burgundy-2",
+          "kind": "scene",
+          "note": "worn with dark skinny jeans",
+          "source": "c7/c7ae8e15.jpg"
+        },
+        {
+          "file": "burgundy-3",
+          "kind": "detail",
+          "note": "the toes seen from above",
+          "source": "7b/7b556d91.jpg"
+        },
+        {
+          "file": "burgundy-4",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "b4/b493f67b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "My desk shoe",
+      "text": "I keep them at work and change into them. The colour goes with grey and navy.",
+      "name": "Emma T.",
+      "date": "2026-08-13"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No blisters",
+      "text": "Soft at the heel from day one, which never happens to me with flats.",
+      "name": "Sunita V.",
+      "date": "2026-10-07"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Slips at the heel",
+      "text": "Roomy on me. A heel grip fixed most of it.",
+      "name": "Olivia N.",
+      "date": "2026-04-24"
+    }
+  ]
+}

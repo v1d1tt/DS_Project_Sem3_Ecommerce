@@ -1,0 +1,98 @@
+{
+  "item": 174029,
+  "name": "Passport wallet",
+  "maker": "store",
+  "category": "wallets-small",
+  "price": 18,
+  "added": "2026-02-21",
+  "summary": "A thin leather cover for a passport, cards and folded notes.",
+  "description": "One slot holds the passport, two take folded notes of two currencies and four take up to eight cards, two to a slot. The lining blocks card and passport chip readers. At {0.5cm} thick when empty it slides into a back pocket, though a boarding pass will need to be folded to go inside.",
+  "highlights": [
+    "Passport, notes and up to eight cards",
+    "Chip-reader blocking lining",
+    "About {0.5cm} thick"
+  ],
+  "size": {
+    "w": 10.4,
+    "d": 0.5,
+    "h": 15,
+    "kg": 0.06
+  },
+  "materials": [
+    "leather"
+  ],
+  "specs": {
+    "Leather": "Genuine leather",
+    "Cards": "Up to 8",
+    "Notes": "Two slots",
+    "Blocking": "RFID"
+  },
+  "keywords": [
+    "passport holder",
+    "passport cover",
+    "travel wallet",
+    "document holder",
+    "rfid wallet"
+  ],
+  "colours": [
+    {
+      "name": "Chestnut",
+      "family": "brown",
+      "swatch": "#9a4a32",
+      "stock": 44,
+      "source": "B01GGNW7QY",
+      "photos": [
+        {
+          "file": "chestnut-1",
+          "kind": "main",
+          "source": "9a/9a6e28a1.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "chestnut-2",
+          "kind": "scene",
+          "note": "held in one hand",
+          "source": "87/8742d7ee.jpg"
+        },
+        {
+          "file": "chestnut-3",
+          "kind": "angle",
+          "note": "seen from the other side",
+          "source": "c1/c17dc64f.jpg"
+        },
+        {
+          "file": "chestnut-4",
+          "kind": "angle",
+          "note": "seen at an angle, closed",
+          "source": "dc/dcb0c536.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Everything in one place",
+      "text": "Passport, two cards and some euros. I stopped patting all my pockets at the gate.",
+      "name": "Lucie D.",
+      "date": "2026-09-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Snug passport slot",
+      "text": "A tight fit on the first day and easy after. I like how flat it stays.",
+      "name": "Kofi M.",
+      "date": "2026-05-19"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "No room for a phone",
+      "text": "I hoped to carry my phone in it too. It is a cover, not a clutch.",
+      "name": "Ana B.",
+      "date": "2026-03-15"
+    }
+  ]
+}

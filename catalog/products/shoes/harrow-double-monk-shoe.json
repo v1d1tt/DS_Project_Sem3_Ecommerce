@@ -1,0 +1,111 @@
+{
+  "item": 163063,
+  "name": "Harrow double monk shoe",
+  "maker": "Pacewell",
+  "category": "smart-shoes",
+  "price": 69,
+  "added": "2026-06-13",
+  "summary": "A brown two-buckle monk shoe with a textured panel over the instep.",
+  "description": "Two straps and two buckles take the place of laces. The wide front panel has a fine woven texture that sets it apart from the smooth toe and heel. It sits between an Oxford and a loafer: smart with a suit, at ease with dark jeans. The toe is long and slightly pointed.",
+  "highlights": [
+    "Two side buckles",
+    "Textured instep panel",
+    "Long almond toe"
+  ],
+  "size": {
+    "w": 10,
+    "d": 30,
+    "h": 11
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "faux leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Fastening": "Two buckled straps",
+    "Toe": "Almond",
+    "Heel": "Low block"
+  },
+  "care": "Wipe with a damp cloth and use shoe cream.",
+  "keywords": [
+    "monk strap",
+    "buckle shoes",
+    "formal shoes",
+    "dress shoes",
+    "office shoes",
+    "mens smart shoes"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Cognac",
+      "family": "brown",
+      "swatch": "#7a3418",
+      "stock": [
+        16,
+        11,
+        4,
+        14,
+        8,
+        4,
+        11
+      ],
+      "source": "B082DG1LPK",
+      "photos": [
+        {
+          "file": "cognac-1",
+          "kind": "main",
+          "source": "fb/fb0efeb9.jpg"
+        },
+        {
+          "file": "cognac-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "35/3562a511.jpg"
+        },
+        {
+          "file": "cognac-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "33/3317548a.jpg"
+        },
+        {
+          "file": "cognac-4",
+          "kind": "detail",
+          "note": "buckles and textured panel",
+          "source": "ba/ba07f244.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Better than laces",
+      "text": "Set the buckles once and slide in. The colour is rich without being orange.",
+      "name": "Andre L.",
+      "date": "2026-07-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Smart at a fair price",
+      "text": "Creases are showing across the front, as you would expect. Still look good.",
+      "name": "Nikhil G.",
+      "date": "2026-10-28"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Long toe",
+      "text": "The point adds length. My usual size felt a bit roomy.",
+      "name": "Owen H.",
+      "date": "2026-03-14"
+    }
+  ]
+}

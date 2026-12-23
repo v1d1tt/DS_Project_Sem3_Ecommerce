@@ -1,0 +1,132 @@
+{
+  "item": 101048,
+  "name": "Harcourt chesterfield sofa",
+  "maker": "Fennick",
+  "category": "sofas",
+  "price": 1899,
+  "was": 2199,
+  "added": "2026-11-02",
+  "summary": "A deep-buttoned chesterfield with rolled arms and turned feet.",
+  "description": "The classic club shape: arms rolled to the same height as the back, buttons pulled deep, pleats running round each arm end. It is long and low. Leather takes marks and darkens where hands rest, which is part of the reason people buy it.",
+  "highlights": [
+    "Leather upholstery",
+    "Engineered wood frame",
+    "Feet screw on by hand"
+  ],
+  "size": {
+    "w": 236,
+    "d": 99,
+    "h": 77,
+    "kg": 57.9
+  },
+  "materials": [
+    "leather",
+    "wood",
+    "fabric"
+  ],
+  "attributes": {
+    "seats": 3
+  },
+  "specs": {
+    "Cover": "Leather or woven fabric, by colour",
+    "Frame": "Engineered wood",
+    "Feet": "Turned, dark finish"
+  },
+  "care": "Dust with a soft cloth. Keep leather away from direct heat.",
+  "keywords": [
+    "couch",
+    "leather sofa",
+    "tufted sofa",
+    "library sofa",
+    "rolled arm sofa",
+    "traditional sofa"
+  ],
+  "colours": [
+    {
+      "name": "Cognac leather",
+      "family": "brown",
+      "swatch": "#b0713f",
+      "stock": 11,
+      "source": "B0714QGC72",
+      "model": "B0714QGC72",
+      "photos": [
+        {
+          "file": "cognac-leather-1",
+          "kind": "main",
+          "source": "04/0452c9a2.jpg"
+        },
+        {
+          "file": "cognac-leather-2",
+          "kind": "scene",
+          "note": "in a wood cabin with a pallet coffee table",
+          "source": "f3/f30ff4c1.jpg"
+        },
+        {
+          "file": "cognac-leather-3",
+          "kind": "detail",
+          "note": "close view of the pleated arm end",
+          "source": "3f/3f2d0e05.jpg"
+        },
+        {
+          "file": "cognac-leather-4",
+          "kind": "detail",
+          "note": "close view of one turned foot",
+          "source": "3a/3a6bfbe6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy weave",
+      "family": "blue",
+      "swatch": "#2b3040",
+      "stock": 15,
+      "source": "B072Q1BNCD",
+      "model": "B072Q1BNCD",
+      "photos": [
+        {
+          "file": "navy-weave-1",
+          "kind": "main",
+          "source": "93/93abce66.jpg"
+        },
+        {
+          "file": "navy-weave-2",
+          "kind": "scene",
+          "note": "under a large painting with cushions on it",
+          "source": "54/544471d3.jpg"
+        },
+        {
+          "file": "navy-weave-3",
+          "kind": "detail",
+          "note": "close view of the buttoned fabric",
+          "source": "24/248be411.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks older than it is",
+      "text": "The leather has variation in it, lighter and darker patches. After a month it already looks like it has been in the family.",
+      "name": "William H.",
+      "date": "2026-07-27"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Needed two people and a plan",
+      "text": "It is heavy and long. We took the door off its hinges. Once in, it has been excellent.",
+      "name": "Amara E.",
+      "date": "2026-05-09"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Seat cushions drift",
+      "text": "The cushions creep forward if you slide about. I push them back every day or two.",
+      "name": "Jonas B.",
+      "date": "2026-10-11"
+    }
+  ]
+}

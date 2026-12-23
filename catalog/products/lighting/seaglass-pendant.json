@@ -1,0 +1,105 @@
+{
+  "item": 113019,
+  "name": "Seaglass pendant",
+  "maker": "Corvane",
+  "category": "ceiling-lights",
+  "price": 89,
+  "added": "2025-02-16",
+  "summary": "A matt green frosted glass pendant with black fittings.",
+  "description": "The glass is a squared dome with a ring at the bottom that sends most of the light down, while the sides glow green. It hangs on a fabric cord. Over a small table one is enough. The maker advises an electrician for the wiring.",
+  "highlights": [
+    "Matt frosted green glass",
+    "Black ring focuses the light down",
+    "Fabric cord, hardwired"
+  ],
+  "size": {
+    "w": 23.6,
+    "d": 23.6,
+    "h": 152.4,
+    "kg": 1.68
+  },
+  "photoWidth": 23.6,
+  "sizeFrom": "bullets",
+  "materials": [
+    "glass",
+    "metal"
+  ],
+  "attributes": {
+    "lights": 1
+  },
+  "specs": {
+    "Shade": "Frosted glass, {23.6cm} across",
+    "Wiring": "Hardwired",
+    "Bulb": "Included",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "green pendant",
+    "glass pendant light",
+    "kitchen island light",
+    "dining light",
+    "hanging lamp",
+    "frosted glass"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#1d5a4a",
+      "stock": 12,
+      "source": "B07HKC3S7C",
+      "model": "B07HKC3S7C",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "09/09cdae92.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "scene",
+          "note": "over a wooden dining table with teal chairs",
+          "source": "25/2552bd99.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "0c/0c1fc17a.jpg"
+        },
+        {
+          "file": "green-4",
+          "kind": "detail",
+          "note": "close view of the frosted glass",
+          "source": "4e/4ee3b371.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lovely colour when lit",
+      "text": "It goes from dark bottle to a pale lime around the bulb. We hung it low over the table.",
+      "name": "Freya H.",
+      "date": "2026-10-21"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small shade",
+      "text": "Smaller than it looks in close photos. A pair would suit a long table.",
+      "name": "Andile N.",
+      "date": "2026-06-25"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Little side light",
+      "text": "Nice object, but the room needs another lamp.",
+      "name": "Julien P.",
+      "date": "2026-03-18"
+    }
+  ]
+}

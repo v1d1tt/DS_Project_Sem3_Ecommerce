@@ -1,0 +1,123 @@
+{
+  "item": 144022,
+  "name": "Round rain shower head",
+  "maker": "store",
+  "category": "bathroom",
+  "price": 28,
+  "added": "2025-04-24",
+  "summary": "A flat round shower head, {20cm} across, that swivels on its joint.",
+  "description": "A wide face spreads water over the shoulders instead of aiming it at one spot. It uses up to about {9.5L} a minute. The nozzles wipe clean of limescale with a thumb. Check that your arm points it downward, since a rain head works best from above.",
+  "highlights": [
+    "{20cm} face",
+    "Swivels on the joint",
+    "Washer included"
+  ],
+  "size": {
+    "w": 20.3,
+    "d": 20.3,
+    "h": 5.4,
+    "kg": 0.36
+  },
+  "photoWidth": 24.5,
+  "materials": [
+    "plastic"
+  ],
+  "specs": {
+    "Flow": "{9.5L} a minute",
+    "Finish": "Satin nickel or chrome",
+    "In the box": "Shower head and washer"
+  },
+  "keywords": [
+    "shower head",
+    "rainfall shower",
+    "overhead shower",
+    "bathroom fitting",
+    "shower upgrade"
+  ],
+  "colours": [
+    {
+      "name": "Satin nickel",
+      "family": "silver",
+      "swatch": "#b3ada1",
+      "stock": 40,
+      "source": "B07F288Z15",
+      "photos": [
+        {
+          "file": "satin-nickel-1",
+          "kind": "main",
+          "source": "a1/a1159d4b.jpg"
+        },
+        {
+          "file": "satin-nickel-2",
+          "kind": "scene",
+          "note": "running against a tiled wall",
+          "source": "bc/bc7c1249.jpg"
+        },
+        {
+          "file": "satin-nickel-3",
+          "kind": "detail",
+          "note": "close view of the threaded joint",
+          "source": "78/78804910.jpg"
+        },
+        {
+          "file": "satin-nickel-4",
+          "kind": "angle",
+          "note": "seen from the back",
+          "source": "ea/ea64ccf1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Chrome",
+      "family": "silver",
+      "swatch": "#d5d8da",
+      "stock": 40,
+      "source": "B07F288Z1B",
+      "photos": [
+        {
+          "file": "chrome-1",
+          "kind": "main",
+          "source": "b1/b1e924a8.jpg"
+        },
+        {
+          "file": "chrome-2",
+          "kind": "scene",
+          "note": "running against a tiled wall",
+          "source": "fb/fb86d88e.jpg"
+        },
+        {
+          "file": "chrome-3",
+          "kind": "detail",
+          "note": "close view of the threaded joint",
+          "source": "43/432a40e1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Five minute job",
+      "text": "Screwed on by hand with tape on the thread. No leaks.",
+      "name": "Anders L.",
+      "date": "2026-03-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Soft pressure",
+      "text": "On our top floor flat the flow is gentle. Fine for me, not for my flatmate.",
+      "name": "Zoe T.",
+      "date": "2026-08-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Looks solid",
+      "text": "It is plastic but you would not guess from below.",
+      "name": "Ibrahim N.",
+      "date": "2026-12-09"
+    }
+  ]
+}

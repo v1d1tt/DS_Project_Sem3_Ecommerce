@@ -1,0 +1,127 @@
+// npm run photos: makes the web photos for products that do not have them yet.
+//   1. gets the original (from the source data set, or from catalog/originals/)
+//   2. cuts main photos out of their white ground (scripts/photos/cutout.py, needs uv)
+//   3. writes AVIF files in two sizes to web/public/photos/<item>/
+//   4. notes size, object box and mean colour in catalog/photos.json
+// Options: --only <text in the path>  --encode (skip step 2 if the cutout is missing)
+import { existsSync, mkdirSync, readFileSync, writeFileSync, globSync, statSync } from "node:fs";
+import { availableParallelism } from "node:os";
+import { execFileSync } from "node:child_process";
+import { dirname, join, basename } from "node:path";
+import sharp from "sharp";
+import type { PhotoFacts, Product, ProductPhoto } from "../catalog/files.ts";
+
+const SOURCE = "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/images/original/";
+const CACHE = ".cache/photos";
+const OUT = "web/public/photos";
+const FACTS = "catalog/photos.json";
+/** Long side in pixels and AVIF quality for each kind of photo: the large file and the small one. */
+const SIZES = {
+  main: { large: [960, 44], small: [480, 44] },
+  scene: { large: [1040, 36], small: [480, 40] },
+  angle: { large: [860, 40], small: [220, 40] },
+  detail: { large: [860, 34], small: [220, 40] },
+} as const;
+
+/** These have a white or open middle that belongs to the product. */
+const SOLID = new Set(["clocks", "mirrors", "dinnerware", "wall-art", "rugs", "cushions", "towels-mats", "bedding", "pillows-throws", "pet-beds", "smart-shoes", "trainers", "sandals", "boots"]);
+
+interface Job {
+  key: string;
+  item: number;
+  category: string;
+  family: string;
+  photo: ProductPhoto;
+}
+
+const args = process.argv.slice(2);
+const only = args.includes("--only") ? args[args.indexOf("--only") + 1]! : "";
+const facts: PhotoFacts = existsSync(FACTS) ? (JSON.parse(readFileSync(FACTS, "utf8")) as PhotoFacts) : {};
+
+const jobs: Job[] = [];
+for (const path of globSync("catalog/products/*/*.json").sort()) {
+  if (!path.includes(only)) continue;
+  const p = JSON.parse(readFileSync(path, "utf8")) as Product;
+  for (const c of p.colours) for (const photo of c.photos) {
+    const key = `${p.item}/${photo.file}`;
+    if (facts[key] && facts[key].cut === photo.cut && existsSync(join(OUT, `${key}.avif`)) && existsSync(join(OUT, `${key}-s.avif`))) continue;
+    jobs.push({ key, item: p.item, category: p.category, family: c.family, photo });
+  }
+}
+
+async function pool<T>(list: T[], width: number, work: (x: T) => Promise<void>) {
+  let next = 0;
+  await Promise.all(Array.from({ length: width }, async () => { while (next < list.length) await work(list[next++]!); }));
+}
+
+const originalOf = (j: Job) => {
+  const own = globSync(`catalog/originals/${j.key}.*`)[0];
+  return own ?? (j.photo.source ? join(CACHE, "original", j.photo.source.replace("/", "-")) : null);
+};
+const cutoutOf = (j: Job) => join(CACHE, "cutout", `${basename(originalOf(j) ?? j.key).replace(/\.\w+$/, "")}${j.photo.cut ? `.${j.photo.cut}` : ""}.png`);
+
+/** Fetches a file and tries again when the connection breaks. */
+async function get(url: string, tries = 4): Promise<Buffer> {
+  for (let n = 1; ; n++) {
+    try {
+      const reply = await fetch(url, { signal: AbortSignal.timeout(60_000) });
+      if (reply.ok) return Buffer.from(await reply.arrayBuffer());
+      if (reply.status < 500 || n === tries) throw new Error(`${reply.status} for ${url}`);
+    } catch (error) {
+      if (n === tries) throw new Error(`could not fetch ${url}`, { cause: error });
+    }
+    await new Promise((r) => setTimeout(r, 400 * 2 ** n));
+  }
+}
+
+async function download() {
+  mkdirSync(join(CACHE, "original"), { recursive: true });
+  await pool(jobs, 10, async (j) => {
+    const to = originalOf(j);
+    if (!to) throw new Error(`${j.key}: no original. Put a photo at catalog/originals/${j.key}.jpg`);
+    if (existsSync(to)) return;
+    writeFileSync(to, await get(SOURCE + j.photo.source));
+  });
+}
+
+function cutouts() {
+  const list = jobs.filter((j) => j.photo.kind === "main" && !existsSync(cutoutOf(j)));
+  if (!list.length || args.includes("--encode")) return;
+  const file = join(CACHE, "jobs.json");
+  writeFileSync(file, JSON.stringify(list.map((j) => ({ in: originalOf(j), out: cutoutOf(j), mode: j.photo.cut ?? (j.family === "clear" ? "glass" : SOLID.has(j.category) ? "solid" : "object") }))));
+  execFileSync("uv", ["run", "-q", "scripts/photos/cutout.py", file], { stdio: "inherit", env: { ...process.env, OMP_NUM_THREADS: "4" } });
+}
+
+async function encode(j: Job) {
+  const main = j.photo.kind === "main";
+  const from = main ? cutoutOf(j) : originalOf(j)!;
+  if (!existsSync(from)) return;
+  const to = join(OUT, j.key);
+  mkdirSync(dirname(to), { recursive: true });
+  const { large, small } = SIZES[j.photo.kind];
+  // Angle photos on white lose their empty border, so the product fills the frame.
+  const base = main ? sharp(from) : sharp(from).trim({ background: "#ffffff", threshold: 12 }).flatten({ background: "#ffffff" });
+  const buffer = await base.resize(large[0], large[0], { fit: "inside", withoutEnlargement: true }).png({ compressionLevel: 1 }).toBuffer();
+  const image = sharp(buffer);
+  const { width: w, height: h } = await image.metadata();
+  await image.clone().avif({ quality: large[1], effort: 5 }).toFile(`${to}.avif`);
+  await image.clone().resize(small[0], small[0], { fit: "inside", withoutEnlargement: true }).avif({ quality: small[1], effort: 5 }).toFile(`${to}-s.avif`);
+  const flat = await image.clone().resize(1, 1, { fit: "fill" }).ensureAlpha().raw().toBuffer();
+  const tone = `#${[...flat.subarray(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
+  const box = main ? (JSON.parse(readFileSync(`${from}.json`, "utf8")) as { box: [number, number, number, number] }).box : undefined;
+  facts[j.key] = { w: w!, h: h!, ...(box ? { box } : {}), tone, ...(j.photo.cut ? { cut: j.photo.cut } : {}) };
+}
+
+console.log(`${jobs.length} photos to make`);
+await download();
+console.log("originals ready");
+cutouts();
+sharp.concurrency(2);
+let bytes = 0;
+await pool(jobs, Math.max(2, Math.floor(availableParallelism() / 2) - 1), async (j) => {
+  await encode(j);
+  for (const f of [`${j.key}.avif`, `${j.key}-s.avif`]) if (existsSync(join(OUT, f))) bytes += statSync(join(OUT, f)).size;
+});
+const keep = new Set(globSync("catalog/products/*/*.json").flatMap((path) => { const p = JSON.parse(readFileSync(path, "utf8")) as Product; return p.colours.flatMap((c) => c.photos.map((x) => `${p.item}/${x.file}`)); }));
+writeFileSync(FACTS, `{\n${Object.keys(facts).filter((k) => keep.has(k)).sort().map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(facts[k])}`).join(",\n")}\n}\n`);
+console.log(`done: ${jobs.length} photos, ${(bytes / 1048576).toFixed(1)} MB`);

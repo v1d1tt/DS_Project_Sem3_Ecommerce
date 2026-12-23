@@ -1,0 +1,106 @@
+{
+  "item": 164061,
+  "name": "Tidepool closed-toe sandal",
+  "maker": "Cobbe",
+  "category": "sandals",
+  "price": 27,
+  "added": "2025-06-17",
+  "summary": "A navy and lime children's sandal with a bumper toe and one touch strap.",
+  "description": "A covered toe takes the knocks and the cut-outs let water and air straight through. The elastic cords set the width once; after that only the strap needs doing up. The black sole wraps up over the front. Suited to rock pools, parks and hot school days.",
+  "highlights": [
+    "Covered toe",
+    "One strap over elastic cords",
+    "Wrap-up rubber sole"
+  ],
+  "size": {
+    "w": 9,
+    "d": 22,
+    "h": 9
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "mesh",
+    "synthetic",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "kids"
+  },
+  "specs": {
+    "Fastening": "Touch strap",
+    "Toe": "Closed",
+    "Sole": "Rubber"
+  },
+  "care": "Rinse in fresh water after the beach and air dry.",
+  "keywords": [
+    "kids sandals",
+    "boys sandals",
+    "water sandals",
+    "beach shoes",
+    "sport sandals",
+    "closed toe"
+  ],
+  "scale": "eu-kids",
+  "colours": [
+    {
+      "name": "Navy and lime",
+      "family": "blue",
+      "swatch": "#2a3f8f",
+      "stock": [
+        0,
+        20,
+        19,
+        13,
+        20,
+        15,
+        5
+      ],
+      "source": "B082BXT4Y5",
+      "photos": [
+        {
+          "file": "navy-and-lime-1",
+          "kind": "main",
+          "source": "10/108cd4fa.jpg"
+        },
+        {
+          "file": "navy-and-lime-2",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "a3/a3557908.jpg"
+        },
+        {
+          "file": "navy-and-lime-3",
+          "kind": "detail",
+          "note": "showing the tread of the sole",
+          "source": "46/466a5636.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lived in all summer",
+      "text": "Sea, sand, supermarket. Rinsed them under the tap and they dried overnight.",
+      "name": "Siobhan M.",
+      "date": "2026-09-04"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Easy strap",
+      "text": "He does it himself. The lime is easy to spot under the bed.",
+      "name": "Tariq H.",
+      "date": "2026-07-21"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Short at the toe",
+      "text": "Order with growing room, the closed front leaves none.",
+      "name": "Ingrid P.",
+      "date": "2026-05-19"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "item": 171025,
+  "name": "Quarrie school backpack",
+  "maker": "Carraway",
+  "category": "backpacks",
+  "price": 34,
+  "added": "2026-07-24",
+  "summary": "A two-tone school backpack with a padded, contoured back.",
+  "description": "Quarrie splits the load between two large zipped compartments and a flat front pocket, so books stay apart from the sports socks. The back has two raised pads with a gap between them for air. Elastic net pockets on the sides hold a bottle or a folded umbrella.",
+  "highlights": [
+    "Mesh shoulder straps with a chest strap",
+    "Elastic side pockets",
+    "Padded back with an air channel"
+  ],
+  "size": {
+    "w": 31,
+    "d": 16,
+    "h": 46,
+    "kg": 0.75
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "polyester",
+    "mesh"
+  ],
+  "specs": {
+    "Compartments": "Two zipped, one front pocket",
+    "Back": "Padded, with mesh",
+    "Suits": "School age children and up"
+  },
+  "care": "Wipe with a damp cloth. Let it dry open.",
+  "keywords": [
+    "kids backpack",
+    "school bag",
+    "rucksack",
+    "children bag",
+    "book bag"
+  ],
+  "colours": [
+    {
+      "name": "Coral and violet",
+      "family": "pink",
+      "swatch": "#ef6a72",
+      "stock": 21,
+      "source": "B07RSRQ19R",
+      "photos": [
+        {
+          "file": "coral-and-violet-1",
+          "kind": "main",
+          "source": "14/14ff97dc.jpg"
+        },
+        {
+          "file": "coral-and-violet-2",
+          "kind": "angle",
+          "note": "seen from behind with the padded back",
+          "source": "e2/e270671a.jpg"
+        },
+        {
+          "file": "coral-and-violet-3",
+          "kind": "detail",
+          "note": "seen from above with the compartments open",
+          "source": "bc/bc0190e2.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey and orange",
+      "family": "orange",
+      "swatch": "#f5893a",
+      "stock": 19,
+      "source": "B07RNLBQ8C",
+      "photos": [
+        {
+          "file": "grey-and-orange-1",
+          "kind": "main",
+          "source": "cf/cfda114e.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "grey-and-orange-2",
+          "kind": "angle",
+          "note": "seen from behind with the orange padding",
+          "source": "89/89945912.jpg"
+        },
+        {
+          "file": "grey-and-orange-3",
+          "kind": "detail",
+          "note": "seen from above, unzipped",
+          "source": "d0/d0734864.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Survived the first term",
+      "text": "Carried to school daily since September. Zips still run well and the seams by the straps have not moved.",
+      "name": "Adaeze O.",
+      "date": "2026-12-02"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Big on a seven year old",
+      "text": "It reaches below her waist with the straps tightened. She will grow into it. Colours are brighter than I expected.",
+      "name": "Peter H.",
+      "date": "2026-09-08"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Chest strap slides off",
+      "text": "The little chest clip keeps sliding down its rails. Otherwise a sound bag.",
+      "name": "Ines C.",
+      "date": "2026-06-30"
+    }
+  ]
+}

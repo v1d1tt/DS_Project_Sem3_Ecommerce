@@ -1,0 +1,100 @@
+{
+  "item": 154013,
+  "name": "Aluminium storage clipboard",
+  "maker": "store",
+  "category": "office",
+  "price": 26,
+  "added": "2026-12-05",
+  "summary": "A metal clipboard with tiers underneath for spare forms and papers.",
+  "description": "The top is a writing surface with a sprung clip, and under it the board opens in layers, so blank forms stay apart from filled ones. A metal catch holds it shut. It suits site visits, deliveries and anyone who writes standing up in the wind. The body is aluminium and weighs {0.78kg} empty.",
+  "highlights": [
+    "Three tiers for paper",
+    "Sprung clip on top",
+    "Catch holds it shut"
+  ],
+  "size": {
+    "w": 22.9,
+    "d": 40.6,
+    "h": 6.5,
+    "kg": 0.78
+  },
+  "photoWidth": 44,
+  "materials": [
+    "aluminium",
+    "steel"
+  ],
+  "specs": {
+    "Body": "Aluminium",
+    "Tiers": "Three",
+    "Clip": "Standard"
+  },
+  "keywords": [
+    "clipboard",
+    "storage clipboard",
+    "form holder",
+    "metal clipboard",
+    "site paperwork",
+    "document case"
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "family": "silver",
+      "swatch": "#c6c8ca",
+      "stock": 17,
+      "source": "B07S5WBY39",
+      "photos": [
+        {
+          "file": "silver-1",
+          "kind": "main",
+          "source": "5d/5dd3618f.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "silver-2",
+          "kind": "scene",
+          "note": "open on a white desk with paper on top",
+          "source": "ce/ce30e1d4.jpg"
+        },
+        {
+          "file": "silver-3",
+          "kind": "angle",
+          "note": "closed, seen from above",
+          "source": "63/6388f242.jpg"
+        },
+        {
+          "file": "silver-4",
+          "kind": "detail",
+          "note": "the catch that holds the lid",
+          "source": "b8/b8633777.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Paperwork stays dry",
+      "text": "I do deliveries and the signed notes go in the bottom tier. Nothing blows away.",
+      "name": "Aoife B.",
+      "date": "2026-08-02"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Noisy",
+      "text": "Metal on a metal catch clacks every time. Sturdy though.",
+      "name": "Hamid R.",
+      "date": "2026-05-21"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Deeper than a clipboard",
+      "text": "It is more of a flat box. Good for me, maybe not for a small bag.",
+      "name": "Lotte K.",
+      "date": "2026-11-02"
+    }
+  ]
+}

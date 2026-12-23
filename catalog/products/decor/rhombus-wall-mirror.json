@@ -1,0 +1,128 @@
+{
+  "item": 122036,
+  "name": "Rhombus wall mirror",
+  "maker": "Tilda Voss",
+  "category": "mirrors",
+  "price": 72,
+  "added": "2025-08-20",
+  "summary": "A tall diamond shaped mirror with an open gap along its two lower edges.",
+  "description": "The mirror stops short of the frame at the bottom, leaving two slim openings where the wall shows through. It is more for shape and light than for dressing by. Hang it on its own in a narrow strip of wall or as one of a pair.",
+  "highlights": [
+    "Open lower corners in the frame",
+    "Metal frame",
+    "Fits a narrow strip of wall"
+  ],
+  "size": {
+    "w": 41.9,
+    "d": 3.2,
+    "h": 67.9,
+    "kg": 3.93
+  },
+  "materials": [
+    "metal",
+    "glass"
+  ],
+  "attributes": {
+    "shape": "other"
+  },
+  "specs": {
+    "Frame": "Metal",
+    "Fixings": "Not included",
+    "Care": "Dry soft cloth"
+  },
+  "keywords": [
+    "diamond mirror",
+    "accent mirror",
+    "geometric mirror",
+    "decorative mirror",
+    "hallway"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#262626",
+      "stock": 24,
+      "source": "B084HVB14C",
+      "model": "B084HVB14C",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "9e/9efa1cef.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "above a wooden bench beside a round mirror",
+          "source": "a1/a188ca3f.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "a0/a02c585f.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "detail",
+          "note": "close view of the frame at one point",
+          "source": "e6/e66daf06.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Gold",
+      "family": "gold",
+      "swatch": "#b99a57",
+      "stock": 29,
+      "source": "B084HTY39G",
+      "model": "B084HTY39G",
+      "photos": [
+        {
+          "file": "gold-1",
+          "kind": "main",
+          "source": "79/7958d4cb.jpg"
+        },
+        {
+          "file": "gold-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "93/93c61d49.jpg"
+        },
+        {
+          "file": "gold-3",
+          "kind": "detail",
+          "note": "close view of the frame at one point",
+          "source": "7d/7dfb7e2e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Looks dearer than it was",
+      "text": "Sharp points and even paint. You see only part of your face unless you stand centred.",
+      "name": "Nina V.",
+      "date": "2026-06-11"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "A pair over the bed",
+      "text": "Two side by side above the headboard. They throw the morning light round the room.",
+      "name": "Kofi B.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Not for getting ready",
+      "text": "The narrow shape is no use for checking an outfit. I moved it to the stairs.",
+      "name": "Anna D.",
+      "date": "2026-10-02"
+    }
+  ]
+}

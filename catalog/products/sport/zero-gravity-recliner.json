@@ -1,0 +1,143 @@
+{
+  "item": 204024,
+  "name": "Zero gravity recliner",
+  "maker": "store",
+  "category": "outdoor-living",
+  "price": 64,
+  "added": "2025-10-18",
+  "summary": "A folding garden recliner that tips back until your feet are level with your chest.",
+  "description": "Lean back and the frame swings with you; lock the side catches to hold the angle you like. The mesh seat is laced on with elastic cord, lets water through and dries fast. A padded headrest moves up or down. It folds flat but weighs {7.5kg}, so carry it, do not hike with it.",
+  "highlights": [
+    "Locks at any angle",
+    "Mesh seat on elastic cords",
+    "Folds flat"
+  ],
+  "size": {
+    "w": 65,
+    "d": 90,
+    "h": 110,
+    "kg": 7.48
+  },
+  "photoWidth": 95,
+  "sizeFrom": "bullets",
+  "materials": [
+    "steel",
+    "mesh"
+  ],
+  "specs": {
+    "Frame": "Powder coated steel",
+    "Seat": "Weather resistant mesh",
+    "Headrest": "Padded"
+  },
+  "keywords": [
+    "sun lounger",
+    "garden chair",
+    "reclining chair",
+    "patio chair",
+    "folding lounger",
+    "deck chair"
+  ],
+  "colours": [
+    {
+      "name": "Burgundy",
+      "family": "red",
+      "swatch": "#8d1c34",
+      "stock": 38,
+      "source": "B071V85DLN",
+      "model": "B071V85DLN",
+      "photos": [
+        {
+          "file": "burgundy-1",
+          "kind": "main",
+          "source": "7b/7b9eac55.jpg"
+        },
+        {
+          "file": "burgundy-2",
+          "kind": "scene",
+          "note": "on a patio beside a small side table",
+          "source": "18/18092065.jpg"
+        },
+        {
+          "file": "burgundy-3",
+          "kind": "angle",
+          "note": "reclined, seen from the side",
+          "source": "25/25585f42.jpg"
+        },
+        {
+          "file": "burgundy-4",
+          "kind": "angle",
+          "note": "folded flat for storing",
+          "source": "1f/1f01240a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#232a44",
+      "stock": 41,
+      "source": "B071NHHWCN",
+      "model": "B071NHHWCN",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "a6/a65e6e2c.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "scene",
+          "note": "on a patio beside a small side table",
+          "source": "53/53445f86.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#202124",
+      "stock": 13,
+      "source": "B071173FS8",
+      "model": "B071173FS8",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "9c/9cdf47cd.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "on a patio beside a small side table",
+          "source": "b7/b7842021.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sunday chair",
+      "text": "I read two chapters and wake up. The headrest is in the right place.",
+      "name": "Hana Y.",
+      "date": "2026-06-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Mind your fingers",
+      "text": "The catches are stiff and the fold can pinch. Very comfortable once set.",
+      "name": "Gareth P.",
+      "date": "2026-07-22"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Takes floor space",
+      "text": "Reclined it is long. It fills half my balcony.",
+      "name": "Irena S.",
+      "date": "2026-09-30"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "item": 171033,
+  "name": "Larkby trail daypack",
+  "maker": "Trunkline",
+  "category": "backpacks",
+  "price": 39,
+  "was": 49,
+  "added": "2025-09-24",
+  "summary": "An orange daypack with a stretch front pouch and a waist belt.",
+  "description": "Larkby is tall and narrow, so it sits between the shoulder blades and leaves the elbows free. The front pouch stretches around a wet shell or a helmet. Below it a separate zipped compartment keeps shoes or lunch away from the rest, and a light waist belt stops the bag swinging.",
+  "highlights": [
+    "Separate bottom compartment",
+    "Stretch front pouch",
+    "Waist belt and chest strap"
+  ],
+  "size": {
+    "w": 28,
+    "d": 17,
+    "h": 51,
+    "kg": 0.7
+  },
+  "materials": [
+    "nylon",
+    "mesh"
+  ],
+  "specs": {
+    "Compartments": "Main, top pocket, bottom section",
+    "Side pockets": "Two, mesh",
+    "Belt": "Light waist strap"
+  },
+  "keywords": [
+    "hiking backpack",
+    "sports bag",
+    "daypack",
+    "cycling rucksack",
+    "gym backpack"
+  ],
+  "colours": [
+    {
+      "name": "Burnt orange",
+      "family": "orange",
+      "swatch": "#d9641e",
+      "stock": 6,
+      "source": "B07T8BLNT3",
+      "photos": [
+        {
+          "file": "burnt-orange-1",
+          "kind": "main",
+          "source": "11/11f33bb9.jpg"
+        },
+        {
+          "file": "burnt-orange-2",
+          "kind": "angle",
+          "note": "seen from behind with the waist belt",
+          "source": "b9/b9932380.jpg"
+        },
+        {
+          "file": "burnt-orange-3",
+          "kind": "detail",
+          "note": "seen from above with the main compartment open",
+          "source": "88/8858ff49.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good for a half day walk",
+      "text": "Water, a fleece, sandwiches and a map, with room left. The orange is easy to spot when I put it down in bracken.",
+      "name": "Siobhan D.",
+      "date": "2026-10-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Football boots go underneath",
+      "text": "The bottom section was made for this, or it should have been. My boots stay away from my work shirt.",
+      "name": "Rafael S.",
+      "date": "2026-08-02"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Narrower than it looks",
+      "text": "A large laptop does not go in flat. For walking it is fine.",
+      "name": "Yuki T.",
+      "date": "2026-04-17"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "item": 123034,
+  "name": "Brushed copper wall clock",
+  "maker": "Merrow",
+  "category": "clocks",
+  "price": 36,
+  "added": "2026-09-13",
+  "summary": "A small clock with a brushed copper face and rim and plain black figures.",
+  "description": "The face is brushed metal rather than printed card, so it changes from pink to brown as the light moves. Every hour is numbered and the minutes are marked, which makes it a good first clock for a child learning to read the time.",
+  "highlights": [
+    "All twelve hours numbered",
+    "Steel with a copper finish",
+    "Takes one AA battery, not included"
+  ],
+  "size": {
+    "w": 31.8,
+    "d": 4.1,
+    "h": 31.8,
+    "kg": 1.02
+  },
+  "materials": [
+    "steel",
+    "glass",
+    "plastic"
+  ],
+  "specs": {
+    "Rim and face": "Steel with copper finish",
+    "Cover": "Glass",
+    "Power": "One AA battery, not included"
+  },
+  "keywords": [
+    "copper clock",
+    "kitchen clock",
+    "retro clock",
+    "office clock",
+    "small wall clock",
+    "mid century"
+  ],
+  "colours": [
+    {
+      "name": "Copper",
+      "family": "orange",
+      "swatch": "#c07a5a",
+      "stock": 13,
+      "source": "B07B8TGC99",
+      "model": "B07B8TGC99",
+      "photos": [
+        {
+          "file": "copper-1",
+          "kind": "main",
+          "source": "7a/7ab0f8a3.jpg"
+        },
+        {
+          "file": "copper-2",
+          "kind": "scene",
+          "note": "on a white wall above a table lamp",
+          "source": "90/9097ff01.jpg"
+        },
+        {
+          "file": "copper-3",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "67/672b8d59.jpg"
+        },
+        {
+          "file": "copper-4",
+          "kind": "detail",
+          "note": "close view of the brushed face",
+          "source": "45/456b3caa.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Warm little thing",
+      "text": "Looks lovely next to the pans in the kitchen. Ours keeps good time.",
+      "name": "Bea R.",
+      "date": "2026-04-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Reflects a bit",
+      "text": "In afternoon sun the glass glares and I cannot read it from one chair.",
+      "name": "Chidi U.",
+      "date": "2026-07-27"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Learning the time",
+      "text": "My son practises on it every morning. The big numbers help a lot.",
+      "name": "Katrin F.",
+      "date": "2026-10-17"
+    }
+  ]
+}

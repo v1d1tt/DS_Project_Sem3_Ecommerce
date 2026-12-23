@@ -1,0 +1,92 @@
+{
+  "item": 203026,
+  "name": "Kubb lawn game",
+  "maker": "Fieldrow",
+  "category": "garden-games",
+  "price": 38,
+  "added": "2026-01-01",
+  "summary": "The wooden knock-down game for two teams, with king, blocks, batons and stakes.",
+  "description": "Each side defends five blocks and tries to topple the other side's with thrown batons, saving the king for last. It plays on grass, sand or gravel and a match can take ten minutes or an hour. The size shown is the king, the tallest piece.",
+  "highlights": [
+    "King, 10 blocks, 6 batons, 4 stakes",
+    "Shock-absorbing wood",
+    "Storage bag included"
+  ],
+  "size": {
+    "w": 7.5,
+    "d": 7.5,
+    "h": 30,
+    "kg": 6.3
+  },
+  "photoWidth": 56,
+  "materials": [
+    "wood"
+  ],
+  "specs": {
+    "Pieces": "King, 10 kubbs, 6 batons, 4 stakes",
+    "Weight of set": "{6.3kg}",
+    "Size shown": "The king"
+  },
+  "keywords": [
+    "viking chess",
+    "lawn game",
+    "garden game",
+    "wooden game",
+    "party game",
+    "beach game"
+  ],
+  "colours": [
+    {
+      "name": "Natural wood",
+      "family": "brown",
+      "swatch": "#dcbc8c",
+      "stock": 40,
+      "source": "B07TDMWGC3",
+      "photos": [
+        {
+          "file": "natural-wood-1",
+          "kind": "main",
+          "source": "1a/1a0584d4.jpg"
+        },
+        {
+          "file": "natural-wood-2",
+          "kind": "detail",
+          "note": "king, baton, stake and block",
+          "source": "1a/1ada5795.jpg"
+        },
+        {
+          "file": "natural-wood-3",
+          "kind": "angle",
+          "note": "packed into its bag",
+          "source": "64/64911baa.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Barbecue regular",
+      "text": "Everyone from eight to seventy joins in. No rules argument lasted long.",
+      "name": "Beth A.",
+      "date": "2026-07-18"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Dents are normal",
+      "text": "The blocks show knocks after a summer. It adds to them.",
+      "name": "Juan P.",
+      "date": "2026-09-12"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Needs space",
+      "text": "Our lawn is short, so we shortened the pitch.",
+      "name": "Nadia S.",
+      "date": "2026-05-06"
+    }
+  ]
+}

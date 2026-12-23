@@ -1,0 +1,137 @@
+{
+  "item": 102046,
+  "name": "Fallow wooden-arm chair",
+  "maker": "Fennick",
+  "category": "armchairs",
+  "price": 649,
+  "added": "2025-09-09",
+  "summary": "A tall-backed lounge chair with open oak-finish arms and loose cushions.",
+  "description": "Fallow is a frame first: flat wooden arms wide enough for a mug, and thick cushions slung inside. The back is high and has a head roll. It comes assembled and suits a den, a study or a corner by a stove.",
+  "highlights": [
+    "Arms wide enough for a mug",
+    "Tall back with a head cushion",
+    "Arrives assembled"
+  ],
+  "size": {
+    "w": 75.9,
+    "d": 88.9,
+    "h": 91.9,
+    "kg": 19
+  },
+  "measures": {
+    "Seat height": 45,
+    "Seat depth": 52.8,
+    "Arm height": 56.9
+  },
+  "materials": [
+    "leather",
+    "wood",
+    "foam",
+    "fabric"
+  ],
+  "attributes": {
+    "seat-height": 45
+  },
+  "specs": {
+    "Cover": "Leather or woven fabric, by colour",
+    "Frame": "Wood with an oak finish",
+    "Assembly": "None"
+  },
+  "care": "Wipe leather with a dry cloth. Vacuum fabric gently.",
+  "keywords": [
+    "wooden arm chair",
+    "mid century armchair",
+    "lounge chair",
+    "leather armchair",
+    "study chair",
+    "farmhouse chair"
+  ],
+  "colours": [
+    {
+      "name": "Dark brown leather",
+      "family": "brown",
+      "swatch": "#5b3b31",
+      "stock": 12,
+      "source": "B07B4M6B3B",
+      "model": "B07B4M6B3B",
+      "photos": [
+        {
+          "file": "dark-brown-leather-1",
+          "kind": "main",
+          "source": "f4/f4055a06.jpg"
+        },
+        {
+          "file": "dark-brown-leather-2",
+          "kind": "scene",
+          "note": "against a dark green wall under a glass lamp",
+          "source": "c6/c6feb7da.jpg"
+        },
+        {
+          "file": "dark-brown-leather-3",
+          "kind": "detail",
+          "note": "close view of the arm and seat",
+          "source": "96/963cd543.jpg"
+        },
+        {
+          "file": "dark-brown-leather-4",
+          "kind": "detail",
+          "note": "close view of the frame under the seat",
+          "source": "8e/8eb5a6ef.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#8f8a85",
+      "stock": 14,
+      "source": "B07B4MMPSW",
+      "model": "B07B4MMPSW",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "72/728aaec8.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "against a blue wall beside a round wooden table",
+          "source": "58/583968fd.jpg"
+        },
+        {
+          "file": "grey-3",
+          "kind": "detail",
+          "note": "close view of one wooden arm",
+          "source": "73/735ec9b7.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The arms make it",
+      "text": "I rest a notebook on one and a cup on the other. The leather is soft and creases nicely.",
+      "name": "Oskar J.",
+      "date": "2026-09-18"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sit a while",
+      "text": "Good height for getting up again, which my knees care about. The back cushion needs a shake now and then.",
+      "name": "Ruth A.",
+      "date": "2026-04-13"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Slim seat",
+      "text": "Well made, but the space between the arms is modest. Sit in one this size before you order if you are broad.",
+      "name": "Tobias K.",
+      "date": "2026-06-09"
+    }
+  ]
+}

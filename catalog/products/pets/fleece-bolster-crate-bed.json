@@ -1,0 +1,121 @@
+{
+  "item": 211029,
+  "name": "Fleece bolster crate bed",
+  "maker": "store",
+  "category": "pet-beds",
+  "price": 15,
+  "added": "2026-02-05",
+  "summary": "A cream fleece bed with a low padded rim that fits a crate or basket.",
+  "description": "A flat quilted centre and a soft raised edge give a pet somewhere to rest its chin. The bed is thin enough to line a crate, a basket or a car boot and light enough to move with one hand. Choose by the inside of the crate.",
+  "highlights": [
+    "Fleece cover, soft rim",
+    "Fits crates and baskets",
+    "Two sizes"
+  ],
+  "size": {
+    "w": 73.7,
+    "d": 48.3,
+    "h": 8.9,
+    "kg": 0.65
+  },
+  "photoWidth": 78,
+  "materials": [
+    "polyester",
+    "fabric"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Cover": "Soft fleece",
+    "Filling": "Polyester cushion",
+    "Shape": "Rectangle with rim"
+  },
+  "keywords": [
+    "crate bed",
+    "fleece pet bed",
+    "puppy bed",
+    "dog mat",
+    "cat bed",
+    "basket liner"
+  ],
+  "sizes": [
+    {
+      "name": "Medium",
+      "w": 73.7,
+      "d": 48.3,
+      "h": 8.9,
+      "price": 15
+    },
+    {
+      "name": "Large",
+      "w": 101.6,
+      "d": 66,
+      "h": 9.4,
+      "price": 24
+    }
+  ],
+  "colours": [
+    {
+      "name": "Cream",
+      "family": "beige",
+      "swatch": "#efe6c8",
+      "stock": [
+        11,
+        3
+      ],
+      "source": "B019NLWVV2",
+      "photos": [
+        {
+          "file": "cream-1",
+          "kind": "main",
+          "source": "fb/fb5b5845.jpg"
+        },
+        {
+          "file": "cream-2",
+          "kind": "scene",
+          "note": "with a small dog sitting on it",
+          "source": "7e/7e9b2701.jpg"
+        },
+        {
+          "file": "cream-3",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "b8/b802a4bd.jpg"
+        },
+        {
+          "file": "cream-4",
+          "kind": "detail",
+          "note": "close view of the quilted fleece",
+          "source": "56/56de8c6d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits the crate exactly",
+      "text": "Slid in with a finger of room. She settled straight away.",
+      "name": "Maribel C.",
+      "date": "2026-03-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Thin but cosy",
+      "text": "More of a liner than a mattress. That suits us.",
+      "name": "Ivo S.",
+      "date": "2026-11-05"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Flattens a bit",
+      "text": "The rim is lower after a month of being sat on.",
+      "name": "Nell W.",
+      "date": "2026-10-13"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "item": 151043,
+  "name": "Folding headphones for children",
+  "maker": "Voltry",
+  "category": "audio",
+  "price": 24,
+  "added": "2026-05-17",
+  "summary": "Volume-limited wired headphones with a second socket for sharing.",
+  "description": "The volume stops at 94 dB, and a socket on the earcup lets a second pair plug straight in, so two children can follow one film without a splitter. The band folds at the hinges for a backpack and the cable unplugs, which helps when it gets caught in a car seat. The cable is {130cm} long.",
+  "highlights": [
+    "Volume limited to 94 dB",
+    "Share port for a second pair",
+    "Folds flat with a detachable cable"
+  ],
+  "size": {
+    "w": 16.6,
+    "d": 6.4,
+    "h": 17.6,
+    "kg": 0.14
+  },
+  "materials": [
+    "plastic",
+    "foam"
+  ],
+  "attributes": {
+    "connection": "wired"
+  },
+  "specs": {
+    "Connection": "Wired",
+    "Volume limit": "94 dB",
+    "Cable": "Detachable"
+  },
+  "keywords": [
+    "kids headphones",
+    "childrens headphones",
+    "volume limited",
+    "over ear",
+    "car journey",
+    "school"
+  ],
+  "colours": [
+    {
+      "name": "Pink",
+      "family": "pink",
+      "swatch": "#c7359f",
+      "stock": 30,
+      "source": "B07FDMHKTK",
+      "photos": [
+        {
+          "file": "pink-1",
+          "kind": "main",
+          "source": "75/75e31d26.jpg"
+        },
+        {
+          "file": "pink-2",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "30/30325ba7.jpg"
+        },
+        {
+          "file": "pink-3",
+          "kind": "detail",
+          "note": "folded up",
+          "source": "9f/9f7ca586.jpg"
+        },
+        {
+          "file": "pink-4",
+          "kind": "detail",
+          "note": "the two sockets under the earcups",
+          "source": "11/112733b6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#6aa52e",
+      "stock": 27,
+      "source": "B07FDJ4QDZ",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "b1/b1326144.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "detail",
+          "note": "folded up",
+          "source": "70/70b29ef8.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#2e9fdd",
+      "stock": 12,
+      "source": "B07FDCDQMM",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "32/3279ae71.jpg"
+        },
+        {
+          "file": "blue-2",
+          "kind": "detail",
+          "note": "folded up",
+          "source": "14/1454b55c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Purple",
+      "family": "purple",
+      "swatch": "#6f2d9c",
+      "stock": 39,
+      "source": "B07FDJ4FQM",
+      "photos": [
+        {
+          "file": "purple-1",
+          "kind": "main",
+          "source": "fb/fb322435.jpg"
+        },
+        {
+          "file": "purple-2",
+          "kind": "detail",
+          "note": "folded up",
+          "source": "18/1870f25a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Peace on long drives",
+      "text": "Both of mine share one tablet now. The folding hinge has survived so far.",
+      "name": "Grace E.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Quiet enough",
+      "text": "I tried them myself and the limit is real. Pads are soft.",
+      "name": "Daniel F.",
+      "date": "2026-03-12"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Tight on an older child",
+      "text": "My ten year old says they press on the ears after half an hour.",
+      "name": "Sofia N.",
+      "date": "2026-10-08"
+    }
+  ]
+}

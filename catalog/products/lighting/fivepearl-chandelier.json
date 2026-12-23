@@ -1,0 +1,107 @@
+{
+  "item": 113084,
+  "name": "Fivepearl chandelier",
+  "maker": "Corvane",
+  "category": "ceiling-lights",
+  "price": 209,
+  "added": "2025-05-22",
+  "summary": "Five opal glass globes held upright on a satin brass frame.",
+  "description": "Short arms spread from a centre ball, each ending in a white glass globe, so the light is soft and comes from five places. It hangs on rods that set the drop, and the plate tilts to suit a sloped ceiling. Sized for a table that seats four or six.",
+  "highlights": [
+    "5 opal glass shades",
+    "5 LED bulbs included",
+    "Level or sloped ceilings"
+  ],
+  "size": {
+    "w": 63.5,
+    "d": 63.5,
+    "h": 133.4,
+    "kg": 5.79
+  },
+  "photoWidth": 63.5,
+  "sizeFrom": "bullets",
+  "measures": {
+    "Longest drop": 182.9
+  },
+  "materials": [
+    "glass",
+    "metal"
+  ],
+  "attributes": {
+    "lights": 5
+  },
+  "specs": {
+    "Bulbs": "5 LED, 60 W equivalent, included",
+    "Finish": "Satin brass plate",
+    "Ceiling": "Level or sloped"
+  },
+  "keywords": [
+    "globe chandelier",
+    "brass chandelier",
+    "dining room light",
+    "opal light",
+    "mid century chandelier",
+    "5 light fixture"
+  ],
+  "colours": [
+    {
+      "name": "Satin brass",
+      "family": "gold",
+      "swatch": "#a98b4c",
+      "stock": 14,
+      "source": "B07DTLWMPR",
+      "model": "B07DTLWMPR",
+      "photos": [
+        {
+          "file": "satin-brass-1",
+          "kind": "main",
+          "source": "db/dbb50742.jpg"
+        },
+        {
+          "file": "satin-brass-2",
+          "kind": "scene",
+          "note": "over a dining table by a window",
+          "source": "d6/d63f6aac.jpg"
+        },
+        {
+          "file": "satin-brass-3",
+          "kind": "detail",
+          "note": "close view of one globe and arm",
+          "source": "bb/bb50e332.jpg"
+        },
+        {
+          "file": "satin-brass-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "98/98c55a8e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bright and kind",
+      "text": "Five bulbs light the whole dining room without a hard spot anywhere.",
+      "name": "Isabel C.",
+      "date": "2026-10-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Assembly is fiddly",
+      "text": "The globes screw into little collars. Have someone hold the frame.",
+      "name": "Ravi T.",
+      "date": "2026-05-23"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Measured twice",
+      "text": "The stated width is right and it sits well over a table for six.",
+      "name": "Ellen J.",
+      "date": "2026-12-12"
+    }
+  ]
+}

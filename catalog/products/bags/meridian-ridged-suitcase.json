@@ -1,0 +1,210 @@
+{
+  "item": 173013,
+  "name": "Meridian ridged suitcase",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 69,
+  "added": "2025-02-17",
+  "summary": "A ridged hard case on four double wheels, in three sizes.",
+  "description": "Meridian has horizontal ribs that stiffen the shell and take the scuffs. It opens flat into two lined halves with a divider, and the zip expands it when the trip home is fuller than the trip out. A combination lock is set into the side. Check your airline's cabin limit before you pick the small one.",
+  "highlights": [
+    "Four double wheels that turn any way",
+    "Zip that expands the case",
+    "Built-in combination lock"
+  ],
+  "size": {
+    "w": 40,
+    "d": 20,
+    "h": 55
+  },
+  "photoWidth": 40,
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic",
+    "polyester"
+  ],
+  "attributes": {
+    "capacity": 33
+  },
+  "specs": {
+    "Shell": "Hard plastic with ribs",
+    "Lock": "TSA combination",
+    "Inside": "Lined, with divider and zip pockets",
+    "Wheels": "Four double spinners"
+  },
+  "keywords": [
+    "hard case",
+    "cabin luggage",
+    "spinner suitcase",
+    "trolley bag",
+    "check in luggage",
+    "travel case"
+  ],
+  "sizes": [
+    {
+      "name": "Cabin",
+      "w": 40,
+      "d": 20,
+      "h": 55,
+      "price": 69
+    },
+    {
+      "name": "Medium",
+      "w": 46,
+      "d": 28.4,
+      "h": 68,
+      "price": 89,
+      "kg": 4.03
+    },
+    {
+      "name": "Large",
+      "w": 52,
+      "d": 30,
+      "h": 78,
+      "price": 109,
+      "kg": 5.6
+    }
+  ],
+  "colours": [
+    {
+      "name": "Orange",
+      "family": "orange",
+      "swatch": "#ee8434",
+      "stock": [
+        20,
+        19,
+        19
+      ],
+      "source": "B07PC5C2FY",
+      "photos": [
+        {
+          "file": "orange-1",
+          "kind": "main",
+          "source": "e7/e774cbdb.jpg"
+        },
+        {
+          "file": "orange-2",
+          "kind": "scene",
+          "note": "in all three sizes by a low bench",
+          "source": "1d/1df21d20.jpg"
+        },
+        {
+          "file": "orange-3",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "28/28a9f0a8.jpg"
+        },
+        {
+          "file": "orange-4",
+          "kind": "angle",
+          "note": "lying on its side, showing wheels and lock",
+          "source": "f2/f25e5178.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Brick red",
+      "family": "red",
+      "swatch": "#96322f",
+      "stock": [
+        13,
+        5,
+        1
+      ],
+      "source": "B07RBPZK9X",
+      "photos": [
+        {
+          "file": "brick-red-1",
+          "kind": "main",
+          "source": "d0/d06badbb.jpg"
+        },
+        {
+          "file": "brick-red-2",
+          "kind": "scene",
+          "note": "in all three sizes against a white brick wall",
+          "source": "58/5815e5f7.jpg"
+        },
+        {
+          "file": "brick-red-3",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "58/58bf083d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#21364f",
+      "stock": [
+        0,
+        20,
+        11
+      ],
+      "source": "B07P6PFFH8",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "67/676cf79c.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "90/90f8097e.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blush",
+      "family": "pink",
+      "swatch": "#f1c9a8",
+      "stock": [
+        13,
+        10,
+        0
+      ],
+      "source": "B07P5R3RKG",
+      "photos": [
+        {
+          "file": "blush-1",
+          "kind": "main",
+          "source": "08/083efb35.jpg"
+        },
+        {
+          "file": "blush-2",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "73/734bdf7f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Orange finds itself",
+      "text": "On the belt I saw it from the other end of the hall. The wheels still run straight after four flights.",
+      "name": "Daniel A.",
+      "date": "2026-10-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Scratches show a little",
+      "text": "The ribs take most of it. The medium size swallowed ten days for me.",
+      "name": "Kavya R.",
+      "date": "2026-08-21"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Small one refused once",
+      "text": "A budget airline said it was over their free size. Read the measures against your ticket.",
+      "name": "Marek P.",
+      "date": "2026-06-02"
+    }
+  ]
+}

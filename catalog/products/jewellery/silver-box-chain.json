@@ -1,0 +1,100 @@
+{
+  "item": 182055,
+  "name": "Silver box chain",
+  "maker": "Small Orbit",
+  "category": "necklaces-bracelets",
+  "price": 22,
+  "added": "2025-04-15",
+  "summary": "A thin Italian box chain with diamond cut links, to wear alone or with a pendant.",
+  "description": "Square links give a box chain a round, even drape that resists kinking better than flat styles. The faces are cut so it glints. At this width it will pass through most small pendant loops. Sterling silver with a plated finish, made in Italy.",
+  "highlights": [
+    "Diamond cut box links",
+    "{0.175cm} wide",
+    "Sterling silver, made in Italy"
+  ],
+  "size": {
+    "w": 12,
+    "d": 0.18,
+    "h": 20
+  },
+  "photoWidth": 12,
+  "sizeFrom": "photo",
+  "measures": {
+    "Length": 40.6
+  },
+  "materials": [
+    "silver"
+  ],
+  "attributes": {
+    "length": 40.6
+  },
+  "specs": {
+    "Metal": "Sterling silver",
+    "Width": "{0.175cm}",
+    "Length": "{40.6cm}",
+    "Made in": "Italy"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "silver chain",
+    "box chain",
+    "pendant chain",
+    "plain necklace",
+    "layering chain",
+    "italian silver"
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "family": "silver",
+      "swatch": "#c9cbce",
+      "stock": 3,
+      "source": "B005DJAIFK",
+      "photos": [
+        {
+          "file": "silver-1",
+          "kind": "main",
+          "source": "40/400929a0.jpg"
+        },
+        {
+          "file": "silver-2",
+          "kind": "angle",
+          "note": "seen hanging in full",
+          "source": "aa/aab766b5.jpg"
+        },
+        {
+          "file": "silver-3",
+          "kind": "scene",
+          "note": "shown on a grey outline for scale",
+          "source": "da/dac18d93.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Does the job",
+      "text": "Holds my grandmother's medal. Strong for how thin it is.",
+      "name": "Padraig N.",
+      "date": "2026-06-02"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Short on me",
+      "text": "Sits high at the throat. Measure a chain you already own.",
+      "name": "Victor A.",
+      "date": "2026-10-17"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Darkened a little",
+      "text": "After a summer of wear it needed a polishing cloth.",
+      "name": "Sana Q.",
+      "date": "2026-09-25"
+    }
+  ]
+}

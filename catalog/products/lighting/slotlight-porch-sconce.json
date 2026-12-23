@@ -1,0 +1,103 @@
+{
+  "item": 114041,
+  "name": "Slotlight porch sconce",
+  "maker": "store",
+  "category": "wall-lights",
+  "price": 55,
+  "added": "2026-07-25",
+  "summary": "A black cylinder for outside walls that lights up and down.",
+  "description": "The steel tube is open at both ends and cut with two pairs of slots, so it washes the wall above and below and shows stripes from the front. The LED is built in. Use one beside a door or a pair to frame it.",
+  "highlights": [
+    "Light goes up and down",
+    "Integrated LED",
+    "Painted steel"
+  ],
+  "size": {
+    "w": 10.8,
+    "d": 16.5,
+    "h": 33
+  },
+  "photoWidth": 16.5,
+  "sizeFrom": "bullets",
+  "materials": [
+    "steel"
+  ],
+  "attributes": {
+    "place": "outdoor"
+  },
+  "specs": {
+    "Light": "Integrated LED",
+    "Rating": "Indoor or outdoor use",
+    "Assembly": "15 to 30 minutes"
+  },
+  "keywords": [
+    "outdoor wall light",
+    "porch light",
+    "up down light",
+    "exterior sconce",
+    "door light",
+    "black wall light"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#151617",
+      "stock": 6,
+      "source": "B07HK3HJ15",
+      "model": "B07HK3HJ15",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "35/3543fc19.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "fixed to a wooden fence, switched on",
+          "source": "9e/9eb36133.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "close view of the lit slots and open end",
+          "source": "ea/ea30f143.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "angle",
+          "note": "seen from the front, switched on",
+          "source": "f4/f4b4b5b6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Front door looks finished",
+      "text": "Two of them, one each side. The light pattern on the brick is nice.",
+      "name": "Siobhan Q.",
+      "date": "2026-09-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Seal the back plate",
+      "text": "I ran a bead of sealant round the top as I do with any outside fitting.",
+      "name": "Viktor P.",
+      "date": "2026-05-08"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Bugs get in",
+      "text": "The open top collects leaves and insects. Cleaning it is a ladder job.",
+      "name": "Nia T.",
+      "date": "2026-11-04"
+    }
+  ]
+}

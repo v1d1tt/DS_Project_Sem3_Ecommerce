@@ -1,0 +1,127 @@
+{
+  "item": 125039,
+  "name": "Ticking stripe cushion",
+  "maker": "store",
+  "category": "cushions",
+  "price": 22,
+  "added": "2025-10-04",
+  "summary": "A square cushion in narrow woven stripes, the same on the front and back.",
+  "description": "The stripes are dyed in the yarn, so they are woven in rather than printed on. With the same fabric on both sides it can be turned whenever one face gets tired. It sits easily next to florals and plain colours.",
+  "highlights": [
+    "Woven stripes, both sides alike",
+    "Polyester and linen cover",
+    "Spot clean"
+  ],
+  "size": {
+    "w": 43.2,
+    "d": 14,
+    "h": 43.2,
+    "kg": 0.23
+  },
+  "materials": [
+    "polyester",
+    "linen"
+  ],
+  "specs": {
+    "Cover": "80% polyester, 20% linen",
+    "Filling": "Polyester",
+    "Care": "Spot clean, do not iron"
+  },
+  "keywords": [
+    "striped pillow",
+    "ticking cushion",
+    "farmhouse cushion",
+    "throw pillow",
+    "coastal"
+  ],
+  "colours": [
+    {
+      "name": "Teal",
+      "family": "green",
+      "swatch": "#5b9c95",
+      "stock": 43,
+      "source": "B07MF1S25C",
+      "model": "B07MF1S25C",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "83/83082d1d.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "teal-2",
+          "kind": "scene",
+          "note": "on a padded bench beside a long cushion",
+          "source": "eb/eb637683.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "detail",
+          "note": "close view of the stripes",
+          "source": "71/7115f6a5.jpg"
+        },
+        {
+          "file": "teal-4",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "23/2354b952.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#3a4861",
+      "stock": 23,
+      "source": "B07MBFDS2R",
+      "model": "B07MBFDS2R",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "0d/0d7fdbaa.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "navy-2",
+          "kind": "detail",
+          "note": "close view of the stripes",
+          "source": "9c/9cbf65d9.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "de/de5efc18.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fresh",
+      "text": "Light and a bit seaside. The corners could use more filling.",
+      "name": "Becca S.",
+      "date": "2026-03-19"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Mixes with anything",
+      "text": "I have two next to floral ones and they calm everything down.",
+      "name": "Ivan P.",
+      "date": "2026-06-22"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Creases",
+      "text": "Arrived badly creased. Ten minutes in the dryer on low helped a lot.",
+      "name": "Hui Min L.",
+      "date": "2026-09-29"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "item": 143040,
+  "name": "Mandala beach towel",
+  "maker": "store",
+  "category": "towels-mats",
+  "price": 18.5,
+  "added": "2026-02-19",
+  "summary": "A large cotton beach towel with a round lace-like pattern on a bright ground.",
+  "description": "Woven in two colours, so the back shows the pattern in reverse. It is long enough to lie on with your feet off the sand. The cotton should be washed before first use and will take up more water after it.",
+  "highlights": [
+    "{91cm} by {183cm}",
+    "Both sides patterned",
+    "Cotton, wash cold"
+  ],
+  "size": {
+    "w": 91,
+    "d": 183,
+    "h": 0.5
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Size": "{91cm} by {183cm}",
+    "Fibre": "100% cotton",
+    "Care": "Machine wash cold, gentle cycle"
+  },
+  "keywords": [
+    "beach towel",
+    "pool towel",
+    "large towel",
+    "holiday towel",
+    "swim towel",
+    "picnic towel"
+  ],
+  "colours": [
+    {
+      "name": "Coral",
+      "family": "orange",
+      "swatch": "#ee4f2c",
+      "stock": 25,
+      "source": "B07YNV12J6",
+      "photos": [
+        {
+          "file": "coral-1",
+          "kind": "main",
+          "source": "b1/b1ec2932.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "coral-2",
+          "kind": "scene",
+          "note": "spread on sand with a straw bag",
+          "source": "17/17a3cda6.jpg"
+        },
+        {
+          "file": "coral-3",
+          "kind": "detail",
+          "note": "close view of the round pattern",
+          "source": "a4/a46eb4ba.jpg"
+        },
+        {
+          "file": "coral-4",
+          "kind": "angle",
+          "note": "partly folded to show both sides",
+          "source": "4c/4caae570.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy and turquoise",
+      "family": "blue",
+      "swatch": "#13203f",
+      "stock": 29,
+      "source": "B084BVQR5C",
+      "photos": [
+        {
+          "file": "navy-and-turquoise-1",
+          "kind": "main",
+          "source": "1f/1f0732a2.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "navy-and-turquoise-2",
+          "kind": "scene",
+          "note": "spread on sand with a net bag",
+          "source": "9c/9c495aad.jpg"
+        },
+        {
+          "file": "navy-and-turquoise-3",
+          "kind": "angle",
+          "note": "folded to show both sides",
+          "source": "36/364cf41e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Easy to spot",
+      "text": "I can see where we left our things from the water.",
+      "name": "Lucia P.",
+      "date": "2026-06-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Holds sand",
+      "text": "Shakes out well enough. The first wash turned the machine water orange.",
+      "name": "Gareth H.",
+      "date": "2026-08-04"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Used as a throw",
+      "text": "It covers the old garden bench all summer.",
+      "name": "Ines C.",
+      "date": "2026-09-24"
+    }
+  ]
+}

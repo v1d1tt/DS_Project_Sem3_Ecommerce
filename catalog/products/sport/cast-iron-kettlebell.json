@@ -1,0 +1,94 @@
+{
+  "item": 201046,
+  "name": "Cast iron kettlebell",
+  "maker": "store",
+  "category": "strength",
+  "price": 24,
+  "added": "2025-10-05",
+  "summary": "A black painted kettlebell of {4.5kg} with a wide, textured handle.",
+  "description": "One piece of cast iron with a handle broad enough for both hands, so it works for swings, deadlifts and holds at the chest. The paint is slightly rough, which helps the grip and slows rust. It has a flat base and stays put. The weight on the face is moulded in pounds.",
+  "highlights": [
+    "Single iron casting",
+    "Wide handle for two hands",
+    "Painted against rust"
+  ],
+  "size": {
+    "w": 16.9,
+    "d": 8,
+    "h": 16.6,
+    "kg": 4.54
+  },
+  "materials": [
+    "cast iron"
+  ],
+  "attributes": {
+    "weight": 4.54
+  },
+  "specs": {
+    "Weight": "{4.5kg}",
+    "Finish": "Textured paint",
+    "Handle": "One wide loop"
+  },
+  "keywords": [
+    "kettle bell",
+    "swing weight",
+    "home gym",
+    "strength training",
+    "girya",
+    "weights"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#232322",
+      "stock": 4,
+      "source": "B0731G364H",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "2d/2de01d81.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "turned part way round",
+          "source": "8f/8f6f9474.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "the wide handle",
+          "source": "2f/2fdc9f1b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good first bell",
+      "text": "Right weight to learn the swing. I will want the next one up soon.",
+      "name": "Arjun S.",
+      "date": "2026-03-30"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Also a doorstop",
+      "text": "It holds the back door open between sets and nothing moves it.",
+      "name": "Gemma C.",
+      "date": "2026-08-09"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Compact",
+      "text": "Smaller than I pictured, and the handle is a squeeze with gloves.",
+      "name": "Ruben A.",
+      "date": "2026-11-14"
+    }
+  ]
+}

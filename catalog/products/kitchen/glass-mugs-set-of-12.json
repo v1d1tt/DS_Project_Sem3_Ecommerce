@@ -1,0 +1,100 @@
+{
+  "item": 133066,
+  "name": "Glass mugs set of 12",
+  "maker": "store",
+  "category": "glasses-mugs",
+  "price": 32,
+  "added": "2026-08-19",
+  "summary": "Twelve plain glass mugs for coffee, tea and hot chocolate.",
+  "description": "A matching dozen for a household that has visitors, or for a small cafe counter. The glass shows the layers in a milky coffee. The handle is small and takes two or three fingers.",
+  "highlights": [
+    "Twelve identical mugs",
+    "Single wall clear glass",
+    "Tapered body with a looped handle"
+  ],
+  "size": {
+    "w": 8.1,
+    "d": 8.1,
+    "h": 11.4
+  },
+  "photoWidth": 48,
+  "materials": [
+    "glass"
+  ],
+  "attributes": {
+    "capacity": 0.35,
+    "pieces": 12
+  },
+  "specs": {
+    "Capacity": "{0.35L} each",
+    "Height": "{11cm}",
+    "Pieces": "12"
+  },
+  "keywords": [
+    "coffee mugs",
+    "tea glasses",
+    "latte cups",
+    "clear mugs",
+    "hot chocolate cups"
+  ],
+  "colours": [
+    {
+      "name": "Clear",
+      "family": "clear",
+      "swatch": "#eaeeee",
+      "stock": 12,
+      "source": "B086XGG17S",
+      "photos": [
+        {
+          "file": "clear-1",
+          "kind": "main",
+          "source": "ea/eaf4a195.jpg"
+        },
+        {
+          "file": "clear-2",
+          "kind": "scene",
+          "note": "holding drinks topped with cream",
+          "source": "bf/bf9e958d.jpg"
+        },
+        {
+          "file": "clear-3",
+          "kind": "angle",
+          "note": "one mug from the side",
+          "source": "05/051a0c63.jpg"
+        },
+        {
+          "file": "clear-4",
+          "kind": "detail",
+          "note": "close view of the handle",
+          "source": "e1/e1fd04e9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Office cupboard",
+      "text": "No more fights over whose mug is whose. They go through the dishwasher daily.",
+      "name": "Ruth A.",
+      "date": "2026-03-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Hot to the sides",
+      "text": "Single wall glass gets hot, so hold the handle. Looks smart with layered coffee.",
+      "name": "Chidi O.",
+      "date": "2026-09-05"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small handle",
+      "text": "My partner has large hands and can only get one finger through.",
+      "name": "Lotte D.",
+      "date": "2026-10-26"
+    }
+  ]
+}

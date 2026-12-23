@@ -1,0 +1,99 @@
+{
+  "item": 194050,
+  "name": "Hat and coat hooks",
+  "maker": "store",
+  "category": "ladders-hardware",
+  "price": 17.5,
+  "added": "2025-11-21",
+  "summary": "Five hooks, each with a long upper arm for a hat and a lower one for a coat.",
+  "description": "Screw them into a stud or solid board in a hall or behind a door. The upper arm keeps a hat clear of the coat beneath it. The maker rates each hook to {16kg} when fixed into solid wood.",
+  "highlights": [
+    "Five hooks with screws",
+    "Two arms on each",
+    "Rounded ends"
+  ],
+  "size": {
+    "w": 2.3,
+    "d": 6,
+    "h": 8.9,
+    "kg": 0.05
+  },
+  "photoWidth": 8.1,
+  "sizeFrom": "bullets",
+  "materials": [
+    "zinc"
+  ],
+  "specs": {
+    "Pack": "5 hooks",
+    "Height": "{8.9cm}",
+    "Stands out": "{6cm}",
+    "Load": "{16kg} per hook in solid wood"
+  },
+  "keywords": [
+    "wall hook",
+    "coat rack",
+    "hallway",
+    "robe hook",
+    "entryway"
+  ],
+  "colours": [
+    {
+      "name": "Antique brass",
+      "family": "gold",
+      "swatch": "#8d7650",
+      "stock": 38,
+      "source": "B07PYJ8C2R",
+      "photos": [
+        {
+          "file": "antique-brass-1",
+          "kind": "main",
+          "source": "61/61a58c0c.jpg"
+        },
+        {
+          "file": "antique-brass-2",
+          "kind": "scene",
+          "note": "with a towel hung on a plank wall",
+          "source": "48/484885f7.jpg"
+        },
+        {
+          "file": "antique-brass-3",
+          "kind": "scene",
+          "note": "holding a bag strap and keys",
+          "source": "8c/8c209ed9.jpg"
+        },
+        {
+          "file": "antique-brass-4",
+          "kind": "angle",
+          "note": "turned to show both arms",
+          "source": "7d/7d669d14.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Hall tidied",
+      "text": "Five in a row by the door. The colour hides fingerprints.",
+      "name": "Elena V.",
+      "date": "2026-04-16"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Find a stud",
+      "text": "Held well once in wood. My plaster wall needed proper anchors.",
+      "name": "Hugh M.",
+      "date": "2026-07-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good for bags",
+      "text": "Heavy school bags go on the lower arm with no bother.",
+      "name": "Yasmin A.",
+      "date": "2026-11-23"
+    }
+  ]
+}

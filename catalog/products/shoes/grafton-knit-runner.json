@@ -1,0 +1,111 @@
+{
+  "item": 161042,
+  "name": "Grafton knit runner",
+  "maker": "Pacewell",
+  "category": "trainers",
+  "price": 42,
+  "added": "2026-08-02",
+  "summary": "A grey knit lace-up with a sock collar, heel tab and ridged white sole.",
+  "description": "A straightforward grey trainer for people who do not want to think about their shoes. The knit upper is soft around the toes, the lace-up front holds the midfoot and a padded tab at the back helps you pull it on. The pale sole has a ridged tread for pavements.",
+  "highlights": [
+    "Lace-up front with sock collar",
+    "Heel tab to pull it on",
+    "Ridged sole for pavements"
+  ],
+  "size": {
+    "w": 10,
+    "d": 28,
+    "h": 11
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "cotton",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Cotton knit",
+    "Fastening": "Lace up",
+    "Sole": "Flat, ridged tread"
+  },
+  "care": "Wipe with a damp cloth. Let it dry before the next wear.",
+  "keywords": [
+    "sneaker",
+    "running shoe",
+    "gym shoe",
+    "walking shoe",
+    "grey trainer",
+    "jogging shoe"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Charcoal",
+      "family": "grey",
+      "swatch": "#4a4b4f",
+      "stock": [
+        7,
+        11,
+        8,
+        2,
+        6,
+        3,
+        13
+      ],
+      "source": "B086T3ZQ3V",
+      "photos": [
+        {
+          "file": "charcoal-1",
+          "kind": "main",
+          "source": "5b/5b300b03.jpg"
+        },
+        {
+          "file": "charcoal-2",
+          "kind": "scene",
+          "note": "worn with blue jeans beside a road",
+          "source": "9c/9c8033b2.jpg"
+        },
+        {
+          "file": "charcoal-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "68/68eb36b8.jpg"
+        },
+        {
+          "file": "charcoal-4",
+          "kind": "detail",
+          "note": "close view of the laces and knit",
+          "source": "4e/4ef297a2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Does the job",
+      "text": "Gym twice a week and the shops. No rubbing, no squeak, nothing to report after two months.",
+      "name": "Arjun S.",
+      "date": "2026-08-03"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Goes with work trousers",
+      "text": "Dark enough to pass at the office on casual days.",
+      "name": "Jonas L.",
+      "date": "2026-10-16"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Order with thick socks in mind",
+      "text": "Fits with thin socks only. With winter socks the toes feel it.",
+      "name": "Omar D.",
+      "date": "2026-12-01"
+    }
+  ]
+}

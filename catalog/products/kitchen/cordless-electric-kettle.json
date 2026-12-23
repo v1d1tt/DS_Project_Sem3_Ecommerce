@@ -1,0 +1,95 @@
+{
+  "item": 135012,
+  "name": "Cordless electric kettle",
+  "maker": "store",
+  "category": "small-appliances",
+  "price": 29,
+  "added": "2025-03-26",
+  "summary": "A black plastic kettle with a side water window and a lift-off base.",
+  "description": "It sits on its base facing any way, so left and right handers are both served. The kettle switches itself off when it senses steam. The level marks on the window are easy to read while filling at the tap.",
+  "highlights": [
+    "Switches off at the boil",
+    "Base takes the kettle at any angle",
+    "Water level window on the side"
+  ],
+  "size": {
+    "w": 19.5,
+    "d": 19.4,
+    "h": 22.3,
+    "kg": 0.84
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic"
+  ],
+  "attributes": {
+    "capacity": 1.5
+  },
+  "specs": {
+    "Capacity": "{1.5L}",
+    "Power": "2200 W",
+    "Plug": "UK three pin"
+  },
+  "care": "Descale now and then. Never put the base in water.",
+  "keywords": [
+    "electric kettle",
+    "water boiler",
+    "jug kettle",
+    "tea kettle"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#14141c",
+      "stock": 30,
+      "source": "B013R5TGIQ",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "e3/e3eca8f7.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "black-2",
+          "kind": "detail",
+          "note": "close view of the switch and base",
+          "source": "87/87b33717.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "the three pin plug on its cable",
+          "source": "19/19779ed0.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Quick",
+      "text": "Boils two mugs before I have found the teabags.",
+      "name": "Harriet N.",
+      "date": "2026-04-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Shows fingerprints",
+      "text": "Works well. The glossy black needs a wipe every few days.",
+      "name": "Manuel O.",
+      "date": "2026-08-01"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Short cable",
+      "text": "I had to move it to the socket by the sink to reach.",
+      "name": "Sana Q.",
+      "date": "2026-11-10"
+    }
+  ]
+}

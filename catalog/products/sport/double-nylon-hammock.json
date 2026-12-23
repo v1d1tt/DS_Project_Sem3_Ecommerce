@@ -1,0 +1,121 @@
+{
+  "item": 204016,
+  "name": "Double nylon hammock",
+  "maker": "Fieldrow",
+  "category": "outdoor-living",
+  "price": 26,
+  "was": 32,
+  "added": "2026-03-29",
+  "summary": "A two-person nylon hammock with ropes, clips and a sewn-on sack.",
+  "description": "Tie the two ropes round trees or posts, clip on and you are done. The cloth is light nylon that dries quickly and packs into its own attached sack, about the size of a water bottle. That sack also holds a book or a phone while you lie there. A stand is not included.",
+  "highlights": [
+    "Room for two",
+    "Ropes and aluminium clips included",
+    "Packs into its own sack"
+  ],
+  "size": {
+    "w": 300,
+    "d": 200,
+    "h": 2,
+    "kg": 0.7
+  },
+  "photoWidth": 290,
+  "sizeFrom": "bullets",
+  "materials": [
+    "nylon",
+    "aluminium"
+  ],
+  "specs": {
+    "Cloth": "Nylon",
+    "Ropes": "Two, {300cm} each",
+    "In the pack": "Hammock, 2 clips, 2 ropes"
+  },
+  "keywords": [
+    "camping hammock",
+    "travel hammock",
+    "garden hammock",
+    "double hammock",
+    "backpacking",
+    "lounger"
+  ],
+  "colours": [
+    {
+      "name": "Sky blue and pink",
+      "family": "blue",
+      "swatch": "#3fc3e8",
+      "stock": 32,
+      "source": "B076PPRQPP",
+      "photos": [
+        {
+          "file": "sky-blue-and-pink-1",
+          "kind": "main",
+          "source": "6f/6fb26e5b.jpg"
+        },
+        {
+          "file": "sky-blue-and-pink-2",
+          "kind": "angle",
+          "note": "with its clips, ropes and sack",
+          "source": "ed/ed688abf.jpg"
+        },
+        {
+          "file": "sky-blue-and-pink-3",
+          "kind": "detail",
+          "note": "the end loops and clips",
+          "source": "e2/e296907a.jpg"
+        },
+        {
+          "file": "sky-blue-and-pink-4",
+          "kind": "detail",
+          "note": "the cloth gathered into a swirl",
+          "source": "f7/f79405ac.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Lime and grey",
+      "family": "green",
+      "swatch": "#a6d62f",
+      "stock": 12,
+      "source": "B076PPRQPH",
+      "photos": [
+        {
+          "file": "lime-and-grey-1",
+          "kind": "main",
+          "source": "42/42e21058.jpg"
+        },
+        {
+          "file": "lime-and-grey-2",
+          "kind": "angle",
+          "note": "with its clips, ropes and sack",
+          "source": "ff/ff66d071.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Two trees, one hour",
+      "text": "Up in minutes and I fell asleep. The colours are bright.",
+      "name": "Klara J.",
+      "date": "2026-05-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Longer ropes needed",
+      "text": "My trees are far apart, so I added straps.",
+      "name": "Ben W.",
+      "date": "2026-08-14"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Two is cosy",
+      "text": "Two adults roll into the middle. Lovely for one.",
+      "name": "Alicia N.",
+      "date": "2026-10-09"
+    }
+  ]
+}

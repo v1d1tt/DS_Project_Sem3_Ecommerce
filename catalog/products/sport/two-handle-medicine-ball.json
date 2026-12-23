@@ -1,0 +1,95 @@
+{
+  "item": 201053,
+  "name": "Two-handle medicine ball",
+  "maker": "Fieldrow",
+  "category": "strength",
+  "price": 45,
+  "added": "2025-07-11",
+  "summary": "A {6.8kg} rubber medicine ball with a grip moulded into each side.",
+  "description": "The two handles let you swing, twist and press it without the ball slipping, which a plain medicine ball cannot promise. It is {27cm} across with a lightly textured rubber skin. Use it for twists, lunges and sit-ups. It is not made for slamming.",
+  "highlights": [
+    "Moulded handles on both sides",
+    "Textured rubber shell",
+    "{27cm} across"
+  ],
+  "size": {
+    "w": 27.2,
+    "d": 27.2,
+    "h": 27.2,
+    "kg": 6.8
+  },
+  "materials": [
+    "rubber"
+  ],
+  "attributes": {
+    "weight": 6.8
+  },
+  "specs": {
+    "Weight": "{6.8kg}",
+    "Diameter": "{27cm}",
+    "Grips": "Two, built in"
+  },
+  "keywords": [
+    "grip ball",
+    "weighted ball",
+    "core training",
+    "russian twist",
+    "slam ball",
+    "exercise ball"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#17181a",
+      "stock": 0,
+      "source": "B07SFY774Z",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "d6/d6cc6cab.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen straight on",
+          "source": "73/73ec9520.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "one of the moulded handles",
+          "source": "f3/f32d616e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Handles make the difference",
+      "text": "I can do twists with tired hands and not drop it on my toes.",
+      "name": "Sam O.",
+      "date": "2026-06-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavier than it looks",
+      "text": "Read the weight twice. Good rubber, no seams coming up.",
+      "name": "Divya N.",
+      "date": "2026-09-01"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Marked the wall",
+      "text": "It left black scuffs where I rolled it. Store it on a mat.",
+      "name": "Mark E.",
+      "date": "2026-12-04"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "item": 211045,
+  "name": "Swirl plush bed pad",
+  "maker": "Burrow & Bone",
+  "category": "pet-beds",
+  "price": 34,
+  "added": "2026-10-26",
+  "summary": "A flat tufted pad in swirled grey plush, sized to line a crate or lie by itself.",
+  "description": "A plain cushion with no walls, so a dog can sprawl off any side and it slides into a crate. The swirl plush hides hair better than a smooth cover. The maker says it can go in the washing machine and the dryer.",
+  "highlights": [
+    "Machine washable and dryable",
+    "Fits inside a crate",
+    "Three sizes"
+  ],
+  "size": {
+    "w": 116.8,
+    "d": 73.7,
+    "h": 10.2,
+    "kg": 2.18
+  },
+  "photoWidth": 125,
+  "materials": [
+    "polyester"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Cover": "Polyester swirl plush",
+    "Care": "Machine wash and dry",
+    "Profile": "Flat, no sides"
+  },
+  "care": "Machine wash and tumble dry.",
+  "keywords": [
+    "crate pad",
+    "dog mat",
+    "dog mattress",
+    "kennel cushion",
+    "large dog bed",
+    "washable bed"
+  ],
+  "sizes": [
+    {
+      "name": "Extra large",
+      "w": 116.8,
+      "d": 73.7,
+      "h": 10.2,
+      "price": 34
+    },
+    {
+      "name": "Medium",
+      "w": 73.7,
+      "d": 53.3,
+      "h": 7.6,
+      "price": 22
+    },
+    {
+      "name": "Small",
+      "w": 58.4,
+      "d": 45.7,
+      "h": 6.3,
+      "price": 16
+    }
+  ],
+  "colours": [
+    {
+      "name": "Charcoal swirl",
+      "family": "grey",
+      "swatch": "#4d505a",
+      "stock": [
+        4,
+        0,
+        7
+      ],
+      "source": "B07DZVTYQB",
+      "photos": [
+        {
+          "file": "charcoal-swirl-1",
+          "kind": "main",
+          "source": "90/90a60e38.jpg"
+        },
+        {
+          "file": "charcoal-swirl-2",
+          "kind": "scene",
+          "note": "with a dog lying on it",
+          "source": "92/926c5e1e.jpg"
+        },
+        {
+          "file": "charcoal-swirl-3",
+          "kind": "detail",
+          "note": "close view of the swirl plush",
+          "source": "3f/3f882802.jpg"
+        },
+        {
+          "file": "charcoal-swirl-4",
+          "kind": "detail",
+          "note": "close view of the tufting",
+          "source": "e3/e3b62b86.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Survives the wash",
+      "text": "Three washes in and still the same shape. Dried overnight.",
+      "name": "Liam O.",
+      "date": "2026-06-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Thinner in the middle",
+      "text": "Comfortable for an old dog if the floor is not stone cold.",
+      "name": "Ewa P.",
+      "date": "2026-10-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Slides on wood",
+      "text": "Goes skating when he jumps on. I put a mat under.",
+      "name": "Dean F.",
+      "date": "2026-04-18"
+    }
+  ]
+}

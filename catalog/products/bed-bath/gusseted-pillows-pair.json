@@ -1,0 +1,111 @@
+{
+  "item": 142018,
+  "name": "Gusseted pillows, pair",
+  "maker": "Softmere",
+  "category": "pillows-throws",
+  "price": 32,
+  "added": "2025-04-23",
+  "summary": "Two white pillows with a side panel and a soft filling used in place of down.",
+  "description": "A gusset is the strip sewn round the edge. It lets the pillow keep an even depth right to the corners, so your head does not sink off the side. The shell is microfibre and the filling is a synthetic that stands in for down.",
+  "highlights": [
+    "Sold as a pair",
+    "Side panel keeps the edges full",
+    "Down alternative filling"
+  ],
+  "size": {
+    "w": 66,
+    "d": 51,
+    "h": 5
+  },
+  "materials": [
+    "microfibre",
+    "polyester"
+  ],
+  "specs": {
+    "Pack": "2 pillows",
+    "Shell": "Microfibre",
+    "Filling": "Down alternative"
+  },
+  "keywords": [
+    "bed pillow",
+    "sleeping pillow",
+    "hotel pillow",
+    "hypo down",
+    "side sleeper",
+    "pillow pair"
+  ],
+  "sizes": [
+    {
+      "name": "Standard",
+      "w": 66,
+      "d": 51,
+      "h": 5,
+      "price": 32
+    },
+    {
+      "name": "King",
+      "w": 91,
+      "d": 51,
+      "h": 5,
+      "price": 42
+    }
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f4f4f2",
+      "stock": [
+        20,
+        11
+      ],
+      "source": "B07HHQG2NL",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "bc/bcf172fc.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "resting on a folded quilt",
+          "source": "97/97bfedaa.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "detail",
+          "note": "with a hand pressing into the filling",
+          "source": "5b/5bf94b16.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good for side sleepers",
+      "text": "The edge holds up and my shoulder stops complaining.",
+      "name": "Rhea V.",
+      "date": "2026-04-16"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Too tall for me",
+      "text": "I sleep on my front and these push my neck up. Fine for my partner.",
+      "name": "Carl N.",
+      "date": "2026-07-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fluffs back",
+      "text": "Arrived squashed flat. A day later they were full size.",
+      "name": "Yara M.",
+      "date": "2026-09-10"
+    }
+  ]
+}

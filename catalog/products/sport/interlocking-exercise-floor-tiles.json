@@ -1,0 +1,118 @@
+{
+  "item": 202069,
+  "name": "Interlocking exercise floor tiles",
+  "maker": "Fieldrow",
+  "category": "yoga-stretching",
+  "price": 32,
+  "added": "2025-08-27",
+  "summary": "Foam tiles, {60cm} square, that join like a jigsaw to cover a workout corner.",
+  "description": "Press the toothed edges together to make a floor of the shape you need, then add the edge strips to finish it. The foam is {1.2cm} thick with a leaf texture on top, enough to quieten skipping and protect boards from weights set down gently. The size shown is one tile.",
+  "highlights": [
+    "Each tile {60cm} square",
+    "{1.2cm} thick foam",
+    "Edge strips included"
+  ],
+  "size": {
+    "w": 60,
+    "d": 60,
+    "h": 1.2,
+    "kg": 0.3
+  },
+  "photoWidth": 105,
+  "materials": [
+    "foam"
+  ],
+  "specs": {
+    "Tile size": "{60cm} by {60cm}",
+    "Thickness": "{1.2cm}",
+    "Joint": "Toothed, no glue"
+  },
+  "keywords": [
+    "gym flooring",
+    "puzzle mat",
+    "foam mats",
+    "play mat",
+    "garage floor",
+    "home gym mat"
+  ],
+  "colours": [
+    {
+      "name": "Sky blue",
+      "family": "blue",
+      "swatch": "#2291d0",
+      "stock": 13,
+      "source": "B0721BNHQX",
+      "photos": [
+        {
+          "file": "sky-blue-1",
+          "kind": "main",
+          "source": "38/38c547f3.jpg"
+        },
+        {
+          "file": "sky-blue-2",
+          "kind": "angle",
+          "note": "several tiles joined",
+          "source": "63/63048f37.jpg"
+        },
+        {
+          "file": "sky-blue-3",
+          "kind": "detail",
+          "note": "the toothed edges",
+          "source": "13/1343e263.jpg"
+        },
+        {
+          "file": "sky-blue-4",
+          "kind": "angle",
+          "note": "one corner tile coming apart",
+          "source": "65/65ad135d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#616368",
+      "stock": 5,
+      "source": "B072MQT1HQ",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "0a/0a20fdbe.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "angle",
+          "note": "several tiles joined",
+          "source": "f0/f022c785.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Downstairs stopped complaining",
+      "text": "Skipping is much quieter. They went together in five minutes.",
+      "name": "Femi O.",
+      "date": "2026-06-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavy things dent",
+      "text": "A bench leg left a mark that stayed. Good for everything else.",
+      "name": "Stefan M.",
+      "date": "2026-09-18"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Count your area",
+      "text": "Each set covers less than I guessed. Measure first.",
+      "name": "Aiko M.",
+      "date": "2026-10-30"
+    }
+  ]
+}

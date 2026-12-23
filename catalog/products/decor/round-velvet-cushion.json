@@ -1,0 +1,114 @@
+{
+  "item": 125013,
+  "name": "Round velvet cushion",
+  "maker": "Tilda Voss",
+  "category": "cushions",
+  "price": 32,
+  "added": "2026-05-17",
+  "summary": "A round velvet cushion gathered to a tufted centre, with the filling included.",
+  "description": "The pleats run out from the middle like the segments of a fruit. A circle breaks up a row of square cushions on a sofa or a bed. It arrives compressed, so give it a day and a few shakes to fill out.",
+  "highlights": [
+    "Tufted centre",
+    "Cover and filling included",
+    "Spot clean"
+  ],
+  "size": {
+    "w": 40.6,
+    "d": 8.9,
+    "h": 40.6
+  },
+  "materials": [
+    "velvet",
+    "polyester",
+    "cotton"
+  ],
+  "specs": {
+    "Cover": "Polyester velvet",
+    "Filling": "Polyester",
+    "Care": "Spot clean"
+  },
+  "keywords": [
+    "throw pillow",
+    "velvet pillow",
+    "circle cushion",
+    "scatter cushion",
+    "sofa cushion",
+    "tufted"
+  ],
+  "colours": [
+    {
+      "name": "Magenta",
+      "family": "pink",
+      "swatch": "#b80f55",
+      "stock": 19,
+      "source": "B07JKJP7QG",
+      "model": "B07JKJP7QG",
+      "photos": [
+        {
+          "file": "magenta-1",
+          "kind": "main",
+          "source": "a3/a3eaffb3.jpg"
+        },
+        {
+          "file": "magenta-2",
+          "kind": "scene",
+          "note": "on a grey sofa",
+          "source": "60/60cb2132.jpg"
+        },
+        {
+          "file": "magenta-3",
+          "kind": "detail",
+          "note": "close view of the tufted centre",
+          "source": "6c/6cebba2d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Oat",
+      "family": "beige",
+      "swatch": "#d8cdb9",
+      "stock": 28,
+      "source": "B07JKJSJ9F",
+      "model": "B07JKJSJ9F",
+      "photos": [
+        {
+          "file": "oat-1",
+          "kind": "main",
+          "source": "43/43e521dd.jpg"
+        },
+        {
+          "file": "oat-2",
+          "kind": "detail",
+          "note": "close view of the tufted centre",
+          "source": "50/500b595a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "One bright thing",
+      "text": "A single magenta one on a grey sofa was all the room needed.",
+      "name": "Leila M.",
+      "date": "2026-04-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Took a day",
+      "text": "Flat as a plate out of the bag. By evening it had puffed up properly.",
+      "name": "Ryan C.",
+      "date": "2026-07-06"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small on a bed",
+      "text": "Nice velvet, but it disappears next to big pillows.",
+      "name": "Ines D.",
+      "date": "2026-10-05"
+    }
+  ]
+}

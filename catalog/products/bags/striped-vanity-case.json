@@ -1,0 +1,98 @@
+{
+  "item": 174052,
+  "name": "Striped vanity case",
+  "maker": "store",
+  "category": "wallets-small",
+  "price": 14,
+  "added": "2026-03-05",
+  "summary": "A mint and silver striped case with a top handle and a mirror.",
+  "description": "This is the pouch for the things that leak into each other in a drawer. Two zip pulls open the lid right back, a small mirror comes with it and a slim pocket runs across the front. The body is washable PVC with glittering silver stripes, and the handle lets you carry it from bedroom to bathroom.",
+  "highlights": [
+    "Comes with a mirror",
+    "Carry handle on top",
+    "Front pocket"
+  ],
+  "size": {
+    "w": 22,
+    "d": 8.5,
+    "h": 16,
+    "kg": 0.05
+  },
+  "materials": [
+    "plastic",
+    "nylon"
+  ],
+  "specs": {
+    "Outer": "PVC",
+    "Zip": "Nylon, two pulls",
+    "Included": "Mirror"
+  },
+  "keywords": [
+    "vanity bag",
+    "cosmetic case",
+    "makeup organiser",
+    "toiletry bag",
+    "travel pouch"
+  ],
+  "colours": [
+    {
+      "name": "Mint",
+      "family": "green",
+      "swatch": "#9fdcd8",
+      "stock": 10,
+      "source": "B07ZZ9ZQKV",
+      "photos": [
+        {
+          "file": "mint-1",
+          "kind": "main",
+          "source": "5e/5e348511.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "mint-2",
+          "kind": "scene",
+          "note": "open on a dressing table and packed",
+          "source": "12/1274f4f4.jpg"
+        },
+        {
+          "file": "mint-3",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "fb/fb5ef831.jpg"
+        },
+        {
+          "file": "mint-4",
+          "kind": "detail",
+          "note": "empty and open, showing the lid",
+          "source": "69/69cc9464.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cheerful on the shelf",
+      "text": "It makes the bathroom look less grim. Everything for a weekend goes in.",
+      "name": "Yara F.",
+      "date": "2026-10-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Mirror is loose",
+      "text": "The mirror is a separate little thing and could get lost. The case itself is good value.",
+      "name": "Dmitri V.",
+      "date": "2026-08-12"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Glitter layer creases",
+      "text": "Where the lid folds back the shiny stripes have started to crease after a few months.",
+      "name": "Mina O.",
+      "date": "2026-03-24"
+    }
+  ]
+}

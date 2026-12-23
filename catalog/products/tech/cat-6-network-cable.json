@@ -1,0 +1,124 @@
+{
+  "item": 153049,
+  "name": "Cat 6 network cable",
+  "maker": "store",
+  "category": "power-cables",
+  "price": 12,
+  "added": "2025-05-02",
+  "summary": "A black ethernet cable with clipped plugs at both ends.",
+  "description": "For the router, the console or the desk that wireless does not reach well. It is a Cat 6 patch cable rated for up to 1,000 Mbps, with moulded boots that protect the plug clips when you pull it through behind furniture. Buy the long one to cross a room and the short one to sit beside the router.",
+  "highlights": [
+    "Cat 6, up to 1,000 Mbps",
+    "Moulded boots over the clips",
+    "Two lengths"
+  ],
+  "size": {
+    "w": 762,
+    "d": 1.3,
+    "h": 1.3,
+    "kg": 0.22
+  },
+  "photoWidth": 7,
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "attributes": {
+    "length": 762
+  },
+  "specs": {
+    "Standard": "Cat 6",
+    "Connectors": "RJ45",
+    "Speed": "Up to 1,000 Mbps"
+  },
+  "keywords": [
+    "ethernet cable",
+    "network cable",
+    "lan cable",
+    "internet cable",
+    "patch cable",
+    "rj45",
+    "cat6"
+  ],
+  "sizes": [
+    {
+      "name": "7.6 m",
+      "w": 762,
+      "d": 1.3,
+      "h": 1.3,
+      "price": 12,
+      "kg": 0.22
+    },
+    {
+      "name": "1.5 m",
+      "w": 152,
+      "d": 1.3,
+      "h": 1.3,
+      "price": 6.5,
+      "kg": 0.05
+    }
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#161618",
+      "stock": [
+        18,
+        2
+      ],
+      "source": "B00N2VIWPY",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "db/db5983ce.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "detail",
+          "note": "the whole cable in a loose coil",
+          "source": "ff/ffb9c907.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "one plug and its clip close up",
+          "source": "71/71832aa6.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "angle",
+          "note": "one plug seen from the side",
+          "source": "53/53d2f9b1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Video calls stopped dropping",
+      "text": "Ran it along the skirting to the study. Solid since.",
+      "name": "Carlos E.",
+      "date": "2026-06-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stiff at first",
+      "text": "It held the coil shape for a few days before lying flat.",
+      "name": "Wren L.",
+      "date": "2026-08-31"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Measure the route",
+      "text": "Going round the door frame used more than I thought. Buy longer.",
+      "name": "Tom B.",
+      "date": "2026-03-02"
+    }
+  ]
+}

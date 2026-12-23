@@ -1,0 +1,99 @@
+{
+  "item": 126011,
+  "name": "Pink abstract framed print",
+  "maker": "Merrow",
+  "category": "wall-art",
+  "price": 69,
+  "added": "2025-08-12",
+  "summary": "A square print of loose pink, orange and green patches in a black wooden frame.",
+  "description": "It reads as flowers if you want it to and as colour if you do not. The picture is printed straight onto wood, so there is no glass to catch the window. At {76.2cm} square it fills the space over a chest of drawers.",
+  "highlights": [
+    "Printed on wood, no glass",
+    "Black wooden frame",
+    "Square, {76.2cm}"
+  ],
+  "size": {
+    "w": 76.2,
+    "d": 3.8,
+    "h": 76.2,
+    "kg": 1.59
+  },
+  "materials": [
+    "wood"
+  ],
+  "specs": {
+    "Print": "On wood",
+    "Frame": "Black finished wood",
+    "Size": "{76.2cm} square"
+  },
+  "keywords": [
+    "framed art",
+    "abstract print",
+    "floral print",
+    "colourful art",
+    "bedroom picture",
+    "poster"
+  ],
+  "colours": [
+    {
+      "name": "Black frame",
+      "family": "multi",
+      "swatch": "#ee9a8f",
+      "stock": 36,
+      "source": "B073P5V2G1",
+      "model": "B073P5V2G1",
+      "photos": [
+        {
+          "file": "black-frame-1",
+          "kind": "main",
+          "source": "71/71e047b4.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "black-frame-2",
+          "kind": "scene",
+          "note": "on a white wall beside a brass lamp",
+          "source": "0c/0c17e18d.jpg"
+        },
+        {
+          "file": "black-frame-3",
+          "kind": "scene",
+          "note": "above a side chest in a bright room",
+          "source": "fe/fed0e2ed.jpg"
+        },
+        {
+          "file": "black-frame-4",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "bd/bd5beff1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Brightens the hall",
+      "text": "We have no window there and this does a fair job of being one.",
+      "name": "Clara V.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light to hang",
+      "text": "One nail holds it. Colours are a touch softer than on my screen.",
+      "name": "Sami H.",
+      "date": "2026-08-18"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Very pink",
+      "text": "Bigger and pinker than I had in my head. My partner is still deciding.",
+      "name": "Toby W.",
+      "date": "2026-10-22"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "item": 214023,
+  "name": "Bone mat double bowl",
+  "maker": "store",
+  "category": "bowls-walks",
+  "price": 16,
+  "added": "2025-08-10",
+  "summary": "Two steel bowls set in a blue silicone mat shaped like a bone.",
+  "description": "The mat catches splashes and dropped food and keeps both bowls from wandering across the floor. The bowls lift out to be washed. It is a low set, suited to cats and small dogs.",
+  "highlights": [
+    "Removable stainless bowls",
+    "Silicone mat catches spills",
+    "Indoor or outdoor"
+  ],
+  "size": {
+    "w": 35,
+    "d": 20.5,
+    "h": 3.5,
+    "kg": 0.34
+  },
+  "materials": [
+    "silicone",
+    "stainless steel"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Bowls": "2, stainless steel",
+    "Mat": "Silicone",
+    "Height": "{3.5cm}"
+  },
+  "keywords": [
+    "double dog bowl",
+    "water and food bowl",
+    "non slip bowl",
+    "puppy bowl",
+    "cat dish"
+  ],
+  "colours": [
+    {
+      "name": "Cobalt blue",
+      "family": "blue",
+      "swatch": "#1546d8",
+      "stock": 25,
+      "source": "B07LB3XJTN",
+      "photos": [
+        {
+          "file": "cobalt-blue-1",
+          "kind": "main",
+          "source": "47/47ca6825.jpg"
+        },
+        {
+          "file": "cobalt-blue-2",
+          "kind": "scene",
+          "note": "on a floor with a small dog eating",
+          "source": "81/810f4f66.jpg"
+        },
+        {
+          "file": "cobalt-blue-3",
+          "kind": "angle",
+          "note": "with the bowls in the mat",
+          "source": "bd/bda4db5d.jpg"
+        },
+        {
+          "file": "cobalt-blue-4",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "06/0658a187.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#202224",
+      "stock": 12,
+      "source": "B07ZQN93Y3",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "b5/b5ed89a4.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "on a floor with a small dog eating",
+          "source": "2a/2aecc85a.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "with the bowls in the mat",
+          "source": "49/49ed6154.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No more puddles",
+      "text": "The drips land on the mat. The floor stays dry.",
+      "name": "Selin T.",
+      "date": "2026-07-09"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small bowls",
+      "text": "Enough for our pug. A bigger dog would empty it at once.",
+      "name": "Wes P.",
+      "date": "2026-03-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Hair sticks to silicone",
+      "text": "Fur clings to the mat by the end of the day. A rinse under the tap sorts it.",
+      "name": "Divya R.",
+      "date": "2026-09-07"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "item": 153023,
+  "name": "Two-port USB-C charger, 68 W",
+  "maker": "Nodewell",
+  "category": "power-cables",
+  "price": 32,
+  "added": "2026-06-06",
+  "summary": "A black charger with two USB-C sockets for a laptop and a phone.",
+  "description": "The larger port gives up to 50 W, which suits many thin laptops, and the smaller gives 18 W for a phone beside it. The body is matt black with a folding US plug, roughly the bulk of a deck of cards cut short. It comes without cables, so use the ones you already have.",
+  "highlights": [
+    "USB-C ports of 50 W and 18 W",
+    "Folding US plug",
+    "Matt black body"
+  ],
+  "size": {
+    "w": 2.9,
+    "d": 6.6,
+    "h": 6.2,
+    "kg": 0.15
+  },
+  "photoWidth": 5.9,
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "specs": {
+    "Total": "68 W",
+    "Ports": "2 USB-C",
+    "Plug": "US, folding"
+  },
+  "keywords": [
+    "usb c charger",
+    "laptop charger",
+    "wall charger",
+    "gan charger",
+    "dual port",
+    "travel charger"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#232325",
+      "stock": 14,
+      "source": "B087MFDTL4",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "20/20a931cf.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "plugged in and charging a phone and tablet",
+          "source": "c5/c52d34f9.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "the two ports seen head on",
+          "source": "cc/cc6218bc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Runs my laptop",
+      "text": "Replaced the brick that came with it for travel. Charges at a normal pace.",
+      "name": "Anders J.",
+      "date": "2026-05-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Neat size",
+      "text": "Fits the front pocket of my bag. The prongs fold flat.",
+      "name": "Zara M.",
+      "date": "2026-09-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Not for big laptops",
+      "text": "My larger machine drains slowly under load. Read the wattage first.",
+      "name": "Niko R.",
+      "date": "2026-03-17"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "item": 194035,
+  "name": "Cam buckle lashing straps",
+  "maker": "Gripstone",
+  "category": "ladders-hardware",
+  "price": 18,
+  "added": "2026-08-31",
+  "summary": "Four narrow webbing straps with metal buckles for tying down loads.",
+  "description": "Feed the tail through the buckle, pull until tight and let the cam bite. Quicker than a ratchet and gentler on soft things such as cushions, boards and roll mats. Tie off the loose tail so it does not flap on the road.",
+  "highlights": [
+    "Four straps in the pack",
+    "Pull through cam buckles",
+    "Each strap {366cm} long"
+  ],
+  "size": {
+    "w": 2.5,
+    "d": 365.8,
+    "h": 2.2,
+    "kg": 0.26
+  },
+  "photoWidth": 26,
+  "materials": [
+    "polyester",
+    "metal"
+  ],
+  "specs": {
+    "Pack": "4 straps",
+    "Length": "{366cm}",
+    "Width": "{2.5cm}",
+    "Buckle": "Metal cam"
+  },
+  "keywords": [
+    "tie down",
+    "luggage strap",
+    "roof rack",
+    "cargo",
+    "moving house"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#c4121c",
+      "stock": 2,
+      "source": "B07ZKZTF7P",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "f4/f4f3238c.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "holding a stack of boxes against a wall rail",
+          "source": "88/886d114d.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "angle",
+          "note": "two straps loosely coiled",
+          "source": "e9/e9745354.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Yellow",
+      "family": "yellow",
+      "swatch": "#e8c60f",
+      "stock": 23,
+      "source": "B07ZL1RPHP",
+      "photos": [
+        {
+          "file": "yellow-1",
+          "kind": "main",
+          "source": "bd/bd286e53.jpg"
+        },
+        {
+          "file": "yellow-2",
+          "kind": "scene",
+          "note": "holding a stack of boxes against a wall rail",
+          "source": "37/37459f43.jpg"
+        },
+        {
+          "file": "yellow-3",
+          "kind": "angle",
+          "note": "two straps loosely coiled",
+          "source": "7d/7d39b8cb.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#1d4fc4",
+      "stock": 39,
+      "source": "B07ZKZZNWM",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "2c/2c79f242.jpg"
+        },
+        {
+          "file": "blue-2",
+          "kind": "scene",
+          "note": "holding a stack of boxes against a wall rail",
+          "source": "6a/6a64ea77.jpg"
+        },
+        {
+          "file": "blue-3",
+          "kind": "angle",
+          "note": "two straps loosely coiled",
+          "source": "93/9342d865.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141416",
+      "stock": 3,
+      "source": "B07ZL115BP",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "8c/8cb4d8b8.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "holding a stack of boxes against a wall rail",
+          "source": "bc/bc72be58.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "two straps loosely coiled",
+          "source": "64/6431bd85.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Kayak stayed on",
+      "text": "Two over the roof bars did it. The buckles held for a long drive.",
+      "name": "Tom W.",
+      "date": "2026-05-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Handy length",
+      "text": "Long enough for a mattress roll. I wrapped the spare round twice.",
+      "name": "Adaeze N.",
+      "date": "2026-08-26"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Buckle slipped",
+      "text": "One strap crept loose on a heavy box. Fine for light things.",
+      "name": "Marc D.",
+      "date": "2026-10-02"
+    }
+  ]
+}

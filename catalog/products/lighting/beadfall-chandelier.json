@@ -1,0 +1,108 @@
+{
+  "item": 113043,
+  "name": "Beadfall chandelier",
+  "maker": "Lumley",
+  "category": "ceiling-lights",
+  "price": 229,
+  "was": 275,
+  "added": "2025-03-17",
+  "summary": "Strands of pale wooden beads around four candle bulbs in a dark bronze frame.",
+  "description": "Beads hang in two sets, gathered at the top and looped out to a wide ring, with four bulbs inside. It casts a speckled light and needs height, so it suits a stairwell, hall or a table nobody walks under. It can hang from a sloped ceiling.",
+  "highlights": [
+    "36 strands of wooden beads",
+    "4 LED candle bulbs included",
+    "Height adjusts, fits sloped ceilings"
+  ],
+  "size": {
+    "w": 61,
+    "d": 61,
+    "h": 115.6,
+    "kg": 5.49
+  },
+  "sizeFrom": "bullets",
+  "measures": {
+    "Longest drop": 182.9
+  },
+  "materials": [
+    "wood",
+    "metal"
+  ],
+  "attributes": {
+    "lights": 4
+  },
+  "specs": {
+    "Bulbs": "4 x E12 LED, 4 W, included",
+    "Frame": "Metal, dark bronze finish",
+    "Ceiling": "Level or sloped",
+    "Beads": "28 strands below, 8 above"
+  },
+  "keywords": [
+    "wood bead chandelier",
+    "farmhouse chandelier",
+    "entryway light",
+    "dining chandelier",
+    "boho chandelier",
+    "beaded light"
+  ],
+  "colours": [
+    {
+      "name": "Natural beads",
+      "family": "beige",
+      "swatch": "#d3ad74",
+      "stock": 2,
+      "source": "B07DT5Z3YR",
+      "model": "B07DT5Z3YR",
+      "photos": [
+        {
+          "file": "natural-beads-1",
+          "kind": "main",
+          "source": "ce/ce78edac.jpg"
+        },
+        {
+          "file": "natural-beads-2",
+          "kind": "scene",
+          "note": "over a long farmhouse dining table",
+          "source": "26/2615ba49.jpg"
+        },
+        {
+          "file": "natural-beads-3",
+          "kind": "detail",
+          "note": "close view of the beads and ring",
+          "source": "5e/5e3e8403.jpg"
+        },
+        {
+          "file": "natural-beads-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "30/30ee50d8.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Made the hallway",
+      "text": "Two storeys of stairwell needed something long. This is it.",
+      "name": "Morgan E.",
+      "date": "2026-11-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Untangling takes patience",
+      "text": "The strands come bunched. Give yourself half an hour before hanging it.",
+      "name": "Kavya S.",
+      "date": "2026-06-12"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Warm in winter",
+      "text": "Small bulbs, but four of them through the beads is very cosy.",
+      "name": "Pierre A.",
+      "date": "2026-03-04"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "item": 133033,
+  "name": "Glass beer mug set of 2",
+  "maker": "store",
+  "category": "glasses-mugs",
+  "price": 16,
+  "added": "2025-05-24",
+  "summary": "Two straight-sided glass mugs with a thick base and a full handle.",
+  "description": "The handle keeps a warm hand off a cold drink. Each mug holds a standard large bottle less a mouthful of foam. The glass is thick, so they feel heavier than a tumbler of the same height.",
+  "highlights": [
+    "Two mugs in the box",
+    "Thick base and sturdy handle",
+    "Listed as dishwasher friendly"
+  ],
+  "size": {
+    "w": 7.9,
+    "d": 7.9,
+    "h": 14.4,
+    "kg": 0.71
+  },
+  "photoWidth": 24.3,
+  "materials": [
+    "glass"
+  ],
+  "attributes": {
+    "capacity": 0.47,
+    "pieces": 2
+  },
+  "specs": {
+    "Capacity": "{0.47L} each",
+    "Glass": "Made in Bulgaria",
+    "Pieces": "2"
+  },
+  "keywords": [
+    "beer glasses",
+    "tankard",
+    "stein",
+    "handled glass",
+    "pint mug"
+  ],
+  "colours": [
+    {
+      "name": "Clear",
+      "family": "clear",
+      "swatch": "#e6ecec",
+      "stock": 31,
+      "source": "B07J4TTFZP",
+      "photos": [
+        {
+          "file": "clear-1",
+          "kind": "main",
+          "source": "52/52a1a003.jpg"
+        },
+        {
+          "file": "clear-2",
+          "kind": "scene",
+          "note": "with beer poured beside a bowl of nuts",
+          "source": "e3/e3ad896f.jpg"
+        },
+        {
+          "file": "clear-3",
+          "kind": "angle",
+          "note": "one mug filled with beer",
+          "source": "b2/b229bb5a.jpg"
+        },
+        {
+          "file": "clear-4",
+          "kind": "angle",
+          "note": "one empty mug from the side",
+          "source": "e1/e10cdade.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Freezer friendly enough",
+      "text": "I chill them for ten minutes and the drink stays cold to the end.",
+      "name": "Gareth L.",
+      "date": "2026-05-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Solid",
+      "text": "Nothing clever, just good thick mugs. One has a small bubble in the base.",
+      "name": "Mina S.",
+      "date": "2026-08-28"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Just under",
+      "text": "A large can plus a big head is too much. Pour slowly.",
+      "name": "Jakub W.",
+      "date": "2026-11-08"
+    }
+  ]
+}

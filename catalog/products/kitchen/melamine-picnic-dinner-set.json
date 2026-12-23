@@ -1,0 +1,180 @@
+{
+  "item": 132035,
+  "name": "Melamine picnic dinner set",
+  "maker": "store",
+  "category": "dinnerware",
+  "price": 32,
+  "added": "2026-02-22",
+  "summary": "Twelve pieces of melamine for four, with a crackle glaze look and white undersides.",
+  "description": "Looks like glazed pottery and weighs a fraction of it, which suits balconies, camping and small children. It will not break on a tile floor the way stoneware does. Melamine does not belong in a microwave or oven.",
+  "highlights": [
+    "Four dinner plates, side plates and bowls",
+    "Light and hard to break",
+    "Dimpled centre under a gloss surface"
+  ],
+  "size": {
+    "w": 26.7,
+    "d": 26.7,
+    "h": 2.2,
+    "kg": 2.5
+  },
+  "photoWidth": 50,
+  "materials": [
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 12
+  },
+  "specs": {
+    "Material": "Melamine",
+    "Dinner plate": "{27cm} across",
+    "Service": "Four people"
+  },
+  "care": "Do not put it in the microwave or oven.",
+  "keywords": [
+    "picnic set",
+    "camping plates",
+    "outdoor tableware",
+    "unbreakable plates",
+    "kids plates",
+    "caravan set"
+  ],
+  "colours": [
+    {
+      "name": "Terracotta",
+      "family": "red",
+      "swatch": "#a94a35",
+      "stock": 33,
+      "source": "B08988HS8R",
+      "photos": [
+        {
+          "file": "terracotta-1",
+          "kind": "main",
+          "source": "34/34d4c6b9.jpg"
+        },
+        {
+          "file": "terracotta-2",
+          "kind": "scene",
+          "note": "seen from above on a wooden deck",
+          "source": "09/09437e2c.jpg"
+        },
+        {
+          "file": "terracotta-3",
+          "kind": "angle",
+          "note": "one plate, side plate and bowl",
+          "source": "b5/b52ed8ca.jpg"
+        },
+        {
+          "file": "terracotta-4",
+          "kind": "angle",
+          "note": "the three pieces stacked",
+          "source": "78/78ddec8a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Turquoise",
+      "family": "blue",
+      "swatch": "#1c9fbe",
+      "stock": 17,
+      "source": "B08989SS62",
+      "photos": [
+        {
+          "file": "turquoise-1",
+          "kind": "main",
+          "source": "66/66ff07e6.jpg"
+        },
+        {
+          "file": "turquoise-2",
+          "kind": "scene",
+          "note": "seen from above on a wooden deck",
+          "source": "7c/7cfa5d96.jpg"
+        },
+        {
+          "file": "turquoise-3",
+          "kind": "angle",
+          "note": "one plate, side plate and bowl",
+          "source": "8b/8b6d4811.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Leaf green",
+      "family": "green",
+      "swatch": "#9fb51f",
+      "stock": 0,
+      "source": "B0898C14CJ",
+      "photos": [
+        {
+          "file": "leaf-green-1",
+          "kind": "main",
+          "source": "18/18951878.jpg"
+        },
+        {
+          "file": "leaf-green-2",
+          "kind": "scene",
+          "note": "seen from above on a wooden deck",
+          "source": "4b/4bc418c7.jpg"
+        },
+        {
+          "file": "leaf-green-3",
+          "kind": "angle",
+          "note": "one plate, side plate and bowl",
+          "source": "b5/b591c684.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Honey",
+      "family": "yellow",
+      "swatch": "#d9a22e",
+      "stock": 34,
+      "source": "B08989SL2Z",
+      "photos": [
+        {
+          "file": "honey-1",
+          "kind": "main",
+          "source": "3c/3c3c0ed9.jpg"
+        },
+        {
+          "file": "honey-2",
+          "kind": "scene",
+          "note": "seen from above on a wooden deck",
+          "source": "b4/b43f1336.jpg"
+        },
+        {
+          "file": "honey-3",
+          "kind": "angle",
+          "note": "one plate, side plate and bowl",
+          "source": "c3/c3be3740.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Garden set",
+      "text": "Lives in a crate by the back door. Dropped twice on paving, no damage.",
+      "name": "Zara Q.",
+      "date": "2026-06-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fools people",
+      "text": "My mother picked one up expecting it to be heavy. The colour is rich.",
+      "name": "Pablo E.",
+      "date": "2026-07-24"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Bowls are shallow",
+      "text": "Good for salad, less good for soup on your lap.",
+      "name": "Keiko N.",
+      "date": "2026-09-13"
+    }
+  ]
+}

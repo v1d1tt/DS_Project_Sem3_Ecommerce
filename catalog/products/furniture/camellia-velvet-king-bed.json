@@ -1,0 +1,161 @@
+{
+  "item": 107011,
+  "name": "Camellia velvet king bed",
+  "maker": "Osterby",
+  "category": "beds-headboards",
+  "price": 699,
+  "was": 849,
+  "added": "2026-05-27",
+  "summary": "A channel-stitched velvet bed frame with a scalloped head and foot.",
+  "description": "Upright channels run across both the headboard and the footboard, under a stepped, curved outline. It takes a king mattress without a box spring. The mattress is sold separately, and the frame needs a large room.",
+  "highlights": [
+    "King size, no box spring needed",
+    "Velvet over head and foot",
+    "Assembly takes 30 to 60 minutes"
+  ],
+  "size": {
+    "w": 207.5,
+    "d": 234,
+    "h": 124.5,
+    "kg": 49.9
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "velvet",
+    "wood",
+    "foam"
+  ],
+  "specs": {
+    "Size": "King, mattress not included",
+    "Cover": "Velvet",
+    "Legs": "Wood, warm dark finish",
+    "Assembly": "30 to 60 minutes"
+  },
+  "care": "Wipe with a soft dry cloth. Brush the velvet.",
+  "keywords": [
+    "king bed",
+    "velvet bed",
+    "upholstered bed",
+    "bed frame",
+    "green bed",
+    "channel tufted bed"
+  ],
+  "colours": [
+    {
+      "name": "Jade",
+      "family": "green",
+      "swatch": "#103329",
+      "stock": 9,
+      "source": "B075QGD5HS",
+      "model": "B075QGD5HS",
+      "photos": [
+        {
+          "file": "jade-1",
+          "kind": "main",
+          "source": "dd/dd131b7f.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "jade-2",
+          "kind": "scene",
+          "note": "made up under a round mirror",
+          "source": "85/8510c1d5.jpg"
+        },
+        {
+          "file": "jade-3",
+          "kind": "angle",
+          "note": "with a mattress on it",
+          "source": "d6/d66bf2a9.jpg"
+        },
+        {
+          "file": "jade-4",
+          "kind": "detail",
+          "note": "close view of the headboard corner",
+          "source": "3c/3c7a28eb.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Teal blue",
+      "family": "blue",
+      "swatch": "#14556e",
+      "stock": 8,
+      "source": "B07B4YNHPF",
+      "model": "B07B4YNHPF",
+      "photos": [
+        {
+          "file": "teal-blue-1",
+          "kind": "main",
+          "source": "b6/b6964725.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "teal-blue-2",
+          "kind": "scene",
+          "note": "made up under a framed picture",
+          "source": "1b/1b80536f.jpg"
+        },
+        {
+          "file": "teal-blue-3",
+          "kind": "detail",
+          "note": "close view of one leg",
+          "source": "59/59ed7f9d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Steel grey",
+      "family": "grey",
+      "swatch": "#77716c",
+      "stock": 15,
+      "source": "B075QDGZX9",
+      "model": "B075QDGZX9",
+      "photos": [
+        {
+          "file": "steel-grey-1",
+          "kind": "main",
+          "source": "68/68c0bc95.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "steel-grey-2",
+          "kind": "scene",
+          "note": "made up beside a floor lamp",
+          "source": "18/18de278e.jpg"
+        },
+        {
+          "file": "steel-grey-3",
+          "kind": "detail",
+          "note": "close view of the channel stitching",
+          "source": "f7/f765f666.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The room is built round it",
+      "text": "Deep green and soft to lean on. Two of us built it in under an hour.",
+      "name": "Celeste A.",
+      "date": "2026-04-23"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "The footboard adds length",
+      "text": "Allow space to walk round the end. We nearly had to move the wardrobe.",
+      "name": "Bogdan I.",
+      "date": "2026-09-02"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Squeaked at first",
+      "text": "One slat rubbed until I put a strip of felt under it. Quiet since.",
+      "name": "Shanice W.",
+      "date": "2026-11-06"
+    }
+  ]
+}

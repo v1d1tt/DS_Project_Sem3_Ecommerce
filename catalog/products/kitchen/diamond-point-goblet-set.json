@@ -1,0 +1,102 @@
+{
+  "item": 133017,
+  "name": "Diamond-point goblet set",
+  "maker": "store",
+  "category": "glasses-mugs",
+  "price": 42,
+  "was": 52,
+  "added": "2026-01-11",
+  "summary": "Eight pressed glass goblets in two sizes, half clear and half green.",
+  "description": "The raised diamond pattern gives fingers something to hold and catches light on a table. Four larger goblets take water and four smaller ones take wine or juice. They stand on a heavy foot, so they are slow to tip over.",
+  "highlights": [
+    "Two sizes and two colours in one box",
+    "Raised diamond-point pattern",
+    "Listed as dishwasher safe"
+  ],
+  "size": {
+    "w": 8.6,
+    "d": 8.6,
+    "h": 17,
+    "kg": 2.99
+  },
+  "photoWidth": 30,
+  "sizeFrom": "bullets",
+  "measures": {
+    "Small goblet height": 15,
+    "Small goblet across": 7.6
+  },
+  "materials": [
+    "glass"
+  ],
+  "attributes": {
+    "capacity": 0.25,
+    "pieces": 8
+  },
+  "specs": {
+    "Large goblet": "{0.25L}, {17cm} tall",
+    "Small goblet": "{0.19L}, {15cm} tall",
+    "Glass": "Soda-lime, clear and green"
+  },
+  "keywords": [
+    "wine glasses",
+    "water glasses",
+    "green glassware",
+    "vintage glasses",
+    "pressed glass",
+    "stemmed glasses"
+  ],
+  "colours": [
+    {
+      "name": "Green and clear",
+      "family": "green",
+      "swatch": "#5f7d4a",
+      "stock": 19,
+      "source": "B000NVXUEO",
+      "photos": [
+        {
+          "file": "green-and-clear-1",
+          "kind": "main",
+          "source": "26/262f0396.jpg"
+        },
+        {
+          "file": "green-and-clear-2",
+          "kind": "scene",
+          "note": "lying among slices of watermelon",
+          "source": "2e/2e4e5347.jpg"
+        },
+        {
+          "file": "green-and-clear-3",
+          "kind": "detail",
+          "note": "one clear and one green goblet side by side",
+          "source": "03/030c2afd.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Like my aunt's",
+      "text": "Heavy, green and a bit old fashioned. I use them for everything including pudding.",
+      "name": "Rosa M.",
+      "date": "2026-04-12"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Smaller than pictured",
+      "text": "The small ones are really small. Good for juice at breakfast.",
+      "name": "Arjun D.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Seam lines",
+      "text": "You can feel the mould seam on two of them. From across the table nobody would know.",
+      "name": "Claire B.",
+      "date": "2026-10-09"
+    }
+  ]
+}

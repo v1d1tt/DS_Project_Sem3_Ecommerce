@@ -1,0 +1,95 @@
+{
+  "item": 181016,
+  "name": "Pressed flower teardrop earrings",
+  "maker": "Small Orbit",
+  "category": "earrings",
+  "price": 36,
+  "added": "2025-07-23",
+  "summary": "Real dried flowers set in resin inside a gold plated silver teardrop, on hook backs.",
+  "description": "Yellow and orange blooms are held in clear resin, rimmed in gold plate over sterling silver. They are made by hand, so the two earrings never match exactly and yours will differ a little from the photo. Light passes through the thin parts.",
+  "highlights": [
+    "Real pressed flowers in resin",
+    "Gold plate over sterling silver",
+    "Handmade, each pair differs"
+  ],
+  "size": {
+    "w": 1.8,
+    "d": 0.5,
+    "h": 4.5
+  },
+  "photoWidth": 3.2,
+  "sizeFrom": "photo",
+  "materials": [
+    "resin",
+    "silver",
+    "gold plated"
+  ],
+  "specs": {
+    "Metal": "14K gold plate over sterling silver",
+    "Fitting": "Hook",
+    "Made in": "Mexico"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "flower earrings",
+    "dried flower jewellery",
+    "drop earrings",
+    "resin earrings",
+    "botanical",
+    "gift"
+  ],
+  "colours": [
+    {
+      "name": "Marigold",
+      "family": "yellow",
+      "swatch": "#e8a126",
+      "stock": 4,
+      "source": "B07ZD3GCVT",
+      "photos": [
+        {
+          "file": "marigold-1",
+          "kind": "main",
+          "source": "da/daaae836.jpg"
+        },
+        {
+          "file": "marigold-2",
+          "kind": "angle",
+          "note": "seen from the back of one drop",
+          "source": "cd/cd4077e6.jpg"
+        },
+        {
+          "file": "marigold-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "19/19347e4f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sunny",
+      "text": "The orange shows from across a room. They weigh next to nothing.",
+      "name": "Jess W.",
+      "date": "2026-07-11"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Not identical, and that is the charm",
+      "text": "One has an extra petal near the top. My sister wants to know which one is hers.",
+      "name": "Anjali N.",
+      "date": "2026-03-19"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Hooks are thin",
+      "text": "I bent one back into shape after it caught on a scarf.",
+      "name": "Petra H.",
+      "date": "2026-10-22"
+    }
+  ]
+}

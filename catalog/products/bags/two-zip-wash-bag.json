@@ -1,0 +1,93 @@
+{
+  "item": 174037,
+  "name": "Two-zip wash bag",
+  "maker": "store",
+  "category": "wallets-small",
+  "price": 39,
+  "added": "2026-02-23",
+  "summary": "A brown leather wash bag with two zipped compartments.",
+  "description": "Two zips run side by side over two separate compartments, so a wet toothbrush stays away from the comb and cables. The lining is dark and the leather outside is pulled and marked on purpose, which makes later scuffs hard to spot. A flat loop handle carries it down the corridor or hangs it from a hook.",
+  "highlights": [
+    "Two separate zipped compartments",
+    "Loop handle",
+    "Lined inside"
+  ],
+  "size": {
+    "w": 24,
+    "d": 13,
+    "h": 11
+  },
+  "photoWidth": 25,
+  "sizeFrom": "photo",
+  "materials": [
+    "leather"
+  ],
+  "specs": {
+    "Leather": "Distressed finish",
+    "Compartments": "Two",
+    "Closure": "Metal zips"
+  },
+  "care": "Wipe dry after use. Do not soak the leather.",
+  "keywords": [
+    "dopp kit",
+    "toiletry bag",
+    "shaving bag",
+    "travel kit",
+    "leather pouch",
+    "mens wash bag"
+  ],
+  "colours": [
+    {
+      "name": "Saddle brown",
+      "family": "brown",
+      "swatch": "#6e2c1a",
+      "stock": 21,
+      "source": "B0851B9J69",
+      "photos": [
+        {
+          "file": "saddle-brown-1",
+          "kind": "main",
+          "source": "95/95f06f09.jpg"
+        },
+        {
+          "file": "saddle-brown-2",
+          "kind": "scene",
+          "note": "on a bathroom shelf beside stacked towels",
+          "source": "c8/c8accf7c.jpg"
+        },
+        {
+          "file": "saddle-brown-3",
+          "kind": "detail",
+          "note": "both compartments unzipped",
+          "source": "f3/f375168d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Gift that got used",
+      "text": "My father takes it everywhere. Full size shaving foam stands upright in one side.",
+      "name": "Marta S.",
+      "date": "2026-12-01"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Smells of leather",
+      "text": "The smell is strong out of the packet and faded in a week. Zips are smooth.",
+      "name": "Ibrahim K.",
+      "date": "2026-06-23"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Bigger than a pouch",
+      "text": "It takes a fair corner of a cabin case. Worth it if you carry bottles.",
+      "name": "Josie N.",
+      "date": "2026-04-06"
+    }
+  ]
+}

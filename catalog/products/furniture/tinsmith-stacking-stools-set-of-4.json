@@ -1,0 +1,160 @@
+{
+  "item": 104042,
+  "name": "Tinsmith stacking stools, set of 4",
+  "maker": "store",
+  "category": "stools-benches",
+  "price": 129,
+  "added": "2026-10-22",
+  "summary": "Four backless metal counter stools that stack into one corner.",
+  "description": "A workshop stool in pressed metal with a cross brace under the seat and a rail for your feet. The slot in the seat is a carrying handle. Stack them when the floor is needed.",
+  "highlights": [
+    "Set of four",
+    "Stackable",
+    "No assembly"
+  ],
+  "size": {
+    "w": 40.6,
+    "d": 40.6,
+    "h": 61
+  },
+  "photoWidth": 130,
+  "measures": {
+    "Seat height": 61
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "seat-height": 61
+  },
+  "specs": {
+    "In the box": "4 stools",
+    "Material": "Metal",
+    "Assembly": "None",
+    "Storage": "Stackable"
+  },
+  "care": "Wipe with a damp cloth and dry.",
+  "keywords": [
+    "counter stools",
+    "industrial stools",
+    "kitchen stools",
+    "metal stools",
+    "set of 4 stools",
+    "stacking stool"
+  ],
+  "colours": [
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#3f86a8",
+      "stock": 13,
+      "source": "B07DBD3G32",
+      "model": "B07DBD3G32",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "c1/c13af81c.jpg"
+        },
+        {
+          "file": "blue-2",
+          "kind": "scene",
+          "note": "with other colours of the stool on a wooden floor",
+          "source": "40/40e8fc22.jpg"
+        },
+        {
+          "file": "blue-3",
+          "kind": "angle",
+          "note": "one stool seen from the front",
+          "source": "18/18f47433.jpg"
+        },
+        {
+          "file": "blue-4",
+          "kind": "detail",
+          "note": "close view of the seat and handle slot",
+          "source": "1b/1b63cbb4.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Yellow",
+      "family": "yellow",
+      "swatch": "#f0d52a",
+      "stock": 16,
+      "source": "B07DBB1GX5",
+      "model": "B07DBB1GX5",
+      "photos": [
+        {
+          "file": "yellow-1",
+          "kind": "main",
+          "source": "4e/4e521361.jpg"
+        },
+        {
+          "file": "yellow-2",
+          "kind": "scene",
+          "note": "beside grey and blue versions by a white wall",
+          "source": "a7/a77e9738.jpg"
+        },
+        {
+          "file": "yellow-3",
+          "kind": "angle",
+          "note": "one stool seen from the front",
+          "source": "07/07a4f2c6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Matte black",
+      "family": "black",
+      "swatch": "#17171a",
+      "stock": 13,
+      "source": "B07DB8XFGM",
+      "model": "B07DB8XFGM",
+      "photos": [
+        {
+          "file": "matte-black-1",
+          "kind": "main",
+          "source": "3a/3a9a2fdd.jpg"
+        },
+        {
+          "file": "matte-black-2",
+          "kind": "angle",
+          "note": "one stool seen from the front",
+          "source": "63/63ff94a2.jpg"
+        },
+        {
+          "file": "matte-black-3",
+          "kind": "detail",
+          "note": "close view of the seat",
+          "source": "49/49ce8e65.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Stack and forget",
+      "text": "Two live under the counter and two in the cupboard until people come round.",
+      "name": "Felix R.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Cold in winter",
+      "text": "Bare metal, so shorts are a mistake in January. Otherwise sturdy and easy to wipe.",
+      "name": "Divya M.",
+      "date": "2026-10-19"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Small seats",
+      "text": "The square is small for a long sit. They scratched against each other when stacked, too.",
+      "name": "Craig H.",
+      "date": "2026-08-01"
+    }
+  ]
+}

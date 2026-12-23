@@ -1,0 +1,108 @@
+{
+  "item": 163014,
+  "name": "Vesper patent court shoe",
+  "maker": "Harbour Lane",
+  "category": "smart-shoes",
+  "price": 59,
+  "added": "2026-05-26",
+  "summary": "A red patent court shoe with a pointed toe, a deep V front and a slim heel.",
+  "description": "The upper is cut high at the sides and dips to a V over the foot, which holds better than a low court shoe and still looks sharp. Patent shine picks up every light in the room. Wear them in indoors first, because glossy uppers give very little.",
+  "highlights": [
+    "Glossy patent finish",
+    "V-cut front",
+    "Slim high heel"
+  ],
+  "size": {
+    "w": 8,
+    "d": 26,
+    "h": 13
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Heel height": 9
+  },
+  "materials": [
+    "faux leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Finish": "Patent",
+    "Toe": "Pointed",
+    "Heel": "Slim",
+    "Fastening": "Slip on"
+  },
+  "care": "Wipe patent with a soft damp cloth. Store apart from dark shoes.",
+  "keywords": [
+    "red heels",
+    "pumps",
+    "stilettos",
+    "party shoes",
+    "high heels",
+    "wedding guest shoes"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Lipstick red",
+      "family": "red",
+      "swatch": "#c8080f",
+      "stock": [
+        16,
+        15,
+        6,
+        16,
+        8,
+        6
+      ],
+      "source": "B0734RVNXX",
+      "photos": [
+        {
+          "file": "lipstick-red-1",
+          "kind": "main",
+          "source": "e8/e88903c5.jpg"
+        },
+        {
+          "file": "lipstick-red-2",
+          "kind": "scene",
+          "note": "worn with black stirrup trousers",
+          "source": "e5/e5e4b783.jpg"
+        },
+        {
+          "file": "lipstick-red-3",
+          "kind": "angle",
+          "note": "as a pair, seen from behind",
+          "source": "84/84692396.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Worth the noise",
+      "text": "The red is a true red. I wore them with a plain black dress and needed nothing else.",
+      "name": "Valentina C.",
+      "date": "2026-05-28"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Pinched at the toes",
+      "text": "Lovely to look at, painful after two hours. Half a size up would have helped.",
+      "name": "Anna K.",
+      "date": "2026-09-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Steadier than expected",
+      "text": "The high cut keeps my foot in. The patent creases a little where it bends.",
+      "name": "Zainab A.",
+      "date": "2026-11-16"
+    }
+  ]
+}

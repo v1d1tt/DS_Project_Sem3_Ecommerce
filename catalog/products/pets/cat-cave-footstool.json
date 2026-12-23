@@ -1,0 +1,143 @@
+{
+  "item": 211037,
+  "name": "Cat cave footstool",
+  "maker": "Burrow & Bone",
+  "category": "pet-beds",
+  "price": 45,
+  "added": "2025-08-22",
+  "summary": "A plush footstool on wooden legs with a cat den inside.",
+  "description": "From the sofa it is a footstool; from the floor it is a dark round cave with a doorway, and the top is another place to sleep. The shell is fibreboard under rosette plush and the three legs screw in. Put it where the cat can watch the room.",
+  "highlights": [
+    "Stool above, den below",
+    "Fibreboard body, wooden legs",
+    "Simple assembly"
+  ],
+  "size": {
+    "w": 37.6,
+    "d": 37.6,
+    "h": 43.4,
+    "kg": 4.19
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "mdf",
+    "wood",
+    "polyester"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Body": "Fibreboard with plush cover",
+    "Legs": "Wood, screw in",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "cat house",
+    "cat ottoman",
+    "cat condo",
+    "cat cube",
+    "hiding place",
+    "pet furniture"
+  ],
+  "colours": [
+    {
+      "name": "Blush pink",
+      "family": "pink",
+      "swatch": "#efb9c0",
+      "stock": 8,
+      "source": "B07HJC2KZ7",
+      "photos": [
+        {
+          "file": "blush-pink-1",
+          "kind": "main",
+          "source": "37/37258a1a.jpg"
+        },
+        {
+          "file": "blush-pink-2",
+          "kind": "scene",
+          "note": "with a cat looking out of the door",
+          "source": "13/131732ec.jpg"
+        },
+        {
+          "file": "blush-pink-3",
+          "kind": "scene",
+          "note": "with a cat sitting on top",
+          "source": "1b/1b9548c6.jpg"
+        },
+        {
+          "file": "blush-pink-4",
+          "kind": "angle",
+          "note": "lying on its side showing the legs",
+          "source": "53/53de5372.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#77777a",
+      "stock": 2,
+      "source": "B07HJ9WBTY",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "f0/f079b13b.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "with a cat inside",
+          "source": "a4/a430244f.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#151316",
+      "stock": 12,
+      "source": "B07HJJXKWZ",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "8e/8ec2dc44.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "with a cat sitting on top",
+          "source": "70/702a8666.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks like furniture",
+      "text": "Guests put their feet up before they notice the cat.",
+      "name": "Simone A.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Snug doorway",
+      "text": "My large tom squeezes in. My other cat strolls.",
+      "name": "Kofi B.",
+      "date": "2026-08-10"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Collects hair",
+      "text": "A lint roller once a week keeps it decent.",
+      "name": "Trine J.",
+      "date": "2026-12-04"
+    }
+  ]
+}

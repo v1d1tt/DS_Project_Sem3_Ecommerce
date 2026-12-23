@@ -1,0 +1,94 @@
+{
+  "item": 112029,
+  "name": "Timberline tripod floor lamp",
+  "maker": "Corvane",
+  "category": "floor-lamps",
+  "price": 129,
+  "added": "2026-12-07",
+  "summary": "Three splayed wooden legs and an ivory drum shade, with a metal collar.",
+  "description": "The warm brown legs meet at a metal collar just under the shade. The spread at the floor makes it steady and also means it wants a corner or the end of a sofa, away from the walking line. A fabric cord runs down one leg.",
+  "highlights": [
+    "Wooden legs, metal collar",
+    "Ivory fabric drum shade",
+    "Bulb included"
+  ],
+  "size": {
+    "w": 48.3,
+    "d": 48.3,
+    "h": 154.9,
+    "kg": 3.86
+  },
+  "materials": [
+    "wood",
+    "metal",
+    "fabric"
+  ],
+  "specs": {
+    "Legs": "Wood",
+    "Shade": "Ivory textured fabric",
+    "Bulb": "Included"
+  },
+  "keywords": [
+    "tripod lamp",
+    "wooden floor lamp",
+    "standing lamp",
+    "living room lamp",
+    "mid century lamp",
+    "corner lamp"
+  ],
+  "colours": [
+    {
+      "name": "Walnut and ivory",
+      "family": "brown",
+      "swatch": "#6b2f1c",
+      "stock": 15,
+      "source": "B0742F7GT8",
+      "model": "B0742F7GT8",
+      "photos": [
+        {
+          "file": "walnut-and-ivory-1",
+          "kind": "main",
+          "source": "38/38da6faf.jpg"
+        },
+        {
+          "file": "walnut-and-ivory-2",
+          "kind": "scene",
+          "note": "beside a navy sofa",
+          "source": "1f/1ff012c2.jpg"
+        },
+        {
+          "file": "walnut-and-ivory-3",
+          "kind": "detail",
+          "note": "close view of the metal collar over the legs",
+          "source": "4c/4c2ba57d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Calm lamp",
+      "text": "Gives a yellow pool in the corner and the legs look good even switched off.",
+      "name": "Lucas D.",
+      "date": "2026-10-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Legs needed tightening",
+      "text": "Retighten after a week. Since then it has been solid.",
+      "name": "Farah A.",
+      "date": "2026-06-09"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My dog ignores it",
+      "text": "The wide stance means he cannot knock it over, and he has tried by accident.",
+      "name": "Niall O.",
+      "date": "2026-03-22"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "item": 172049,
+  "name": "Indra slouch tote",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 159,
+  "was": 189,
+  "added": "2025-09-26",
+  "summary": "A slouchy suede tote with chain handles and a small wristlet.",
+  "description": "Indra has no stiffening, so it folds round whatever is in it and against your side. Leather trims the edges and the chain handles have leather shoulder pieces. A longer strap clips on for wearing across. A matching wristlet comes inside, which is handy for cards when you leave the big bag behind.",
+  "highlights": [
+    "Comes with a matching wristlet",
+    "Removable crossbody strap",
+    "Room for a tablet"
+  ],
+  "size": {
+    "w": 32,
+    "d": 14,
+    "h": 29
+  },
+  "photoWidth": 32,
+  "sizeFrom": "photo",
+  "materials": [
+    "suede",
+    "leather"
+  ],
+  "specs": {
+    "Outer": "Suede with leather trim",
+    "Handles": "Chain with leather",
+    "Included": "Wristlet and long strap"
+  },
+  "care": "Brush the suede when dry. Avoid rubbing it on pale clothes.",
+  "keywords": [
+    "hobo bag",
+    "suede tote",
+    "shoulder bag",
+    "slouchy bag",
+    "work tote"
+  ],
+  "colours": [
+    {
+      "name": "Cobalt",
+      "family": "blue",
+      "swatch": "#2036a8",
+      "stock": 17,
+      "source": "B06XPF4QKN",
+      "photos": [
+        {
+          "file": "cobalt-1",
+          "kind": "main",
+          "source": "dc/dc536591.jpg"
+        },
+        {
+          "file": "cobalt-2",
+          "kind": "angle",
+          "note": "beside the wristlet that comes with it",
+          "source": "e9/e9b93d57.jpg"
+        },
+        {
+          "file": "cobalt-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "0d/0dd4f62a.jpg"
+        },
+        {
+          "file": "cobalt-4",
+          "kind": "detail",
+          "note": "open to show the unlined inside",
+          "source": "3f/3f995f42.jpg"
+        },
+        {
+          "file": "cobalt-5",
+          "kind": "detail",
+          "note": "the leather base",
+          "source": "06/066f2444.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Caramel",
+      "family": "brown",
+      "swatch": "#9a5526",
+      "stock": 36,
+      "source": "B06XPKX2TR",
+      "photos": [
+        {
+          "file": "caramel-1",
+          "kind": "main",
+          "source": "b6/b66a3614.jpg"
+        },
+        {
+          "file": "caramel-2",
+          "kind": "angle",
+          "note": "beside the wristlet that comes with it",
+          "source": "6c/6cf0b0de.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "That blue",
+      "text": "People ask about it. The suede is soft and the chain does not dig in because of the leather pads.",
+      "name": "Ngozi E.",
+      "date": "2026-09-19"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Some colour comes off",
+      "text": "On a white coat the blue left a faint mark in the first week. It has stopped since, but be warned.",
+      "name": "Marta G.",
+      "date": "2026-07-08"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Room for a lot",
+      "text": "Tablet, lunch and a scarf. With no lining pockets to speak of, I put small things in the wristlet.",
+      "name": "Jules B.",
+      "date": "2026-04-30"
+    }
+  ]
+}

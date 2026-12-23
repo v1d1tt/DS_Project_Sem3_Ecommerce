@@ -1,0 +1,96 @@
+{
+  "item": 192039,
+  "name": "Letter punch kit",
+  "maker": "store",
+  "category": "tool-sets",
+  "price": 28,
+  "added": "2026-06-08",
+  "summary": "Steel stamps with letters and numbers, stored upright in a wooden box.",
+  "description": "Stand a punch on metal, leather, wood or clay and give it one firm blow. Good for dog tags, tool handles and belt ends. Practise the spacing on scrap first, because a mark cannot be taken back.",
+  "highlights": [
+    "Capital letters and numbers",
+    "Alloy steel with a matte surface",
+    "Wooden storage box"
+  ],
+  "size": {
+    "w": 15.7,
+    "d": 23.5,
+    "h": 11.5,
+    "kg": 1.02
+  },
+  "photoWidth": 25,
+  "materials": [
+    "steel",
+    "wood"
+  ],
+  "attributes": {
+    "pieces": 37
+  },
+  "specs": {
+    "Characters": "A to Z, 0 to 9 and ampersand",
+    "Punches": "Alloy steel",
+    "Box": "Wood with a clasp"
+  },
+  "keywords": [
+    "metal stamps",
+    "leather stamping",
+    "engraving",
+    "number punch",
+    "maker tools"
+  ],
+  "colours": [
+    {
+      "name": "Natural wood",
+      "family": "beige",
+      "swatch": "#e4cfa6",
+      "stock": 10,
+      "source": "B0783J7PFM",
+      "photos": [
+        {
+          "file": "natural-wood-1",
+          "kind": "main",
+          "source": "e9/e920ef13.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "natural-wood-2",
+          "kind": "scene",
+          "note": "stamping a key with a hammer",
+          "source": "75/75d83714.jpg"
+        },
+        {
+          "file": "natural-wood-3",
+          "kind": "detail",
+          "note": "six of the punches side by side",
+          "source": "1e/1e58d3d5.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Named my tools",
+      "text": "Every handle in the shed now has my initials on it.",
+      "name": "Robert S.",
+      "date": "2026-05-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Practise first",
+      "text": "Crisp letters. My first tag reads like a ransom note.",
+      "name": "Amara D.",
+      "date": "2026-09-06"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Nice box",
+      "text": "The box is bigger than I expected and too nice to leave in the garage.",
+      "name": "Ivo T.",
+      "date": "2026-12-11"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "item": 121046,
+  "name": "Hand-tufted floral rug",
+  "maker": "Merrow",
+  "category": "rugs",
+  "price": 459,
+  "was": 549,
+  "added": "2025-02-17",
+  "summary": "A large wool rug with small flowers in red, orange and turquoise on teal.",
+  "description": "The design is dense and small, taken from old Persian patterns, and reads as deep teal from across the room. It is tufted by hand from wool with a medium pile that stands up to a dining table and daily vacuuming. It weighs about {30kg} in the large size, so unroll it with help.",
+  "highlights": [
+    "Pure wool pile, tufted by hand",
+    "Dense pattern hides marks",
+    "Heavy enough to stay flat"
+  ],
+  "size": {
+    "w": 243.8,
+    "d": 320,
+    "h": 1.3,
+    "kg": 30.39
+  },
+  "materials": [
+    "wool",
+    "cotton"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Pile": "100% wool",
+    "Weave": "Hand tufted",
+    "Origin": "India",
+    "Pile height": "Medium"
+  },
+  "keywords": [
+    "persian rug",
+    "oriental carpet",
+    "wool rug",
+    "living room rug",
+    "large rug",
+    "boho rug",
+    "traditional rug"
+  ],
+  "sizes": [
+    {
+      "name": "Large",
+      "w": 243.8,
+      "d": 320,
+      "h": 1.3,
+      "price": 459
+    },
+    {
+      "name": "Medium",
+      "w": 152.4,
+      "d": 228.6,
+      "h": 1.3,
+      "price": 219
+    }
+  ],
+  "colours": [
+    {
+      "name": "Teal",
+      "family": "green",
+      "swatch": "#3b6a6c",
+      "stock": [
+        16,
+        10
+      ],
+      "source": "B075Z8Z377",
+      "model": "B075Z8Z377",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "97/970bcc78.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "teal-2",
+          "kind": "scene",
+          "note": "close up beside a chair leg",
+          "source": "bd/bd3c9e15.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "detail",
+          "note": "close view of the flowers",
+          "source": "c8/c8fdc1db.jpg"
+        },
+        {
+          "file": "teal-4",
+          "kind": "detail",
+          "note": "with one edge rolled to show the back",
+          "source": "60/601826ae.jpg"
+        },
+        {
+          "file": "teal-5",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "21/214e4b25.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Worth the carrying",
+      "text": "Two of us got it up three flights. It covers the whole seating area and the colours are stronger in person.",
+      "name": "Camille B.",
+      "date": "2026-06-03"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Dog approved",
+      "text": "The pattern is so busy that hair and paw marks vanish into it. I vacuum twice a week.",
+      "name": "Rohan M.",
+      "date": "2026-09-27"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Wool smell",
+      "text": "A strong sheep smell for the first week with the windows open. The rug itself is well made.",
+      "name": "Ingrid L.",
+      "date": "2026-11-08"
+    }
+  ]
+}

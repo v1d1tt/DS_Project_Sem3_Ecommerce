@@ -1,0 +1,124 @@
+{
+  "item": 172080,
+  "name": "Skep folding basket",
+  "maker": "Trunkline",
+  "category": "handbags",
+  "price": 26,
+  "added": "2025-10-12",
+  "summary": "A shopping basket with a soft body on a metal frame.",
+  "description": "Skep stands open on the till while you pack it, which a tote will not do. The body hangs from a metal rim and one swinging handle with a padded grip. There is a zip pocket on the inside wall for a list or coins, and small feet underneath. Folded flat, it goes back in the boot of the car.",
+  "highlights": [
+    "Stands open while you pack",
+    "Folds flat when empty",
+    "Zip pocket inside"
+  ],
+  "size": {
+    "w": 43,
+    "d": 23,
+    "h": 27,
+    "kg": 0.91
+  },
+  "photoWidth": 43,
+  "materials": [
+    "polyester",
+    "aluminium"
+  ],
+  "specs": {
+    "Frame": "Aluminium rim and handle",
+    "Grip": "Padded",
+    "Base": "Small feet"
+  },
+  "keywords": [
+    "shopping basket",
+    "market bag",
+    "picnic basket",
+    "grocery tote",
+    "foldable basket"
+  ],
+  "colours": [
+    {
+      "name": "Sky blue",
+      "family": "blue",
+      "swatch": "#3d8be0",
+      "stock": 38,
+      "source": "B07VVPZ61S",
+      "photos": [
+        {
+          "file": "sky-blue-1",
+          "kind": "main",
+          "source": "52/52d483ff.jpg"
+        },
+        {
+          "file": "sky-blue-2",
+          "kind": "scene",
+          "note": "full of fruit and vegetables on a counter",
+          "source": "b6/b65f8669.jpg"
+        },
+        {
+          "file": "sky-blue-3",
+          "kind": "detail",
+          "note": "close view of the inside zip",
+          "source": "e3/e362b9b7.jpg"
+        },
+        {
+          "file": "sky-blue-4",
+          "kind": "detail",
+          "note": "the hinge where the handle swings",
+          "source": "58/58f50522.jpg"
+        },
+        {
+          "file": "sky-blue-5",
+          "kind": "detail",
+          "note": "the feet on the base",
+          "source": "6b/6b479171.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1f1d1c",
+      "stock": 20,
+      "source": "B07VVQ1M46",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "5b/5b4903f4.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "full of shopping on a counter",
+          "source": "7d/7df6812b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Better than carrier bags",
+      "text": "The weekly vegetables go in without crushing. The handle swings out of the way when loading.",
+      "name": "Ingrid S.",
+      "date": "2026-08-31"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Wide on a bicycle",
+      "text": "It does not fit my small rear rack. In the car boot it sits flat and does not tip.",
+      "name": "Mateo C.",
+      "date": "2026-06-17"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Heavy when full",
+      "text": "One handle means one arm takes it all. Good for short walks from the shop to the car.",
+      "name": "Shreya B.",
+      "date": "2026-04-25"
+    }
+  ]
+}

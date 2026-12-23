@@ -1,0 +1,133 @@
+{
+  "item": 135046,
+  "name": "Countertop water filter",
+  "maker": "store",
+  "category": "small-appliances",
+  "price": 54,
+  "added": "2025-08-18",
+  "summary": "A filter column that stands beside the sink and connects to the tap with a hose.",
+  "description": "Turn the small valve to send tap water through the column and out of its own steel spout, or turn it back for unfiltered water. The listing says it reduces chlorine and odours. It does not fit pull-down or spray taps.",
+  "highlights": [
+    "Valve switches filtered and plain water",
+    "No cartridge to change, per the maker",
+    "Not for pull-down or spray taps"
+  ],
+  "size": {
+    "w": 11.2,
+    "d": 11.2,
+    "h": 32.5,
+    "kg": 0.95
+  },
+  "photoWidth": 23,
+  "materials": [
+    "plastic",
+    "stainless steel"
+  ],
+  "specs": {
+    "Stages": "5",
+    "Fits": "Standard taps, not pull-down or spray",
+    "Spout": "Steel"
+  },
+  "keywords": [
+    "water purifier",
+    "tap filter",
+    "chlorine filter",
+    "sink filter",
+    "drinking water filter"
+  ],
+  "colours": [
+    {
+      "name": "Dark red",
+      "family": "red",
+      "swatch": "#63161a",
+      "stock": 31,
+      "source": "B07QHNJQLJ",
+      "photos": [
+        {
+          "file": "dark-red-1",
+          "kind": "main",
+          "source": "0a/0ac9bbd7.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "dark-red-2",
+          "kind": "detail",
+          "note": "close view of the steel spout",
+          "source": "17/174fa13d.jpg"
+        },
+        {
+          "file": "dark-red-3",
+          "kind": "detail",
+          "note": "the tap valve",
+          "source": "1c/1cc5d971.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#101010",
+      "stock": 38,
+      "source": "B07QJNK5PF",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "2b/2b260468.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "detail",
+          "note": "close view of the steel spout",
+          "source": "b1/b1701940.jpg"
+        }
+      ]
+    },
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f1f0ec",
+      "stock": 3,
+      "source": "B07QJNZYZV",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "b8/b8d614ae.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "detail",
+          "note": "close view of the steel spout",
+          "source": "f8/f8586bbe.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Better tea",
+      "text": "The swimming pool smell is gone from the water. Fitting took a few minutes.",
+      "name": "Nora S.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Slim enough",
+      "text": "It tucks behind the tap. The hose is a bit stiff at first.",
+      "name": "Emeka N.",
+      "date": "2026-08-14"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Thread did not match",
+      "text": "My tap needed an extra adapter that was not in my box. Fine once I found one.",
+      "name": "Greta W.",
+      "date": "2026-11-06"
+    }
+  ]
+}

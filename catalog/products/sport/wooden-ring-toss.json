@@ -1,0 +1,95 @@
+{
+  "item": 203034,
+  "name": "Wooden ring toss",
+  "maker": "store",
+  "category": "garden-games",
+  "price": 23,
+  "added": "2025-07-28",
+  "summary": "Five posts on a wooden cross, six rubber rings and a case.",
+  "description": "Push the posts into the cross, step back and throw. Red and blue rings give two sides, and the middle post is worth whatever the family says it is. Light enough to set up on a patio or a hallway floor on a wet afternoon. Everything packs flat into its case.",
+  "highlights": [
+    "Wooden cross with 5 posts",
+    "6 rubber rings",
+    "Carry case"
+  ],
+  "size": {
+    "w": 70,
+    "d": 70,
+    "h": 36,
+    "kg": 1.8
+  },
+  "photoWidth": 90,
+  "materials": [
+    "wood",
+    "rubber",
+    "fabric"
+  ],
+  "specs": {
+    "Rings": "3 red, 3 blue",
+    "Posts": "5",
+    "Use": "Indoors or out"
+  },
+  "keywords": [
+    "quoits",
+    "hoopla",
+    "garden game",
+    "kids game",
+    "party game",
+    "throwing game"
+  ],
+  "colours": [
+    {
+      "name": "Red and blue",
+      "family": "multi",
+      "swatch": "#c92a2a",
+      "stock": 38,
+      "source": "B07TXWH8HX",
+      "photos": [
+        {
+          "file": "red-and-blue-1",
+          "kind": "main",
+          "source": "4a/4a8abff3.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "red-and-blue-2",
+          "kind": "angle",
+          "note": "packed into its open case",
+          "source": "97/97eeec8f.jpg"
+        },
+        {
+          "file": "red-and-blue-3",
+          "kind": "detail",
+          "note": "the six rings",
+          "source": "01/011592ca.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Rainy day saver",
+      "text": "Set up in the corridor and nothing got broken.",
+      "name": "Amara O.",
+      "date": "2026-04-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Posts can wobble",
+      "text": "Push them in hard. After that they stay.",
+      "name": "Peter J.",
+      "date": "2026-08-01"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Rings are light",
+      "text": "They skid on the breeze. Better on a still day.",
+      "name": "Laura S.",
+      "date": "2026-10-24"
+    }
+  ]
+}

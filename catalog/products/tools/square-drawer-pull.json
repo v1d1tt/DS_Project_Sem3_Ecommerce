@@ -1,0 +1,123 @@
+{
+  "item": 193052,
+  "name": "Square drawer pull",
+  "maker": "Gripstone",
+  "category": "handles-knobs",
+  "price": 29,
+  "added": "2026-11-01",
+  "summary": "A flat, square-cornered handle with a slim profile. Sold as ten.",
+  "description": "Straight lines and a low height for plain modern fronts. The posts are set wide, so it spreads the pull across a broad drawer. Screws come in the pack. Wipe off fingerprints with a soft dry cloth.",
+  "highlights": [
+    "Ten handles with screws",
+    "Flat square profile",
+    "Wide hole spacing"
+  ],
+  "size": {
+    "w": 13.7,
+    "d": 2.8,
+    "h": 0.9
+  },
+  "photoWidth": 9.4,
+  "measures": {
+    "Hole spacing": 12.7
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "pack": 10
+  },
+  "specs": {
+    "Pack": "10 handles",
+    "Length": "{14cm}",
+    "Hole spacing": "{12.7cm}",
+    "Stands out": "{2.8cm}"
+  },
+  "keywords": [
+    "square handle",
+    "modern pull",
+    "cabinet handle",
+    "flat bar",
+    "kitchen drawer"
+  ],
+  "colours": [
+    {
+      "name": "Brushed brass",
+      "family": "gold",
+      "swatch": "#e8c468",
+      "stock": 11,
+      "source": "B07S9SR77K",
+      "photos": [
+        {
+          "file": "brushed-brass-1",
+          "kind": "main",
+          "source": "c1/c1a7b47d.jpg"
+        },
+        {
+          "file": "brushed-brass-2",
+          "kind": "scene",
+          "note": "level on a white drawer",
+          "source": "60/60dc2b27.jpg"
+        },
+        {
+          "file": "brushed-brass-3",
+          "kind": "scene",
+          "note": "upright on a pair of white doors",
+          "source": "8c/8cf8535f.jpg"
+        },
+        {
+          "file": "brushed-brass-4",
+          "kind": "angle",
+          "note": "seen end on, standing upright",
+          "source": "dd/dd5fa667.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Golden champagne",
+      "family": "gold",
+      "swatch": "#b6a284",
+      "stock": 22,
+      "source": "B07PBWFFXV",
+      "photos": [
+        {
+          "file": "golden-champagne-1",
+          "kind": "main",
+          "source": "a8/a82f7f2c.jpg"
+        },
+        {
+          "file": "golden-champagne-2",
+          "kind": "angle",
+          "note": "a second view of the flat bar",
+          "source": "6d/6dc86b84.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Crisp",
+      "text": "Very tidy on flat doors. My joiner asked where they came from.",
+      "name": "Ruta B.",
+      "date": "2026-04-09"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Edges are keen",
+      "text": "Smart to look at, but the corners are noticeable when you grab fast.",
+      "name": "Colin A.",
+      "date": "2026-09-28"
+    },
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Long ones",
+      "text": "Longer than my old handles, which hid the marks they left.",
+      "name": "Dana E.",
+      "date": "2026-12-05"
+    }
+  ]
+}

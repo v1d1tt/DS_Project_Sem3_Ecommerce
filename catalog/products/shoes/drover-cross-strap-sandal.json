@@ -1,0 +1,111 @@
+{
+  "item": 164053,
+  "name": "Drover cross-strap sandal",
+  "maker": "Pacewell",
+  "category": "sandals",
+  "price": 34,
+  "added": "2025-10-11",
+  "summary": "A brown open-back sandal with two crossed straps and a stitched sole.",
+  "description": "Broad straps cross over the foot and leave the toes and heel open. The thick footbed is stitched down to a moulded sole, which makes it more shoe than flip-flop. It slides on at the door and copes with a walk to the market. No buckle, so the fit is fixed.",
+  "highlights": [
+    "Crossed front straps",
+    "Slides on, no buckle",
+    "Moulded sole"
+  ],
+  "size": {
+    "w": 11,
+    "d": 29,
+    "h": 9
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "faux leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Fastening": "Slip on",
+    "Back": "Open",
+    "Sole": "Moulded"
+  },
+  "care": "Wipe clean. Do not soak.",
+  "keywords": [
+    "mens slides",
+    "slip on sandals",
+    "summer sandals",
+    "leather look",
+    "cross strap",
+    "house sandals"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Saddle brown",
+      "family": "brown",
+      "swatch": "#8b4320",
+      "stock": [
+        0,
+        0,
+        3,
+        10,
+        12,
+        6,
+        19
+      ],
+      "source": "B08C39TB7Q",
+      "photos": [
+        {
+          "file": "saddle-brown-1",
+          "kind": "main",
+          "source": "2a/2a5aacfa.jpg"
+        },
+        {
+          "file": "saddle-brown-2",
+          "kind": "scene",
+          "note": "worn with blue jeans on stone paving",
+          "source": "f2/f264bc1f.jpg"
+        },
+        {
+          "file": "saddle-brown-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "ab/ab47df3e.jpg"
+        },
+        {
+          "file": "saddle-brown-4",
+          "kind": "detail",
+          "note": "the straps and stitching",
+          "source": "80/80b98a69.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Garden and shop",
+      "text": "I wear them from May to September. The stitching is still sound.",
+      "name": "Imran Q.",
+      "date": "2026-09-21"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cool in heat",
+      "text": "Open enough that my feet do not cook. Good grip on tiles.",
+      "name": "Diego S.",
+      "date": "2026-06-10"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Wide feet beware",
+      "text": "Straps press at the sides and cannot be loosened.",
+      "name": "Mark E.",
+      "date": "2026-10-03"
+    }
+  ]
+}

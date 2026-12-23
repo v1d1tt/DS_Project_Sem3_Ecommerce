@@ -1,0 +1,105 @@
+{
+  "item": 134031,
+  "name": "Bamboo cutlery tray",
+  "maker": "store",
+  "category": "cutlery-tools",
+  "price": 22,
+  "added": "2025-02-26",
+  "summary": "An expanding bamboo drawer tray that goes from six compartments to eight.",
+  "description": "Pull the two sides out until the tray meets the drawer walls, and the gaps become two more slots. It holds cutlery down the long channels and odd tools across the top. Measure the inside of the drawer first, depth included.",
+  "highlights": [
+    "Expands to fit wider drawers",
+    "Six compartments, eight when open",
+    "Wipe clean, do not soak"
+  ],
+  "size": {
+    "w": 32.4,
+    "d": 45.7,
+    "h": 5.1,
+    "kg": 1.6
+  },
+  "photoWidth": 48,
+  "measures": {
+    "Width extended": 48.3
+  },
+  "materials": [
+    "bamboo"
+  ],
+  "attributes": {
+    "pieces": 1
+  },
+  "specs": {
+    "Width": "{32cm} closed, {48cm} open",
+    "Compartments": "6 to 8",
+    "Material": "Bamboo"
+  },
+  "care": "Wipe with a damp cloth and let it dry.",
+  "keywords": [
+    "drawer organiser",
+    "cutlery insert",
+    "utensil tray",
+    "drawer divider",
+    "kitchen storage"
+  ],
+  "colours": [
+    {
+      "name": "Bamboo",
+      "family": "brown",
+      "swatch": "#b9752f",
+      "stock": 24,
+      "source": "B0711B5BGG",
+      "photos": [
+        {
+          "file": "bamboo-1",
+          "kind": "main",
+          "source": "45/45d2d6cf.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "bamboo-2",
+          "kind": "scene",
+          "note": "filled with cutlery inside a white drawer",
+          "source": "aa/aaee5666.jpg"
+        },
+        {
+          "file": "bamboo-3",
+          "kind": "angle",
+          "note": "expanded and filled, seen from above",
+          "source": "fd/fd3c0742.jpg"
+        },
+        {
+          "file": "bamboo-4",
+          "kind": "angle",
+          "note": "closed to its narrowest width",
+          "source": "4f/4f2a840b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits at last",
+      "text": "My drawer is an awkward width and the open version fills it with a finger to spare.",
+      "name": "Alice F.",
+      "date": "2026-04-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good wood",
+      "text": "Smooth, no splinters. The side slots are narrower than the middle ones.",
+      "name": "Tariq M.",
+      "date": "2026-07-03"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Check your depth",
+      "text": "It is long. My shallow old drawer would not shut, so it went into the sideboard.",
+      "name": "Bridget C.",
+      "date": "2026-10-28"
+    }
+  ]
+}

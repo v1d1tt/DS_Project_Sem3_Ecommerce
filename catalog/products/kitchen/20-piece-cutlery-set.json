@@ -1,0 +1,102 @@
+{
+  "item": 134015,
+  "name": "20-piece cutlery set",
+  "maker": "store",
+  "category": "cutlery-tools",
+  "price": 26,
+  "added": "2026-05-17",
+  "summary": "Steel cutlery for four with a row of small beads around each handle.",
+  "description": "Four each of dinner fork, salad fork, dinner spoon, teaspoon and knife. The beaded edge dresses up a plain table without being fussy. This is a lighter grade of steel without nickel, so dry it rather than leaving it to drip.",
+  "highlights": [
+    "Service for four",
+    "Beaded edge on each handle",
+    "Listed as dishwasher safe"
+  ],
+  "size": {
+    "w": 2.5,
+    "d": 23,
+    "h": 1,
+    "kg": 0.99
+  },
+  "photoWidth": 24,
+  "sizeFrom": "photo",
+  "materials": [
+    "stainless steel"
+  ],
+  "attributes": {
+    "pieces": 20
+  },
+  "specs": {
+    "Steel": "18/0 stainless",
+    "Service": "Four people",
+    "Pieces": "20"
+  },
+  "care": "Dry after washing to avoid water marks.",
+  "keywords": [
+    "flatware",
+    "silverware",
+    "knives forks spoons",
+    "dinner cutlery",
+    "canteen"
+  ],
+  "colours": [
+    {
+      "name": "Polished steel",
+      "family": "silver",
+      "swatch": "#c9cbcd",
+      "stock": 15,
+      "source": "B07GKFRJPZ",
+      "photos": [
+        {
+          "file": "polished-steel-1",
+          "kind": "main",
+          "source": "0a/0a8ff8cb.jpg"
+        },
+        {
+          "file": "polished-steel-2",
+          "kind": "scene",
+          "note": "set beside a white plate and napkin",
+          "source": "c8/c8c21c04.jpg"
+        },
+        {
+          "file": "polished-steel-3",
+          "kind": "angle",
+          "note": "all the pieces laid out in groups",
+          "source": "44/44dab68c.jpg"
+        },
+        {
+          "file": "polished-steel-4",
+          "kind": "detail",
+          "note": "close view of the beaded handle",
+          "source": "79/793012d2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Nice pattern",
+      "text": "Looks like something from a hotel breakfast. Comfortable to hold.",
+      "name": "Vera K.",
+      "date": "2026-05-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light",
+      "text": "Lighter than my old set. The forks have not bent so far.",
+      "name": "Hugo M.",
+      "date": "2026-08-22"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Teaspoons tiny",
+      "text": "Dinner pieces are full size but the teaspoons are very small for cereal or yoghurt.",
+      "name": "Aisha G.",
+      "date": "2026-11-18"
+    }
+  ]
+}

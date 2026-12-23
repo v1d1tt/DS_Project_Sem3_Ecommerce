@@ -1,0 +1,102 @@
+{
+  "item": 111021,
+  "name": "Chevrel table lamp",
+  "maker": "Corvane",
+  "category": "table-lamps",
+  "price": 69,
+  "was": 85,
+  "added": "2025-06-03",
+  "summary": "A blue-green ceramic lamp with rows of chevron relief and a tapered white shade.",
+  "description": "Each band of the base is pressed with slanting lines that change direction from row to row, and the glaze pools in them. The linen shade narrows towards the top, which keeps light on the table and off your eyes when you sit beside it. The cord is clear.",
+  "highlights": [
+    "Chevron relief in a teal glaze",
+    "Tapered white linen shade",
+    "Bulb included, clear cord"
+  ],
+  "size": {
+    "w": 35.6,
+    "d": 35.6,
+    "h": 58.4,
+    "kg": 2.04
+  },
+  "materials": [
+    "ceramic",
+    "linen"
+  ],
+  "specs": {
+    "Bulb": "Included",
+    "Cord": "Clear",
+    "Use": "Indoors",
+    "Assembly": "About 15 minutes"
+  },
+  "care": "Brush the grooves with a soft dry brush.",
+  "keywords": [
+    "ceramic lamp",
+    "teal lamp",
+    "sideboard lamp",
+    "bedside lamp",
+    "blue lamp",
+    "accent light"
+  ],
+  "colours": [
+    {
+      "name": "Teal",
+      "family": "blue",
+      "swatch": "#155a6c",
+      "stock": 20,
+      "source": "B07B4W2GY1",
+      "model": "B07B4W2GY1",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "a2/a2a9751a.jpg"
+        },
+        {
+          "file": "teal-2",
+          "kind": "scene",
+          "note": "on a walnut dresser under a mirror",
+          "source": "59/599322ea.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "detail",
+          "note": "close view of the neck and the top rows",
+          "source": "41/417518bf.jpg"
+        },
+        {
+          "file": "teal-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "02/0293d9d6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Colour is the reason to buy it",
+      "text": "The glaze is deeper in person, nearly petrol in the grooves. It has its own place on the hall sideboard now.",
+      "name": "Priyanka D.",
+      "date": "2026-07-21"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Heavy enough",
+      "text": "The cat walked into it twice and it stayed put.",
+      "name": "Olu B.",
+      "date": "2026-10-18"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good, dust collects",
+      "text": "All those ridges need a soft brush now and then. Otherwise no complaints.",
+      "name": "Stefan W.",
+      "date": "2026-04-09"
+    }
+  ]
+}

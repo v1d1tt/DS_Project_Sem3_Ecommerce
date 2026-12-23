@@ -1,0 +1,118 @@
+{
+  "item": 113068,
+  "name": "Schoolroom semi-flush light",
+  "maker": "Corvane",
+  "category": "ceiling-lights",
+  "price": 65,
+  "added": "2026-10-12",
+  "summary": "A clear glass schoolhouse shade on a short metal stem.",
+  "description": "The shape comes from old classroom lights: a wide clear bowl under a small metal fitter. Clear glass gives all of the bulb's light and also shows it, so the bulb is part of the look. One comes in the box. Good in a hallway or above a sink area.",
+  "highlights": [
+    "Clear glass shade",
+    "Bulb included",
+    "Sits close to the ceiling"
+  ],
+  "size": {
+    "w": 27.9,
+    "d": 27.9,
+    "h": 26.7,
+    "kg": 1.32
+  },
+  "materials": [
+    "glass",
+    "metal"
+  ],
+  "attributes": {
+    "lights": 1
+  },
+  "specs": {
+    "Shade": "Clear glass",
+    "Bulb": "Included",
+    "Wiring": "Hardwiring by an electrician advised"
+  },
+  "care": "Wipe the glass with a soft damp cloth when the light is off and cool.",
+  "keywords": [
+    "schoolhouse light",
+    "semi flush mount",
+    "glass ceiling light",
+    "kitchen ceiling light",
+    "vintage light",
+    "hall light"
+  ],
+  "colours": [
+    {
+      "name": "Brushed nickel",
+      "family": "silver",
+      "swatch": "#b3aea4",
+      "stock": 9,
+      "source": "B07B4VSTG2",
+      "model": "B07B4VSTG2",
+      "photos": [
+        {
+          "file": "brushed-nickel-1",
+          "kind": "main",
+          "source": "c9/c9ab4c88.jpg"
+        },
+        {
+          "file": "brushed-nickel-2",
+          "kind": "scene",
+          "note": "fitted to a white ceiling, switched on",
+          "source": "f0/f0a5a43c.jpg"
+        },
+        {
+          "file": "brushed-nickel-3",
+          "kind": "detail",
+          "note": "close view of the fitter and bulb",
+          "source": "f8/f84f97ba.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Matt black",
+      "family": "black",
+      "swatch": "#2b2724",
+      "stock": 34,
+      "source": "B07B4Z9BS4",
+      "model": "B07B4Z9BS4",
+      "photos": [
+        {
+          "file": "matt-black-1",
+          "kind": "main",
+          "source": "4b/4be5baf0.jpg"
+        },
+        {
+          "file": "matt-black-2",
+          "kind": "scene",
+          "note": "fitted to a white ceiling, switched on",
+          "source": "5d/5d5f730c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Suits an old house",
+      "text": "Ours is from the thirties and this looks as if it was always there.",
+      "name": "Hugh D.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Clean the glass before fitting",
+      "text": "Much easier on the table than up a ladder.",
+      "name": "Noor F.",
+      "date": "2026-04-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bright",
+      "text": "No frosting, so it is bright. I put it on a dimmer.",
+      "name": "Valentina R.",
+      "date": "2026-09-27"
+    }
+  ]
+}

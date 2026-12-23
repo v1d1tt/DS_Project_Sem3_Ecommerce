@@ -1,0 +1,96 @@
+{
+  "item": 122051,
+  "name": "Layered wood round mirror",
+  "maker": "Merrow",
+  "category": "mirrors",
+  "price": 189,
+  "added": "2026-04-04",
+  "summary": "A large round mirror ringed with strips of dark stained wood.",
+  "description": "The frame is built up from many short strips set like rays, in stepped rings that catch light differently. The glass is small compared with the frame, so treat it as a wall piece that also reflects. It is heavy: fix it into a stud or use proper anchors.",
+  "highlights": [
+    "{106.7cm} across",
+    "Stacked wooden strips",
+    "Hanging hardware not included"
+  ],
+  "size": {
+    "w": 106.7,
+    "d": 3.8,
+    "h": 106.7,
+    "kg": 12.67
+  },
+  "materials": [
+    "wood",
+    "glass"
+  ],
+  "attributes": {
+    "shape": "round"
+  },
+  "specs": {
+    "Frame": "Layered wood strips, dark stain",
+    "Fixings": "Not included",
+    "Care": "Dry soft cloth, keep from damp"
+  },
+  "keywords": [
+    "sunburst mirror",
+    "large round mirror",
+    "rustic mirror",
+    "over fireplace",
+    "statement mirror",
+    "wooden mirror"
+  ],
+  "colours": [
+    {
+      "name": "Dark wood",
+      "family": "brown",
+      "swatch": "#5e3a22",
+      "stock": 37,
+      "source": "B071HBC338",
+      "model": "B071HBC338",
+      "photos": [
+        {
+          "file": "dark-wood-1",
+          "kind": "main",
+          "source": "2c/2c96baea.jpg"
+        },
+        {
+          "file": "dark-wood-2",
+          "kind": "scene",
+          "note": "on a white wall above a low shelf",
+          "source": "26/26a68c66.jpg"
+        },
+        {
+          "file": "dark-wood-3",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "cc/cca9fed5.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Fills the chimney breast",
+      "text": "Big. It covers the whole space above the fire and the wood tones are all different.",
+      "name": "Helen J.",
+      "date": "2026-03-22"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Two person job",
+      "text": "The weight surprised me. Get a friend and find the studs before you lift it.",
+      "name": "Omar S.",
+      "date": "2026-07-08"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good for a dull wall",
+      "text": "Our stairwell needed something large that was not another picture. This does it.",
+      "name": "Tereza H.",
+      "date": "2026-09-30"
+    }
+  ]
+}

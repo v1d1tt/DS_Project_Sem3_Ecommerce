@@ -1,0 +1,102 @@
+{
+  "item": 214031,
+  "name": "Waste scoop, rake and bin set",
+  "maker": "store",
+  "category": "bowls-walks",
+  "price": 23,
+  "added": "2025-06-05",
+  "summary": "A long-handled bin and rake for clearing the garden without bending.",
+  "description": "Rake the mess into the swivel bin and carry it off, all while standing up. The two metal handles clip together when put away, so the set stands in a corner of a shed. It works on grass and paving.",
+  "highlights": [
+    "No bending down",
+    "Bin swivels on its handle",
+    "Handles clip together"
+  ],
+  "size": {
+    "w": 21,
+    "d": 14.8,
+    "h": 103,
+    "kg": 0.68
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Pieces": "Swivel bin and rake",
+    "Height": "{103cm}",
+    "Use": "Outdoors"
+  },
+  "keywords": [
+    "pooper scooper",
+    "dog waste",
+    "garden scoop",
+    "long handle rake",
+    "yard cleaning"
+  ],
+  "colours": [
+    {
+      "name": "Black and blue",
+      "family": "black",
+      "swatch": "#222327",
+      "stock": 1,
+      "source": "B07SZ8L79L",
+      "photos": [
+        {
+          "file": "black-and-blue-1",
+          "kind": "main",
+          "source": "d5/d53ea220.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "black-and-blue-2",
+          "kind": "scene",
+          "note": "in use on a lawn beside a dog",
+          "source": "ad/ad2ab630.jpg"
+        },
+        {
+          "file": "black-and-blue-3",
+          "kind": "detail",
+          "note": "close view of the bin",
+          "source": "81/8133122b.jpg"
+        },
+        {
+          "file": "black-and-blue-4",
+          "kind": "detail",
+          "note": "close view of the rake clipped on",
+          "source": "82/82410189.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My back thanks me",
+      "text": "The long handles are the whole point. Very handy.",
+      "name": "Akira F.",
+      "date": "2026-05-26"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Long grass is harder",
+      "text": "Fine on paving. In tall grass the rake drags.",
+      "name": "Greta L.",
+      "date": "2026-10-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Rinses clean",
+      "text": "A blast from the hose and it is ready again.",
+      "name": "Nandini V.",
+      "date": "2026-12-03"
+    }
+  ]
+}

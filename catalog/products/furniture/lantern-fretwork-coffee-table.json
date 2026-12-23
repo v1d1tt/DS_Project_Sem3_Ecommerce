@@ -1,0 +1,104 @@
+{
+  "item": 105015,
+  "name": "Lantern fretwork coffee table",
+  "maker": "Fennick",
+  "category": "coffee-side-tables",
+  "price": 229,
+  "added": "2025-02-18",
+  "summary": "A wooden coffee table with two drawers and cut-out square patterns at the ends.",
+  "description": "The end panels are sawn into a lattice, which lets light through and breaks up the bulk. Two drawers on ball bearing slides take remotes and coasters, and the shelf below holds books or a basket.",
+  "highlights": [
+    "Two drawers on ball bearing slides",
+    "Open lower shelf",
+    "Assembly takes 15 to 30 minutes"
+  ],
+  "size": {
+    "w": 106.7,
+    "d": 61,
+    "h": 50.8,
+    "kg": 22.7
+  },
+  "materials": [
+    "wood",
+    "hardwood",
+    "metal"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Material": "Solid wood",
+    "Drawers": "2, side-mounted slides",
+    "Assembly": "15 to 30 minutes"
+  },
+  "care": "Wipe clean with a soft, dry cloth.",
+  "keywords": [
+    "coffee table",
+    "table with drawers",
+    "red coffee table",
+    "living room table",
+    "lattice table",
+    "cocktail table"
+  ],
+  "colours": [
+    {
+      "name": "Merlot",
+      "family": "red",
+      "swatch": "#8e3b45",
+      "stock": 1,
+      "source": "B07M7NSYC4",
+      "model": "B07M7NSYC4",
+      "photos": [
+        {
+          "file": "merlot-1",
+          "kind": "main",
+          "source": "79/79ed40e4.jpg"
+        },
+        {
+          "file": "merlot-2",
+          "kind": "scene",
+          "note": "in front of a grey sofa by a window",
+          "source": "52/52bce6b5.jpg"
+        },
+        {
+          "file": "merlot-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "d0/d037f0c5.jpg"
+        },
+        {
+          "file": "merlot-4",
+          "kind": "detail",
+          "note": "close view of an open drawer",
+          "source": "f1/f1ae9c76.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The colour sold it",
+      "text": "A dull red that works with our rug. Drawers run smoothly and hide the chargers.",
+      "name": "Deepa V.",
+      "date": "2026-04-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Allow an evening",
+      "text": "The parts were marked clearly. It took me nearer forty minutes with a tea break.",
+      "name": "Martin E.",
+      "date": "2026-07-28"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Dust in the lattice",
+      "text": "Pretty ends that need a brush. A cloth alone does not reach the corners.",
+      "name": "Akua S.",
+      "date": "2026-10-13"
+    }
+  ]
+}

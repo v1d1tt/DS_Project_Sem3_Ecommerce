@@ -1,0 +1,104 @@
+{
+  "item": 111088,
+  "name": "Orbline globe lamp",
+  "maker": "Corvane",
+  "category": "table-lamps",
+  "price": 92,
+  "added": "2026-09-30",
+  "summary": "A satin brass frame holding an opal globe to one side, with the LED built in.",
+  "description": "The globe hangs from a short arm off the upright, which leaves the round base clear for keys or a watch. The LED is sealed in, so there is no bulb to replace. The globe is a white plastic, not glass, and gives an even light all round.",
+  "highlights": [
+    "Integrated LED, no bulbs to change",
+    "Satin brass plated metal",
+    "Switch on the base"
+  ],
+  "size": {
+    "w": 31.8,
+    "d": 19.7,
+    "h": 55.9,
+    "kg": 2.65
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "metal",
+    "plastic"
+  ],
+  "attributes": {
+    "bulb": "LED built in"
+  },
+  "specs": {
+    "Light": "Integrated LED",
+    "Globe": "White opal ABS plastic",
+    "Finish": "Satin brass plate",
+    "Switch": "On the base"
+  },
+  "keywords": [
+    "globe lamp",
+    "brass lamp",
+    "gold lamp",
+    "opal lamp",
+    "desk lamp",
+    "living room lamp"
+  ],
+  "colours": [
+    {
+      "name": "Satin brass",
+      "family": "gold",
+      "swatch": "#b59552",
+      "stock": 42,
+      "source": "B07DTFBDTL",
+      "model": "B07DTFBDTL",
+      "photos": [
+        {
+          "file": "satin-brass-1",
+          "kind": "main",
+          "source": "18/18caf37e.jpg"
+        },
+        {
+          "file": "satin-brass-2",
+          "kind": "scene",
+          "note": "beside a dark green wing chair",
+          "source": "47/47ebe422.jpg"
+        },
+        {
+          "file": "satin-brass-3",
+          "kind": "detail",
+          "note": "close view of the round base and switch",
+          "source": "da/da05c948.jpg"
+        },
+        {
+          "file": "satin-brass-4",
+          "kind": "angle",
+          "note": "seen from the front, switched on",
+          "source": "06/06a85540.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Soft even light",
+      "text": "No glare from any side. It sits on the console by the door and stays on in the evenings.",
+      "name": "Amara I.",
+      "date": "2026-11-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Globe is plastic",
+      "text": "I had assumed glass. It is less worry with children about, so I kept it.",
+      "name": "Peter Z.",
+      "date": "2026-07-08"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Arm sticks out",
+      "text": "Measure the width. The globe reaches further than the base by a fair way.",
+      "name": "Lina Q.",
+      "date": "2026-04-30"
+    }
+  ]
+}

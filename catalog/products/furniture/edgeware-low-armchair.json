@@ -1,0 +1,162 @@
+{
+  "item": 102012,
+  "name": "Edgeware low armchair",
+  "maker": "Osterby",
+  "category": "armchairs",
+  "price": 389,
+  "was": 449,
+  "added": "2025-12-29",
+  "summary": "A square, low-backed armchair with a deep seat and slim steel legs.",
+  "description": "The arms and back sit at almost the same height, so Edgeware reads as one clean block and stays low under a window. The seat is deep enough to sit sideways in. Back and seat cushions come off and turn over, which evens out the wear.",
+  "highlights": [
+    "Back and seat cushions turn over",
+    "Hardwood frame, steel legs",
+    "Legs screw on in about 15 minutes"
+  ],
+  "size": {
+    "w": 86.4,
+    "d": 83.8,
+    "h": 81.3,
+    "kg": 28.5
+  },
+  "measures": {
+    "Seat height": 48.3,
+    "Seat depth": 58.4,
+    "Arm height": 63.5,
+    "Space under the seat": 13.3
+  },
+  "materials": [
+    "polyester",
+    "velvet",
+    "hardwood",
+    "steel"
+  ],
+  "attributes": {
+    "seat-height": 48.3
+  },
+  "specs": {
+    "Cover": "Polyester velvet or weave, by colour",
+    "Frame": "Pine hardwood",
+    "Legs": "Steel with a bronze finish",
+    "Assembly": "Four legs, 15 minutes"
+  },
+  "care": "Vacuum with a soft brush. Blot spills at once with a dry cloth.",
+  "keywords": [
+    "accent chair",
+    "lounge chair",
+    "club chair",
+    "velvet chair",
+    "reading chair",
+    "single sofa"
+  ],
+  "colours": [
+    {
+      "name": "Brick",
+      "family": "red",
+      "swatch": "#8f2f1c",
+      "stock": 15,
+      "source": "B07B4D6M8Q",
+      "model": "B07B4D6M8Q",
+      "photos": [
+        {
+          "file": "brick-1",
+          "kind": "main",
+          "source": "be/be75ef77.jpg"
+        },
+        {
+          "file": "brick-2",
+          "kind": "scene",
+          "note": "in a pale living room beside a glass side table",
+          "source": "33/33f10f5a.jpg"
+        },
+        {
+          "file": "brick-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "7b/7b67b29a.jpg"
+        },
+        {
+          "file": "brick-4",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "d7/d7798269.jpg"
+        },
+        {
+          "file": "brick-5",
+          "kind": "detail",
+          "note": "close view of one square steel leg",
+          "source": "ca/ca124eff.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Bottle green",
+      "family": "green",
+      "swatch": "#12301f",
+      "stock": 10,
+      "source": "B07B4MDGJZ",
+      "model": "B07B4MDGJZ",
+      "photos": [
+        {
+          "file": "bottle-green-1",
+          "kind": "main",
+          "source": "1e/1e48624a.jpg"
+        },
+        {
+          "file": "bottle-green-2",
+          "kind": "scene",
+          "note": "in a pale living room beside a lamp",
+          "source": "67/673c79e1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Oat",
+      "family": "beige",
+      "swatch": "#e2ddd0",
+      "stock": 11,
+      "source": "B07B4D8945",
+      "model": "B07B4D8945",
+      "photos": [
+        {
+          "file": "oat-1",
+          "kind": "main",
+          "source": "fc/fc0007d0.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "oat-2",
+          "kind": "scene",
+          "note": "against a dark wall with a desk behind it",
+          "source": "99/999fcc65.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits the bay window",
+      "text": "I measured the bay at 95 and the chair went in with room for a small table. The low back keeps the light in the room. Legs took me ten minutes.",
+      "name": "Imani O.",
+      "date": "2026-10-04"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Deep seat, mind your knees",
+      "text": "Comfortable, but I am short and need a cushion behind my back. The brick colour is a little darker at night than on the page.",
+      "name": "Tom R.",
+      "date": "2026-08-19"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Good chair, slow to settle",
+      "text": "The seat was very firm for the first three weeks. It is fine now. One leg had a scratch and I left it at the back.",
+      "name": "Lucía M.",
+      "date": "2026-06-27"
+    }
+  ]
+}

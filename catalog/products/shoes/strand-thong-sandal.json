@@ -1,0 +1,130 @@
+{
+  "item": 164046,
+  "name": "Strand thong sandal",
+  "maker": "Cobbe",
+  "category": "sandals",
+  "price": 16,
+  "added": "2026-05-23",
+  "summary": "A flat thong sandal with two slim straps and a tan stitched footbed.",
+  "description": "As little shoe as you can have and still keep the soles off hot paving. Thin double straps meet at a toe post and the footbed is stitched round the edge. It packs flat in a side pocket. There is no arch support, so it is for the beach and the garden.",
+  "highlights": [
+    "Packs flat",
+    "Stitched footbed",
+    "Slim double straps"
+  ],
+  "size": {
+    "w": 9,
+    "d": 25,
+    "h": 5
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "faux leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Fastening": "Toe post",
+    "Sole": "Flat"
+  },
+  "care": "Wipe the footbed and dry in the shade.",
+  "keywords": [
+    "flip flops",
+    "beach sandals",
+    "flat sandals",
+    "toe post",
+    "summer shoes",
+    "travel sandals"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Turquoise",
+      "family": "blue",
+      "swatch": "#127f99",
+      "stock": [
+        1,
+        11,
+        18,
+        6,
+        17,
+        6
+      ],
+      "source": "B07FQTRV28",
+      "photos": [
+        {
+          "file": "turquoise-1",
+          "kind": "main",
+          "source": "22/22318356.jpg"
+        },
+        {
+          "file": "turquoise-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "51/51fcbdc7.jpg"
+        },
+        {
+          "file": "turquoise-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "bc/bc248847.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#b4142b",
+      "stock": [
+        13,
+        16,
+        12,
+        17,
+        17,
+        0
+      ],
+      "source": "B07FQYLHG9",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "3e/3e583133.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "4a/4a31c3a3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "In the suitcase",
+      "text": "Takes no room and looks tidier than rubber flip-flops.",
+      "name": "Mika T.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bought both",
+      "text": "Red for evenings, turquoise for the beach. Soft straps.",
+      "name": "Leila F.",
+      "date": "2026-07-09"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Toe post rubs",
+      "text": "Sore between the toes on day one. Better by the weekend.",
+      "name": "Gemma C.",
+      "date": "2026-08-22"
+    }
+  ]
+}

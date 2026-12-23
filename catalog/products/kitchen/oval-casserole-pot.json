@@ -1,0 +1,180 @@
+{
+  "item": 131011,
+  "name": "Oval casserole pot",
+  "maker": "Copperidge",
+  "category": "cookware",
+  "price": 74,
+  "was": 92,
+  "added": "2026-03-19",
+  "summary": "Enamelled cast iron oval pot with a lid, sized for a whole bird or a long joint.",
+  "description": "An oval pot takes a chicken or a rolled joint without folding it in. The walls hold heat for a long slow cook and the enamel means no seasoning. It is heavy when empty, so lift it with both loop handles and plan where it will be stored.",
+  "highlights": [
+    "Oval shape for long joints and whole birds",
+    "Enamelled cast iron, no seasoning",
+    "Two loop handles and a fitted lid"
+  ],
+  "size": {
+    "w": 38.2,
+    "d": 23,
+    "h": 13.7,
+    "kg": 6.7
+  },
+  "materials": [
+    "cast iron"
+  ],
+  "attributes": {
+    "capacity": 6.0
+  },
+  "specs": {
+    "Body": "Cast iron with enamel",
+    "Lid": "Cast iron with a black knob",
+    "Capacity": "{6L}"
+  },
+  "care": "Wash by hand. Let it cool before it goes into water.",
+  "keywords": [
+    "dutch oven",
+    "casserole dish",
+    "roasting pot",
+    "stew pot",
+    "cocotte",
+    "lidded pot"
+  ],
+  "colours": [
+    {
+      "name": "Hunter green",
+      "family": "green",
+      "swatch": "#27300f",
+      "stock": 1,
+      "source": "B07VGGX3WW",
+      "photos": [
+        {
+          "file": "hunter-green-1",
+          "kind": "main",
+          "source": "bf/bf548216.jpg"
+        },
+        {
+          "file": "hunter-green-2",
+          "kind": "angle",
+          "note": "with the lid set ajar",
+          "source": "9a/9a8adaca.jpg"
+        },
+        {
+          "file": "hunter-green-3",
+          "kind": "angle",
+          "note": "seen from above without the lid",
+          "source": "40/4036cad1.jpg"
+        },
+        {
+          "file": "hunter-green-4",
+          "kind": "scene",
+          "note": "full of stew on a gas hob",
+          "source": "d1/d1e46750.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Smoke grey",
+      "family": "grey",
+      "swatch": "#8d8984",
+      "stock": 23,
+      "source": "B07VGGLDYN",
+      "photos": [
+        {
+          "file": "smoke-grey-1",
+          "kind": "main",
+          "source": "b6/b6397f24.jpg"
+        },
+        {
+          "file": "smoke-grey-2",
+          "kind": "angle",
+          "note": "with the lid set ajar",
+          "source": "61/61debb0a.jpg"
+        },
+        {
+          "file": "smoke-grey-3",
+          "kind": "scene",
+          "note": "full of stew on a gas hob",
+          "source": "ee/ee4a8c3c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Deep blue",
+      "family": "blue",
+      "swatch": "#141c33",
+      "stock": 28,
+      "source": "B07VD8MB71",
+      "photos": [
+        {
+          "file": "deep-blue-1",
+          "kind": "main",
+          "source": "c7/c75d22e8.jpg"
+        },
+        {
+          "file": "deep-blue-2",
+          "kind": "angle",
+          "note": "with the lid set ajar",
+          "source": "77/7795321e.jpg"
+        },
+        {
+          "file": "deep-blue-3",
+          "kind": "scene",
+          "note": "full of stew on a gas hob",
+          "source": "17/1782bc45.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dark brown",
+      "family": "brown",
+      "swatch": "#2c1614",
+      "stock": 32,
+      "source": "B07VGG9WXV",
+      "photos": [
+        {
+          "file": "dark-brown-1",
+          "kind": "main",
+          "source": "32/32861cee.jpg"
+        },
+        {
+          "file": "dark-brown-2",
+          "kind": "angle",
+          "note": "with the lid set ajar",
+          "source": "42/42bfb08f.jpg"
+        },
+        {
+          "file": "dark-brown-3",
+          "kind": "scene",
+          "note": "full of stew on a gas hob",
+          "source": "1b/1b1dfcc4.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sunday pot",
+      "text": "A whole chicken fits with carrots tucked down both sides. The lid sits flat and nothing boiled over.",
+      "name": "Declan W.",
+      "date": "2026-05-11"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Longer than it looks",
+      "text": "It hangs over my small burner at both ends, so the middle browns first. In the oven it is faultless.",
+      "name": "Noor H.",
+      "date": "2026-09-02"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Very heavy",
+      "text": "Cooks well, but full of soup I need two hands and some nerve. My old knees would choose a smaller one.",
+      "name": "Grace T.",
+      "date": "2026-11-20"
+    }
+  ]
+}

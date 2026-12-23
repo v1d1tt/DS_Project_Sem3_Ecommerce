@@ -1,0 +1,118 @@
+{
+  "item": 141069,
+  "name": "Snowflake flannel duvet set",
+  "maker": "store",
+  "category": "bedding",
+  "price": 52,
+  "added": "2025-06-21",
+  "summary": "A blue flannel duvet cover and shams printed with rows of white snowflakes.",
+  "description": "A winter set that people put away in spring and are glad to see again. The flannel is warm to the touch and the dark blue forgives a cup of cocoa better than white would. The stripes of flakes run across the bed.",
+  "highlights": [
+    "Cotton flannel",
+    "Duvet cover with shams",
+    "Printed snowflake bands"
+  ],
+  "size": {
+    "w": 229,
+    "d": 234,
+    "h": 1
+  },
+  "photoWidth": 60,
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Fabric": "160 gram flannel",
+    "Pieces": "Duvet cover and pillow shams",
+    "Pattern": "Printed snowflakes"
+  },
+  "keywords": [
+    "christmas bedding",
+    "winter duvet",
+    "quilt cover",
+    "holiday bedding",
+    "flannel set",
+    "blue bedding"
+  ],
+  "sizes": [
+    {
+      "name": "Double",
+      "w": 229,
+      "d": 234,
+      "h": 1,
+      "price": 52
+    },
+    {
+      "name": "Single",
+      "w": 173,
+      "d": 229,
+      "h": 1,
+      "price": 42
+    },
+    {
+      "name": "King",
+      "w": 269,
+      "d": 234,
+      "h": 1,
+      "price": 62
+    }
+  ],
+  "colours": [
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#1f4488",
+      "stock": [
+        0,
+        12,
+        6
+      ],
+      "source": "B00QT6T23A",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "57/5712bcf6.jpg"
+        },
+        {
+          "file": "blue-2",
+          "kind": "detail",
+          "note": "close view of the print",
+          "source": "46/469867cf.jpg"
+        },
+        {
+          "file": "blue-3",
+          "kind": "angle",
+          "note": "seen from above laid flat",
+          "source": "c4/c47a5bc4.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Brought out every year",
+      "text": "Children ask for it in December. The blue has not faded.",
+      "name": "Marit H.",
+      "date": "2026-03-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Warm",
+      "text": "Nice weight. One sham is cut slightly smaller than the other.",
+      "name": "Pablo S.",
+      "date": "2026-11-09"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Shed blue fluff",
+      "text": "Wash it alone the first time. It turned a white sock pale blue.",
+      "name": "Ewan C.",
+      "date": "2026-12-04"
+    }
+  ]
+}

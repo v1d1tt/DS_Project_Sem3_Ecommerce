@@ -1,0 +1,99 @@
+{
+  "item": 152058,
+  "name": "Single monitor arm",
+  "maker": "Nodewell",
+  "category": "computer",
+  "price": 32,
+  "was": 39,
+  "added": "2026-06-20",
+  "summary": "A clamp-on steel arm that holds one screen above the desk.",
+  "description": "The clamp grips the desk edge and the screen hangs from a jointed arm on a steel pole, so the space under it is free. It tilts and turns to portrait, and clips keep the cables against the arm. It fits screens from {33cm} to {76cm} corner to corner, up to {10kg}, with a 75 or 100 VESA mount. Desks from {2cm} to {10cm} thick will take the clamp.",
+  "highlights": [
+    "Holds screens up to {10kg}",
+    "Turns to portrait",
+    "Tools and hardware included"
+  ],
+  "size": {
+    "w": 45.6,
+    "d": 11.5,
+    "h": 51,
+    "kg": 2.54
+  },
+  "materials": [
+    "steel"
+  ],
+  "specs": {
+    "Material": "Steel",
+    "Load": "Up to {10kg}",
+    "Mount": "VESA 75 and 100",
+    "Desk edge": "{2cm} to {10cm}"
+  },
+  "keywords": [
+    "monitor arm",
+    "monitor mount",
+    "desk clamp",
+    "screen arm",
+    "vesa mount"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141416",
+      "stock": 6,
+      "source": "B07DHK5DHN",
+      "model": "B07DHK5DHN",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "da/da8fb5d2.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "holding a screen above a wooden desk",
+          "source": "41/415a04ad.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "with the arm swung to one side",
+          "source": "fa/fa852229.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "detail",
+          "note": "the desk clamp and its screw",
+          "source": "1d/1d596f8b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Desk is mine again",
+      "text": "Took twenty minutes. The screen stays where I push it.",
+      "name": "Olu K.",
+      "date": "2026-09-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Check the desk edge",
+      "text": "Mine has a lip and needed a spacer. After that it was firm.",
+      "name": "Frida J.",
+      "date": "2026-04-21"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Pole stands tall",
+      "text": "The pole rises above my screen and shows on video calls.",
+      "name": "Tariq S.",
+      "date": "2026-11-17"
+    }
+  ]
+}

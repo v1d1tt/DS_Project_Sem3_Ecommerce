@@ -1,0 +1,101 @@
+{
+  "item": 133058,
+  "name": "Hobnail highball glasses set of 4",
+  "maker": "store",
+  "category": "glasses-mugs",
+  "price": 22,
+  "added": "2025-12-15",
+  "summary": "Four tall tumblers in clear plastic, covered in small raised bumps.",
+  "description": "They look like pressed glass and survive a fall on to paving. The bumps stop wet hands sliding. Because they are plastic they weigh very little, which also means an empty one can blow over outdoors.",
+  "highlights": [
+    "Tritan plastic, hard to break",
+    "Raised dots give grip",
+    "Set of four"
+  ],
+  "size": {
+    "w": 8.7,
+    "d": 8.7,
+    "h": 15.2
+  },
+  "photoWidth": 22.8,
+  "materials": [
+    "plastic"
+  ],
+  "attributes": {
+    "capacity": 0.5,
+    "pieces": 4
+  },
+  "specs": {
+    "Capacity": "{0.5L} each",
+    "Height": "{15cm}",
+    "Material": "Tritan plastic"
+  },
+  "keywords": [
+    "tumblers",
+    "picnic glasses",
+    "unbreakable glasses",
+    "plastic tumblers",
+    "garden glasses",
+    "water glasses"
+  ],
+  "colours": [
+    {
+      "name": "Clear",
+      "family": "clear",
+      "swatch": "#eef1f1",
+      "stock": 35,
+      "source": "B0898BYCZW",
+      "photos": [
+        {
+          "file": "clear-1",
+          "kind": "main",
+          "source": "98/98b2a5bd.jpg"
+        },
+        {
+          "file": "clear-2",
+          "kind": "scene",
+          "note": "full of lemonade on an outdoor table",
+          "source": "9e/9e516d52.jpg"
+        },
+        {
+          "file": "clear-3",
+          "kind": "angle",
+          "note": "two glasses, one lying down",
+          "source": "f5/f5b1c3e0.jpg"
+        },
+        {
+          "file": "clear-4",
+          "kind": "detail",
+          "note": "one glass showing the raised dots",
+          "source": "56/56034680.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Pool safe",
+      "text": "We wanted nothing breakable near the paddling pool. These pass for glass at a glance.",
+      "name": "Kirsten J.",
+      "date": "2026-06-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Holds a lot",
+      "text": "Half a litre is a generous drink. They do not stack inside each other.",
+      "name": "Omar F.",
+      "date": "2026-07-28"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Scratches show",
+      "text": "After many washes the inside has gone slightly hazy.",
+      "name": "Nina V.",
+      "date": "2026-11-16"
+    }
+  ]
+}

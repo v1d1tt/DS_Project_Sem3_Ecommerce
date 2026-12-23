@@ -1,0 +1,101 @@
+{
+  "item": 213041,
+  "name": "Top-loading pet carrier",
+  "maker": "Burrow & Bone",
+  "category": "crates-gates",
+  "price": 29,
+  "added": "2026-10-08",
+  "summary": "A blue and white hard carrier with a wire front door and a lid on top.",
+  "description": "The top door is the useful part: a cat that will not walk into a box can be lowered in from above. The front door is steel wire, the sides are vented and the two halves clip together. It has one carry handle.",
+  "highlights": [
+    "Opens at front and top",
+    "Vented hard shell",
+    "Carry handle"
+  ],
+  "size": {
+    "w": 38.1,
+    "d": 58.4,
+    "h": 33
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "plastic",
+    "steel"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Doors": "Wire front, hinged top",
+    "Shell": "Two halves with clips",
+    "Length": "{58.4cm}"
+  },
+  "keywords": [
+    "cat carrier",
+    "vet carrier",
+    "travel kennel",
+    "small dog carrier",
+    "cat box",
+    "pet transport"
+  ],
+  "colours": [
+    {
+      "name": "Blue and white",
+      "family": "blue",
+      "swatch": "#6f86aa",
+      "stock": 1,
+      "source": "B00QCVAR72",
+      "photos": [
+        {
+          "file": "blue-and-white-1",
+          "kind": "main",
+          "source": "3a/3a79f14d.jpg"
+        },
+        {
+          "file": "blue-and-white-2",
+          "kind": "scene",
+          "note": "in a car boot with a dog looking out of the top",
+          "source": "19/193e32cd.jpg"
+        },
+        {
+          "file": "blue-and-white-3",
+          "kind": "scene",
+          "note": "with a cat looking out of the top",
+          "source": "d1/d17865ad.jpg"
+        },
+        {
+          "file": "blue-and-white-4",
+          "kind": "angle",
+          "note": "with the top door open",
+          "source": "fe/fec59092.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Vet visits are calmer",
+      "text": "Lowered her in from the top. No wrestling.",
+      "name": "Gina P.",
+      "date": "2026-03-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Clips take effort",
+      "text": "Press hard on each clip until it clicks, or the lid can sit a little loose.",
+      "name": "Sergio L.",
+      "date": "2026-08-18"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Snug for a big cat",
+      "text": "My seven year old tom cannot turn round in it.",
+      "name": "Yvonne H.",
+      "date": "2026-12-09"
+    }
+  ]
+}

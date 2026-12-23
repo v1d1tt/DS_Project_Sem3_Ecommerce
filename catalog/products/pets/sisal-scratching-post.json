@@ -1,0 +1,100 @@
+{
+  "item": 212050,
+  "name": "Sisal scratching post",
+  "maker": "Burrow & Bone",
+  "category": "cat-trees",
+  "price": 26,
+  "added": "2026-07-27",
+  "summary": "A single sisal post on a dark square base with a feather ball on a stick.",
+  "description": "For a cat that wants to stretch upwards and scratch, without giving up floor space to a whole tree. The post is wound with rope and capped with a dark ring, and a springy rod at the top dangles a ball and feather.",
+  "highlights": [
+    "Sisal rope post",
+    "Dangling feather toy",
+    "Small footprint"
+  ],
+  "size": {
+    "w": 30,
+    "d": 30,
+    "h": 64
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "wood",
+    "fabric"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Post": "Sisal rope",
+    "Base": "Square, dark finish",
+    "Toy": "Ball and feather"
+  },
+  "keywords": [
+    "scratching post",
+    "cat scratcher",
+    "sisal pole",
+    "kitten toy",
+    "furniture saver"
+  ],
+  "colours": [
+    {
+      "name": "Burgundy brown",
+      "family": "brown",
+      "swatch": "#3a2226",
+      "stock": 33,
+      "source": "B07FVNT4PX",
+      "photos": [
+        {
+          "file": "burgundy-brown-1",
+          "kind": "main",
+          "source": "0e/0ee79672.jpg"
+        },
+        {
+          "file": "burgundy-brown-2",
+          "kind": "angle",
+          "note": "seen from another side",
+          "source": "5c/5c4ed61f.jpg"
+        },
+        {
+          "file": "burgundy-brown-3",
+          "kind": "detail",
+          "note": "close view of the rope and ball",
+          "source": "5c/5ccdac0c.jpg"
+        },
+        {
+          "file": "burgundy-brown-4",
+          "kind": "detail",
+          "note": "close view of the base of the post",
+          "source": "57/57257611.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Full stretch",
+      "text": "Tall enough that he reaches right up. That was the point.",
+      "name": "Elodie F.",
+      "date": "2026-04-24"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Toy lasted a week",
+      "text": "The feather is gone. The post is as new.",
+      "name": "Vikram J.",
+      "date": "2026-06-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Base could be wider",
+      "text": "A hard pounce rocks it. Against a wall it is steady.",
+      "name": "Mona A.",
+      "date": "2026-10-02"
+    }
+  ]
+}

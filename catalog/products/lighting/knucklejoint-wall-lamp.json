@@ -1,0 +1,123 @@
+{
+  "item": 114033,
+  "name": "Knucklejoint wall lamp",
+  "maker": "Corvane",
+  "category": "wall-lights",
+  "price": 68,
+  "added": "2025-04-13",
+  "summary": "A metal task sconce with two knobs that set the arm and shade.",
+  "description": "Loosen a knob, aim, tighten: the arm and bell shade stay where you leave them. The maker rates it for damp places, so it can go in a bathroom away from direct water. It sticks out a long way when fully extended, so think about where heads go.",
+  "highlights": [
+    "Two adjusting knobs",
+    "Rated for damp locations",
+    "9 W LED bulb included"
+  ],
+  "size": {
+    "w": 13.3,
+    "d": 47,
+    "h": 34.3,
+    "kg": 1
+  },
+  "photoWidth": 30,
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "place": "indoor"
+  },
+  "specs": {
+    "Bulb": "9 W LED included, up to 60 W equivalent",
+    "Rating": "Damp locations",
+    "Shade": "Metal bell"
+  },
+  "keywords": [
+    "adjustable sconce",
+    "swing arm wall light",
+    "bathroom light",
+    "bedside reading light",
+    "kitchen wall lamp",
+    "task sconce"
+  ],
+  "colours": [
+    {
+      "name": "Dark bronze",
+      "family": "black",
+      "swatch": "#231c1e",
+      "stock": 8,
+      "source": "B0825DG9QL",
+      "model": "B0825DG9QL",
+      "photos": [
+        {
+          "file": "dark-bronze-1",
+          "kind": "main",
+          "source": "62/62ca5030.jpg"
+        },
+        {
+          "file": "dark-bronze-2",
+          "kind": "scene",
+          "note": "on the wall above a bedside chest",
+          "source": "27/274d488f.jpg"
+        },
+        {
+          "file": "dark-bronze-3",
+          "kind": "detail",
+          "note": "close view of one adjusting knob",
+          "source": "88/8873224d.jpg"
+        },
+        {
+          "file": "dark-bronze-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "50/50d0a275.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Brushed nickel",
+      "family": "silver",
+      "swatch": "#b9b4ac",
+      "stock": 15,
+      "source": "B0825DBY38",
+      "model": "B0825DBY38",
+      "photos": [
+        {
+          "file": "brushed-nickel-1",
+          "kind": "main",
+          "source": "25/25e244d9.jpg"
+        },
+        {
+          "file": "brushed-nickel-2",
+          "kind": "scene",
+          "note": "on the wall above a bedside chest",
+          "source": "45/45dcbfb9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Stays put",
+      "text": "No drooping after months of pushing it around.",
+      "name": "Kenji I.",
+      "date": "2026-12-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Needs wiring",
+      "text": "It has no plug. Budget for an electrician.",
+      "name": "Paula V.",
+      "date": "2026-07-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Over the sink",
+      "text": "Gives a focused light for shaving. Wipe the steam off now and then.",
+      "name": "Mateo G.",
+      "date": "2026-04-02"
+    }
+  ]
+}

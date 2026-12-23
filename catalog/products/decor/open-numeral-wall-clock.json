@@ -1,0 +1,100 @@
+{
+  "item": 123018,
+  "name": "Open numeral wall clock",
+  "maker": "Tilda Voss",
+  "category": "clocks",
+  "price": 119,
+  "added": "2026-02-26",
+  "summary": "A large skeleton clock with wooden Roman numerals inside two dark iron rings.",
+  "description": "Most of the clock is open, so the wall colour becomes part of the face and it looks lighter than its {81.3cm} suggests. The hands are thin, which reads well from a sofa but less well from the far end of a long room. It comes ready to hang.",
+  "highlights": [
+    "{81.3cm} across",
+    "Iron rings, wooden numerals",
+    "Hanging hardware included"
+  ],
+  "size": {
+    "w": 81.3,
+    "d": 5,
+    "h": 81.3,
+    "kg": 3.85
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "iron",
+    "hardwood"
+  ],
+  "specs": {
+    "Frame": "Black finished iron",
+    "Numerals": "Roman, wood and metal",
+    "Diameter": "{81.3cm}"
+  },
+  "keywords": [
+    "large wall clock",
+    "skeleton clock",
+    "farmhouse clock",
+    "roman numeral clock",
+    "living room clock",
+    "industrial"
+  ],
+  "colours": [
+    {
+      "name": "Black and wood",
+      "family": "black",
+      "swatch": "#2b2825",
+      "stock": 9,
+      "source": "B07B8NZMZF",
+      "model": "B07B8NZMZF",
+      "photos": [
+        {
+          "file": "black-and-wood-1",
+          "kind": "main",
+          "source": "5e/5e7f883b.jpg"
+        },
+        {
+          "file": "black-and-wood-2",
+          "kind": "scene",
+          "note": "on a white panelled wall above a table",
+          "source": "95/95745a7d.jpg"
+        },
+        {
+          "file": "black-and-wood-3",
+          "kind": "detail",
+          "note": "close view of the hands",
+          "source": "5f/5f6b27a8.jpg"
+        },
+        {
+          "file": "black-and-wood-4",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "76/76952e1e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Suits a high wall",
+      "text": "We have tall ceilings and anything smaller looked lost. It ticks, but quietly.",
+      "name": "Liam K.",
+      "date": "2026-05-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Hands are fine",
+      "text": "Very handsome. I would like thicker hands, as I squint from the kitchen.",
+      "name": "Fatima Z.",
+      "date": "2026-08-13"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Bent rim",
+      "text": "The outer ring arrived slightly bent. It pressed back by hand and you cannot tell now.",
+      "name": "Jonas W.",
+      "date": "2026-10-20"
+    }
+  ]
+}

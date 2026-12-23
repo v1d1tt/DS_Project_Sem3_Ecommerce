@@ -1,0 +1,105 @@
+{
+  "item": 191064,
+  "name": "Groove joint pliers",
+  "maker": "Brackett",
+  "category": "hand-tools",
+  "price": 22,
+  "was": 27,
+  "added": "2026-01-21",
+  "summary": "Very long slip-joint pliers that open wide for pipes and large fittings.",
+  "description": "Move the bolt along the grooves to set the opening, then bear down on the long handles. The toothed jaws bite on round stock, so wrap chrome fittings in a cloth first. A two-handed tool for plumbing rather than fine work.",
+  "highlights": [
+    "Jaws open to {9.4cm}",
+    "Grooves lock the width",
+    "Adjustable pivot bolt"
+  ],
+  "size": {
+    "w": 8,
+    "d": 42,
+    "h": 2,
+    "kg": 1.24
+  },
+  "photoWidth": 31,
+  "measures": {
+    "Jaw opening": 9.4
+  },
+  "materials": [
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 1
+  },
+  "specs": {
+    "Length": "{40cm}",
+    "Jaw opening": "{9.4cm}",
+    "Steel": "Alloy steel"
+  },
+  "keywords": [
+    "water pump pliers",
+    "pipe pliers",
+    "plumbing",
+    "channel lock",
+    "large pliers"
+  ],
+  "colours": [
+    {
+      "name": "Black handles",
+      "family": "black",
+      "swatch": "#1d1d1f",
+      "stock": 13,
+      "source": "B07TT9Y67L",
+      "photos": [
+        {
+          "file": "black-handles-1",
+          "kind": "main",
+          "source": "e4/e4e63ba7.jpg"
+        },
+        {
+          "file": "black-handles-2",
+          "kind": "angle",
+          "note": "set to a narrower opening",
+          "source": "e5/e5e22a00.jpg"
+        },
+        {
+          "file": "black-handles-3",
+          "kind": "detail",
+          "note": "the toothed jaws and groove slot",
+          "source": "b1/b1d4fad5.jpg"
+        },
+        {
+          "file": "black-handles-4",
+          "kind": "detail",
+          "note": "the dipped handles",
+          "source": "53/53352282.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Shifted the trap",
+      "text": "The waste trap had not moved in years. It moved.",
+      "name": "Grace N.",
+      "date": "2026-05-23"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavy",
+      "text": "Serious weight. My toolbox lid only just closes.",
+      "name": "Arjun G.",
+      "date": "2026-08-30"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Too big for me",
+      "text": "I have small hands and cannot close them one handed on a wide setting.",
+      "name": "Clara J.",
+      "date": "2026-10-09"
+    }
+  ]
+}

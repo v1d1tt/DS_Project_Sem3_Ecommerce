@@ -1,0 +1,116 @@
+{
+  "item": 162032,
+  "name": "Brisco lace-up boot",
+  "maker": "Pacewell",
+  "category": "boots",
+  "price": 89,
+  "was": 110,
+  "added": "2025-06-11",
+  "summary": "A burgundy grained-leather boot with a padded collar and a lugged sole.",
+  "description": "Seven pairs of eyelets take the lacing above the ankle, where a padded collar stops it biting. The grained leather shrugs off small scratches and the leather lining softens with wear. The thick lugged sole makes it a boot for wet pavements and gravel paths.",
+  "highlights": [
+    "Leather upper and lining",
+    "Padded collar and pull tab",
+    "Lugged sole"
+  ],
+  "size": {
+    "w": 11,
+    "d": 30,
+    "h": 17,
+    "kg": 0.57
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Shaft height": 14
+  },
+  "materials": [
+    "leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Grained leather",
+    "Lining": "Leather",
+    "Fastening": "Laces through metal eyelets"
+  },
+  "care": "Wipe clean and condition the leather a few times a year.",
+  "keywords": [
+    "work boots",
+    "mens boots",
+    "leather boots",
+    "winter boots",
+    "hiking style",
+    "combat boots"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Oxblood",
+      "family": "red",
+      "swatch": "#4d1f1c",
+      "stock": [
+        15,
+        19,
+        4,
+        10,
+        0,
+        5,
+        19
+      ],
+      "source": "B07MY3SN24",
+      "photos": [
+        {
+          "file": "oxblood-1",
+          "kind": "main",
+          "source": "f1/f108933c.jpg"
+        },
+        {
+          "file": "oxblood-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "d8/d804e27b.jpg"
+        },
+        {
+          "file": "oxblood-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "85/850a784c.jpg"
+        },
+        {
+          "file": "oxblood-4",
+          "kind": "detail",
+          "note": "laces and toe seen from the front",
+          "source": "92/92f4b3f1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Solid underfoot",
+      "text": "Walked the dog through a week of sleet in them. Dry socks every time, and the colour has deepened.",
+      "name": "Gareth P.",
+      "date": "2026-03-22"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stiff for a fortnight",
+      "text": "The collar was fine but the leather creased hard across the toes at first. Now comfortable.",
+      "name": "Mateo R.",
+      "date": "2026-07-30"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Narrow toe box",
+      "text": "Wide feet will feel it. I changed to thinner socks.",
+      "name": "Chidi O.",
+      "date": "2026-11-21"
+    }
+  ]
+}

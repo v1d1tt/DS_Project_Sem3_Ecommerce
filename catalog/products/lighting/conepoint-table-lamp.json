@@ -1,0 +1,95 @@
+{
+  "item": 111054,
+  "name": "Conepoint table lamp",
+  "maker": "store",
+  "category": "table-lamps",
+  "price": 79,
+  "added": "2025-03-08",
+  "summary": "A matt black lamp with a cone base, a black shade and two bulbs on separate pull chains.",
+  "description": "Two sockets sit under the shade, each with its own chain, so one bulb gives a low evening light and both are enough to read by. The black linen shade sends nearly all of it up and down rather than through the sides. Good against a pale wall.",
+  "highlights": [
+    "Two bulbs, two pull chains",
+    "Black linen drum shade",
+    "Bulbs included"
+  ],
+  "size": {
+    "w": 38.1,
+    "d": 38.1,
+    "h": 57.9,
+    "kg": 0.54
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "metal",
+    "linen"
+  ],
+  "specs": {
+    "Bulbs": "2, included",
+    "Switch": "One pull chain for each bulb",
+    "Finish": "Matt black powder coat",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "black lamp",
+    "pull chain lamp",
+    "two light lamp",
+    "bedroom lamp",
+    "office lamp",
+    "modern lamp"
+  ],
+  "colours": [
+    {
+      "name": "Matt black",
+      "family": "black",
+      "swatch": "#17171a",
+      "stock": 12,
+      "source": "B07HK6MTMC",
+      "model": "B07HK6MTMC",
+      "photos": [
+        {
+          "file": "matt-black-1",
+          "kind": "main",
+          "source": "b2/b25f69ff.jpg"
+        },
+        {
+          "file": "matt-black-2",
+          "kind": "scene",
+          "note": "on a small black side table beside an armchair",
+          "source": "29/29b620b4.jpg"
+        },
+        {
+          "file": "matt-black-3",
+          "kind": "angle",
+          "note": "seen from another side",
+          "source": "20/20e2d904.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Two chains is clever",
+      "text": "One side for me reading, both when I need to find an earring.",
+      "name": "Sofia G.",
+      "date": "2026-04-22"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Moody",
+      "text": "The shade blocks most of the light sideways. That is what I wanted, but be aware of it.",
+      "name": "Kwame O.",
+      "date": "2026-11-19"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Light base",
+      "text": "It tips more easily than it looks like it would. I keep it at the back of the shelf.",
+      "name": "Elena V.",
+      "date": "2026-07-02"
+    }
+  ]
+}

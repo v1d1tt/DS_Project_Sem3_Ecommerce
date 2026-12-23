@@ -1,0 +1,125 @@
+{
+  "item": 121079,
+  "name": "Brushstroke rug",
+  "maker": "Tilda Voss",
+  "category": "rugs",
+  "price": 149,
+  "added": "2026-05-28",
+  "summary": "A nylon rug with blue streaks running across a white ground like wet paint.",
+  "description": "The streaks gather toward one side and thin out on the other, so turning the rug changes where the weight of the room sits. Nylon pile springs back well after furniture has stood on it. The edge is bound by stitching.",
+  "highlights": [
+    "Nylon pile",
+    "Stitched binding",
+    "One side darker than the other"
+  ],
+  "size": {
+    "w": 152.4,
+    "d": 243.8,
+    "h": 1.3
+  },
+  "materials": [
+    "nylon"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Pile": "100% nylon",
+    "Edge": "Stitched binding",
+    "Pad": "Sold separately"
+  },
+  "keywords": [
+    "abstract rug",
+    "modern rug",
+    "blue and white rug",
+    "living room carpet",
+    "watercolour rug"
+  ],
+  "sizes": [
+    {
+      "name": "Medium",
+      "w": 152.4,
+      "d": 243.8,
+      "h": 1.3,
+      "price": 149
+    },
+    {
+      "name": "Small",
+      "w": 121.9,
+      "d": 182.9,
+      "h": 1.3,
+      "price": 99
+    }
+  ],
+  "colours": [
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#24607f",
+      "stock": [
+        11,
+        11
+      ],
+      "source": "B07HSMHMYS",
+      "model": "B07HSMHMYS",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "4f/4f9cf48b.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "blue-2",
+          "kind": "scene",
+          "note": "under a leather armchair",
+          "source": "48/48327956.jpg"
+        },
+        {
+          "file": "blue-3",
+          "kind": "detail",
+          "note": "close view of the streaks",
+          "source": "91/91bb9318.jpg"
+        },
+        {
+          "file": "blue-4",
+          "kind": "detail",
+          "note": "with one edge rolled to show the back",
+          "source": "e5/e510f738.jpg"
+        },
+        {
+          "file": "blue-5",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "10/1002278f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Like a painting on the floor",
+      "text": "Guests ask about it. The white half shows dirt sooner than I hoped.",
+      "name": "Elif Y.",
+      "date": "2026-06-19"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Soft and dense",
+      "text": "Good for floor exercises and it has not flattened where the sofa sits.",
+      "name": "Marcus J.",
+      "date": "2026-09-09"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Marks easily",
+      "text": "Muddy paws on the white side left a shadow that two cleanings did not lift. Wrong rug for us.",
+      "name": "Freya S.",
+      "date": "2026-11-15"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "item": 172015,
+  "name": "Pomona circle bag",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 98,
+  "was": 128,
+  "added": "2025-10-22",
+  "summary": "A round leather crossbody with tassel zips and a studded handle.",
+  "description": "Pomona is a drum of pebbled leather that holds the small things: phone, cards, compact and lipstick. The zip runs round the top half with two tassel pulls. Carry it by the short studded handle or lengthen the strap and wear it across the body. A paperback will not go in.",
+  "highlights": [
+    "Adjustable strap and a top handle",
+    "Two slip pockets inside",
+    "Tassel zip pulls"
+  ],
+  "size": {
+    "w": 19,
+    "d": 7.6,
+    "h": 19,
+    "kg": 0.39
+  },
+  "materials": [
+    "leather"
+  ],
+  "specs": {
+    "Leather": "Pebbled leather",
+    "Closure": "Zip",
+    "Holds": "Phone, cards, compact"
+  },
+  "keywords": [
+    "round bag",
+    "crossbody bag",
+    "leather purse",
+    "shoulder bag",
+    "drum bag",
+    "going out bag"
+  ],
+  "colours": [
+    {
+      "name": "Tangerine",
+      "family": "orange",
+      "swatch": "#d8672b",
+      "stock": 6,
+      "source": "B078M6S331",
+      "photos": [
+        {
+          "file": "tangerine-1",
+          "kind": "main",
+          "source": "5a/5a9fc0a2.jpg"
+        },
+        {
+          "file": "tangerine-2",
+          "kind": "angle",
+          "note": "seen from the plain back",
+          "source": "e2/e2d7cf59.jpg"
+        },
+        {
+          "file": "tangerine-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "21/21b0cbbe.jpg"
+        },
+        {
+          "file": "tangerine-4",
+          "kind": "detail",
+          "note": "unzipped and seen from above, with studs on the handle",
+          "source": "15/1541fec5.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Poppy red",
+      "family": "red",
+      "swatch": "#d81f27",
+      "stock": 19,
+      "source": "B06WRPKD88",
+      "photos": [
+        {
+          "file": "poppy-red-1",
+          "kind": "main",
+          "source": "f7/f7211441.jpg"
+        },
+        {
+          "file": "poppy-red-2",
+          "kind": "angle",
+          "note": "seen from the back",
+          "source": "f6/f6ed20ed.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#171717",
+      "stock": 26,
+      "source": "B06VTJJ6M8",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "f0/f0f8c3d7.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "f3/f3b8aa7a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The orange is the point",
+      "text": "I wear mostly grey and this does the work. The strap has enough holes that I did not need to punch one.",
+      "name": "Lucía F.",
+      "date": "2026-10-02"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small, as round bags are",
+      "text": "My phone goes in at a slant. Measure yours first. The leather feels thick and keeps its shape.",
+      "name": "Amara J.",
+      "date": "2026-07-26"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Studs catch my scarf",
+      "text": "Pretty handle, but the studs pull at loose knitwear. I carry it by the strap instead.",
+      "name": "Freya L.",
+      "date": "2026-03-18"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "item": 135020,
+  "name": "Solo countertop microwave",
+  "maker": "store",
+  "category": "small-appliances",
+  "price": 89,
+  "added": "2026-08-24",
+  "summary": "A simple microwave with two dials, one for power and one for time.",
+  "description": "No menus and no clock to set. Turn one dial to a power level and the other to a time, and it starts. It heats and defrosts but does not grill or bake. Leave room around it for air.",
+  "highlights": [
+    "Two dials, five power levels",
+    "Defrost setting on the timer",
+    "Turntable included"
+  ],
+  "size": {
+    "w": 44,
+    "d": 34,
+    "h": 25.9,
+    "kg": 10.7
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "metal",
+    "plastic",
+    "glass"
+  ],
+  "attributes": {
+    "capacity": 20
+  },
+  "specs": {
+    "Capacity": "{20L}",
+    "Power": "700 W",
+    "Turntable": "{25.5cm}",
+    "Timer": "Up to 35 minutes"
+  },
+  "keywords": [
+    "microwave oven",
+    "solo microwave",
+    "reheating",
+    "compact microwave",
+    "dial microwave"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#e6e6e4",
+      "stock": 24,
+      "source": "B081575QDG",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "15/158c17df.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "on a kitchen counter",
+          "source": "68/681b0704.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "with the door open and a bowl inside",
+          "source": "88/884aa93c.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "angle",
+          "note": "seen from the front corner",
+          "source": "8e/8e1a5453.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#121212",
+      "stock": 33,
+      "source": "B081586K3T",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "cb/cbc32c36.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "on a kitchen counter",
+          "source": "5b/5bdbccae.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "with the door open and a bowl inside",
+          "source": "5d/5d58a231.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My dad can use it",
+      "text": "Two knobs and nothing blinking. Exactly what we were after.",
+      "name": "Robert K.",
+      "date": "2026-05-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Plates fit, just",
+      "text": "A wide dinner plate turns without touching. A platter will not.",
+      "name": "Mariam T.",
+      "date": "2026-07-31"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Deeper than expected",
+      "text": "The dials and door are fine but it fills my narrow counter front to back.",
+      "name": "Ollie F.",
+      "date": "2026-10-16"
+    }
+  ]
+}

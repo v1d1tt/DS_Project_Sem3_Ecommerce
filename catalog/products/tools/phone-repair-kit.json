@@ -1,0 +1,103 @@
+{
+  "item": 192021,
+  "name": "Phone repair kit",
+  "maker": "store",
+  "category": "tool-sets",
+  "price": 15,
+  "added": "2025-04-23",
+  "summary": "A small zip case with a fine screwdriver, tiny bits and the tools to open a screen.",
+  "description": "For phones, game handsets, watches and spectacle frames. The suction cup and picks lift a screen, and the narrow bits reach screws down deep holes. Lay the screws out in order on a sheet of paper as you go.",
+  "highlights": [
+    "Telescopic precision driver",
+    "Picks, pry bars and suction cup",
+    "Zipped case"
+  ],
+  "size": {
+    "w": 8,
+    "d": 16,
+    "h": 3.5
+  },
+  "photoWidth": 16.5,
+  "sizeFrom": "photo",
+  "materials": [
+    "steel",
+    "aluminium",
+    "plastic",
+    "nylon"
+  ],
+  "attributes": {
+    "pieces": 18
+  },
+  "specs": {
+    "Bits": "Precision, including pentagonal",
+    "Also in the case": "Pry bars, pick, SIM pin, suction cup",
+    "Case": "Zipped"
+  },
+  "keywords": [
+    "precision screwdriver",
+    "electronics",
+    "glasses repair",
+    "watch tools",
+    "screen opener"
+  ],
+  "colours": [
+    {
+      "name": "Grey case",
+      "family": "grey",
+      "swatch": "#55575a",
+      "stock": 18,
+      "source": "B015X2NI3K",
+      "photos": [
+        {
+          "file": "grey-case-1",
+          "kind": "main",
+          "source": "eb/eb2ce6f1.jpg"
+        },
+        {
+          "file": "grey-case-2",
+          "kind": "angle",
+          "note": "the driver, picks and bits laid out",
+          "source": "19/196b4839.jpg"
+        },
+        {
+          "file": "grey-case-3",
+          "kind": "scene",
+          "note": "lifting a phone screen with the suction cup",
+          "source": "99/9978a125.jpg"
+        },
+        {
+          "file": "grey-case-4",
+          "kind": "scene",
+          "note": "driving a screw at the edge of a phone",
+          "source": "1c/1c41f891.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Battery swapped",
+      "text": "Had the right bit for those odd little screws. Saved a trip to the shop.",
+      "name": "Priya N.",
+      "date": "2026-04-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Glasses too",
+      "text": "I bought it for a phone and now mostly tighten spectacle hinges.",
+      "name": "Oskar L.",
+      "date": "2026-08-18"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Bits are fiddly",
+      "text": "The bits are tiny and one rolled under the floorboards. A magnetic tray would help.",
+      "name": "Chen W.",
+      "date": "2026-11-08"
+    }
+  ]
+}

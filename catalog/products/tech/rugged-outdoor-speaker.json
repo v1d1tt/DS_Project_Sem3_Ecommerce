@@ -1,0 +1,102 @@
+{
+  "item": 151027,
+  "name": "Rugged outdoor speaker",
+  "maker": "Voltry",
+  "category": "audio",
+  "price": 45,
+  "added": "2026-02-07",
+  "summary": "A red wireless speaker with a ribbed bumper shell and a grab handle.",
+  "description": "The shell is ribbed and soft at the corners and the grille is screwed on, with an open handle at one end for your fingers or a clip. It is rated IPX5 against water jets, so rain and a splash from the hose are all right. It is not rated for going under water. A charging cable comes with it.",
+  "highlights": [
+    "Rated IPX5 against water",
+    "Handle moulded into the body",
+    "Charging cable in the box"
+  ],
+  "size": {
+    "w": 25,
+    "d": 5.5,
+    "h": 11.2,
+    "kg": 0.68
+  },
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "attributes": {
+    "connection": "wireless"
+  },
+  "specs": {
+    "Connection": "Wireless",
+    "Power": "15 W",
+    "Water rating": "IPX5",
+    "Charging": "Micro USB"
+  },
+  "keywords": [
+    "bluetooth speaker",
+    "waterproof speaker",
+    "outdoor speaker",
+    "portable speaker",
+    "camping"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#d4393c",
+      "stock": 15,
+      "source": "B081HD2Z5Q",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "3a/3aee3c9a.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "wet on the lid of a cool box",
+          "source": "e7/e7ba43a8.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "angle",
+          "note": "seen at an angle without the cable",
+          "source": "0d/0dcc5177.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "the ribbed top edge",
+          "source": "01/011ba4ec.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Survived the car wash",
+      "text": "It got soapy water over it more than once and kept playing.",
+      "name": "Rosa G.",
+      "date": "2026-08-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Loud enough outdoors",
+      "text": "Fills the garden. The buttons are stiff under the rubber.",
+      "name": "Hugo B.",
+      "date": "2026-07-02"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Chunkier than a phone",
+      "text": "It will not go in a pocket but it sits well in a bike basket.",
+      "name": "Nadia C.",
+      "date": "2026-05-25"
+    }
+  ]
+}

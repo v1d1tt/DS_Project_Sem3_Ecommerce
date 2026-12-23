@@ -1,0 +1,99 @@
+{
+  "item": 182048,
+  "name": "Diamond station bracelet",
+  "maker": "Ines Marr",
+  "category": "necklaces-bracelets",
+  "price": 890,
+  "added": "2025-12-22",
+  "summary": "A fine platinum chain carrying a row of small diamonds that grow toward the middle.",
+  "description": "Only the front half is set with stones; the back is plain chain, so it lies lightly at the wrist. The metal is platinum 850 and the diamonds come to 1.00 carat in total. A sliding stopper lets you take up slack.",
+  "highlights": [
+    "1.00 carat of diamonds in total",
+    "Platinum 850",
+    "Adjustable fit"
+  ],
+  "size": {
+    "w": 6,
+    "d": 6,
+    "h": 0.2
+  },
+  "photoWidth": 6.2,
+  "sizeFrom": "photo",
+  "measures": {
+    "Length": 18.5
+  },
+  "materials": [
+    "metal",
+    "stone"
+  ],
+  "attributes": {
+    "length": 18.5
+  },
+  "specs": {
+    "Metal": "Platinum 850",
+    "Stones": "Diamonds, 1.00 carat in total",
+    "Length": "{18.5cm}"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "diamond bracelet",
+    "platinum bracelet",
+    "fine bracelet",
+    "chain bracelet",
+    "anniversary gift"
+  ],
+  "colours": [
+    {
+      "name": "Platinum",
+      "family": "silver",
+      "swatch": "#d5d6d8",
+      "stock": 41,
+      "source": "B01LYHT6SX",
+      "photos": [
+        {
+          "file": "platinum-1",
+          "kind": "main",
+          "source": "d5/d587795f.jpg"
+        },
+        {
+          "file": "platinum-2",
+          "kind": "detail",
+          "note": "close view of the graded stones",
+          "source": "77/77af1e2f.jpg"
+        },
+        {
+          "file": "platinum-3",
+          "kind": "scene",
+          "note": "shown on a grey hand outline for scale",
+          "source": "c5/c5e84beb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sits like thread",
+      "text": "It moves with the wrist and never catches on my cuff.",
+      "name": "Noemi S.",
+      "date": "2026-05-28"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Needs help to fasten",
+      "text": "Tiny ring clasp. I ask someone or use tape to hold one end.",
+      "name": "Grace L.",
+      "date": "2026-09-18"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Quiet sparkle",
+      "text": "More of a glint than a flash. I like that.",
+      "name": "Irina B.",
+      "date": "2026-12-08"
+    }
+  ]
+}

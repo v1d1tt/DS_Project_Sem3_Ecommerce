@@ -1,0 +1,112 @@
+{
+  "item": 108068,
+  "name": "Crescent half-moon bookcase",
+  "maker": "Osterby",
+  "category": "storage-shelving",
+  "price": 379,
+  "added": "2026-08-07",
+  "summary": "A low, wide bookcase held in a half circle of black steel.",
+  "description": "Four dark wood shelves get longer towards the top inside a curved metal frame. It is low enough to hang a picture above and breaks up a room full of straight edges. Crossed braces stiffen the sides.",
+  "highlights": [
+    "Four shelves",
+    "Fir wood with a metal frame",
+    "Assembly takes under 15 minutes"
+  ],
+  "size": {
+    "w": 137.2,
+    "d": 34.9,
+    "h": 106.2,
+    "kg": 67.6
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "wood",
+    "metal",
+    "steel"
+  ],
+  "attributes": {
+    "shelves": 4
+  },
+  "specs": {
+    "Shelves": "4",
+    "Material": "Fir and metal",
+    "Finish": "Dark fir, bronze accents",
+    "Assembly": "Under 15 minutes"
+  },
+  "care": "Dust with a dry cloth.",
+  "keywords": [
+    "bookshelf",
+    "half circle shelf",
+    "curved bookcase",
+    "low bookcase",
+    "display unit",
+    "rustic shelving"
+  ],
+  "colours": [
+    {
+      "name": "Dark fir",
+      "family": "brown",
+      "swatch": "#5f4c40",
+      "stock": 8,
+      "source": "B07HSKY884",
+      "model": "B07HSKY884",
+      "photos": [
+        {
+          "file": "dark-fir-1",
+          "kind": "main",
+          "source": "af/aff181fd.jpg"
+        },
+        {
+          "file": "dark-fir-2",
+          "kind": "scene",
+          "note": "in a living room beside a sofa",
+          "source": "b3/b378dbcd.jpg"
+        },
+        {
+          "file": "dark-fir-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "44/449169ee.jpg"
+        },
+        {
+          "file": "dark-fir-4",
+          "kind": "detail",
+          "note": "close view of the curved frame",
+          "source": "f9/f9b72638.jpg"
+        },
+        {
+          "file": "dark-fir-5",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "4d/4d63b155.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "A talking shelf",
+      "text": "Records on the middle shelf, plants on top. The curve is what people notice.",
+      "name": "Florian E.",
+      "date": "2026-07-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bottom shelf is short",
+      "text": "The curve means little room down there. I knew that, and it still surprised me.",
+      "name": "Mariam S.",
+      "date": "2026-04-24"
+    },
+    {
+      "stars": 2,
+      "fit": "larger",
+      "title": "Too wide for my wall",
+      "text": "It is wider than it looked in the picture to me, and heavy to send around the flat.",
+      "name": "Gareth Y.",
+      "date": "2026-11-26"
+    }
+  ]
+}

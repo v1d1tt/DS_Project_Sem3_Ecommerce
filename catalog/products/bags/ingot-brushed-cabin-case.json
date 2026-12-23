@@ -1,0 +1,150 @@
+{
+  "item": 173070,
+  "name": "Ingot brushed cabin case",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 79,
+  "added": "2026-03-13",
+  "summary": "A cabin case with a brushed metal look and a single-post handle.",
+  "description": "Ingot has a smooth shell finished to look like brushed metal and one central handle post with a T grip. The single post leaves the inside floor flat on that side. It rolls on four double wheels and opens into two halves with straps. At {2.24kg} it is light for a hard case.",
+  "highlights": [
+    "Brushed metal look",
+    "Single-post pull handle",
+    "Weighs {2.24kg}"
+  ],
+  "size": {
+    "w": 39,
+    "d": 23.5,
+    "h": 58,
+    "kg": 2.24
+  },
+  "photoWidth": 37,
+  "materials": [
+    "plastic"
+  ],
+  "specs": {
+    "Shell": "Hard plastic",
+    "Wheels": "Four double spinners",
+    "Lock": "Combination"
+  },
+  "keywords": [
+    "carry on",
+    "metallic suitcase",
+    "hand luggage",
+    "hard case",
+    "cabin trolley"
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "family": "silver",
+      "swatch": "#c3c4c6",
+      "stock": 3,
+      "source": "B07BLDZZCM",
+      "photos": [
+        {
+          "file": "silver-1",
+          "kind": "main",
+          "source": "49/49c0cb3b.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "silver-2",
+          "kind": "angle",
+          "note": "lying on its side, showing wheels and lock",
+          "source": "44/44bd14a6.jpg"
+        },
+        {
+          "file": "silver-3",
+          "kind": "angle",
+          "note": "seen from behind with the handle fully raised",
+          "source": "a4/a47d3765.jpg"
+        },
+        {
+          "file": "silver-4",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "f9/f9d6f259.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Rose bronze",
+      "family": "pink",
+      "swatch": "#a5776a",
+      "stock": 28,
+      "source": "B07C8DKL3Y",
+      "photos": [
+        {
+          "file": "rose-bronze-1",
+          "kind": "main",
+          "source": "05/05e45df3.jpg"
+        },
+        {
+          "file": "rose-bronze-2",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "57/57a944e6.jpg"
+        },
+        {
+          "file": "rose-bronze-3",
+          "kind": "angle",
+          "note": "lying on its side",
+          "source": "37/37f5d0c2.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Graphite",
+      "family": "grey",
+      "swatch": "#66625c",
+      "stock": 4,
+      "source": "B07BLFT2DD",
+      "photos": [
+        {
+          "file": "graphite-1",
+          "kind": "main",
+          "source": "4e/4e1f303c.jpg"
+        },
+        {
+          "file": "graphite-2",
+          "kind": "detail",
+          "note": "lying open and packed",
+          "source": "60/60cc646f.jpg"
+        },
+        {
+          "file": "graphite-3",
+          "kind": "angle",
+          "note": "lying on its side",
+          "source": "66/66b52fe5.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Light enough to lift",
+      "text": "I can put it overhead without help. The handle is odd for a day and then normal.",
+      "name": "Margit S.",
+      "date": "2026-11-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Laptop bag sits badly",
+      "text": "One post means a second bag swings on the handle. Otherwise a tidy case.",
+      "name": "Joao F.",
+      "date": "2026-07-23"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Finish marks",
+      "text": "The brushed surface picked up a dark rub on the first flight that did not wipe off fully.",
+      "name": "Celine K.",
+      "date": "2026-03-31"
+    }
+  ]
+}

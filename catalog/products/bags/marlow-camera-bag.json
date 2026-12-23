@@ -1,0 +1,118 @@
+{
+  "item": 172072,
+  "name": "Marlow camera bag",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 89,
+  "added": "2026-01-11",
+  "summary": "A compact zip-top leather crossbody with a wide braided strap.",
+  "description": "Marlow is the square little bag shaped like an old camera case. The wide strap, braided along the shoulder, spreads the weight and unclips from gold tone rings. A zipped pocket on the back takes a travel card. Two slip pockets and a zip pocket inside keep coins away from the phone.",
+  "highlights": [
+    "Wide strap with braid detail",
+    "Zip pocket on the back",
+    "Three pockets inside"
+  ],
+  "size": {
+    "w": 23,
+    "d": 7,
+    "h": 18,
+    "kg": 0.44
+  },
+  "photoWidth": 29,
+  "sizeFrom": "photo",
+  "materials": [
+    "leather"
+  ],
+  "specs": {
+    "Leather": "Pebbled leather",
+    "Closure": "Top zip",
+    "Outside pocket": "One, at the back"
+  },
+  "keywords": [
+    "crossbody bag",
+    "small shoulder bag",
+    "leather bag",
+    "travel bag",
+    "square bag"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#c4202a",
+      "stock": 7,
+      "source": "B0792C47W8",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "da/daee5bc3.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "angle",
+          "note": "seen from behind with the zip pocket",
+          "source": "c1/c171096d.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "16/1666c0ed.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "unzipped to show the lining",
+          "source": "61/6120b66c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Tan",
+      "family": "brown",
+      "swatch": "#a35f34",
+      "stock": 10,
+      "source": "B0792LQ3KS",
+      "photos": [
+        {
+          "file": "tan-1",
+          "kind": "main",
+          "source": "b8/b86e4520.jpg"
+        },
+        {
+          "file": "tan-2",
+          "kind": "angle",
+          "note": "seen from behind with the zip pocket",
+          "source": "45/4599533b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My city bag",
+      "text": "Zipped, close to the body, and the back pocket is where the bus card lives. Nothing to fix.",
+      "name": "Elena T.",
+      "date": "2026-12-06"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Strap is comfortable",
+      "text": "The wide part really does stop it cutting in. I walked all day with it in Lisbon.",
+      "name": "Patrick M.",
+      "date": "2026-09-23"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Phone only just",
+      "text": "A large phone with a thick case fills most of the width. Fine for a smaller one.",
+      "name": "Adwoa A.",
+      "date": "2026-04-11"
+    }
+  ]
+}

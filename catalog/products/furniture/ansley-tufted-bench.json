@@ -1,0 +1,114 @@
+{
+  "item": 104026,
+  "name": "Ansley tufted bench",
+  "maker": "Larkwell",
+  "category": "stools-benches",
+  "price": 159,
+  "added": "2025-05-22",
+  "summary": "A long, narrow buttoned bench on angled walnut-finish legs.",
+  "description": "Ansley is slim enough for a hallway or the foot of a bed. Two can sit on it to pull on shoes. The legs slant outwards and are joined at each end, which stops them working loose.",
+  "highlights": [
+    "Solid wood legs, walnut finish",
+    "Buttoned foam seat",
+    "Assembly takes 15 minutes or less"
+  ],
+  "size": {
+    "w": 111.8,
+    "d": 40.6,
+    "h": 43.2,
+    "kg": 9.3
+  },
+  "measures": {
+    "Seat height": 43.2
+  },
+  "materials": [
+    "polyester",
+    "wood",
+    "foam"
+  ],
+  "attributes": {
+    "seat-height": 43.2
+  },
+  "specs": {
+    "Cover": "Polyester weave",
+    "Frame": "Wood",
+    "Legs": "Solid wood, walnut finish",
+    "Assembly": "About 15 minutes"
+  },
+  "care": "Spot clean with a damp cloth.",
+  "keywords": [
+    "hallway bench",
+    "bedroom bench",
+    "end of bed bench",
+    "dining bench",
+    "window seat",
+    "blue bench"
+  ],
+  "colours": [
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#1f4f6e",
+      "stock": 14,
+      "source": "B07QJ1X2J4",
+      "model": "B07QJ1X2J4",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "41/4153f539.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "scene",
+          "note": "against a white brick wall with cushions on it",
+          "source": "07/0739f504.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "f1/f1ac3bd1.jpg"
+        },
+        {
+          "file": "navy-4",
+          "kind": "detail",
+          "note": "close view of the buttoned seat",
+          "source": "fa/faa6f6e8.jpg"
+        },
+        {
+          "file": "navy-5",
+          "kind": "detail",
+          "note": "close view of one leg",
+          "source": "61/61b9f9b0.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Shoe bench",
+      "text": "It sits under the coat hooks and takes the two of us every morning. Easy to build.",
+      "name": "Yasmin K.",
+      "date": "2026-09-10"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Colour is more teal",
+      "text": "In our light it leans green-blue. I like it, but do not expect a dark navy.",
+      "name": "Anders L.",
+      "date": "2026-03-15"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Firm seat",
+      "text": "Fine for shoes, hard for an evening. As a dining bench we add a cushion.",
+      "name": "Joy O.",
+      "date": "2026-11-04"
+    }
+  ]
+}

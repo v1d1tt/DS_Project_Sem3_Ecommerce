@@ -1,0 +1,92 @@
+{
+  "item": 124073,
+  "name": "Feather embossed vase",
+  "maker": "Tilda Voss",
+  "category": "vases-planters",
+  "price": 32,
+  "added": "2026-08-15",
+  "summary": "A tall stoneware vase pressed with a feather pattern under a pale olive glaze.",
+  "description": "The feathers are raised just enough to feel and to catch side light. The body swells a little at the base, which keeps it steady with long stems such as pampas or bare branches. The neck and mouth are left in a plain warm band.",
+  "highlights": [
+    "Raised feather pattern",
+    "Steady base for long stems",
+    "Stoneware"
+  ],
+  "size": {
+    "w": 14.2,
+    "d": 14.2,
+    "h": 22
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "stoneware"
+  ],
+  "specs": {
+    "Material": "Stoneware",
+    "Glaze": "Reactive",
+    "Care": "Wipe with a soft dry cloth"
+  },
+  "keywords": [
+    "tall vase",
+    "pampas vase",
+    "table vase",
+    "green vase",
+    "mid century vase",
+    "flower vase"
+  ],
+  "colours": [
+    {
+      "name": "Olive",
+      "family": "green",
+      "swatch": "#b6b06a",
+      "stock": 22,
+      "source": "B07QD6ZV84",
+      "model": "B07QD6ZV84",
+      "photos": [
+        {
+          "file": "olive-1",
+          "kind": "main",
+          "source": "36/36dc1975.jpg"
+        },
+        {
+          "file": "olive-2",
+          "kind": "scene",
+          "note": "on a wooden sideboard with branches",
+          "source": "f8/f8e13610.jpg"
+        },
+        {
+          "file": "olive-3",
+          "kind": "detail",
+          "note": "close view of the neck and feathers",
+          "source": "ca/ca6c9e75.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Quiet colour",
+      "text": "Somewhere between mustard and sage. It goes with our oak better than a white one did.",
+      "name": "Alice F.",
+      "date": "2026-03-31"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Takes long stems",
+      "text": "Three stems of pampas and it has not tipped once.",
+      "name": "Tariq J.",
+      "date": "2026-08-26"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Short for the floor",
+      "text": "I wanted something for beside the fireplace. It is a table vase, not a floor one.",
+      "name": "Vera S.",
+      "date": "2026-10-15"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "item": 101063,
+  "name": "Teague leather loveseat",
+  "maker": "Larkwell",
+  "category": "sofas",
+  "price": 999,
+  "added": "2025-03-07",
+  "summary": "A compact leather two seater with button tufts and tall tapered legs.",
+  "description": "Teague is narrow and upright, a sofa for an office wall, a hall or a small front room. Buttons hold the back and seat cushions flat, so it keeps a tidy outline after use. Two bolsters sit behind the back cushions.",
+  "highlights": [
+    "Leather upholstery",
+    "Solid wood frame and legs",
+    "Assembly takes about 15 minutes"
+  ],
+  "size": {
+    "w": 143,
+    "d": 86.1,
+    "h": 89.9,
+    "kg": 33.1
+  },
+  "materials": [
+    "leather",
+    "wood",
+    "foam"
+  ],
+  "attributes": {
+    "seats": 2
+  },
+  "specs": {
+    "Cover": "Leather",
+    "Frame": "Solid wood",
+    "Legs": "Tapered wood",
+    "Assembly": "About 15 minutes"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "leather couch",
+    "two seater",
+    "small sofa",
+    "office sofa",
+    "mid century loveseat",
+    "tan sofa"
+  ],
+  "colours": [
+    {
+      "name": "Caramel",
+      "family": "brown",
+      "swatch": "#b9772f",
+      "stock": 5,
+      "source": "B07P6JVMJL",
+      "model": "B07P6JVMJL",
+      "photos": [
+        {
+          "file": "caramel-1",
+          "kind": "main",
+          "source": "f7/f79fd80e.jpg"
+        },
+        {
+          "file": "caramel-2",
+          "kind": "scene",
+          "note": "in a grey room with shelves behind it",
+          "source": "46/46152971.jpg"
+        },
+        {
+          "file": "caramel-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "9d/9dcf23e3.jpg"
+        },
+        {
+          "file": "caramel-4",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "2b/2bc5c10a.jpg"
+        },
+        {
+          "file": "caramel-5",
+          "kind": "detail",
+          "note": "close view of the leather grain",
+          "source": "30/305dbf5b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits the landing",
+      "text": "I wanted a seat on a wide landing and this is exactly the footprint I had. It smells of leather for a week or so.",
+      "name": "Yuki T.",
+      "date": "2026-06-02"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Cosy for two",
+      "text": "Two adults touch shoulders. For one person with a book it is ideal.",
+      "name": "Ben C.",
+      "date": "2026-09-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Firm buttons",
+      "text": "The tufting looks smart. You feel the buttons a little if you lie on it.",
+      "name": "Fatima Z.",
+      "date": "2026-04-07"
+    }
+  ]
+}

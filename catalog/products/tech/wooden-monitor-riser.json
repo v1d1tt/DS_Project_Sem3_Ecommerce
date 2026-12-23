@@ -1,0 +1,96 @@
+{
+  "item": 152041,
+  "name": "Wooden monitor riser",
+  "maker": "store",
+  "category": "computer",
+  "price": 26,
+  "added": "2025-02-20",
+  "summary": "A wood-effect shelf on black loop legs that lifts a screen.",
+  "description": "It puts a screen nearer eye level and leaves a gap underneath where a keyboard can slide when you want the desk back. The top has a dark wood grain and sits on two rounded black metal loops. There is nothing to clamp or drill. The measurements were taken from the photographs, so allow a little either way.",
+  "highlights": [
+    "Raises a screen off the desk",
+    "Room to tuck a keyboard under",
+    "No clamps or drilling"
+  ],
+  "size": {
+    "w": 56,
+    "d": 23,
+    "h": 11
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "wood",
+    "steel"
+  ],
+  "specs": {
+    "Top": "Dark wood finish",
+    "Legs": "Black metal loops"
+  },
+  "keywords": [
+    "monitor stand",
+    "computer riser",
+    "desk shelf",
+    "screen stand",
+    "wood stand"
+  ],
+  "colours": [
+    {
+      "name": "Walnut",
+      "family": "brown",
+      "swatch": "#6e3116",
+      "stock": 32,
+      "source": "B07FQXYF8Z",
+      "photos": [
+        {
+          "file": "walnut-1",
+          "kind": "main",
+          "source": "40/4034db3a.jpg"
+        },
+        {
+          "file": "walnut-2",
+          "kind": "angle",
+          "note": "seen straight from the front",
+          "source": "22/22aa4c47.jpg"
+        },
+        {
+          "file": "walnut-3",
+          "kind": "detail",
+          "note": "one black loop leg close up",
+          "source": "df/df3341ef.jpg"
+        },
+        {
+          "file": "walnut-4",
+          "kind": "detail",
+          "note": "the wood grain seen from above",
+          "source": "c2/c2edda64.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Desk looks tidier",
+      "text": "Keyboard goes under it at lunch. It has not sagged under my screen.",
+      "name": "Hana Y.",
+      "date": "2026-08-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Easy setup",
+      "text": "Legs screwed on in a few minutes. Grain is printed but looks all right.",
+      "name": "Peter O.",
+      "date": "2026-05-29"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Low for me",
+      "text": "I am tall and still had to add a book on top.",
+      "name": "Magnus F.",
+      "date": "2026-12-09"
+    }
+  ]
+}

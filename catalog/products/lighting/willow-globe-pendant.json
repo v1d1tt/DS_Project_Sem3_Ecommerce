@@ -1,0 +1,105 @@
+{
+  "item": 113035,
+  "name": "Willow globe pendant",
+  "maker": "Lumley",
+  "category": "ceiling-lights",
+  "price": 119,
+  "added": "2026-08-02",
+  "summary": "A large woven globe on a white cloth cord, which throws striped light.",
+  "description": "The shade is pale twine woven over a round frame with open bands near the middle, so it puts lines of light on the walls. It is big for its weight. The bulb is not included and takes a standard screw fitting of up to 60 W.",
+  "highlights": [
+    "Woven natural shade",
+    "White cloth cord",
+    "Bulb not included"
+  ],
+  "size": {
+    "w": 45.7,
+    "d": 45.7,
+    "h": 49.5,
+    "kg": 0.34
+  },
+  "measures": {
+    "Longest drop": 201.9
+  },
+  "materials": [
+    "wicker"
+  ],
+  "attributes": {
+    "lights": 1
+  },
+  "specs": {
+    "Bulb": "1 x E26, up to 60 W, not included",
+    "Cord": "White cloth",
+    "Wiring": "Electrician needed",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "rattan pendant",
+    "woven light",
+    "globe pendant",
+    "wicker ceiling light",
+    "boho light",
+    "farmhouse pendant"
+  ],
+  "colours": [
+    {
+      "name": "Natural",
+      "family": "beige",
+      "swatch": "#c4a785",
+      "stock": 4,
+      "source": "B082JH9VVD",
+      "model": "B082JH9VVD",
+      "photos": [
+        {
+          "file": "natural-1",
+          "kind": "main",
+          "source": "6e/6e5e966a.jpg"
+        },
+        {
+          "file": "natural-2",
+          "kind": "scene",
+          "note": "over a round dining table",
+          "source": "2d/2d34c77a.jpg"
+        },
+        {
+          "file": "natural-3",
+          "kind": "detail",
+          "note": "close view of the weave with the light on",
+          "source": "20/200670c2.jpg"
+        },
+        {
+          "file": "natural-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "be/befb2268.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Stripes on the ceiling",
+      "text": "The pattern at night is the best part. Guests look up.",
+      "name": "Leila K.",
+      "date": "2026-09-23"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Buy a bright bulb",
+      "text": "The weave eats a lot of light. With a weak bulb the dining table was gloomy.",
+      "name": "Oskar N.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Big",
+      "text": "Lovely but large. Cut out a paper circle first.",
+      "name": "Grace U.",
+      "date": "2026-07-14"
+    }
+  ]
+}

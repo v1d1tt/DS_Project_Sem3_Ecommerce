@@ -1,0 +1,100 @@
+{
+  "item": 214015,
+  "name": "Slow feeder dog bowl",
+  "maker": "store",
+  "category": "bowls-walks",
+  "price": 9.5,
+  "added": "2026-10-04",
+  "summary": "A green oval bowl with a raised ridge that makes a dog eat more slowly.",
+  "description": "Food settles around the branching ridge and the dog has to work round it instead of taking the lot in a few gulps. A dark rim underneath helps it stay put. The plastic can go in the dishwasher and works with dry or wet food.",
+  "highlights": [
+    "Raised ridge slows eating",
+    "Dishwasher safe",
+    "Wet or dry food"
+  ],
+  "size": {
+    "w": 28,
+    "d": 20,
+    "h": 5.8,
+    "kg": 0.28
+  },
+  "materials": [
+    "plastic",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Material": "Plastic, BPA free",
+    "Cleaning": "Dishwasher safe",
+    "Shape": "Oval"
+  },
+  "keywords": [
+    "slow feed bowl",
+    "anti gulp bowl",
+    "puzzle bowl",
+    "dog dish",
+    "green dog bowl"
+  ],
+  "colours": [
+    {
+      "name": "Lime green",
+      "family": "green",
+      "swatch": "#8cc63f",
+      "stock": 2,
+      "source": "B01KNM0O0U",
+      "photos": [
+        {
+          "file": "lime-green-1",
+          "kind": "main",
+          "source": "ca/caf840e4.jpg"
+        },
+        {
+          "file": "lime-green-2",
+          "kind": "scene",
+          "note": "on a floor with a dog eating from it",
+          "source": "8f/8f3040ef.jpg"
+        },
+        {
+          "file": "lime-green-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "3e/3e05db6e.jpg"
+        },
+        {
+          "file": "lime-green-4",
+          "kind": "detail",
+          "note": "seen from above",
+          "source": "c1/c1e14510.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Dinner lasts now",
+      "text": "From twenty seconds to four minutes. Fewer hiccups.",
+      "name": "Niamh G.",
+      "date": "2026-06-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wet food hides",
+      "text": "Some sticks under the ridge and needs a brush.",
+      "name": "Bogdan I.",
+      "date": "2026-10-19"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "He flips it",
+      "text": "A strong nose gets under the rim. I wedge it in a corner.",
+      "name": "Carys W.",
+      "date": "2026-04-15"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "item": 105049,
+  "name": "Skipping-stone nesting tables",
+  "maker": "store",
+  "category": "coffee-side-tables",
+  "price": 149,
+  "added": "2025-09-12",
+  "summary": "A pair of rounded three-cornered tables, one sliding under the other.",
+  "description": "The large table serves as a coffee table and the small one tucks beneath it until a guest needs somewhere for a plate. The soft corners are kind to shins. Sizes given are for the large table.",
+  "highlights": [
+    "Set of two",
+    "Rounded corners",
+    "Screw-on legs, under 30 minutes"
+  ],
+  "size": {
+    "w": 119,
+    "d": 59.1,
+    "h": 55.9
+  },
+  "photoWidth": 119,
+  "sizeFrom": "bullets",
+  "measures": {
+    "Small table width": 80,
+    "Small table depth": 40,
+    "Small table height": 48.9
+  },
+  "materials": [
+    "mdf",
+    "wood"
+  ],
+  "attributes": {
+    "shape": "oval"
+  },
+  "specs": {
+    "In the box": "2 tables",
+    "Material": "Engineered wood and fibreboard",
+    "Assembly": "Screw on the legs"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "nesting tables",
+    "nest of tables",
+    "oval coffee table",
+    "side table set",
+    "mid century table",
+    "wooden tables"
+  ],
+  "colours": [
+    {
+      "name": "Light wood",
+      "family": "brown",
+      "swatch": "#b08560",
+      "stock": 10,
+      "source": "B07B7MQD5P",
+      "model": "B07B7MQD5P",
+      "photos": [
+        {
+          "file": "light-wood-1",
+          "kind": "main",
+          "source": "41/41e843bb.jpg"
+        },
+        {
+          "file": "light-wood-2",
+          "kind": "scene",
+          "note": "with a lamp and a vase beside a swivel chair",
+          "source": "1f/1fd46911.jpg"
+        },
+        {
+          "file": "light-wood-3",
+          "kind": "angle",
+          "note": "seen from the end",
+          "source": "76/76c3d249.jpg"
+        },
+        {
+          "file": "light-wood-4",
+          "kind": "detail",
+          "note": "close view of the two tops",
+          "source": "6a/6ac3863e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Two tables, one footprint",
+      "text": "The small one comes out when we have people over. The grain pattern looks good from above.",
+      "name": "Rosa C.",
+      "date": "2026-05-07"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Longer than a normal nest",
+      "text": "These are coffee table size, not little stools. Good for us, maybe not for a box room.",
+      "name": "Ian M.",
+      "date": "2026-10-28"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "A leg thread stripped",
+      "text": "One leg went on at a slight tilt. A scrap of card under the foot fixed the wobble.",
+      "name": "Nkechi O.",
+      "date": "2026-07-02"
+    }
+  ]
+}

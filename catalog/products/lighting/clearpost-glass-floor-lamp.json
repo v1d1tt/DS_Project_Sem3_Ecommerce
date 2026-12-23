@@ -1,0 +1,101 @@
+{
+  "item": 112052,
+  "name": "Clearpost glass floor lamp",
+  "maker": "Corvane",
+  "category": "floor-lamps",
+  "price": 169,
+  "added": "2026-12-12",
+  "summary": "A clear glass column with brushed brass ends and a linen drum shade.",
+  "description": "The upright is a glass tube with a thin brass rod inside, so the lamp takes up very little visually in a small room. A heavy square base holds it. The switch is on the socket under the shade, so put it where you can reach up to it.",
+  "highlights": [
+    "Glass column, brushed brass",
+    "Textured linen shade",
+    "Weighted square base"
+  ],
+  "size": {
+    "w": 43.2,
+    "d": 43.2,
+    "h": 149.9,
+    "kg": 7.3
+  },
+  "materials": [
+    "glass",
+    "brass",
+    "linen"
+  ],
+  "specs": {
+    "Column": "Glass",
+    "Switch": "On the socket",
+    "Bulb": "LED, included",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "glass floor lamp",
+    "brass floor lamp",
+    "column lamp",
+    "living room light",
+    "standing lamp",
+    "gold lamp"
+  ],
+  "colours": [
+    {
+      "name": "Brushed brass",
+      "family": "gold",
+      "swatch": "#ac925e",
+      "stock": 39,
+      "source": "B07374SBFN",
+      "model": "B07374SBFN",
+      "photos": [
+        {
+          "file": "brushed-brass-1",
+          "kind": "main",
+          "source": "65/651b3059.jpg"
+        },
+        {
+          "file": "brushed-brass-2",
+          "kind": "scene",
+          "note": "behind a brown leather sofa",
+          "source": "01/01be9d1a.jpg"
+        },
+        {
+          "file": "brushed-brass-3",
+          "kind": "scene",
+          "note": "beside a green tufted sofa",
+          "source": "9f/9f2b6896.jpg"
+        },
+        {
+          "file": "brushed-brass-4",
+          "kind": "detail",
+          "note": "close view of the square base and glass",
+          "source": "8d/8d6071ce.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Hardly there",
+      "text": "The wall colour shows through the column. It looks far dearer than it was.",
+      "name": "Hassan J.",
+      "date": "2026-09-01"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Shows fingerprints",
+      "text": "The glass column wants a good wipe after assembly.",
+      "name": "Maja W.",
+      "date": "2026-03-10"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Switch is awkward",
+      "text": "I have to reach into the shade. I added a plug with its own switch.",
+      "name": "Dario B.",
+      "date": "2026-11-28"
+    }
+  ]
+}

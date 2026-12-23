@@ -1,0 +1,92 @@
+{
+  "item": 174011,
+  "name": "Snap coin wallet",
+  "maker": "store",
+  "category": "wallets-small",
+  "price": 32,
+  "added": "2026-11-18",
+  "summary": "An upright black leather wallet with a snap flap and zipped coin pocket.",
+  "description": "A press stud holds the wallet shut, and a zipped section keeps coins from working loose in your pocket. It takes up to fourteen cards, has an inside zip pocket for the thing you must not lose, and blocks card readers from reading through it. It fills a little less room than a passport.",
+  "highlights": [
+    "Holds up to 14 cards",
+    "Zipped coin section",
+    "Card-reader blocking lining"
+  ],
+  "size": {
+    "w": 10.2,
+    "d": 1.5,
+    "h": 11.9,
+    "kg": 0.1
+  },
+  "materials": [
+    "leather"
+  ],
+  "specs": {
+    "Leather": "Genuine leather",
+    "Closure": "Press stud",
+    "Cards": "Up to 14",
+    "Blocking": "RFID"
+  },
+  "keywords": [
+    "leather wallet",
+    "mens wallet",
+    "coin wallet",
+    "card holder",
+    "rfid wallet",
+    "bifold"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141414",
+      "stock": 0,
+      "source": "B07GDGS2YR",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "bf/bfa84fbf.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen from the plain back",
+          "source": "1a/1a403304.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "seen edge on, closed",
+          "source": "a5/a524f03a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Coins stay put",
+      "text": "The zip section is the reason I bought it and it works. The leather shines up nicely.",
+      "name": "George P.",
+      "date": "2026-10-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Thick when full",
+      "text": "With fourteen cards it is a brick. With six it sits well in a front pocket.",
+      "name": "Ravi S.",
+      "date": "2026-07-11"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Stiff snap at first",
+      "text": "The stud needed a firm push for two weeks and the coin zip is small for large fingers.",
+      "name": "Nils E.",
+      "date": "2026-04-23"
+    }
+  ]
+}

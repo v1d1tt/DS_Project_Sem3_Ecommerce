@@ -1,0 +1,92 @@
+{
+  "item": 142034,
+  "name": "Striped fringed throw",
+  "maker": "store",
+  "category": "pillows-throws",
+  "price": 44,
+  "added": "2025-12-06",
+  "summary": "A woven throw in coral and mustard stripes with a knotted fringe at both ends.",
+  "description": "A light layer for the evenings, and a fast way to put colour on a grey sofa. It folds narrow enough to hang over an arm. The fringe is part of the look and will tangle a little in the wash, so wash it rarely and lay it flat.",
+  "highlights": [
+    "Woven stripes",
+    "Fringe at both ends",
+    "Light enough to fold over an arm"
+  ],
+  "size": {
+    "w": 127,
+    "d": 152,
+    "h": 0.5
+  },
+  "photoWidth": 43,
+  "materials": [
+    "fabric"
+  ],
+  "specs": {
+    "Weave": "Woven stripe",
+    "Edge": "Fringe at both short ends",
+    "Size": "{127cm} by {152cm}"
+  },
+  "keywords": [
+    "throw blanket",
+    "sofa throw",
+    "striped blanket",
+    "boho throw",
+    "lap blanket",
+    "couch cover"
+  ],
+  "colours": [
+    {
+      "name": "Coral and mustard",
+      "family": "orange",
+      "swatch": "#d9885a",
+      "stock": 12,
+      "source": "B07K9FGLVB",
+      "photos": [
+        {
+          "file": "coral-and-mustard-1",
+          "kind": "main",
+          "source": "fb/fb174c86.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "coral-and-mustard-2",
+          "kind": "detail",
+          "note": "close view of the stripes",
+          "source": "49/491d13e0.jpg"
+        },
+        {
+          "file": "coral-and-mustard-3",
+          "kind": "detail",
+          "note": "close view of the fringe",
+          "source": "21/214f2289.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sunset colours",
+      "text": "It makes a dull corner look warm. I get asked where it came from.",
+      "name": "Lisbet J.",
+      "date": "2026-05-03"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light",
+      "text": "Good for summer nights outside. Not enough on its own in January.",
+      "name": "Kofo A.",
+      "date": "2026-07-31"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Short for tall people",
+      "text": "My feet or my shoulders, never both. Pretty though.",
+      "name": "Stefan K.",
+      "date": "2026-10-06"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "item": 143057,
+  "name": "Plush bath mat set",
+  "maker": "Softmere",
+  "category": "towels-mats",
+  "price": 26,
+  "added": "2026-12-17",
+  "summary": "A rectangular bath mat, a shaped mat for the toilet and a matching lid cover.",
+  "description": "The pile is a soft mix of two close shades, which hides hairs and water spots better than a flat colour. The rectangle goes by the bath or basin and the cut-out piece fits round the base of the toilet. A backing sits under the pile.",
+  "highlights": [
+    "Three pieces",
+    "Sculpted two-shade pile",
+    "Backed underside"
+  ],
+  "size": {
+    "w": 53,
+    "d": 86,
+    "h": 2
+  },
+  "photoWidth": 86,
+  "materials": [
+    "fabric"
+  ],
+  "specs": {
+    "Pieces": "Bath mat, contour mat, lid cover",
+    "Pile": "Plush melange"
+  },
+  "keywords": [
+    "bathroom rug",
+    "toilet mat",
+    "lid cover",
+    "pedestal mat",
+    "soft mat",
+    "green bath mat"
+  ],
+  "colours": [
+    {
+      "name": "Pale green",
+      "family": "green",
+      "swatch": "#dbe9bd",
+      "stock": 34,
+      "source": "B07RZ6MXDD",
+      "photos": [
+        {
+          "file": "pale-green-1",
+          "kind": "main",
+          "source": "87/87af4fd4.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "pale-green-2",
+          "kind": "scene",
+          "note": "fitted in a white bathroom",
+          "source": "8d/8d9c579d.jpg"
+        },
+        {
+          "file": "pale-green-3",
+          "kind": "detail",
+          "note": "close view of the pile",
+          "source": "c7/c7d35b4e.jpg"
+        },
+        {
+          "file": "pale-green-4",
+          "kind": "detail",
+          "note": "with a corner turned to show the backing",
+          "source": "4f/4ff50b9e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Soft underfoot",
+      "text": "Nice colour, like pear skin. Dries by the evening.",
+      "name": "Tamsin B.",
+      "date": "2026-05-10"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits our loo",
+      "text": "The cut-out sits neatly round the base and the lid cover stays on.",
+      "name": "Aurel D.",
+      "date": "2026-07-09"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Slides on tiles",
+      "text": "The rectangle moves when you step out of the bath. I put a grip sheet under.",
+      "name": "Maeve K.",
+      "date": "2026-11-18"
+    }
+  ]
+}

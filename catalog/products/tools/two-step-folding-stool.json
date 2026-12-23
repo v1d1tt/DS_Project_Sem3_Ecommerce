@@ -1,0 +1,100 @@
+{
+  "item": 194027,
+  "name": "Two-step folding stool",
+  "maker": "Brackett",
+  "category": "ladders-hardware",
+  "price": 34,
+  "added": "2026-04-19",
+  "summary": "A squat white steel stool with two wide ribbed treads and a red catch.",
+  "description": "For the top cupboard when a full ladder is too much. Both treads are covered in ribbed black matting, and a hand slot lets you carry it folded. The red catch holds it open, so check that it has clicked before stepping up.",
+  "highlights": [
+    "Two matted treads",
+    "Folds with a red catch",
+    "Hand slot for carrying"
+  ],
+  "size": {
+    "w": 48.5,
+    "d": 49,
+    "h": 44.5,
+    "kg": 3.41
+  },
+  "materials": [
+    "steel",
+    "rubber",
+    "plastic"
+  ],
+  "specs": {
+    "Steps": "2",
+    "Height": "{45cm}",
+    "Weight": "{3.4kg}",
+    "Frame": "White painted steel"
+  },
+  "keywords": [
+    "step stool",
+    "kitchen step",
+    "small ladder",
+    "caravan",
+    "bathroom stool"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f0f1f2",
+      "stock": 26,
+      "source": "B07WTFY4N8",
+      "model": "B07WTFY4N8",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "3d/3d24cad5.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "open on the floor beside a shelf unit",
+          "source": "70/702266b8.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "folded, showing both matted treads",
+          "source": "70/70e9eaa4.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "detail",
+          "note": "the red catch and hinge",
+          "source": "13/13ca747b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lives by the fridge",
+      "text": "Slim when folded and fits in the gap. I use it daily.",
+      "name": "Ilse V.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Solid",
+      "text": "No wobble on tiles. It is heavier than a plastic one.",
+      "name": "Omar B.",
+      "date": "2026-08-03"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Low for me",
+      "text": "Gets me to the second shelf, not the third. I should have bought the ladder.",
+      "name": "Pia S.",
+      "date": "2026-11-05"
+    }
+  ]
+}

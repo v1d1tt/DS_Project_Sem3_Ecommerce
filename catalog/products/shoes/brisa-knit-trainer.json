@@ -1,0 +1,143 @@
+{
+  "item": 161018,
+  "name": "Brisa knit trainer",
+  "maker": "Harbour Lane",
+  "category": "trainers",
+  "price": 36,
+  "added": "2025-05-28",
+  "summary": "A light knit trainer with a sock collar and a curved white sole.",
+  "description": "The open knit lets air through on warm days and also lets rain through, so keep Brisa for dry ones. The collar pulls on like a sock and the laces only tune the fit across the top. The sole curves up at heel and toe, which helps a brisk walk roll along.",
+  "highlights": [
+    "Sock collar pulls straight on",
+    "Open knit upper",
+    "Curved white sole"
+  ],
+  "size": {
+    "w": 9,
+    "d": 25,
+    "h": 11
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "cotton",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Cotton knit",
+    "Fastening": "Pull on, with laces",
+    "Toe": "Round"
+  },
+  "care": "Wipe the sole and brush the knit. Air dry away from heaters.",
+  "keywords": [
+    "sneaker",
+    "running shoe",
+    "walking shoe",
+    "gym shoe",
+    "knit sneaker",
+    "sock trainer"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Denim blue",
+      "family": "blue",
+      "swatch": "#466089",
+      "stock": [
+        17,
+        14,
+        19,
+        7,
+        1,
+        3
+      ],
+      "source": "B0845BQBX4",
+      "photos": [
+        {
+          "file": "denim-blue-1",
+          "kind": "main",
+          "source": "db/dbac7fb7.jpg"
+        },
+        {
+          "file": "denim-blue-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "d5/d51834ef.jpg"
+        },
+        {
+          "file": "denim-blue-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "d8/d822ec70.jpg"
+        },
+        {
+          "file": "denim-blue-4",
+          "kind": "detail",
+          "note": "close view of the knit and laces",
+          "source": "6b/6b665f0e.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dusty pink",
+      "family": "pink",
+      "swatch": "#cf9c98",
+      "stock": [
+        13,
+        20,
+        15,
+        5,
+        5,
+        17
+      ],
+      "source": "B0845BQBZN",
+      "photos": [
+        {
+          "file": "dusty-pink-1",
+          "kind": "main",
+          "source": "5d/5d344c63.jpg"
+        },
+        {
+          "file": "dusty-pink-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "fe/fe181788.jpg"
+        },
+        {
+          "file": "dusty-pink-3",
+          "kind": "detail",
+          "note": "close view of the knit",
+          "source": "77/7778b0bd.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cool on the commute",
+      "text": "My feet stay cool on the train and the walk after it. I never retie them, I just step in.",
+      "name": "Ana P.",
+      "date": "2026-09-14"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Snug across the top",
+      "text": "Good once worn in, but the first week the collar gripped my instep. Wide feet should think about it.",
+      "name": "Meera K.",
+      "date": "2026-07-02"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Not for wet grass",
+      "text": "Soaked through on a ten minute walk across the park. Fine indoors and on dry pavement.",
+      "name": "Sian E.",
+      "date": "2026-10-30"
+    }
+  ]
+}

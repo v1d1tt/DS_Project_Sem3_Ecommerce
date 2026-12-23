@@ -1,0 +1,100 @@
+{
+  "item": 183053,
+  "name": "Vintage pearl cocktail ring",
+  "maker": "Ines Marr",
+  "category": "rings",
+  "price": 64,
+  "added": "2026-01-14",
+  "summary": "One large freshwater pearl held high on a pierced, stone set band.",
+  "description": "The pearl is the whole point and stands well above the finger. Under it the sides are cut into open scrollwork and lined with small cubic zirconia. It is a ring for an evening rather than for typing or washing up.",
+  "highlights": [
+    "Freshwater cultured pearl",
+    "Pierced scroll sides",
+    "Platinum plated sterling silver"
+  ],
+  "size": {
+    "w": 2.2,
+    "d": 1.2,
+    "h": 3
+  },
+  "photoWidth": 2.6,
+  "sizeFrom": "photo",
+  "materials": [
+    "silver",
+    "crystal"
+  ],
+  "specs": {
+    "Metal": "Platinum plated sterling silver",
+    "Pearl": "Freshwater cultured",
+    "Stones": "Cubic zirconia"
+  },
+  "care": "Wipe the pearl with a soft cloth after wear.",
+  "keywords": [
+    "pearl ring",
+    "cocktail ring",
+    "statement ring",
+    "vintage style",
+    "big pearl",
+    "evening"
+  ],
+  "colours": [
+    {
+      "name": "White pearl",
+      "family": "white",
+      "swatch": "#efebe2",
+      "stock": 28,
+      "source": "B0154UQXEC",
+      "photos": [
+        {
+          "file": "white-pearl-1",
+          "kind": "main",
+          "source": "7f/7f909365.jpg"
+        },
+        {
+          "file": "white-pearl-2",
+          "kind": "angle",
+          "note": "seen at an angle showing the side work",
+          "source": "e3/e3a30abb.jpg"
+        },
+        {
+          "file": "white-pearl-3",
+          "kind": "angle",
+          "note": "side view through the band",
+          "source": "bc/bc8523dd.jpg"
+        },
+        {
+          "file": "white-pearl-4",
+          "kind": "scene",
+          "note": "shown on a grey hand outline for scale",
+          "source": "91/91dc3166.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Gets noticed",
+      "text": "Big, smooth, with a warm shine. My aunt tried to keep it.",
+      "name": "Vera S.",
+      "date": "2026-09-06"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "High profile",
+      "text": "Knocks on door frames until you get used to it.",
+      "name": "Lena W.",
+      "date": "2026-05-25"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Scroll work",
+      "text": "The sides are as nice to look at as the top.",
+      "name": "Nkechi O.",
+      "date": "2026-12-11"
+    }
+  ]
+}

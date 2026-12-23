@@ -1,0 +1,100 @@
+{
+  "item": 111096,
+  "name": "Facet table lamp",
+  "maker": "store",
+  "category": "table-lamps",
+  "price": 54,
+  "added": "2026-06-13",
+  "summary": "A faceted copper-finish base with a white linen shade, low and wide.",
+  "description": "The base is cast resin cut into flat faces, each catching the light differently, and finished in copper. It is shorter than most table lamps here, so it works on a chest of drawers below a mirror. Copper stands out most against dark wood or blue upholstery.",
+  "highlights": [
+    "Many-sided resin base",
+    "Copper finish",
+    "Smooth linen shade"
+  ],
+  "size": {
+    "w": 29.2,
+    "d": 29.2,
+    "h": 42.7,
+    "kg": 2.72
+  },
+  "materials": [
+    "resin",
+    "metal",
+    "linen"
+  ],
+  "specs": {
+    "Base": "Polyresin with a copper finish",
+    "Shade": "Linen",
+    "Bulb": "Included"
+  },
+  "keywords": [
+    "copper lamp",
+    "geometric lamp",
+    "bedside lamp",
+    "small lamp",
+    "accent lamp",
+    "glam lamp"
+  ],
+  "colours": [
+    {
+      "name": "Copper",
+      "family": "orange",
+      "swatch": "#b4653a",
+      "stock": 40,
+      "source": "B07374VCVN",
+      "model": "B07374VCVN",
+      "photos": [
+        {
+          "file": "copper-1",
+          "kind": "main",
+          "source": "6a/6a87a075.jpg"
+        },
+        {
+          "file": "copper-2",
+          "kind": "scene",
+          "note": "on a side table beside a blue sofa",
+          "source": "4d/4d168ac8.jpg"
+        },
+        {
+          "file": "copper-3",
+          "kind": "detail",
+          "note": "close view of the flat faces",
+          "source": "8a/8af6287c.jpg"
+        },
+        {
+          "file": "copper-4",
+          "kind": "angle",
+          "note": "seen from another side",
+          "source": "fb/fb880061.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Like a big copper pebble",
+      "text": "It makes the corner by the sofa. Solid, not hollow feeling.",
+      "name": "Zanele M.",
+      "date": "2026-08-13"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bright copper",
+      "text": "More orange than rose. I had to move it away from a pink cushion.",
+      "name": "Ines F.",
+      "date": "2026-10-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Paint chip",
+      "text": "One small chip on a corner out of the box. Turned to the back.",
+      "name": "Marek S.",
+      "date": "2026-05-19"
+    }
+  ]
+}

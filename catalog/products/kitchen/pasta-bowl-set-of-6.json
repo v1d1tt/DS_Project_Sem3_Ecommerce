@@ -1,0 +1,101 @@
+{
+  "item": 132050,
+  "name": "Pasta bowl set of 6",
+  "maker": "Hearthmoor",
+  "category": "dinnerware",
+  "price": 44,
+  "added": "2025-09-09",
+  "summary": "Six wide shallow stoneware bowls with a blue watercolour glaze.",
+  "description": "One shape that covers pasta, curry, grain salads and a second helping of soup. The low wall lets a fork get to the edge. Six of them stack into a short column that fits most shelves.",
+  "highlights": [
+    "Six bowls in the box",
+    "Watercolour print under a gloss glaze",
+    "Dishwasher and microwave safe"
+  ],
+  "size": {
+    "w": 22.2,
+    "d": 22.2,
+    "h": 5.1,
+    "kg": 3.1
+  },
+  "photoWidth": 22.2,
+  "materials": [
+    "stoneware"
+  ],
+  "attributes": {
+    "pieces": 6
+  },
+  "specs": {
+    "Across": "{22cm}",
+    "Depth": "{5cm}",
+    "Made in": "Portugal"
+  },
+  "keywords": [
+    "dinner bowls",
+    "shallow bowls",
+    "salad bowls",
+    "soup plates",
+    "blue bowls"
+  ],
+  "colours": [
+    {
+      "name": "Azure",
+      "family": "blue",
+      "swatch": "#8fb6d4",
+      "stock": 23,
+      "source": "B07QHJT8LV",
+      "photos": [
+        {
+          "file": "azure-1",
+          "kind": "main",
+          "source": "d9/d9f81d43.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "azure-2",
+          "kind": "scene",
+          "note": "holding sorbet on a wooden table",
+          "source": "47/477fadfa.jpg"
+        },
+        {
+          "file": "azure-3",
+          "kind": "angle",
+          "note": "one bowl seen from above",
+          "source": "77/77b5f659.jpg"
+        },
+        {
+          "file": "azure-4",
+          "kind": "detail",
+          "note": "close view of the brown edge",
+          "source": "f9/f9d8cfa4.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Used daily",
+      "text": "We stopped using our plates. Risotto, noodles, fruit, everything goes in these.",
+      "name": "Farah L.",
+      "date": "2026-05-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Pretty and practical",
+      "text": "The pool of turquoise in the middle is a nice surprise when the food is gone.",
+      "name": "Theo K.",
+      "date": "2026-07-09"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Not huge",
+      "text": "A good single portion. For a big salad meal I would want wider.",
+      "name": "Amara U.",
+      "date": "2026-11-12"
+    }
+  ]
+}

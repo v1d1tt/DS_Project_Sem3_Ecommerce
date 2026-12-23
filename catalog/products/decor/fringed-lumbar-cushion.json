@@ -1,0 +1,124 @@
+{
+  "item": 125062,
+  "name": "Fringed lumbar cushion",
+  "maker": "Merrow",
+  "category": "cushions",
+  "price": 34,
+  "added": "2025-08-05",
+  "summary": "A long cotton cushion with a knotted fringe down both short sides.",
+  "description": "A lumbar shape sits in the small of the back without taking half the seat. The fringe is knotted like macrame and hangs loose at the ends. The cotton cover zips off and the insert comes with it.",
+  "highlights": [
+    "Knotted fringe on two sides",
+    "Fits the small of the back",
+    "Cotton cover, hidden zip"
+  ],
+  "size": {
+    "w": 45.7,
+    "d": 7.6,
+    "h": 30.5,
+    "kg": 0.77
+  },
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Cover": "Cotton",
+    "Closure": "Hidden zip",
+    "Care": "Spot clean only"
+  },
+  "keywords": [
+    "lumbar pillow",
+    "macrame cushion",
+    "boho pillow",
+    "tassel cushion",
+    "rectangle cushion"
+  ],
+  "colours": [
+    {
+      "name": "Blush",
+      "family": "pink",
+      "swatch": "#c9a294",
+      "stock": 1,
+      "source": "B07JL5Q2XQ",
+      "model": "B07JL5Q2XQ",
+      "photos": [
+        {
+          "file": "blush-1",
+          "kind": "main",
+          "source": "e0/e09e74fb.jpg"
+        },
+        {
+          "file": "blush-2",
+          "kind": "scene",
+          "note": "on a grey sofa with a white cushion",
+          "source": "5c/5c145675.jpg"
+        },
+        {
+          "file": "blush-3",
+          "kind": "detail",
+          "note": "close view of the fringe",
+          "source": "5c/5c147bfc.jpg"
+        },
+        {
+          "file": "blush-4",
+          "kind": "detail",
+          "note": "close view of the weave",
+          "source": "53/53220025.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Sky blue",
+      "family": "blue",
+      "swatch": "#a9c2ce",
+      "stock": 26,
+      "source": "B07JLZC7JS",
+      "model": "B07JLZC7JS",
+      "photos": [
+        {
+          "file": "sky-blue-1",
+          "kind": "main",
+          "source": "c8/c8d13043.jpg"
+        },
+        {
+          "file": "sky-blue-2",
+          "kind": "scene",
+          "note": "on a cream armchair",
+          "source": "bc/bc3f3099.jpg"
+        },
+        {
+          "file": "sky-blue-3",
+          "kind": "detail",
+          "note": "close view of the fringe",
+          "source": "7d/7d6e4d15.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Saved my back",
+      "text": "It is in my desk chair all day. The fringe stays tidy.",
+      "name": "Megan T.",
+      "date": "2026-06-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fringe attracts cats",
+      "text": "Lovely colour. The cat thinks the knots are for him.",
+      "name": "Nils A.",
+      "date": "2026-07-29"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Smaller than expected",
+      "text": "I pictured a long bolster for the bed. It is much shorter than that.",
+      "name": "Rosa J.",
+      "date": "2026-11-22"
+    }
+  ]
+}

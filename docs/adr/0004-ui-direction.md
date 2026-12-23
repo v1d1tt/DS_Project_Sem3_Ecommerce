@@ -1,6 +1,6 @@
 # 0004: UI direction "card catalogue and spec sheet"
 
-Status: accepted, 2026-12-16
+Status: replaced by 0006, 2026-12-23
 
 ## Decision
 

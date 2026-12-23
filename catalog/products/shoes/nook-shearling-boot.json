@@ -1,0 +1,168 @@
+{
+  "item": 162040,
+  "name": "Nook shearling boot",
+  "maker": "Harbour Lane",
+  "category": "boots",
+  "price": 95,
+  "added": "2025-08-06",
+  "summary": "A short suede boot lined with shearling, with a split collar and flat sole.",
+  "description": "Pull it on over bare ankles or thick socks and the shearling does the rest. The collar is cut at an angle so it opens wide and sits flat under jeans. The sole is made to cope with the step outside to the bins as well as the floor indoors, though it is not a boot for slush.",
+  "highlights": [
+    "Shearling lining",
+    "Suede upper",
+    "Indoor and outdoor sole"
+  ],
+  "size": {
+    "w": 11,
+    "d": 27,
+    "h": 15
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Shaft height": 12
+  },
+  "materials": [
+    "suede",
+    "wool",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Suede",
+    "Lining": "Shearling",
+    "Fastening": "Pull on"
+  },
+  "care": "Brush the suede. Keep away from water and direct heat.",
+  "keywords": [
+    "slipper boots",
+    "winter boots",
+    "fur lined boots",
+    "ankle boots",
+    "cosy boots",
+    "womens boots"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Chestnut",
+      "family": "brown",
+      "swatch": "#ad6c34",
+      "stock": [
+        20,
+        11,
+        12,
+        8,
+        9,
+        13
+      ],
+      "source": "B0746JRX84",
+      "photos": [
+        {
+          "file": "chestnut-1",
+          "kind": "main",
+          "source": "0a/0ae194cf.jpg"
+        },
+        {
+          "file": "chestnut-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "1a/1ac1c91f.jpg"
+        },
+        {
+          "file": "chestnut-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "88/88b23a23.jpg"
+        },
+        {
+          "file": "chestnut-4",
+          "kind": "detail",
+          "note": "the lining seen from above",
+          "source": "00/00b26e02.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blush",
+      "family": "pink",
+      "swatch": "#eab4a4",
+      "stock": [
+        3,
+        4,
+        20,
+        18,
+        1,
+        14
+      ],
+      "source": "B0746JRX88",
+      "photos": [
+        {
+          "file": "blush-1",
+          "kind": "main",
+          "source": "86/86081f84.jpg"
+        },
+        {
+          "file": "blush-2",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "1f/1ff2791b.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#35405c",
+      "stock": [
+        7,
+        4,
+        8,
+        7,
+        4,
+        20
+      ],
+      "source": "B0746MWPFT",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "52/5220ec7b.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "b6/b612fb2c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Warm feet at last",
+      "text": "I work at a cold desk and these stay on all day. The pink is soft, not sugary.",
+      "name": "Freya L.",
+      "date": "2026-10-31"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Loose at first, then right",
+      "text": "The lining packs down, so do not size up.",
+      "name": "Sofia E.",
+      "date": "2026-09-23"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Keep them out of rain",
+      "text": "The suede spotted on the first drizzle. Lovely indoors.",
+      "name": "Dana K.",
+      "date": "2026-12-10"
+    }
+  ]
+}

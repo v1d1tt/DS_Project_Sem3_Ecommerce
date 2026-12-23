@@ -1,0 +1,101 @@
+{
+  "item": 151019,
+  "name": "Wooden table speaker",
+  "maker": "Voltry",
+  "category": "audio",
+  "price": 129,
+  "was": 149,
+  "added": "2026-05-01",
+  "summary": "A wood-cased wireless speaker with a gold grille and real knobs.",
+  "description": "Volume, treble and bass each have their own knob on the brass-coloured top plate, so you can change the sound without picking up a phone. Music comes in wirelessly or through the aux socket, and a USB port charges a device while it plays. It has no battery and stays plugged into the wall.",
+  "highlights": [
+    "Knobs for volume, treble and bass",
+    "Aux input and USB charging port",
+    "Mains powered"
+  ],
+  "size": {
+    "w": 34.9,
+    "d": 18.7,
+    "h": 20.5,
+    "kg": 4.7
+  },
+  "materials": [
+    "wood",
+    "metal"
+  ],
+  "attributes": {
+    "connection": "wireless"
+  },
+  "specs": {
+    "Connection": "Wireless and aux",
+    "Power": "40 W, mains",
+    "Case": "Wood with metal grille"
+  },
+  "keywords": [
+    "bluetooth speaker",
+    "retro speaker",
+    "vintage speaker",
+    "wooden speaker",
+    "kitchen radio"
+  ],
+  "colours": [
+    {
+      "name": "Walnut and gold",
+      "family": "brown",
+      "swatch": "#8a4a22",
+      "stock": 3,
+      "source": "B07HHM23QF",
+      "photos": [
+        {
+          "file": "walnut-and-gold-1",
+          "kind": "main",
+          "source": "27/272326a2.jpg"
+        },
+        {
+          "file": "walnut-and-gold-2",
+          "kind": "scene",
+          "note": "on a sideboard next to a stack of records",
+          "source": "1f/1f62ef49.jpg"
+        },
+        {
+          "file": "walnut-and-gold-3",
+          "kind": "angle",
+          "note": "seen from the back with the power cord",
+          "source": "b5/b5caf4fd.jpg"
+        },
+        {
+          "file": "walnut-and-gold-4",
+          "kind": "detail",
+          "note": "knobs and buttons on the top plate",
+          "source": "08/080282f7.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "A real piece of kit",
+      "text": "Heavier and bigger than I pictured, and the bass knob makes a clear difference.",
+      "name": "Theo R.",
+      "date": "2026-11-04"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Looks good in the kitchen",
+      "text": "Pairs quickly. I wish it ran without the cord so I could take it outside.",
+      "name": "Amara J.",
+      "date": "2026-06-30"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Check the width",
+      "text": "It did not fit the narrow shelf I bought it for. Sound is fine.",
+      "name": "Lars V.",
+      "date": "2026-04-14"
+    }
+  ]
+}

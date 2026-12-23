@@ -1,0 +1,144 @@
+{
+  "item": 111070,
+  "name": "Halo disc table lamp",
+  "maker": "store",
+  "category": "table-lamps",
+  "price": 85,
+  "was": 105,
+  "added": "2025-12-05",
+  "summary": "A thin stem and a flat disc with the LED built in, in three finishes.",
+  "description": "There is no shade and no bulb to change: the light comes from the underside of the disc and falls straight down on the table. The disc pivots at the top of the stem. It stays out of the way on a narrow console or a desk under a shelf.",
+  "highlights": [
+    "LED built into the disc",
+    "Disc pivots on the stem",
+    "Metal stem and base"
+  ],
+  "size": {
+    "w": 25.4,
+    "d": 25.4,
+    "h": 50.8
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "bulb": "LED built in"
+  },
+  "specs": {
+    "Light": "Integrated LED",
+    "Finish": "Pink, black or matt brass",
+    "Assembly": "15 to 30 minutes",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "led lamp",
+    "disc lamp",
+    "minimal lamp",
+    "desk light",
+    "pink lamp",
+    "console lamp"
+  ],
+  "colours": [
+    {
+      "name": "Blush pink",
+      "family": "pink",
+      "swatch": "#e9d3d1",
+      "stock": 17,
+      "source": "B082DPN7VL",
+      "model": "B082DPN7VL",
+      "photos": [
+        {
+          "file": "blush-pink-1",
+          "kind": "main",
+          "source": "eb/eb9d30f6.jpg"
+        },
+        {
+          "file": "blush-pink-2",
+          "kind": "scene",
+          "note": "on a small side table beside a mustard chair",
+          "source": "56/561fe6d2.jpg"
+        },
+        {
+          "file": "blush-pink-3",
+          "kind": "detail",
+          "note": "close view of the disc from above",
+          "source": "a6/a6d42637.jpg"
+        },
+        {
+          "file": "blush-pink-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "fa/fa0df0a1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#2a2a2c",
+      "stock": 4,
+      "source": "B082DPTNDH",
+      "model": "B082DPTNDH",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "97/9754586a.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "on a small side table beside a mustard chair",
+          "source": "27/27afa8cf.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Brass",
+      "family": "gold",
+      "swatch": "#c7ae78",
+      "stock": 34,
+      "source": "B082DP8455",
+      "model": "B082DP8455",
+      "photos": [
+        {
+          "file": "brass-1",
+          "kind": "main",
+          "source": "16/16e98d5a.jpg"
+        },
+        {
+          "file": "brass-2",
+          "kind": "scene",
+          "note": "on a small side table beside a mustard chair",
+          "source": "76/76833c26.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Takes up no room",
+      "text": "The base is the size of a saucer. My desk has two monitors and this still fits between them.",
+      "name": "Yusuf H.",
+      "date": "2026-03-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Pink is very pale",
+      "text": "Closer to off white in daylight. Nice all the same.",
+      "name": "Clara J.",
+      "date": "2026-09-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "One brightness only",
+      "text": "I wanted to dim it in the evening and you cannot. For working it is fine.",
+      "name": "Tobias E.",
+      "date": "2026-06-16"
+    }
+  ]
+}

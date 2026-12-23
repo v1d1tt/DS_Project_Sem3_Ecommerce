@@ -1,0 +1,95 @@
+{
+  "item": 191072,
+  "name": "Fencing and linesman pliers",
+  "maker": "Gripstone",
+  "category": "hand-tools",
+  "price": 32,
+  "added": "2026-08-12",
+  "summary": "A pair of heavy pliers for wire work, one with a hammer face and staple claw.",
+  "description": "The linesman pair grips, twists and cuts thick wire. The fencing pair adds a hammer face, a hooked end for pulling staples and notches for stretching and splicing. Between them a post and wire fence can be put right without going back to the shed.",
+  "highlights": [
+    "Two pliers for wire work",
+    "Hammer face and staple puller",
+    "Hardened cutting edges"
+  ],
+  "size": {
+    "w": 9.5,
+    "d": 27,
+    "h": 3.5,
+    "kg": 1.37
+  },
+  "photoWidth": 35,
+  "materials": [
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 2
+  },
+  "specs": {
+    "Pieces": "2",
+    "Linesman": "{30cm} long",
+    "Fencing": "{27cm} long"
+  },
+  "keywords": [
+    "wire pliers",
+    "fence tool",
+    "staple puller",
+    "farm",
+    "garden fence"
+  ],
+  "colours": [
+    {
+      "name": "Black and red",
+      "family": "black",
+      "swatch": "#232022",
+      "stock": 30,
+      "source": "B07TYKPRKR",
+      "photos": [
+        {
+          "file": "black-and-red-1",
+          "kind": "main",
+          "source": "99/9970943e.jpg"
+        },
+        {
+          "file": "black-and-red-2",
+          "kind": "angle",
+          "note": "both pairs side by side",
+          "source": "3c/3c3284e6.jpg"
+        },
+        {
+          "file": "black-and-red-3",
+          "kind": "detail",
+          "note": "the dipped handle ends",
+          "source": "15/1535a012.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fence fixed",
+      "text": "Pulled the old staples and put new ones in with the same tool. Neat idea.",
+      "name": "Liam F.",
+      "date": "2026-06-16"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stiff at first",
+      "text": "Needed a drop of oil and a day of use before they swung freely.",
+      "name": "Nadia H.",
+      "date": "2026-09-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Not just fences",
+      "text": "I use the small notches for heavy picture wire.",
+      "name": "Tomas Z.",
+      "date": "2026-11-27"
+    }
+  ]
+}

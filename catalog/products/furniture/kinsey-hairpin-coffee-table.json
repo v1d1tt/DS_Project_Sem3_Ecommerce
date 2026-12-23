@@ -1,0 +1,104 @@
+{
+  "item": 105072,
+  "name": "Kinsey hairpin coffee table",
+  "maker": "Larkwell",
+  "category": "coffee-side-tables",
+  "price": 159,
+  "added": "2025-11-13",
+  "summary": "A long walnut-look top with a hidden drawer on dark hairpin legs.",
+  "description": "The thick top seems to float on four bent metal rods. A shallow drawer is let into one long side and barely shows when shut. It is low, to go with a low sofa.",
+  "highlights": [
+    "Hidden shallow drawer",
+    "Walnut veneer top",
+    "Assembly takes 15 to 30 minutes"
+  ],
+  "size": {
+    "w": 119.9,
+    "d": 59.9,
+    "h": 39.9,
+    "kg": 20.5
+  },
+  "materials": [
+    "mdf",
+    "metal",
+    "wood"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Top": "Engineered wood, walnut veneer",
+    "Legs": "Dark painted metal",
+    "Assembly": "15 to 30 minutes"
+  },
+  "care": "Wipe with a soft dry cloth. Use coasters.",
+  "keywords": [
+    "coffee table",
+    "hairpin leg table",
+    "walnut table",
+    "mid century coffee table",
+    "low table",
+    "table with drawer"
+  ],
+  "colours": [
+    {
+      "name": "Walnut",
+      "family": "brown",
+      "swatch": "#8a5a38",
+      "stock": 8,
+      "source": "B072ZMVR53",
+      "model": "B072ZMVR53",
+      "photos": [
+        {
+          "file": "walnut-1",
+          "kind": "main",
+          "source": "5d/5d6bf1f8.jpg"
+        },
+        {
+          "file": "walnut-2",
+          "kind": "scene",
+          "note": "in front of a cream sofa by a tall window",
+          "source": "96/96001201.jpg"
+        },
+        {
+          "file": "walnut-3",
+          "kind": "angle",
+          "note": "with the drawer open",
+          "source": "a3/a3ada0e5.jpg"
+        },
+        {
+          "file": "walnut-4",
+          "kind": "detail",
+          "note": "close view of the drawer",
+          "source": "b1/b189c2f7.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Nobody finds the drawer",
+      "text": "That is where the good chocolate lives. The top looks more expensive than it was.",
+      "name": "Andrei T.",
+      "date": "2026-10-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Legs on in minutes",
+      "text": "Sturdy once tightened. Check the bolts after a month, ours loosened a touch.",
+      "name": "Keira M.",
+      "date": "2026-05-24"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Long",
+      "text": "It runs most of the length of our sofa. Handsome, but walk the room with tape first.",
+      "name": "Javier U.",
+      "date": "2026-08-18"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "item": 131086,
+  "name": "12-cup muffin tin",
+  "maker": "store",
+  "category": "cookware",
+  "price": 15.5,
+  "added": "2026-04-09",
+  "summary": "Non-stick steel muffin tin with red silicone grips at both ends.",
+  "description": "Twelve cups in three rows for muffins, small quiches or frozen portions of sauce. The grips give an oven glove something to hold, so a thumb does not end up in a cake. It fits a standard oven with the grips front and back or side to side.",
+  "highlights": [
+    "Silicone grips at each end",
+    "Non-stick carbon steel",
+    "Twelve cups for one batch"
+  ],
+  "size": {
+    "w": 36.8,
+    "d": 28.2,
+    "h": 5.5,
+    "kg": 0.92
+  },
+  "photoWidth": 40,
+  "materials": [
+    "steel",
+    "silicone"
+  ],
+  "specs": {
+    "Cups": "12",
+    "Body": "Carbon steel, non-stick"
+  },
+  "care": "Wash by hand. Do not cut cakes in the tin.",
+  "keywords": [
+    "cupcake pan",
+    "muffin pan",
+    "baking tray",
+    "bakeware",
+    "yorkshire pudding tin"
+  ],
+  "colours": [
+    {
+      "name": "Grey with red grips",
+      "family": "grey",
+      "swatch": "#8b827a",
+      "stock": 23,
+      "source": "B08443TTS8",
+      "photos": [
+        {
+          "file": "grey-with-red-grips-1",
+          "kind": "main",
+          "source": "be/be99cc6d.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "grey-with-red-grips-2",
+          "kind": "scene",
+          "note": "on a white counter beside a bowl",
+          "source": "06/0681abfb.jpg"
+        },
+        {
+          "file": "grey-with-red-grips-3",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "95/958c66b7.jpg"
+        },
+        {
+          "file": "grey-with-red-grips-4",
+          "kind": "detail",
+          "note": "close view of a red grip",
+          "source": "da/daee98fe.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cakes pop out",
+      "text": "A light wipe of butter and every muffin lifted whole.",
+      "name": "Sofia B.",
+      "date": "2026-04-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Grips are handy",
+      "text": "Much easier to turn around halfway through. One cup had a tiny mark in the coating.",
+      "name": "Marcus J.",
+      "date": "2026-08-25"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Not for the dishwasher",
+      "text": "I ignored the hand wash advice and the finish went dull. My mistake, still a shame.",
+      "name": "Aoife K.",
+      "date": "2026-11-02"
+    }
+  ]
+}

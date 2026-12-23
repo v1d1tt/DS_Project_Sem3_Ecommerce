@@ -1,0 +1,137 @@
+{
+  "item": 121087,
+  "name": "Pink dip-dye rug",
+  "maker": "Merrow",
+  "category": "rugs",
+  "price": 139,
+  "added": "2025-07-06",
+  "summary": "A pale rug with rows of pink drops, diamonds and loops that fade into each other.",
+  "description": "The pink is darker at the two ends and washes out toward the middle, so the pattern still shows under a coffee table. It is tufted by hand in loops with a medium pile. It suits a bedroom or a child's room that needs colour underfoot.",
+  "highlights": [
+    "Tufted by hand",
+    "Darker ends, pale middle",
+    "Medium pile"
+  ],
+  "size": {
+    "w": 121.9,
+    "d": 182.9,
+    "h": 0.8,
+    "kg": 6.8
+  },
+  "photoWidth": 130,
+  "materials": [
+    "wool",
+    "cotton"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Weave": "Hand tufted loop",
+    "Pile": "Medium",
+    "Pad": "Sold separately"
+  },
+  "keywords": [
+    "pink rug",
+    "bedroom rug",
+    "moroccan style",
+    "ombre rug",
+    "girls room",
+    "nursery carpet"
+  ],
+  "sizes": [
+    {
+      "name": "Small",
+      "w": 121.9,
+      "d": 182.9,
+      "h": 0.8,
+      "price": 139
+    },
+    {
+      "name": "Medium",
+      "w": 152.4,
+      "d": 243.8,
+      "h": 0.8,
+      "price": 209
+    },
+    {
+      "name": "Large",
+      "w": 243.8,
+      "d": 304.8,
+      "h": 0.8,
+      "price": 429
+    }
+  ],
+  "colours": [
+    {
+      "name": "Pink",
+      "family": "pink",
+      "swatch": "#cf5b86",
+      "stock": [
+        11,
+        20,
+        16
+      ],
+      "source": "B07B4YVDK5",
+      "model": "B07B4YVDK5",
+      "photos": [
+        {
+          "file": "pink-1",
+          "kind": "main",
+          "source": "e0/e0e83185.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "pink-2",
+          "kind": "scene",
+          "note": "under a mustard chair",
+          "source": "d5/d5ef59b7.jpg"
+        },
+        {
+          "file": "pink-3",
+          "kind": "detail",
+          "note": "close view of the pink drops",
+          "source": "6f/6f61cde8.jpg"
+        },
+        {
+          "file": "pink-4",
+          "kind": "detail",
+          "note": "with one edge rolled to show the back",
+          "source": "ec/ec3a7d66.jpg"
+        },
+        {
+          "file": "pink-5",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "ad/ada977c9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Daughter chose it",
+      "text": "The pink is raspberry rather than pastel, which pleased everyone. Easy to vacuum.",
+      "name": "Amara O.",
+      "date": "2026-04-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Nice under the bed",
+      "text": "I put it crosswise under the foot of the bed and both pink ends show. Some shedding.",
+      "name": "Lars E.",
+      "date": "2026-08-28"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small for a lounge",
+      "text": "At this size it floated in the middle of the living room. It moved to the study and works there.",
+      "name": "Mei C.",
+      "date": "2026-10-31"
+    }
+  ]
+}

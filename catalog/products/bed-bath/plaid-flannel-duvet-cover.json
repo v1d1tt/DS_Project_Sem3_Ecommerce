@@ -1,0 +1,127 @@
+{
+  "item": 141036,
+  "name": "Plaid flannel duvet cover",
+  "maker": "Softmere",
+  "category": "bedding",
+  "price": 46,
+  "added": "2026-05-04",
+  "summary": "A brushed cotton flannel duvet cover in a pale check with buttons at the opening.",
+  "description": "The cotton is brushed on both sides, so it feels warm rather than cold when you get into bed. The buttons are hidden and hold the duvet in. The check is quiet enough to sit with most walls. Pillowcases are not included.",
+  "highlights": [
+    "Brushed on both sides",
+    "Hidden button closure",
+    "Cover only, no pillowcases"
+  ],
+  "size": {
+    "w": 178,
+    "d": 234,
+    "h": 1,
+    "kg": 1.36
+  },
+  "photoWidth": 50,
+  "sizeFrom": "bullets",
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Fabric": "160 gram cotton flannel",
+    "Closure": "Hidden buttons",
+    "Care": "Machine wash and tumble dry",
+    "Origin": "Portugal"
+  },
+  "keywords": [
+    "flannel duvet",
+    "quilt cover",
+    "winter bedding",
+    "check bedding",
+    "comforter cover",
+    "warm bedding"
+  ],
+  "sizes": [
+    {
+      "name": "Single",
+      "w": 178,
+      "d": 234,
+      "h": 1,
+      "price": 46
+    },
+    {
+      "name": "Double",
+      "w": 229,
+      "d": 234,
+      "h": 1,
+      "price": 59
+    },
+    {
+      "name": "King",
+      "w": 269,
+      "d": 234,
+      "h": 1,
+      "price": 69
+    }
+  ],
+  "colours": [
+    {
+      "name": "Cream and blue plaid",
+      "family": "beige",
+      "swatch": "#e9e5da",
+      "stock": [
+        18,
+        19,
+        6
+      ],
+      "source": "B06XG1JBJ2",
+      "photos": [
+        {
+          "file": "cream-and-blue-plaid-1",
+          "kind": "main",
+          "source": "d2/d27f6078.jpg"
+        },
+        {
+          "file": "cream-and-blue-plaid-2",
+          "kind": "scene",
+          "note": "on a bed with white pillows",
+          "source": "87/87169276.jpg"
+        },
+        {
+          "file": "cream-and-blue-plaid-3",
+          "kind": "detail",
+          "note": "close view of the check",
+          "source": "1e/1e347a86.jpg"
+        },
+        {
+          "file": "cream-and-blue-plaid-4",
+          "kind": "detail",
+          "note": "close view of the button closure",
+          "source": "cf/cfd737e6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Winter only",
+      "text": "Far too warm for summer and just right from November. The buttons stay shut.",
+      "name": "Signe R.",
+      "date": "2026-03-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Soft",
+      "text": "It feels like a shirt. A little shrinkage, so do not overheat the dryer.",
+      "name": "Declan O.",
+      "date": "2026-09-26"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Narrow for two",
+      "text": "The single is a true single. Order up if you like it to hang over.",
+      "name": "Ana Q.",
+      "date": "2026-11-28"
+    }
+  ]
+}

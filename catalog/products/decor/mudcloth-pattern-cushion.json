@@ -1,0 +1,121 @@
+{
+  "item": 125021,
+  "name": "Mudcloth pattern cushion",
+  "maker": "Merrow",
+  "category": "cushions",
+  "price": 29,
+  "added": "2025-08-11",
+  "summary": "A square cushion printed with rows of small crosses, chevrons and dots.",
+  "description": "The pattern is taken from West African mudcloth and is drawn in pale lines on a solid ground. The cotton blend cover has a zip hidden along the bottom edge and comes off. The plump insert is included.",
+  "highlights": [
+    "Hidden bottom zip",
+    "Cotton blend cover",
+    "Insert included"
+  ],
+  "size": {
+    "w": 43.2,
+    "d": 7.6,
+    "h": 43.2,
+    "kg": 0.45
+  },
+  "materials": [
+    "cotton",
+    "polyester"
+  ],
+  "specs": {
+    "Cover": "74% cotton, 26% polyester",
+    "Insert": "Cotton shell, polyester fill",
+    "Zip": "Hidden, bottom edge"
+  },
+  "keywords": [
+    "throw pillow",
+    "patterned cushion",
+    "boho cushion",
+    "global pattern",
+    "sofa pillow"
+  ],
+  "colours": [
+    {
+      "name": "Spice",
+      "family": "orange",
+      "swatch": "#a8442a",
+      "stock": 7,
+      "source": "B074VLRN76",
+      "model": "B074VLRN76",
+      "photos": [
+        {
+          "file": "spice-1",
+          "kind": "main",
+          "source": "35/3551ae2a.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "spice-2",
+          "kind": "scene",
+          "note": "stacked with others on a leather chair",
+          "source": "02/025fe167.jpg"
+        },
+        {
+          "file": "spice-3",
+          "kind": "detail",
+          "note": "close view of the print",
+          "source": "dc/dce9c4f9.jpg"
+        },
+        {
+          "file": "spice-4",
+          "kind": "angle",
+          "note": "seen at a slight angle",
+          "source": "3d/3da8e2fb.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#2a3047",
+      "stock": 34,
+      "source": "B074VMBGCR",
+      "model": "B074VMBGCR",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "5d/5d774399.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "navy-2",
+          "kind": "detail",
+          "note": "close view of the print",
+          "source": "88/8852d8fb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good rust colour",
+      "text": "Sits well on a tan sofa. The print is crisp and has not faded in the sun yet.",
+      "name": "Dana R.",
+      "date": "2026-05-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Washed the cover",
+      "text": "Cold wash and hung up, came out fine. The zip is properly hidden.",
+      "name": "Kojo A.",
+      "date": "2026-08-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Firm",
+      "text": "A firmer insert than I expected, which I like for reading against.",
+      "name": "Sana B.",
+      "date": "2026-11-13"
+    }
+  ]
+}

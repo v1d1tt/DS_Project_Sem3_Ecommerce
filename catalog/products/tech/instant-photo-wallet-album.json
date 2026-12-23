@@ -1,0 +1,120 @@
+{
+  "item": 154047,
+  "name": "Instant photo wallet album",
+  "maker": "store",
+  "category": "office",
+  "price": 12,
+  "added": "2025-03-07",
+  "summary": "A padded snap-shut album for 108 small instant prints.",
+  "description": "Clear sleeves hold three mini instant prints to a page, both sides, for 108 in all. It is sized for prints of about {4.6cm} by {6.1cm}. The padded polyurethane cover closes with a strap through a loop, so pictures stay put in a bag. It is small enough to pass round a table.",
+  "highlights": [
+    "Holds 108 mini prints",
+    "Padded cover with strap",
+    "Three prints to a page"
+  ],
+  "size": {
+    "w": 11.4,
+    "d": 2.5,
+    "h": 19.1,
+    "kg": 0.16
+  },
+  "materials": [
+    "faux leather",
+    "plastic"
+  ],
+  "specs": {
+    "Holds": "108 prints",
+    "Print size": "{4.6cm} by {6.1cm}",
+    "Cover": "Polyurethane"
+  },
+  "keywords": [
+    "photo album",
+    "instant photos",
+    "mini prints",
+    "keepsake",
+    "photo wallet",
+    "gift"
+  ],
+  "colours": [
+    {
+      "name": "Flamingo pink",
+      "family": "pink",
+      "swatch": "#e5607c",
+      "stock": 27,
+      "source": "B07MP9YHK1",
+      "photos": [
+        {
+          "file": "flamingo-pink-1",
+          "kind": "main",
+          "source": "00/0095a196.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "flamingo-pink-2",
+          "kind": "detail",
+          "note": "open to show the clear sleeves",
+          "source": "44/44ce8bb4.jpg"
+        },
+        {
+          "file": "flamingo-pink-3",
+          "kind": "detail",
+          "note": "pages fanned out",
+          "source": "a5/a58a17f3.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cornflower blue",
+      "family": "blue",
+      "swatch": "#5f7fc4",
+      "stock": 26,
+      "source": "B07MHGKGD5",
+      "photos": [
+        {
+          "file": "cornflower-blue-1",
+          "kind": "main",
+          "source": "80/800301b5.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "cornflower-blue-2",
+          "kind": "detail",
+          "note": "open to show the clear sleeves",
+          "source": "5c/5cc23bcc.jpg"
+        },
+        {
+          "file": "cornflower-blue-3",
+          "kind": "detail",
+          "note": "pages fanned out",
+          "source": "62/6242a331.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Filled it at a wedding",
+      "text": "Guests slid their prints in as the night went on. Everything stayed in.",
+      "name": "Jess W.",
+      "date": "2026-08-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Tight sleeves",
+      "text": "Prints go in snugly. Use clean fingers or the film marks.",
+      "name": "Kiran P.",
+      "date": "2026-04-19"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Strap stitching",
+      "text": "The strap loop began to come away after a month in my bag.",
+      "name": "Matteo C.",
+      "date": "2026-12-05"
+    }
+  ]
+}
