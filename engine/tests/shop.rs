@@ -1,0 +1,625 @@
+//! Cart, orders and saved state under random events, against plain second
+//! calculations.
+
+mod common;
+
+use common::{CATALOG, Dice, catalog, store};
+use engine::Engine;
+use engine::catalog::{Catalog, PromoKind};
+use engine::types::{Address, Cart, Event, Order, Shop, Step};
+use proptest::prelude::*;
+use std::collections::{BTreeMap, BTreeSet};
+
+const START: i64 = 1_800_000_000_000;
+const DAY: i64 = 86_400_000;
+
+const STEPS: [Step; 8] = [
+    Step::Placed,
+    Step::Packed,
+    Step::Sent,
+    Step::Arriving,
+    Step::Delivered,
+    Step::Cancelled,
+    Step::ReturnAsked,
+    Step::Returned,
+];
+
+fn address() -> Address {
+    Address {
+        name: "Mara".into(),
+        line1: "Mill Road 1".into(),
+        city: "Portland".into(),
+        postcode: "97205".into(),
+        country: "United States".into(),
+        ..Address::default()
+    }
+}
+
+/// The cart calculated a second time, line by line, in the plainest way.
+fn check_money(c: &Catalog, cart: &Cart, ordered: bool) -> Result<(), TestCaseError> {
+    let (mut list, mut sub, mut grams, mut count, mut large) = (0i128, 0i128, 0i128, 0, false);
+    for l in &cart.lines {
+        let v = &c.variants[c.variant(&l.sku).unwrap() as usize];
+        let size = &c.products[v.product as usize].sizes[v.size];
+        prop_assert_eq!(l.stock, v.stock);
+        prop_assert_eq!(l.max, v.stock.min(c.store.max_per_line));
+        // 1 to the most, and 0 only when it is sold out.
+        prop_assert!(l.qty <= l.max && (l.qty > 0 || v.stock == 0));
+        prop_assert_eq!((l.price, l.was), (size.price, size.was));
+        prop_assert_eq!(l.total, u64::from(l.price) * u64::from(l.qty));
+        for _ in 0..l.qty {
+            sub += i128::from(size.price);
+            list += i128::from(size.was.unwrap_or(size.price));
+            grams += i128::from(size.size.g.unwrap_or(0));
+            count += 1;
+            let side = size.size.w.max(size.size.d).max(size.size.h);
+            large |= side > c.store.large.side || size.size.g.unwrap_or(0) > c.store.large.g;
+        }
+    }
+    prop_assert_eq!(i128::from(cart.subtotal), sub);
+    prop_assert_eq!(i128::from(cart.list_total), list);
+    prop_assert_eq!(i128::from(cart.g), grams);
+    prop_assert_eq!((cart.count, cart.large), (count, large));
+
+    let on: Vec<_> = cart.delivery.iter().filter(|d| d.on).collect();
+    prop_assert_eq!(on.len(), 1);
+    let on = on[0];
+    let mut off = 0;
+    let mut free_code = false;
+    if let Some(promo) = &cart.promo {
+        let rule = c
+            .store
+            .promos
+            .iter()
+            .find(|r| r.code == promo.code)
+            .unwrap();
+        let fits = sub >= i128::from(rule.from) && !(rule.first_order && ordered);
+        if fits {
+            match rule.kind {
+                PromoKind::Percent => {
+                    // Round half up in whole cents.
+                    let exact = sub * i128::from(rule.value);
+                    off = exact / 100 + i128::from(exact % 100 >= 50);
+                }
+                PromoKind::Amount => off = sub.min(i128::from(rule.value)),
+                PromoKind::Delivery => free_code = !large && on.id == c.store.delivery[0].id,
+            }
+        }
+        let works = fits && (rule.kind != PromoKind::Delivery || free_code);
+        prop_assert_eq!(
+            cart.promo_problem.is_none(),
+            works,
+            "{:?}",
+            &cart.promo_problem
+        );
+        prop_assert_eq!(i128::from(promo.amount), off);
+    } else {
+        prop_assert!(cart.promo_problem.is_none());
+    }
+    for d in &cart.delivery {
+        let rule = c.store.delivery.iter().find(|r| r.id == d.id).unwrap();
+        prop_assert_eq!(rule.large, large);
+        prop_assert_eq!(d.price, rule.price);
+    }
+    let rule = c.store.delivery.iter().find(|r| r.id == on.id).unwrap();
+    let missing = rule.free_from.map(|from| i128::from(from) - (sub - off));
+    let free = free_code || missing.is_some_and(|m| m <= 0);
+    prop_assert_eq!(on.free, free);
+    let pay = if free || count == 0 {
+        0
+    } else {
+        i128::from(rule.price)
+    };
+    prop_assert_eq!(i128::from(cart.delivery_price), pay);
+    let to_free = missing.filter(|_| !free && count > 0);
+    prop_assert_eq!(cart.to_free.map(i128::from), to_free);
+    prop_assert_eq!(i128::from(cart.total), sub - off + pay);
+    Ok(())
+}
+
+/// A few things of every sort: large, small, with sizes, nearly sold out.
+fn shelf(c: &Catalog) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    let mut take = |f: &dyn Fn(usize) -> bool, n: usize| {
+        let fitting = (0..c.variants.len()).filter(|&v| f(v)).step_by(7).take(n);
+        out.extend(fitting.map(|v| c.variants[v].sku.clone()));
+    };
+    let side = |v: usize| {
+        let v = &c.variants[v];
+        let s = c.products[v.product as usize].sizes[v.size].size;
+        s.w.max(s.d).max(s.h)
+    };
+    take(&|v| side(v) > 1200, 3);
+    take(&|v| side(v) < 500 && c.variants[v].stock > 9, 5);
+    take(&|v| c.variants[v].stock == 0, 2);
+    take(&|v| (1..4).contains(&c.variants[v].stock), 3);
+    let sized = |v: usize| c.products[c.variants[v].product as usize].sizes.len() > 1;
+    take(&|v| sized(v), 3);
+    out
+}
+
+fn event(dice: &mut Dice, c: &Catalog, shelf: &[String], shop: &Shop, at: i64) -> Event {
+    let sku = dice.pick(shelf).clone();
+    let item = c.products[c.variants[c.variant(&sku).unwrap() as usize].product as usize].item;
+    let numbers: Vec<String> = shop.orders.iter().map(|o| o.number.clone()).collect();
+    let number = |dice: &mut Dice| match numbers.len() {
+        0 => "Y-10470".to_string(),
+        n if dice.one_in(6) => format!("Y-{}", 10_460 + n),
+        _ => dice.pick(&numbers).clone(),
+    };
+    match dice.below(30) {
+        0..6 => Event::Add {
+            sku,
+            qty: dice.below(9) as u32,
+        },
+        6 | 7 => Event::Qty {
+            sku,
+            qty: dice.below(40) as u32,
+        },
+        8 => Event::Remove { sku },
+        9 | 10 => Event::Later { sku },
+        11 => Event::ToCart { sku },
+        12 => Event::RemoveLater { sku },
+        13 if dice.one_in(3) => Event::Empty,
+        13..16 => Event::Undo,
+        16 | 17 => Event::Redo,
+        18 | 19 => Event::Promo {
+            code: dice
+                .pick(&["firstinch", "BIGFIT", " PostFree ", "NOPE"])
+                .to_string(),
+        },
+        20 => Event::NoPromo,
+        21 | 22 => Event::Delivery {
+            id: dice
+                .pick(&["standard", "express", "two-person"])
+                .to_string(),
+        },
+        23 => Event::Place {
+            at,
+            email: "a@b.co".into(),
+            address: address(),
+            note: String::new(),
+        },
+        24..27 => {
+            let number = number(dice);
+            let order = shop.orders.iter().find(|o| o.number == number);
+            // Mostly a step that is possible.
+            let next = order
+                .map(|o| o.next.clone())
+                .filter(|n| !n.is_empty() && !dice.one_in(4));
+            let to = *dice.pick(next.as_deref().unwrap_or(&STEPS));
+            Event::Step { number, to, at }
+        }
+        27 => Event::Reorder {
+            number: number(dice),
+        },
+        28 => Event::Stock {
+            sku,
+            count: dice.below(12) as u32,
+        },
+        _ => {
+            let price = dice.below(90_000) as u32;
+            Event::Price {
+                item,
+                price,
+                was: dice.one_in(2).then_some(price + 500),
+            }
+        }
+    }
+}
+
+/// What a cart holds, without the words around it.
+fn held(cart: &Cart) -> (Vec<(String, u32)>, Vec<(String, u32)>, Option<String>) {
+    let list =
+        |lines: &[engine::types::Line]| lines.iter().map(|l| (l.sku.clone(), l.qty)).collect();
+    (
+        list(&cart.lines),
+        list(&cart.later),
+        cart.promo.as_ref().map(|p| p.code.clone()),
+    )
+}
+
+/// Notices about one click are not part of the state.
+fn quiet(mut shop: Shop) -> Shop {
+    shop.cart.notices.clear();
+    shop.notices.clear();
+    shop
+}
+
+proptest! {
+    #![proptest_config(ProptestConfig::with_cases(60))]
+    #[test]
+    fn a_shop_under_random_events(seed in any::<u64>()) {
+        let mut engine = store();
+        let mut c = catalog();
+        let shelf = shelf(&c);
+        let dice = &mut Dice(seed);
+        let mut at = START;
+        for _ in 0..80 {
+            at += dice.below(20) as i64 * DAY / 4;
+            let before = engine.shop();
+            let event = event(dice, &c, &shelf, &before, at);
+            let answer = engine.apply(event.clone());
+            let after = engine.shop();
+            let ok = answer.is_ok();
+            if let Ok(answer) = answer {
+                prop_assert_eq!(quiet(answer), quiet(after.clone()));
+            } else {
+                prop_assert_eq!(&after, &before, "an error changes nothing: {:?}", &event);
+            }
+
+            // Follow stock and prices in a second catalogue.
+            let mut move_stock = |order: &Order, back: bool| {
+                for l in &order.lines {
+                    let v = c.variant(&l.sku).unwrap() as usize;
+                    let stock = &mut c.variants[v].stock;
+                    *stock = if back { *stock + l.qty } else { *stock - l.qty };
+                }
+            };
+            match &event {
+                Event::Place { .. } if ok => {
+                    let order = &after.orders[0];
+                    let cart = &before.cart;
+                    move_stock(order, false);
+                    prop_assert_eq!(after.orders.len(), before.orders.len() + 1);
+                    prop_assert_eq!(&order.number, &format!("Y-{}", 10_482 + before.orders.len()));
+                    prop_assert_eq!((order.total, order.subtotal), (cart.total, cart.subtotal));
+                    prop_assert!(after.cart.undo.is_none() && after.cart.redo.is_none());
+                    prop_assert!(after.cart.lines.iter().all(|l| cart.lines.iter().any(|b| b.sku == l.sku && b.qty == 0)));
+                }
+                Event::Place { .. } => prop_assert_eq!(before.cart.count, 0),
+                Event::Step { number, to: to @ (Step::Cancelled | Step::Returned), .. } if ok => {
+                    let mut own = after.orders.iter();
+                    if let Some(order) = own.find(|o| o.number == *number) {
+                        prop_assert_eq!(order.step, *to);
+                        move_stock(order, true);
+                    } else {
+                        // A made-up order gave its things back: read the stock again.
+                        for order in engine_samples(&engine, number) { move_stock(&order, true); }
+                    }
+                }
+                Event::Stock { sku, count } => {
+                    let v = c.variant(sku).unwrap() as usize;
+                    c.variants[v].stock = *count;
+                }
+                Event::Price { item, price, was } => {
+                    c.set_price(c.product(*item).unwrap(), *price, *was);
+                }
+                Event::Undo if ok && before.cart.undo.is_some() => {
+                    engine.apply(Event::Redo).unwrap();
+                    prop_assert_eq!(held(&engine.shop().cart), held(&before.cart));
+                    engine.apply(Event::Undo).unwrap();
+                }
+                Event::Add { sku, qty } if ok => {
+                    let number = |s: &Shop| s.cart.lines.iter().find(|l| l.sku == *sku).map_or(0, |l| l.qty);
+                    let line = after.cart.lines.iter().find(|l| l.sku == *sku).unwrap();
+                    prop_assert_eq!(line.qty, (number(&before) + qty).min(line.max));
+                }
+                _ => {}
+            }
+            let ordered = after.orders.iter().any(|o| o.step != Step::Cancelled);
+            check_money(&c, &after.cart, ordered)?;
+        }
+
+        // The saved text brings everything back, also into a store that was used.
+        let shop = engine.shop();
+        let text = engine.save();
+        let mut other = store();
+        other.apply(Event::Add { sku: shelf[4].clone(), qty: 2 }).unwrap();
+        other.apply(Event::Price { item: c.products[0].item, price: 1, was: None }).unwrap();
+        for store in [&mut other, &mut engine] {
+            prop_assert_eq!(store.load(&text), shop.clone());
+            prop_assert_eq!(store.save(), text.clone());
+        }
+        // And the undo history works the same after it.
+        for _ in 0..5 {
+            prop_assert_eq!(engine.apply(Event::Undo).unwrap(), other.apply(Event::Undo).unwrap());
+        }
+    }
+
+    /// The model: only the step, and the day of the delivery.
+    #[test]
+    fn an_order_follows_the_table(moves in prop::collection::vec((0usize..8, 0i64..40), 1..25)) {
+        let mut engine = store();
+        let sku = shelf(&catalog())[4].clone();
+        engine.apply(Event::Add { sku, qty: 1 }).unwrap();
+        engine.apply(Event::Place { at: START, email: "a@b.co".into(), address: address(), note: String::new() }).unwrap();
+        let (mut step, mut at, mut delivered) = (Step::Placed, START, None);
+        for (to, days) in moves {
+            at += days * DAY;
+            let to = STEPS[to];
+            use Step::*;
+            let allowed = match (step, to) {
+                (Placed, Packed | Cancelled) | (Packed, Sent | Cancelled) => true,
+                (Sent, Arriving) | (Arriving, Delivered) => true,
+                (Delivered, ReturnAsked) => delivered.is_some_and(|d| at <= d + 60 * DAY),
+                (ReturnAsked, Returned | Delivered) => true,
+                _ => false,
+            };
+            let answer = engine.apply(Event::Step { number: "Y-10482".into(), to, at });
+            prop_assert_eq!(answer.is_ok(), allowed, "{:?} to {:?}", step, to);
+            if allowed {
+                step = to;
+                if to == Delivered && delivered.is_none() { delivered = Some(at); }
+                let order = &engine.shop().orders[0];
+                prop_assert_eq!(order.step, step);
+                prop_assert_eq!(order.can_cancel, matches!(step, Placed | Packed));
+                prop_assert_eq!(order.return_until, delivered.map(|d| d + 60 * DAY));
+            }
+        }
+    }
+}
+
+/// A made-up order that somebody worked on, as the desk knows it.
+fn engine_samples(engine: &Engine, number: &str) -> Vec<Order> {
+    let text: serde_json::Value = serde_json::from_str(&engine.save()).unwrap();
+    let orders: Vec<Order> = serde_json::from_value(text["orders"].clone()).unwrap();
+    orders.into_iter().filter(|o| o.number == number).collect()
+}
+
+fn said(engine: &mut Engine, event: Event) -> String {
+    engine.apply(event).unwrap_err()
+}
+
+#[test]
+fn every_missing_thing_has_its_own_sentence() {
+    let mut e = store();
+    let place = |address: Address, email: &str| Event::Place {
+        at: START,
+        email: email.into(),
+        address,
+        note: String::new(),
+    };
+    let mut sentences = vec![said(&mut e, place(address(), "a@b.co"))];
+    let sku = shelf(&catalog())[4].clone();
+    e.apply(Event::Add { sku, qty: 1 }).unwrap();
+    for cut in [
+        |a: &mut Address| a.name.clear(),
+        |a: &mut Address| a.line1 = "  ".into(),
+        |a: &mut Address| a.city.clear(),
+        |a: &mut Address| a.postcode.clear(),
+        |a: &mut Address| a.country.clear(),
+    ] {
+        let mut a = address();
+        cut(&mut a);
+        sentences.push(said(&mut e, place(a, "a@b.co")));
+    }
+    sentences.push(said(&mut e, place(address(), "")));
+    sentences.push(said(&mut e, place(address(), "a@b")));
+    let different: BTreeSet<&String> = sentences.iter().collect();
+    assert_eq!(different.len(), sentences.len(), "{sentences:?}");
+    e.apply(place(address(), "a@b.co")).unwrap();
+    let sent = Event::Step {
+        number: "Y-10482".into(),
+        to: Step::Sent,
+        at: START,
+    };
+    let sentence = said(&mut e, sent);
+    assert!(
+        sentence.contains("placed") && sentence.contains("sent"),
+        "{sentence}"
+    );
+}
+
+#[test]
+fn lists_have_their_limits() {
+    let mut e = store();
+    let items: Vec<u32> = catalog().products.iter().map(|p| p.item).take(20).collect();
+    for &item in &items {
+        e.apply(Event::View { item }).unwrap();
+    }
+    e.apply(Event::View { item: items[15] }).unwrap();
+    let recent: Vec<u32> = e.shop().recent.iter().map(|c| c.item).collect();
+    let mut want: Vec<u32> = items[8..]
+        .iter()
+        .rev()
+        .copied()
+        .filter(|i| *i != items[15])
+        .collect();
+    want.insert(0, items[15]);
+    assert_eq!(recent, want);
+
+    for &item in &items[..4] {
+        e.apply(Event::Compare { item, on: true }).unwrap();
+    }
+    e.apply(Event::Compare {
+        item: items[0],
+        on: true,
+    })
+    .unwrap();
+    said(
+        &mut e,
+        Event::Compare {
+            item: items[4],
+            on: true,
+        },
+    );
+    assert_eq!(e.shop().compare.len(), 4);
+    e.apply(Event::Save {
+        item: items[1],
+        on: true,
+    })
+    .unwrap();
+    e.apply(Event::Save {
+        item: items[2],
+        on: true,
+    })
+    .unwrap();
+    e.apply(Event::Save {
+        item: items[1],
+        on: false,
+    })
+    .unwrap();
+    assert_eq!(
+        e.shop().saved.iter().map(|c| c.item).collect::<Vec<_>>(),
+        [items[2]]
+    );
+}
+
+#[test]
+fn an_order_makes_a_product_more_popular() {
+    let mut e = store();
+    let c = catalog();
+    let place = |c: &str, e: &Engine| {
+        let all = e.popular(None, Some(c), 200);
+        all.iter().map(|c| c.item).collect::<Vec<_>>()
+    };
+    // Something that sells badly, with enough stock.
+    let last = *place("glasses-mugs", &e).last().unwrap();
+    let p = &c.products[c.product(last).unwrap() as usize];
+    let sku = c.variants[p.first_variant as usize].sku.clone();
+    e.apply(Event::Stock {
+        sku: sku.clone(),
+        count: 500,
+    })
+    .unwrap();
+    for i in 0..10 {
+        e.apply(Event::Add {
+            sku: sku.clone(),
+            qty: 20,
+        })
+        .unwrap();
+        e.apply(Event::Place {
+            at: START + i,
+            email: "a@b.co".into(),
+            address: address(),
+            note: String::new(),
+        })
+        .unwrap();
+    }
+    assert_eq!(place("glasses-mugs", &e)[0], last);
+    for i in 0..10 {
+        let number = format!("Y-{}", 10_482 + i);
+        e.apply(Event::Step {
+            number,
+            to: Step::Cancelled,
+            at: START + 20,
+        })
+        .unwrap();
+    }
+    assert_ne!(place("glasses-mugs", &e)[0], last);
+}
+
+#[test]
+fn a_product_that_is_gone_is_dropped_by_name() {
+    let mut e = store();
+    let c = catalog();
+    let skus = shelf(&c);
+    let (stays, goes) = (&skus[4], &skus[5]);
+    let gone = c.products[c.variants[c.variant(goes).unwrap() as usize].product as usize].clone();
+    e.apply(Event::Add {
+        sku: goes.clone(),
+        qty: 1,
+    })
+    .unwrap();
+    e.apply(Event::Add {
+        sku: stays.clone(),
+        qty: 1,
+    })
+    .unwrap();
+    e.apply(Event::Save {
+        item: gone.item,
+        on: true,
+    })
+    .unwrap();
+    let text = e.save();
+    // The same file without this product.
+    let mut file: serde_json::Value = serde_json::from_str(CATALOG).unwrap();
+    file["orders"] = serde_json::json!([]);
+    let products = file["products"].as_array_mut().unwrap();
+    products.retain(|p| p["item"] != gone.item);
+    let mut e = Engine::new(&file.to_string()).unwrap();
+    let shop = e.load(&text);
+    assert_eq!(shop.cart.lines.len(), 1);
+    assert_eq!(shop.cart.undo, None);
+    let sentence = format!("{} is no longer sold.", gone.name);
+    assert_eq!(shop.cart.notices, [sentence.clone()]);
+    assert_eq!(shop.notices, [sentence]);
+}
+
+#[test]
+fn the_desk_counts_and_sorts() {
+    let mut e = store();
+    let c = catalog();
+    let now = START + 5;
+    let first = e.desk(now);
+    assert_eq!(e.desk(now), first);
+    assert_eq!(first.queue.len(), 14);
+    assert!(first.queue.iter().all(|o| o.sample));
+    assert!(
+        first
+            .queue
+            .is_sorted_by_key(|o| (o.delivery.id != "express", o.promise[1], o.at))
+    );
+    assert!(first.low.len() <= 24 && first.top.len() == 10);
+    assert!(
+        first
+            .low
+            .is_sorted_by_key(|l| l.days_left.unwrap_or(u32::MAX))
+    );
+    assert!(
+        first
+            .departments
+            .is_sorted_by_key(|d| std::cmp::Reverse(d.revenue))
+    );
+    assert!(first.top.is_sorted_by_key(|t| std::cmp::Reverse(t.units)));
+    let agos: Vec<u32> = first.days.iter().map(|d| d.ago).collect();
+    assert_eq!(agos, (0..30).rev().collect::<Vec<_>>());
+
+    // The sums, counted straight from the old orders.
+    let mut orders = BTreeMap::new();
+    for o in c.past.iter().filter(|o| o.ago < 30) {
+        let day: &mut (u32, u32) = orders.entry(o.ago).or_default();
+        *day = (day.0 + 1, day.1 + o.products.len() as u32);
+    }
+    for d in &first.days {
+        assert_eq!(
+            (d.orders, d.units),
+            orders.get(&d.ago).copied().unwrap_or_default()
+        );
+    }
+    let revenue: u64 = first.days.iter().map(|d| d.revenue).sum();
+    assert_eq!(
+        revenue,
+        first.departments.iter().map(|d| d.revenue).sum::<u64>()
+    );
+
+    // Work on a made-up order, and an order of the visitor.
+    let sku = shelf(&c)[4].clone();
+    e.apply(Event::Add { sku, qty: 3 }).unwrap();
+    e.apply(Event::Place {
+        at: now,
+        email: "a@b.co".into(),
+        address: address(),
+        note: String::new(),
+    })
+    .unwrap();
+    let sample = first
+        .queue
+        .iter()
+        .find(|o| o.step == Step::Placed)
+        .unwrap()
+        .number
+        .clone();
+    for to in [Step::Packed, Step::Sent] {
+        e.apply(Event::Step {
+            number: sample.clone(),
+            to,
+            at: now,
+        })
+        .unwrap();
+    }
+    let text = e.save();
+    e.load(&text);
+    let desk = e.desk(now);
+    assert_eq!(desk.queue.len(), 14);
+    assert!(
+        desk.queue
+            .iter()
+            .any(|o| o.number == "Y-10482" && !o.sample)
+    );
+    assert_eq!(desk.counts.on_the_way, 1);
+    assert_eq!(desk.days[29].units, first.days[29].units + 3);
+    // Made-up orders are not orders of the visitor.
+    assert_eq!(e.shop().orders.len(), 1);
+}
