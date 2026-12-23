@@ -22,7 +22,7 @@ const stairs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
             <li><RouterLink to="/orders">Track an order</RouterLink></li>
             <li><RouterLink to="/help#delivery">Delivery</RouterLink></li>
             <li><RouterLink to="/help#returns">Returns within {{ store.returnsDays }} days</RouterLink></li>
-            <li><RouterLink to="/help#sizes">Shoe sizes</RouterLink></li>
+            <li><RouterLink to="/help#shoe-sizes">Shoe sizes</RouterLink></li>
             <li><RouterLink to="/help">All help</RouterLink></li>
           </ul>
         </nav>
