@@ -9,7 +9,6 @@ use crate::engine::Engine;
 use crate::lru::Lru;
 use crate::orders::{FIRST_NUMBER, LAST_NUMBER, check_address, check_time, number_of};
 use crate::types::{Address, Cart, Event, Fit, Order, Review, Shop, Step};
-use std::collections::BTreeMap;
 
 /// How many viewed products are remembered.
 pub(crate) const RECENT: usize = 12;
@@ -32,8 +31,8 @@ pub(crate) struct Visitor {
     /// The orders of the visitor, and the made-up orders of the desk that somebody
     /// worked on.
     pub orders: Vec<Order>,
-    /// New prices by item number: the price and the old price.
-    pub prices: BTreeMap<u32, (u32, Option<u32>)>,
+    /// New prices: item number, price and old price.
+    pub prices: Vec<(u32, u32, Option<u32>)>,
     /// The latest time that an event told. The engine has no clock.
     pub seen: i64,
 }
@@ -47,7 +46,7 @@ impl Default for Visitor {
             compare: Vec::new(),
             reviews: Vec::new(),
             orders: Vec::new(),
-            prices: BTreeMap::new(),
+            prices: Vec::new(),
             seen: 0,
         }
     }
@@ -479,7 +478,8 @@ impl Engine {
             first.or_insert_with(|| sizes.clone());
             self.catalog.set_price(product, price, was);
             self.index.price_changed(&self.catalog, product);
-            self.visitor.prices.insert(item, (price, was));
+            self.visitor.prices.retain(|p| p.0 != item);
+            self.visitor.prices.push((item, price, was));
             self.cache = Lru::new(crate::engine::CACHED);
         }
         Ok(())

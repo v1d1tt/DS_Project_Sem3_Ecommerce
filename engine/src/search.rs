@@ -15,9 +15,10 @@
 
 use crate::bits::Bits;
 use crate::catalog::{AttributeKind, Catalog, Product};
+use crate::order::sort_by;
 use crate::text::{is_filler, stem, words};
 use crate::trie::Trie;
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Weights are times ten, so that extra fields can add a little.
 const NAME: u32 = 80;
@@ -76,7 +77,7 @@ struct Field {
 #[derive(Default)]
 struct Hits {
     /// Weight and kind of field; one field counts once.
-    fields: BTreeSet<(u32, bool)>,
+    fields: Vec<(u32, bool)>,
     head: bool,
     category: bool,
 }
@@ -141,7 +142,10 @@ pub fn phrase_key(words: &[String]) -> String {
 
 impl Hits {
     fn add(&mut self, field: &Field, head: bool) {
-        self.fields.insert((field.weight, field.synonyms));
+        let kind = (field.weight, field.synonyms);
+        if !self.fields.contains(&kind) {
+            self.fields.push(kind);
+        }
         self.head |= head;
         self.category |= head && field.category;
     }
@@ -247,7 +251,7 @@ impl Search {
     fn add(&mut self, catalog: &Catalog, kinds: &HashSet<String>, (i, p): (u32, &Product)) {
         // One word can be found in many fields, so collect first.
         let mut found: BTreeMap<u32, Hits> = BTreeMap::new();
-        let mut in_groups: BTreeMap<usize, Hits> = BTreeMap::new();
+        let mut in_groups: BTreeMap<u32, Hits> = BTreeMap::new();
         for field in fields(catalog, kinds, p) {
             for (at, w) in field.words.iter().enumerate() {
                 if !is_filler(w) {
@@ -261,7 +265,7 @@ impl Search {
                     let groups = self.groups.get(&phrase_key(&field.words[from..to]));
                     for &g in groups.into_iter().flatten() {
                         let head = field.heads.contains(&(to - 1));
-                        in_groups.entry(g).or_default().add(&field, head);
+                        in_groups.entry(g as u32).or_default().add(&field, head);
                     }
                 }
             }
@@ -270,7 +274,7 @@ impl Search {
             self.postings[term as usize].push(hits.posting(i));
         }
         for (g, hits) in in_groups {
-            self.group_postings[g].push(hits.posting(i));
+            self.group_postings[g as usize].push(hits.posting(i));
         }
         let kept = words(&p.name).into_iter().filter(|w| !is_filler(w));
         let name: Vec<u32> = kept.map(|w| self.term(&w)).collect();
@@ -331,8 +335,8 @@ impl Search {
     }
 
     /// For every word the synonym groups of the phrases it is part of.
-    fn meanings(&self, words: &[Word]) -> Vec<BTreeSet<usize>> {
-        let mut out = vec![BTreeSet::new(); words.len()];
+    fn meanings(&self, words: &[Word]) -> Vec<Vec<usize>> {
+        let mut out = vec![Vec::new(); words.len()];
         let texts: Vec<String> = words.iter().map(|w| w.text.clone()).collect();
         for from in 0..texts.len() {
             for to in from + 1..=texts.len().min(from + LONGEST_PHRASE) {
@@ -490,7 +494,10 @@ impl Search {
         let ids = self.trie.under(prefix);
         let mut words: Vec<&Written> = ids.iter().map(|&i| &self.written[i as usize]).collect();
         words.retain(|w| w.use_ > 0);
-        words.sort_by_key(|w| (u32::MAX - w.use_, w.text.len(), &w.text));
+        sort_by(&mut words, &|a, b| {
+            let by_use = b.use_.cmp(&a.use_);
+            by_use.then((a.text.len(), &a.text).cmp(&(b.text.len(), &b.text)))
+        });
         words.iter().map(|w| w.text.as_str()).collect()
     }
 
@@ -499,7 +506,10 @@ impl Search {
         let ids = self.phrase_trie.under(prefix);
         let mut found: Vec<&(String, u32)> =
             ids.iter().map(|&i| &self.phrases[i as usize]).collect();
-        found.sort_by_key(|(text, use_)| (u32::MAX - use_, text.len(), text));
+        sort_by(&mut found, &|a, b| {
+            b.1.cmp(&a.1)
+                .then((a.0.len(), &a.0).cmp(&(b.0.len(), &b.0)))
+        });
         found.iter().map(|(text, _)| text.as_str()).collect()
     }
 }

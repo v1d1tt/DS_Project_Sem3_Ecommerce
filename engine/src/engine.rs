@@ -8,7 +8,7 @@ use crate::search::Search;
 use crate::shop::Visitor;
 use crate::text;
 use crate::types::{Card, Listing};
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{HashMap, HashSet};
 
 /// How many listings are remembered. Enough for "back" and for filters that go
 /// on and off.
@@ -35,17 +35,20 @@ pub struct Engine {
     /// The stock of every variant in the catalogue file.
     pub(crate) first_stock: Vec<u32>,
     /// The sizes, with their prices, of every product that got a new price.
-    pub(crate) first_sizes: BTreeMap<u32, Vec<SizeChoice>>,
+    pub(crate) first_sizes: HashMap<u32, Vec<SizeChoice>>,
 }
 
 /// Colour names of one word that at least two products have, without the words
 /// that mean something else first: materials and synonyms.
 fn colour_names(catalog: &Catalog) -> HashSet<String> {
-    let mut products: BTreeMap<String, BTreeSet<u32>> = BTreeMap::new();
+    let mut seen: HashSet<(String, u32)> = HashSet::new();
+    let mut products: HashMap<String, u32> = HashMap::new();
     for p in &catalog.products {
         for c in &p.colours {
-            if let [word] = text::words(&c.name).as_slice() {
-                products.entry(word.clone()).or_default().insert(p.item);
+            if let [word] = text::words(&c.name).as_slice()
+                && seen.insert((word.clone(), p.item))
+            {
+                *products.entry(word.clone()).or_default() += 1;
             }
         }
     }
@@ -54,7 +57,7 @@ fn colour_names(catalog: &Catalog) -> HashSet<String> {
     let taken: HashSet<String> = taken.flat_map(|t| text::words(t)).collect();
     let common = products
         .into_iter()
-        .filter(|(word, of)| of.len() >= 2 && !taken.contains(word));
+        .filter(|(word, of)| *of >= 2 && !taken.contains(word));
     common.map(|(word, _)| word).collect()
 }
 
@@ -77,7 +80,7 @@ impl Engine {
             colour_names: colour_names(&catalog),
             most_units: units.iter().copied().max().unwrap_or(0),
             first_stock: catalog.variants.iter().map(|v| v.stock).collect(),
-            first_sizes: BTreeMap::new(),
+            first_sizes: HashMap::new(),
             catalog,
             past_units: units.clone(),
             units,

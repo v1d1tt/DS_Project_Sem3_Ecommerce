@@ -4,6 +4,8 @@
 //! Adjacency lists hold `(neighbour, weight)` pairs. Finding an edge scans one
 //! list, so the cost of an update grows with the degree of the node.
 
+use crate::order::sort_by;
+
 /// An undirected weighted graph over nodes `0..n`. No self edges.
 #[derive(Debug, Clone)]
 pub struct CoGraph {
@@ -23,7 +25,7 @@ impl CoGraph {
     pub fn add_basket(&mut self, basket: &[u32]) {
         let n = self.adj.len() as u32;
         let mut ids: Vec<u32> = basket.iter().copied().filter(|&id| id < n).collect();
-        ids.sort_unstable();
+        sort_by(&mut ids, &|a, b| a.cmp(b));
         ids.dedup();
         for (i, &a) in ids.iter().enumerate() {
             for &b in &ids[i + 1..] {
@@ -49,7 +51,7 @@ impl CoGraph {
             return Vec::new();
         };
         let mut sorted: Vec<(u32, u32)> = list.iter().copied().filter(|e| e.1 >= least).collect();
-        sorted.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+        sort_by(&mut sorted, &|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
         sorted.truncate(k);
         sorted
     }

@@ -5,6 +5,7 @@
 //! set of products fits in a set of bits. A variant is one colour in one size:
 //! the thing that has a SKU and a stock.
 
+use crate::order::sort_by;
 use crate::types::{Photo, Size};
 use serde::Deserialize;
 use std::collections::{BTreeMap, HashMap};
@@ -421,7 +422,9 @@ impl Catalog {
 
         // Old orders name products by their place in the file.
         let mut order: Vec<usize> = (0..raw.products.len()).collect();
-        order.sort_by_key(|&i| raw.products[i].item);
+        sort_by(&mut order, &|&a, &b| {
+            raw.products[a].item.cmp(&raw.products[b].item)
+        });
         let mut place = vec![0u32; order.len()];
         for (new, &old) in order.iter().enumerate() {
             place[old] = new as u32;

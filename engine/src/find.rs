@@ -6,6 +6,7 @@ use crate::catalog::Colour;
 use crate::engine::Engine;
 use crate::filters::{Key, Limits, Sets, sets};
 use crate::limits::{Phrase, read};
+use crate::order::sort_by;
 use crate::search::Word;
 use crate::text::{self, Kind, is_filler, tokens};
 use crate::types::{Card, Correction, Query, Reading, ReadingKind, Sort};
@@ -167,7 +168,7 @@ impl Engine {
             }
             reading(m.kind, None, None, Some(m.value), m.start, m.end);
         }
-        readings.sort_by_key(|r| r.0);
+        sort_by(&mut readings, &|a, b| a.0.cmp(&b.0));
 
         let mut base = self.in_department(query.department.as_deref());
         let searched = kept.iter().any(|w| !is_filler(&w.text));

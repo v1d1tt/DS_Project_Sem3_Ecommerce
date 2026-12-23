@@ -8,11 +8,11 @@
 use crate::basket::{Basket, Change, Edit, Item, List, MOST_UNDO};
 use crate::engine::Engine;
 use crate::history::History;
+use crate::order::sort_by;
 use crate::orders::sane_time;
 use crate::shop::{COMPARED, News, Visitor};
 use crate::types::{Order, Review, Shop};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, BTreeSet};
 
 /// Changes when the shape changes. A text with another version is not read.
 const VERSION: u32 = 1;
@@ -21,7 +21,7 @@ const VERSION: u32 = 1;
 struct Saved {
     version: u32,
     /// Item numbers to names, to name things that are no longer sold.
-    names: BTreeMap<u32, String>,
+    names: Vec<(u32, String)>,
     cart: Vec<Item>,
     later: Vec<Item>,
     promo: Option<String>,
@@ -34,8 +34,8 @@ struct Saved {
     compare: Vec<u32>,
     reviews: Vec<Review>,
     orders: Vec<Order>,
-    stock: BTreeMap<String, i64>,
-    prices: BTreeMap<u32, (u32, Option<u32>)>,
+    stock: Vec<(String, i64)>,
+    prices: Vec<(u32, u32, Option<u32>)>,
     seen: i64,
 }
 
@@ -53,7 +53,10 @@ impl Engine {
         let items = in_lists.filter_map(|i| item_of(&i.sku));
         let others = v.saved.iter().chain(&v.compare).copied();
         let reviewed = v.reviews.iter().map(|r| r.item);
-        let names = items.chain(others).chain(reviewed).filter_map(|item| {
+        let mut named: Vec<u32> = items.chain(others).chain(reviewed).collect();
+        sort_by(&mut named, &|a, b| a.cmp(b));
+        named.dedup();
+        let names = named.into_iter().filter_map(|item| {
             let p = self.catalog.product(item)?;
             Some((item, self.catalog.products[p as usize].name.clone()))
         });
@@ -121,12 +124,12 @@ impl Engine {
                 self.set_stock(v, count as u32);
             }
         }
-        for (&item, &(price, was)) in &saved.prices {
+        for &(item, price, was) in &saved.prices {
             // A price that is too high was never set here: leave it out.
             let _ = self.set_price(item, price, was);
         }
-        let name = |item: u32| match saved.names.get(&item) {
-            Some(name) => name.clone(),
+        let name = |item: u32| match saved.names.iter().find(|n| n.0 == item) {
+            Some((_, name)) => name.clone(),
             None => format!("Product {item}"),
         };
         let gone = |item: u32| format!("{} is no longer sold.", name(item));
@@ -163,15 +166,14 @@ impl Engine {
         let delivery = saved.delivery.filter(|id| ways.iter().any(|d| d.id == *id));
 
         let mut known = |items: Vec<u32>, tell: bool| {
-            let mut seen = BTreeSet::new();
-            let mut out = Vec::new();
+            let mut out: Vec<u32> = Vec::new();
             for item in items {
                 if self.catalog.product(item).is_none() {
                     let notice = gone(item);
                     if tell && !news.shop.contains(&notice) {
                         news.shop.push(notice);
                     }
-                } else if seen.insert(item) {
+                } else if !out.contains(&item) {
                     out.push(item);
                 }
             }
@@ -186,9 +188,14 @@ impl Engine {
             v.recent.put(item, ());
         }
         let reviewed = saved.reviews.iter().map(|r| r.item).collect();
-        let mut reviewed: BTreeSet<u32> = known(reviewed, true).into_iter().collect();
+        let mut reviewed = known(reviewed, true);
         let mut reviews = saved.reviews;
-        reviews.retain(|r| (1..=5).contains(&r.stars) && reviewed.remove(&r.item));
+        reviews.retain(|r| {
+            let first = reviewed.iter().position(|i| *i == r.item);
+            // One review for each product.
+            let first = first.map(|i| reviewed.swap_remove(i));
+            first.is_some() && (1..=5).contains(&r.stars)
+        });
         v.reviews = reviews;
         for order in saved.orders {
             if order.is_sound() && v.orders.iter().all(|o| o.number != order.number) {

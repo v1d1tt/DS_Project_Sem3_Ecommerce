@@ -5,6 +5,7 @@ use crate::catalog::Catalog;
 use crate::engine::Engine;
 use crate::filters::Key;
 use crate::find::Found;
+use crate::order::sort_by;
 use crate::topk::top_k;
 use crate::types::{Card, Query, Rescue};
 
@@ -102,7 +103,7 @@ impl Engine {
             .into_iter()
             .filter_map(count);
         let mut out: Vec<Rescue> = limits.collect();
-        out.sort_by_key(|r| u32::MAX - r.total);
+        sort_by(&mut out, &|a, b| b.total.cmp(&a.total));
         let mut wider = Vec::new();
         if query.department.is_some() {
             let mut less = query.clone();

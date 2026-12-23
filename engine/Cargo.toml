@@ -13,7 +13,7 @@ types = ["dep:ts-rs"]
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
-ts-rs = { version = "12", optional = true }
+ts-rs = { version = "12", optional = true, features = ["no-serde-warnings"] }
 
 [dev-dependencies]
 proptest = "1.12.0"

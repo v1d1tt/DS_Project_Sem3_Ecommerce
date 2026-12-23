@@ -1,6 +1,7 @@
 //! What the search box offers during typing.
 
 use crate::engine::Engine;
+use crate::order::sort_by;
 use crate::search::{Word, phrase_key};
 use crate::text::{self, is_filler};
 use crate::types::{FoundCategory, Query, Suggestions};
@@ -43,7 +44,7 @@ impl Engine {
                 });
             }
         }
-        categories.sort_by_key(|c| u32::MAX - c.count);
+        sort_by(&mut categories, &|a, b| b.count.cmp(&a.count));
         categories.truncate(MOST_CATEGORIES);
         let best = self.ranked(&found, MOST_CARDS);
         Suggestions {

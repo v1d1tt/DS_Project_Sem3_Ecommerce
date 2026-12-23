@@ -8,9 +8,11 @@
 use crate::avl::OrderTree;
 use crate::bits::Bits;
 use crate::catalog::{AttributeKind, Catalog};
+use crate::order::sort_by;
 use crate::text;
 use crate::types::{Range, Space};
-use std::collections::{BTreeMap, HashMap};
+use std::cmp::Ordering;
+use std::collections::HashMap;
 
 /// Wall things thinner than this hang flat: turning them makes no sense.
 const FLAT: u32 = 150;
@@ -50,15 +52,18 @@ impl Values {
         value
     }
 
-    fn sort_by_key<K: Ord>(&mut self, key: impl FnMut(&Value) -> K) {
-        self.list.sort_by_key(key);
+    fn sort(&mut self, compare: &dyn Fn(&Value, &Value) -> Ordering) {
+        sort_by(&mut self.list, compare);
         let ids = self.list.iter().enumerate();
         self.by_id = ids.map(|(i, v)| (v.id.clone(), i)).collect();
     }
 
     /// Most products first, then by name.
     fn sort_by_use(&mut self) {
-        self.sort_by_key(|v| (u32::MAX - v.bits.count(), v.name.clone()));
+        self.sort(&|a, b| {
+            let by_use = b.bits.count().cmp(&a.bits.count());
+            by_use.then_with(|| a.name.cmp(&b.name))
+        });
     }
 
     /// The products with this value.
@@ -309,18 +314,13 @@ impl Index {
             index.price_changed(catalog, i);
             index.stock_changed(catalog, i);
         }
-        let places: BTreeMap<&str, usize> = catalog
-            .categories
-            .iter()
-            .enumerate()
-            .map(|(i, c)| (c.id.as_str(), i))
-            .collect();
-        let place = |v: &Value| places.get(v.id.as_str()).copied();
-        index.category.sort_by_key(place);
-        index.size_class.sort_by_key(|v| v.id.parse::<u32>().ok());
+        let place = |v: &Value| catalog.categories.iter().position(|c| c.id == v.id);
+        index.category.sort(&|a, b| place(a).cmp(&place(b)));
+        let class = |v: &Value| v.id.parse::<u32>().ok();
+        index.size_class.sort(&|a, b| class(a).cmp(&class(b)));
         index.colour.sort_by_use();
-        index.maker.sort_by_key(|v| v.name.clone());
-        index.material.sort_by_key(|v| v.name.clone());
+        index.maker.sort(&|a, b| a.name.cmp(&b.name));
+        index.material.sort(&|a, b| a.name.cmp(&b.name));
         for a in &catalog.attributes {
             let mut values = Values::default();
             let whole = |i: usize| products[i].attributes.get(&a.id)?.whole(a.kind);
@@ -334,7 +334,7 @@ impl Index {
                 values.sort_by_use();
             } else {
                 let number = |v: &Value| v.id.parse::<f64>().map_or(0, |n| (n * 1000.0) as u64);
-                values.sort_by_key(number);
+                values.sort(&|a, b| number(a).cmp(&number(b)));
             }
             index.attributes.push(AttributeIndex {
                 values,

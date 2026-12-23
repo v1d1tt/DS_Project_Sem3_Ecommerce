@@ -4,6 +4,7 @@
 //! two sides cannot drift apart. Money is whole cents, lengths are whole mm,
 //! weight is grams, times are milliseconds since 1970.
 
+use crate::event::FlatEvent;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -468,7 +469,7 @@ shared! {
     }
 
     /// One thing that happens in the shop.
-    #[serde(tag = "type", rename_all = "kebab-case")]
+    #[serde(tag = "type", rename_all = "kebab-case", try_from = "FlatEvent")]
     pub enum Event {
         Add { sku: String, qty: u32 },
         Qty { sku: String, qty: u32 },
@@ -482,7 +483,7 @@ shared! {
         Promo { code: String },
         NoPromo,
         Delivery { id: String },
-        Place { at: i64, email: String, address: Address, #[serde(default)] note: String },
+        Place { at: i64, email: String, address: Address, note: String },
         Step { number: String, to: Step, at: i64 },
         Reorder { number: String },
         Save { item: u32, on: bool },
@@ -494,17 +495,14 @@ shared! {
             item: u32,
             stars: u32,
             fit: String,
-            #[serde(default)]
             title: String,
-            #[serde(default)]
             text: String,
-            #[serde(default)]
             name: String,
             at: i64,
         },
         RemoveReview { item: u32 },
         Stock { sku: String, count: u32 },
-        Price { item: u32, price: u32, #[serde(default)] was: Option<u32> },
+        Price { item: u32, price: u32, was: Option<u32> },
     }
 
     /// How many orders wait at each point.

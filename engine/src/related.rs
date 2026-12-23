@@ -4,7 +4,6 @@ use crate::catalog::Product;
 use crate::engine::Engine;
 use crate::topk::top_k;
 use crate::types::Related;
-use std::collections::BTreeSet;
 
 /// Two orders make a habit, one is chance.
 const LEAST_SHARED: u32 = 2;
@@ -21,13 +20,23 @@ fn near(a: u32, b: u32, points: u32) -> u32 {
 
 /// 0 to `points`: how much two lists share.
 fn shared<'a>(
-    a: impl Iterator<Item = &'a String>,
-    b: impl Iterator<Item = &'a String>,
+    mut a: impl Iterator<Item = &'a String>,
+    mut b: impl Iterator<Item = &'a String>,
     points: u32,
 ) -> u32 {
-    let (a, b): (BTreeSet<_>, BTreeSet<_>) = (a.collect(), b.collect());
-    let all = a.union(&b).count().max(1);
-    a.intersection(&b).count() as u32 * points / all as u32
+    let once = |list: &mut dyn Iterator<Item = &'a String>| {
+        let mut out: Vec<&String> = Vec::new();
+        for value in list {
+            if !out.contains(&value) {
+                out.push(value);
+            }
+        }
+        out
+    };
+    let (a, b) = (once(&mut a), once(&mut b));
+    let both = a.iter().filter(|v| b.contains(v)).count();
+    let all = (a.len() + b.len() - both).max(1);
+    both as u32 * points / all as u32
 }
 
 /// How alike two products are.

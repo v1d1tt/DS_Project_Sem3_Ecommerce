@@ -5,6 +5,7 @@ use crate::bits::Bits;
 use crate::catalog::{AttributeKind, Catalog};
 use crate::filters::{Key, Limits, Sets, attribute_range};
 use crate::index::{Column, Index, Value};
+use crate::order::sort_by;
 use crate::types::{Facet, FacetKind, FacetRange, FacetValue, Unit};
 
 /// Makers and materials: more than this many is a wall of names.
@@ -83,11 +84,13 @@ pub fn facets(catalog: &Catalog, index: &Index, sets: &Sets, limits: &Limits) ->
         );
         out.push(facet.map(|mut facet| {
             // Most products first; a value that is on always stays in sight.
-            facet.values.sort_by_key(|v| (!v.on, u32::MAX - v.count));
+            sort_by(&mut facet.values, &|a, b| {
+                (b.on, b.count).cmp(&(a.on, a.count))
+            });
             facet.values.truncate(MOST.max(chosen.len()));
-            facet
-                .values
-                .sort_by(|a, b| b.count.cmp(&a.count).then(a.name.cmp(&b.name)));
+            sort_by(&mut facet.values, &|a, b| {
+                b.count.cmp(&a.count).then(a.name.cmp(&b.name))
+            });
             facet
         }));
     }

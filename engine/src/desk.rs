@@ -7,12 +7,12 @@
 
 use crate::engine::Engine;
 use crate::heap::MinHeap;
+use crate::order::sort_by;
 use crate::orders::{DAY, FIRST_NUMBER, sane_time};
 use crate::topk::top_k;
 use crate::types::{
     Address, Desk, DeskCounts, DeskDay, DeskDepartment, LowStock, Order, Step, StepTime, TopProduct,
 };
-use std::cmp::Reverse;
 
 /// Made-up orders, so that the desk has work.
 const SAMPLES: usize = 14;
@@ -179,7 +179,7 @@ impl Engine {
                 revenue: s.revenue,
             })
             .collect();
-        departments.sort_by_key(|d| Reverse(d.revenue));
+        sort_by(&mut departments, &|a, b| b.revenue.cmp(&a.revenue));
         let best = (0u32..).zip(&products).filter(|(_, s)| s.units > 0);
         let best = top_k(best.map(|(p, s)| ((s.units, s.revenue), p)), MOST_TOP);
         Desk {
@@ -210,7 +210,7 @@ impl Engine {
                 low.push((left.map_or(u32::MAX, |d| d as u32), v.stock, i));
             }
         }
-        low.sort_unstable();
+        sort_by(&mut low, &|a, b| a.cmp(b));
         low.truncate(MOST_LOW);
         let row = |&(days, stock, i): &(u32, u32, usize)| {
             let line = self.catalog.line(i as u32, 0);

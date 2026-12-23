@@ -20,7 +20,7 @@ fn to_js<T: Serialize>(value: &T) -> Answer {
 
 fn from_js<T: DeserializeOwned>(value: JsValue) -> Result<T, JsError> {
     serde_wasm_bindgen::from_value(value)
-        .map_err(|e| JsError::new(&format!("The store does not understand this: {e}.")))
+        .map_err(|_| JsError::new("The store does not understand this question."))
 }
 
 fn sentence(problem: String) -> JsError {
