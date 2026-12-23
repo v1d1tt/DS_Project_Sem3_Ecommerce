@@ -70,6 +70,8 @@ await router.isReady().catch(() => undefined);
 app.mount("#app");
 started = true;
 readPrefs();
+// The ready-made HTML scrolls to a part of the page by itself. A page that starts empty has to do it now.
+if (!first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
 // Filters in the address of a list page: load the list again, now with them.
 const now = router.currentRoute.value;

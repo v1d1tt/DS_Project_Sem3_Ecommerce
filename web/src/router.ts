@@ -3,11 +3,15 @@ import { NotFound, type Head, type Loader } from "./shop/page";
 import type { Card, Listing, Query, Related, Space } from "./engine/types";
 import type { ProductDetail } from "./shop/product";
 import { category, department, store } from "./shop/catalogue";
-import { readQuery } from "./shop/query";
+import { readQuery, START_SPACE } from "./shop/query";
 import { productHead } from "./shop/product";
 
 export interface ListingPage { query: Query; listing: Listing; place: { department?: string; category?: string } }
 export interface ProductPage { card: Card; detail: ProductDetail; related: Related }
+/** `left` is the space without the things that stand in it already. */
+export interface FitPage { space: Space; picked: Card[]; left: Space; query: Query; listing: Listing }
+export interface MissingPage { cards: Card[] }
+export interface MeasurePage { card: Card; detail: ProductDetail }
 export interface HomePage { popular: Card[]; deals: Card[]; fresh: Card[]; fit: { space: Space; total: number; cards: Card[] } }
 
 const simple = (title: string, description: string, noindex = false) => (): Head => ({ title, description, noindex });
@@ -28,6 +32,14 @@ const inDepartment = (route: RouteLocationNormalized): ListingPage["place"] => {
   return sub ? { department: id, category: sub } : { department: id };
 };
 
+/** Things that are as wide as the error is high: 404 mm. */
+const missing: Loader<MissingPage> = async (_route, { engine }) => {
+  const query = readQuery({});
+  query.filters.width = { from: 394, to: 414 };
+  query.sort = "popular";
+  return { cards: (await (await engine()).browse(query)).cards.slice(0, 5) };
+};
+
 export const routes: RouteRecordRaw[] = [
   {
     path: "/", name: "home", component: () => import("./pages/HomePage.vue"),
@@ -35,7 +47,7 @@ export const routes: RouteRecordRaw[] = [
       load: async (_route, { engine }): Promise<HomePage> => {
         const e = await engine();
         const find = (change: (q: Query) => void) => { const q = readQuery({}); change(q); return e.browse(q); };
-        const space: Space = { w: 1800, d: 500, h: 1900 };
+        const space = START_SPACE;
         const [popular, deals, fresh, fits] = await Promise.all([
           e.popular(null, null, 12),
           find((q) => { q.filters.sale = true; q.sort = "popular"; }),
@@ -87,7 +99,23 @@ export const routes: RouteRecordRaw[] = [
       head: (d: never) => productHead(d as ProductPage),
     },
   },
-  { path: "/fit", name: "fit", component: () => import("./pages/FitPage.vue"), meta: { load: listing(() => ({})), head: simple(`Will it fit? | ${store.name}`, "Type the width, depth and height of your space and see what fits in it.") } },
+  {
+    path: "/fit", name: "fit", component: () => import("./pages/FitPage.vue"),
+    meta: {
+      load: async (route, { engine }): Promise<FitPage> => {
+        const e = await engine();
+        const query = readQuery(route.query);
+        const space = query.filters.fits ?? START_SPACE;
+        const items = String(route.query.with ?? "").split(",").filter((x) => /^\d{6}$/.test(x)).slice(0, 8).map(Number);
+        const picked = items.length ? await e.cards(items) : [];
+        const left = { ...space, w: space.w === null ? null : Math.max(1, space.w - picked.reduce((sum, c) => sum + c.size.w, 0)) };
+        query.filters.fits = left;
+        query.sort = "large-first";
+        return { space, picked, left, query, listing: await e.browse(query) };
+      },
+      head: simple(`Will it fit? | ${store.name}`, "Type the width, depth and height of your space and see what fits in it."),
+    },
+  },
   { path: "/cart", name: "cart", component: () => import("./pages/CartPage.vue"), meta: { head: simple(`Cart | ${store.name}`, "Your cart.", true) } },
   { path: "/checkout", name: "checkout", component: () => import("./pages/CheckoutPage.vue"), meta: { head: simple(`Checkout | ${store.name}`, "Address, delivery and order.", true) } },
   { path: "/orders", name: "orders", component: () => import("./pages/OrdersPage.vue"), meta: { head: simple(`Your orders | ${store.name}`, "Track, cancel, return or repeat an order.", true) } },
@@ -97,12 +125,12 @@ export const routes: RouteRecordRaw[] = [
   { path: "/account", name: "account", component: () => import("./pages/AccountPage.vue"), meta: { head: simple(`Account | ${store.name}`, "Units, your space, your data.", true) } },
   { path: "/manager", name: "manager", component: () => import("./pages/ManagerPage.vue"), meta: { head: simple(`Store manager | ${store.name}`, "Orders to pack, stock and sales of the demo store.", true) } },
   { path: "/help", name: "help", component: () => import("./pages/HelpPage.vue"), meta: { head: simple(`Help | ${store.name}`, "Delivery, returns, shoe sizes and answers.") } },
-  { path: "/measure", name: "measure", component: () => import("./pages/MeasurePage.vue"), meta: { head: simple(`How we measure | ${store.name}`, "Three measures, one scale, ten colours.") } },
+  { path: "/measure", name: "measure", component: () => import("./pages/MeasurePage.vue"), meta: { load: async (_route, { engine, json }): Promise<MeasurePage> => { const detail = await json<ProductDetail>("/data/p/pim-swivel-armchair.json"); return { detail, card: (await (await engine()).cards([detail.item]))[0]! }; }, head: simple(`How we measure | ${store.name}`, "Three measures, one scale, ten colours.") } },
   { path: "/credits", name: "credits", component: () => import("./pages/CreditsPage.vue"), meta: { head: simple(`Credits | ${store.name}`, "Who made the photos, the 3D models and the data.") } },
   { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue"), meta: { head: simple(`Terms | ${store.name}`, "What this demonstration store is, and what it is not.") } },
   { path: "/privacy", name: "privacy", component: () => import("./pages/PrivacyPage.vue"), meta: { head: simple(`Privacy | ${store.name}`, "What the browser keeps and what we get: nothing leaves your device.") } },
-  { path: "/404", name: "missing", component: () => import("./pages/MissingPage.vue"), meta: { head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },
-  { path: "/:rest(.*)*", name: "nowhere", component: () => import("./pages/MissingPage.vue"), meta: { head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },
+  { path: "/404", name: "missing", component: () => import("./pages/MissingPage.vue"), meta: { load: missing, head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },
+  { path: "/:rest(.*)*", name: "nowhere", component: () => import("./pages/MissingPage.vue"), meta: { load: missing, head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },
 ];
 
 export const makeRouter = (history: RouterHistory) => createRouter({
