@@ -13,6 +13,9 @@ use std::collections::{BTreeMap, HashMap};
 /// from the largest number a page can hold.
 pub const MAX_PRICE: u32 = 1_000_000_000;
 
+/// The most units in one line, whatever the file says; also for the sums.
+pub const MOST_PER_LINE: u32 = 1000;
+
 /// How the store works: stock warnings, delivery, promotions.
 #[derive(Debug, Clone, Deserialize)]
 pub struct StoreInfo {
@@ -391,8 +394,9 @@ fn old_price(price: u32, offer: Option<(u32, u32)>) -> Option<u32> {
 impl Catalog {
     /// Read the catalogue file.
     pub fn from_json(json: &str) -> Result<Self, String> {
-        let raw: RawCatalog = serde_json::from_str(json)
+        let mut raw: RawCatalog = serde_json::from_str(json)
             .map_err(|e| format!("The catalogue cannot be read: {e}."))?;
+        raw.store.max_per_line = raw.store.max_per_line.clamp(1, MOST_PER_LINE);
         let mut departments = Vec::new();
         let mut categories = Vec::new();
         for d in raw.departments {

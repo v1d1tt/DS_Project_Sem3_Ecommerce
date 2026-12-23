@@ -52,6 +52,14 @@ impl<T> Stack<T> {
         self.items.iter().rev()
     }
 
+    /// All items, the bottom one first.
+    pub fn to_vec(&self) -> Vec<T>
+    where
+        T: Clone,
+    {
+        self.items.clone()
+    }
+
     /// Take the bottom (oldest) item off. O(n), used only on short stacks.
     pub fn drop_bottom(&mut self) -> Option<T> {
         (!self.items.is_empty()).then(|| self.items.remove(0))
@@ -90,6 +98,15 @@ impl<C: Clone> History<C> {
             undone: Stack::new(),
             limit: limit.max(1),
         }
+    }
+
+    /// A history from its two stacks, the bottom items first.
+    pub fn restore(done: Vec<C>, undone: Vec<C>, limit: usize) -> Self {
+        let mut history = Self::with_limit(limit);
+        let extra = done.len().saturating_sub(history.limit);
+        history.done.items = done.into_iter().skip(extra).collect();
+        history.undone.items = undone;
+        history
     }
 
     /// Record a command that was just done. What was undone before is lost now.

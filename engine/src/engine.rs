@@ -1,17 +1,18 @@
 //! The whole store behind one type. The bridge only calls this.
 
-use crate::catalog::Catalog;
+use crate::catalog::{Catalog, SizeChoice};
 use crate::graph::CoGraph;
 use crate::index::Index;
 use crate::lru::Lru;
 use crate::search::Search;
+use crate::shop::Visitor;
 use crate::text;
 use crate::types::{Card, Listing};
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 /// How many listings are remembered. Enough for "back" and for filters that go
 /// on and off.
-const CACHED: usize = 32;
+pub(crate) const CACHED: usize = 32;
 
 /// The store.
 pub struct Engine {
@@ -19,6 +20,8 @@ pub struct Engine {
     pub(crate) index: Index,
     /// Units sold of each product: the old orders and this visitor's orders.
     pub(crate) units: Vec<u32>,
+    /// The same without this visitor.
+    pub(crate) past_units: Vec<u32>,
     /// The units of the best seller.
     pub(crate) most_units: u32,
     pub(crate) search: Search,
@@ -28,6 +31,11 @@ pub struct Engine {
     pub(crate) together: CoGraph,
     /// Listings by question. Emptied when a price, a stock or an order changes.
     pub(crate) cache: Lru<String, Listing>,
+    pub(crate) visitor: Visitor,
+    /// The stock of every variant in the catalogue file.
+    pub(crate) first_stock: Vec<u32>,
+    /// The sizes, with their prices, of every product that got a new price.
+    pub(crate) first_sizes: BTreeMap<u32, Vec<SizeChoice>>,
 }
 
 /// Colour names of one word that at least two products have, without the words
@@ -68,10 +76,14 @@ impl Engine {
             search: Search::new(&catalog),
             colour_names: colour_names(&catalog),
             most_units: units.iter().copied().max().unwrap_or(0),
+            first_stock: catalog.variants.iter().map(|v| v.stock).collect(),
+            first_sizes: BTreeMap::new(),
             catalog,
+            past_units: units.clone(),
             units,
             together,
             cache: Lru::new(CACHED),
+            visitor: Visitor::default(),
         })
     }
 

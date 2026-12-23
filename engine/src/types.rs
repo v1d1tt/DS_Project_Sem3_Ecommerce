@@ -532,7 +532,7 @@ shared! {
     }
 
     /// The sales of one day.
-    #[derive(Copy, Eq)]
+    #[derive(Copy, Eq, Default)]
     pub struct DeskDay { pub ago: u32, pub orders: u32, pub units: u32, pub revenue: u64 }
 
     /// The sales of one department.

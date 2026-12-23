@@ -1,0 +1,244 @@
+//! The visitor as text and back.
+//!
+//! The page keeps this text in the browser. It can be old, damaged or changed by
+//! hand, so `load` checks everything and keeps what is still true. Stock is saved
+//! as the difference from the catalogue file: a new file with new numbers stays
+//! right.
+
+use crate::basket::{Basket, Change, Edit, Item, List, MOST_UNDO};
+use crate::engine::Engine;
+use crate::history::History;
+use crate::orders::sane_time;
+use crate::shop::{COMPARED, News, Visitor};
+use crate::types::{Order, Review, Shop};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// Changes when the shape changes. A text with another version is not read.
+const VERSION: u32 = 1;
+
+#[derive(Serialize, Deserialize)]
+struct Saved {
+    version: u32,
+    /// Item numbers to names, to name things that are no longer sold.
+    names: BTreeMap<u32, String>,
+    cart: Vec<Item>,
+    later: Vec<Item>,
+    promo: Option<String>,
+    delivery: Option<String>,
+    /// Oldest first.
+    done: Vec<Change>,
+    undone: Vec<Change>,
+    saved: Vec<u32>,
+    recent: Vec<u32>,
+    compare: Vec<u32>,
+    reviews: Vec<Review>,
+    orders: Vec<Order>,
+    stock: BTreeMap<String, i64>,
+    prices: BTreeMap<u32, (u32, Option<u32>)>,
+    seen: i64,
+}
+
+/// The item number in a SKU.
+fn item_of(sku: &str) -> Option<u32> {
+    sku.split('-').next()?.parse().ok()
+}
+
+impl Engine {
+    /// Everything about the visitor as text.
+    pub fn save(&self) -> String {
+        let v = &self.visitor;
+        let basket = &v.basket;
+        let in_lists = basket.cart.iter().chain(&basket.later);
+        let items = in_lists.filter_map(|i| item_of(&i.sku));
+        let others = v.saved.iter().chain(&v.compare).copied();
+        let reviewed = v.reviews.iter().map(|r| r.item);
+        let names = items.chain(others).chain(reviewed).filter_map(|item| {
+            let p = self.catalog.product(item)?;
+            Some((item, self.catalog.products[p as usize].name.clone()))
+        });
+        let stock = self.catalog.variants.iter().zip(&self.first_stock);
+        let changed = stock.filter(|(v, first)| v.stock != **first);
+        let saved = Saved {
+            version: VERSION,
+            names: names.collect(),
+            cart: basket.cart.clone(),
+            later: basket.later.clone(),
+            promo: basket.promo.clone(),
+            delivery: basket.delivery.clone(),
+            done: basket.history.done().to_vec(),
+            undone: basket.history.undone().to_vec(),
+            saved: v.saved.clone(),
+            recent: v.recent.keys_mru(),
+            compare: v.compare.clone(),
+            reviews: v.reviews.clone(),
+            orders: v.orders.clone(),
+            stock: changed
+                .map(|(v, first)| (v.sku.clone(), i64::from(v.stock) - i64::from(*first)))
+                .collect(),
+            prices: v.prices.clone(),
+            seen: v.seen,
+        };
+        // Only numbers, texts and lists: this cannot fail.
+        serde_json::to_string(&saved).unwrap_or_default()
+    }
+
+    /// Start again from a saved text. Things that are gone are dropped with a
+    /// notice, and a text that cannot be read gives a fresh start.
+    pub fn load(&mut self, text: &str) -> Shop {
+        self.start_fresh();
+        let mut news = News::default();
+        match serde_json::from_str::<Saved>(text) {
+            Ok(saved) if saved.version == VERSION => self.restore(saved, &mut news),
+            _ => news.shop.push(
+                "We could not read what was saved on this device, so the store starts fresh."
+                    .into(),
+            ),
+        }
+        self.count_units();
+        self.shop_with(news)
+    }
+
+    /// Forget the visitor, and put stock and prices back to the catalogue file.
+    fn start_fresh(&mut self) {
+        for v in 0..self.first_stock.len() {
+            if self.catalog.variants[v].stock != self.first_stock[v] {
+                self.set_stock(v as u32, self.first_stock[v]);
+            }
+        }
+        for (product, sizes) in std::mem::take(&mut self.first_sizes) {
+            self.catalog.products[product as usize].sizes = sizes;
+            self.index.price_changed(&self.catalog, product);
+        }
+        self.visitor = Visitor::default();
+    }
+
+    fn restore(&mut self, saved: Saved, news: &mut News) {
+        for (sku, change) in &saved.stock {
+            if let Some(v) = self.catalog.variant(sku) {
+                let first = i64::from(self.first_stock[v as usize]);
+                let count = first.saturating_add(*change).clamp(0, i64::from(u32::MAX));
+                self.set_stock(v, count as u32);
+            }
+        }
+        for (&item, &(price, was)) in &saved.prices {
+            // A price that is too high was never set here: leave it out.
+            let _ = self.set_price(item, price, was);
+        }
+        let name = |item: u32| match saved.names.get(&item) {
+            Some(name) => name.clone(),
+            None => format!("Product {item}"),
+        };
+        let gone = |item: u32| format!("{} is no longer sold.", name(item));
+
+        let mut items = |list: Vec<Item>| {
+            let mut out: Vec<Item> = Vec::new();
+            for mut i in list {
+                if self.catalog.variant(&i.sku).is_none() {
+                    let item = item_of(&i.sku).unwrap_or(0);
+                    news.cart.push(match self.catalog.product(item) {
+                        Some(_) => {
+                            format!("{} is no longer sold in this colour or size.", name(item))
+                        }
+                        None => gone(item),
+                    });
+                } else if i.qty > 0 && out.iter().all(|o| o.sku != i.sku) {
+                    i.qty = i.qty.min(self.catalog.store.max_per_line);
+                    out.push(i);
+                }
+            }
+            out
+        };
+        let (cart, later) = (items(saved.cart), items(saved.later));
+        let promo = saved.promo.filter(|code| {
+            let known = self.catalog.promo(code).is_some();
+            if !known {
+                let code: String = code.chars().take(30).collect();
+                news.cart
+                    .push(format!("The code {code} does not work any more."));
+            }
+            known
+        });
+        let ways = &self.catalog.store.delivery;
+        let delivery = saved.delivery.filter(|id| ways.iter().any(|d| d.id == *id));
+
+        let mut known = |items: Vec<u32>, tell: bool| {
+            let mut seen = BTreeSet::new();
+            let mut out = Vec::new();
+            for item in items {
+                if self.catalog.product(item).is_none() {
+                    let notice = gone(item);
+                    if tell && !news.shop.contains(&notice) {
+                        news.shop.push(notice);
+                    }
+                } else if seen.insert(item) {
+                    out.push(item);
+                }
+            }
+            out
+        };
+        let v = &mut self.visitor;
+        v.saved = known(saved.saved, true);
+        v.compare = known(saved.compare, true);
+        v.compare.truncate(COMPARED);
+        // Nobody misses a page they only looked at.
+        for item in known(saved.recent, false).into_iter().rev() {
+            v.recent.put(item, ());
+        }
+        let reviewed = saved.reviews.iter().map(|r| r.item).collect();
+        let mut reviewed: BTreeSet<u32> = known(reviewed, true).into_iter().collect();
+        let mut reviews = saved.reviews;
+        reviews.retain(|r| (1..=5).contains(&r.stars) && reviewed.remove(&r.item));
+        v.reviews = reviews;
+        for order in saved.orders {
+            if order.is_sound() && v.orders.iter().all(|o| o.number != order.number) {
+                v.orders.push(order);
+            } else {
+                let number: String = order.number.chars().take(30).collect();
+                news.shop
+                    .push(format!("We could not read the order {number}."));
+            }
+        }
+        v.seen = if saved.seen == 0 {
+            0
+        } else {
+            sane_time(saved.seen)
+        };
+
+        let mut changes = saved.done.iter().chain(&saved.undone);
+        let possible = changes.all(|c| c.edits.iter().all(|e| self.is_possible(e)));
+        let mut basket = Basket {
+            cart,
+            later,
+            promo,
+            delivery,
+            history: History::restore(saved.done, saved.undone, MOST_UNDO),
+        };
+        // When something was dropped, the old changes do not fit any more.
+        if !possible || !basket.history_fits() {
+            basket.history.clear();
+        }
+        self.visitor.basket = basket;
+    }
+
+    /// Can this edit be a real one in this store?
+    fn is_possible(&self, edit: &Edit) -> bool {
+        let code = |c: &Option<String>| c.as_ref().is_none_or(|c| self.catalog.promo(c).is_some());
+        let ways = &self.catalog.store.delivery;
+        let way = |w: &Option<String>| w.as_ref().is_none_or(|w| ways.iter().any(|d| d.id == *w));
+        match edit {
+            Edit::Number {
+                list: List::Cart | List::Later,
+                sku,
+                from,
+                to,
+                ..
+            } => {
+                let most = self.catalog.store.max_per_line;
+                self.catalog.variant(sku).is_some() && *from <= most && *to <= most
+            }
+            Edit::Promo { from, to } => code(from) && code(to),
+            Edit::Delivery { from, to } => way(from) && way(to),
+        }
+    }
+}

@@ -3,7 +3,7 @@
 //! Every method turns its result into a plain JS object. A problem becomes a JS
 //! error with one short sentence that the page can show.
 
-use engine::types::{Card, Query};
+use engine::types::{Card, Event, Query};
 use serde::Serialize;
 use serde::de::DeserializeOwned;
 use wasm_bindgen::prelude::*;
@@ -76,5 +76,31 @@ impl Engine {
             self.inner
                 .popular(department.as_deref(), category.as_deref(), count);
         to_js(&cards)
+    }
+
+    /// Everything that belongs to the visitor: `Shop`.
+    pub fn shop(&self) -> Answer {
+        to_js(&self.inner.shop())
+    }
+
+    /// An `Event` to the `Shop` after it.
+    pub fn apply(&mut self, event: JsValue) -> Answer {
+        let event: Event = from_js(event)?;
+        to_js(&self.inner.apply(event).map_err(sentence)?)
+    }
+
+    /// The visitor as text, to keep in the browser.
+    pub fn save(&self) -> String {
+        self.inner.save()
+    }
+
+    /// A saved text to the `Shop` in it.
+    pub fn load(&mut self, text: &str) -> Answer {
+        to_js(&self.inner.load(text))
+    }
+
+    /// The `Desk` at this time, in milliseconds since 1970.
+    pub fn desk(&self, now: f64) -> Answer {
+        to_js(&self.inner.desk(now as i64))
     }
 }
