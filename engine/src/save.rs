@@ -113,6 +113,9 @@ impl Engine {
             self.catalog.products[product as usize].sizes = sizes;
             self.index.price_changed(&self.catalog, product);
         }
+        for review in std::mem::take(&mut self.visitor.reviews) {
+            self.count_stars(&review, |n| n - 1);
+        }
         self.visitor = Visitor::default();
     }
 
@@ -196,7 +199,6 @@ impl Engine {
             let first = first.map(|i| reviewed.swap_remove(i));
             first.is_some() && (1..=5).contains(&r.stars)
         });
-        v.reviews = reviews;
         for order in saved.orders {
             if order.is_sound() && v.orders.iter().all(|o| o.number != order.number) {
                 v.orders.push(order);
@@ -226,6 +228,9 @@ impl Engine {
             basket.history.clear();
         }
         self.visitor.basket = basket;
+        for review in reviews.into_iter().rev() {
+            self.add_review(review);
+        }
     }
 
     /// Can this edit be a real one in this store?

@@ -14,6 +14,9 @@ use std::collections::{BTreeMap, HashMap};
 /// from the largest number a page can hold.
 pub const MAX_PRICE: u32 = 1_000_000_000;
 
+/// The most people for one number of stars, for the sums.
+const MOST_RATINGS: u32 = 1_000_000;
+
 /// The most units in one line, whatever the file says; also for the sums.
 pub const MOST_PER_LINE: u32 = 1000;
 
@@ -198,7 +201,7 @@ struct RawProduct {
     #[serde(default)]
     keywords: Vec<String>,
     #[serde(default)]
-    stars: Vec<u32>,
+    ratings: [u32; 5],
     #[serde(default)]
     sizes: Vec<RawSize>,
     colours: Vec<RawColour>,
@@ -276,8 +279,8 @@ pub struct Product {
     pub materials: Vec<String>,
     pub attributes: BTreeMap<String, AttributeValue>,
     pub keywords: Vec<String>,
-    /// Sum and number of the stars.
-    pub stars: (u32, u32),
+    /// How many people gave 1, 2, 3, 4 and 5 stars, this visitor included.
+    pub ratings: [u32; 5],
     /// At least one.
     pub sizes: Vec<SizeChoice>,
     /// At least one.
@@ -301,9 +304,15 @@ impl Product {
         longest(&self.size)
     }
 
+    /// How many people gave stars.
+    pub fn reviews(&self) -> u32 {
+        self.ratings.iter().sum()
+    }
+
     /// Average rating times ten, rounded: 47 is shown as 4.7.
     pub fn rating10(&self) -> u32 {
-        let (sum, n) = self.stars;
+        let n = self.reviews();
+        let sum: u32 = (1..).zip(self.ratings).map(|(stars, n)| stars * n).sum();
         if n == 0 { 0 } else { (sum * 20 + n) / (2 * n) }
     }
 
@@ -484,7 +493,6 @@ impl Catalog {
                     });
                 }
             }
-            let stars = r.stars.iter().filter(|s| (1..=5).contains(*s));
             products.push(Product {
                 item,
                 slug: r.slug,
@@ -498,7 +506,7 @@ impl Catalog {
                 materials: r.materials,
                 attributes: r.attributes,
                 keywords: r.keywords,
-                stars: (stars.clone().sum(), stars.count() as u32),
+                ratings: r.ratings.map(|n| n.min(MOST_RATINGS)),
                 sizes,
                 colours: r
                     .colours

@@ -80,6 +80,9 @@ shared! {
         /// What a scene shows.
         #[serde(default)]
         pub note: String,
+        /// Width of the whole picture in mm when the product in it has its true size.
+        #[serde(default)]
+        pub mm: Option<u32>,
     }
 
     /// Outer size and weight.

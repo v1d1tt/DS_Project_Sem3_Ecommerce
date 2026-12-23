@@ -281,7 +281,7 @@ impl Index {
             depth: column(&|i| Some(products[i].size.d)),
             height: column(&|i| Some(products[i].size.h)),
             longest: column(&|i| Some(products[i].longest())),
-            rating: column(&|i| Some(products[i].rating10()).filter(|&r| r > 0)),
+            rating: column(&|_| None),
         };
         let classes = &catalog.store.size_classes;
         for (i, p) in (0u32..).zip(products) {
@@ -313,6 +313,7 @@ impl Index {
             index.turns.set(i, !flat);
             index.price_changed(catalog, i);
             index.stock_changed(catalog, i);
+            index.rating_changed(catalog, i);
         }
         let place = |v: &Value| catalog.categories.iter().position(|c| c.id == v.id);
         index.category.sort(&|a, b| place(a).cmp(&place(b)));
@@ -356,6 +357,12 @@ impl Index {
         let mut variants = catalog.products[product as usize].variants();
         let some = variants.any(|v| catalog.variants[v as usize].stock > 0);
         self.in_stock.set(product, some);
+    }
+
+    /// Follow a new review.
+    pub fn rating_changed(&mut self, catalog: &Catalog, product: u32) {
+        let rating = catalog.products[product as usize].rating10();
+        self.rating.set(product, Some(rating).filter(|&r| r > 0));
     }
 
     /// The products that go into a space.

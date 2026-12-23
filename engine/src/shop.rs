@@ -264,22 +264,18 @@ impl Engine {
                     _ => return Err("Tell us if the size is as you expected.".into()),
                 };
                 let at = self.now(at)?;
-                let reviews = &mut self.visitor.reviews;
-                reviews.retain(|r| r.item != item);
-                reviews.insert(
-                    0,
-                    Review {
-                        item,
-                        stars,
-                        fit,
-                        title: title.trim().into(),
-                        text: text.trim().into(),
-                        name: name.trim().into(),
-                        at,
-                    },
-                );
+                self.remove_review(item);
+                self.add_review(Review {
+                    item,
+                    stars,
+                    fit,
+                    title: title.trim().into(),
+                    text: text.trim().into(),
+                    name: name.trim().into(),
+                    at,
+                });
             }
-            Event::RemoveReview { item } => self.visitor.reviews.retain(|r| r.item != item),
+            Event::RemoveReview { item } => self.remove_review(item),
             Event::Stock { sku, count } => {
                 let variant = self.variant(&sku)?;
                 self.set_stock(variant, count);
@@ -451,6 +447,30 @@ impl Engine {
         let label = format!("Buy order {number} again");
         self.visitor.basket.record(label, edits);
         Ok(())
+    }
+
+    /// Add a review of 1 to 5 stars, the newest first. It counts in the rating.
+    pub(crate) fn add_review(&mut self, review: Review) {
+        self.count_stars(&review, |n| n + 1);
+        self.visitor.reviews.insert(0, review);
+    }
+
+    fn remove_review(&mut self, item: u32) {
+        let mut reviews = self.visitor.reviews.iter();
+        if let Some(i) = reviews.position(|r| r.item == item) {
+            let review = self.visitor.reviews.remove(i);
+            self.count_stars(&review, |n| n - 1);
+        }
+    }
+
+    pub(crate) fn count_stars(&mut self, review: &Review, change: fn(u32) -> u32) {
+        if let Some(p) = self.catalog.product(review.item) {
+            let place = review.stars as usize - 1;
+            let ratings = &mut self.catalog.products[p as usize].ratings;
+            ratings[place] = change(ratings[place]);
+            self.index.rating_changed(&self.catalog, p);
+            self.cache = Lru::new(crate::engine::CACHED);
+        }
     }
 
     /// Change the stock of a variant everywhere.

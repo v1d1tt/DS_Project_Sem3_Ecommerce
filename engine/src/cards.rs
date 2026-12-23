@@ -62,7 +62,7 @@ impl Catalog {
                 0
             },
             rating: f64::from(p.rating10()) / 10.0,
-            reviews: p.stars.1,
+            reviews: p.reviews(),
             stock: self.best_level(p.variants()),
             is_new: p.is_new,
             has_3d: p.colours.iter().any(|c| c.model),
