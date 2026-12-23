@@ -54,7 +54,7 @@ const print = () => window.print();
           <section aria-labelledby="where">
             <h2 id="where" aria-live="polite">{{ sentenceOf(order) }}</h2>
             <StepRod :order="order" />
-            <p v-if="next" class="play no-print"><span>You are also the store. What happens next?</span><button type="button" class="btn slim" @click="move(next)">{{ WORK_NAMES[next] }}</button><RouterLink to="/manager" class="link small">Open the store manager</RouterLink></p>
+            <p v-if="next" class="play no-print"><span>You are also the store. What happens next?</span><button type="button" class="btn slim" @click="move(next)">{{ WORK_NAMES[next] }}</button><RouterLink :to="`/manager?order=${order.number}`" class="link small">Open the store manager</RouterLink></p>
           </section>
 
           <section aria-labelledby="things">

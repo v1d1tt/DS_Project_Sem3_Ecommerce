@@ -125,7 +125,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 .views { position: absolute; left: 1rem; top: 1rem; display: inline-flex; background: #fff; border: 2px solid var(--ink); border-radius: var(--r); }
 .views button { min-height: 2.5rem; padding: 0 0.875rem; font-weight: 650; }
 .views button:hover { background: var(--ground-2); }
-.views [aria-pressed="true"] { background: var(--ink); color: #fff; }
+.views button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .thumbs { display: flex; gap: 0.625rem; margin-top: 0.625rem; overflow-x: auto; scrollbar-width: none; padding: 3px; margin-inline: -3px; }
 .thumbs button { display: block; width: 5.5rem; height: 5.5rem; padding: 0.5rem; background: #fff; border-radius: var(--r); box-shadow: inset 0 0 0 1px var(--line); }
 .thumbs .main { background: var(--wash); box-shadow: none; }
