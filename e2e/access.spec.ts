@@ -12,6 +12,8 @@ const PAGES = [
 ];
 const TABBED = ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/fit", "/cart", "/checkout", "/orders/:number", "/manager"];
 const ORDER = "/orders/:number";
+const PHONE = { width: 390, height: 844 };
+const DESK = { width: 1440, height: 900 };
 
 async function ready(page: Page, path: string, order: string) {
   await page.goto(path.replace(":number", order));
@@ -67,39 +69,36 @@ const STATES: State[] = [
   },
 ];
 
-for (const [screen, width, height] of [["a phone", 390, 844], ["a desk", 1440, 900]] as const) {
-  used.describe(`on ${screen}`, () => {
-    used.use({ viewport: { width, height } });
-    const phone = width < 600;
-
-    for (const path of PAGES) {
-      used(`axe finds nothing on ${path}`, async ({ page, trouble, usedShop }) => {
-        trouble.allow(...missing(path));
-        await ready(page, path, usedShop.order);
-        // The comparison bar stays at the lower edge. At the end of the page it covers no control.
-        if (phone) await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-        await axe(page);
-      });
+// One load for each page: axe at a desk and on a phone, and no sideways scroll at any width between.
+for (const path of PAGES) {
+  used(`${path} passes axe and never scrolls sideways`, async ({ page, trouble, usedShop }) => {
+    trouble.allow(...missing(path));
+    await page.setViewportSize(DESK);
+    await ready(page, path, usedShop.order);
+    await axe(page);
+    for (const width of [320, 375, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 800 });
+      const wide = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(document.documentElement.scrollWidth)))));
+      expect(wide, `at ${width} px`).toBeLessThanOrEqual(width);
     }
+    await page.setViewportSize(PHONE);
+    // The comparison bar stays at the lower edge. At the end of the page it covers no control.
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await axe(page);
+  });
+}
+
+for (const [screen, viewport] of [["a phone", PHONE], ["a desk", DESK]] as const) {
+  used.describe(`on ${screen}`, () => {
+    used.use({ viewport });
+
     for (const state of STATES) {
-      if (state.phoneOnly && !phone) continue;
+      if (state.phoneOnly && viewport !== PHONE) continue;
       used(`axe finds nothing with ${state.name} open`, async ({ page, usedShop }) => {
         await ready(page, state.path, usedShop.order);
         await state.open(page);
         await axe(page, state.skip);
       });
-    }
-  });
-}
-
-for (const path of PAGES) {
-  used(`${path} never scrolls sideways`, async ({ page, trouble, usedShop }) => {
-    trouble.allow(...missing(path));
-    await ready(page, path, usedShop.order);
-    for (const width of [320, 375, 768, 1024, 1440, 1920]) {
-      await page.setViewportSize({ width, height: 800 });
-      const wide = await page.evaluate(() => new Promise<number>((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(document.documentElement.scrollWidth)))));
-      expect(wide, `at ${width} px`).toBeLessThanOrEqual(width);
     }
   });
 }
@@ -237,7 +236,7 @@ used("Escape closes a question and gives the focus back", async ({ page, usedSho
 });
 
 used.describe("on a small screen", () => {
-  used.use({ viewport: { width: 390, height: 844 } });
+  used.use({ viewport: PHONE });
 
   used("Escape closes the filter sheet and gives the focus back", async ({ page, usedShop }) => {
     await ready(page, "/d/furniture", usedShop.order);
