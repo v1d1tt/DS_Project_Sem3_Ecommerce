@@ -9,7 +9,7 @@ const fill = computed(() => { const half = Math.round(rating * 2) / 2; return Ma
 </script>
 
 <template>
-  <span class="stars" role="img" :aria-label="`${rating} out of 5 stars${count === undefined ? '' : `, ${plural(count, "rating")}`}`">
+  <span class="stars" role="img" :aria-label="`${rating} out of 5 stars${count === undefined ? '' : `, ${plural(count, 'rating')}`}`">
     <svg :width="size * 5.5" :height="size" viewBox="0 0 88 16" aria-hidden="true"><use href="#stars" /><svg :width="fill" height="16"><use href="#stars" /></svg></svg>
     <span v-if="count !== undefined" class="num count">{{ count }}</span>
   </span>
