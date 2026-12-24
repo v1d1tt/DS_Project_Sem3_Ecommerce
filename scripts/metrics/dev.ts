@@ -20,7 +20,7 @@ async function editEngine(page: Page, clone: string) {
   const original = readFileSync(file, "utf8");
   const change = async (words: string) => {
     await page.evaluate(() => { (window as { old?: boolean }).old = true; });
-    const changed = original.replace("We do not know the code", words);
+    const changed = original.replace("doesn't exist.", words);
     if (changed === original) throw new Error(`The text to change is not in ${file}.`);
     const start = performance.now();
     writeFileSync(file, changed);
@@ -32,12 +32,12 @@ async function editEngine(page: Page, clone: string) {
   await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Add to cart", exact: true }).first().click();
   await page.getByRole("banner").getByRole("link", { name: /^Cart/ }).click();
-  await change("We do not know this code"); // not timed: the first build compiles all crates
-  const time = await change("We do not know that code");
+  await change("isn't known."); // not timed: the first build compiles all crates
+  const time = await change("isn't one of ours.");
   await page.getByText("Add a promo code").click();
   await page.getByLabel("Code").fill("NOPE");
   await page.getByLabel("Code").press("Enter");
-  await page.getByText("We do not know that code").waitFor();
+  await page.getByText("The code NOPE isn't one of ours.").waitFor();
   return time;
 }
 
