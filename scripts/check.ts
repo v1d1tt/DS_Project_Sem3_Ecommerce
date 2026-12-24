@@ -4,7 +4,7 @@ import { spawn } from "node:child_process";
 import { usePath, version } from "./engine/tools.ts";
 
 const RUST: [string, string][] = [
-  ["Rust format", "cargo fmt --all --check"],
+  ["Rust format", "cargo fmt --all --check || (echo Run: cargo fmt --all && exit 1)"],
   ["Rust lint", "cargo clippy --quiet --workspace --all-targets -- -D warnings"],
   ["Rust tests", "cargo test --quiet --workspace"],
 ];
@@ -26,7 +26,7 @@ const failed: { name: string; output: string }[] = [];
 function run([name, command]: [string, string]): Promise<void> {
   return new Promise((done) => {
     const from = performance.now();
-    const child = spawn(command, { shell: true, env: { ...process.env, FORCE_COLOR: process.stdout.isTTY ? "1" : "0" } });
+    const child = spawn(command, { shell: true, env: { ...process.env, ...(process.stdout.isTTY ? { FORCE_COLOR: "1" } : { NO_COLOR: "1" }) } });
     let output = "";
     child.stdout.on("data", (text) => { output += text; });
     child.stderr.on("data", (text) => { output += text; });
@@ -40,8 +40,8 @@ function run([name, command]: [string, string]): Promise<void> {
 
 const rust = jobs.some((j) => RUST.includes(j)) && !version("cargo");
 if (rust && part === "rust") { console.error("Rust is missing. Get it from https://rustup.rs"); process.exit(1); }
-// The other checks read the files that this one writes.
-await run(["Catalogue", "node scripts/catalog/build.ts"]);
+// The web checks read the files that this one writes. The Rust tests have their own copy.
+if (part !== "rust") await run(["Catalogue", "node scripts/catalog/build.ts"]);
 if (!failed.length) await Promise.all(jobs.filter((j) => !rust || !RUST.includes(j)).map(run));
 if (rust) console.log("skipped the Rust checks: Rust is not installed. You need it only for changes in engine/.");
 for (const f of failed) console.error(`\n${f.name}\n${f.output}`);
