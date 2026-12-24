@@ -3,6 +3,7 @@ import { createApp, createSSRApp, nextTick } from "vue";
 import { createWebHistory, type RouteLocationNormalized } from "vue-router";
 import App from "./App.vue";
 import { makeRouter } from "./router";
+import { keepFocus } from "./shop/focus";
 import { headOf, setHead } from "./shop/head";
 import { broken, NotFound, pageData, setPage, waiting, type Tools } from "./shop/page";
 import { readPrefs } from "./shop/prefs";
@@ -94,15 +95,17 @@ if (broken.value) document.getElementById("app")!.replaceChildren();
 app.mount("#app");
 document.documentElement.classList.remove("asks");
 started = true;
+keepFocus(document.getElementById("main")!);
 readPrefs();
 // The ready-made HTML scrolls to a part of the page by itself. A page that starts empty has to do it now.
 if (!first && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 
-// The engine loads after the first paint, when the browser has time.
+// The engine loads after the first paint, when the browser has time, or at once when the page needs it.
 const soon = "requestIdleCallback" in window ? (f: () => void) => requestIdleCallback(f, { timeout: 1500 }) : (f: () => void) => setTimeout(f, 300);
-soon(() => void engine().then(
+const start = () => void engine().then(
   // The cart page shows what changed since the last visit in its own place.
   () => { if (location.pathname !== "/cart") for (const text of news.value.slice(0, 2)) say(text); },
   noEngine,
-));
+);
+if (router.currentRoute.value.meta.shop) start(); else soon(start);
 if ("modelContext" in document) soon(() => void import("./shop/assistant").then((a) => a.offerTools()));
