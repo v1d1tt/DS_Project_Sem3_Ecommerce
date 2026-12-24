@@ -116,7 +116,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .badge { position: absolute; top: 0; left: calc(50% + 0.375rem); min-width: 1.25rem; padding: 0 0.3rem; height: 1.25rem; line-height: 1.25rem; text-align: center; border-radius: var(--r); background: var(--rod-2); color: #fff; font-size: var(--t-1); font-weight: 750; }
 
 .rows { display: flex; align-items: stretch; gap: clamp(0.75rem, 1.6vw, 1.75rem); overflow-x: auto; scrollbar-width: none; }
-.rows a { position: relative; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding-bottom: 0.25rem; white-space: nowrap; font-weight: 650; font-size: 0.9375rem; text-decoration: none; }
+.rows a { flex: none; position: relative; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding-bottom: 0.25rem; white-space: nowrap; font-weight: 650; font-size: 0.9375rem; text-decoration: none; }
 .rows a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; border-radius: 1.5px 1.5px 0 0; background: var(--rod, var(--ink)); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--move) var(--out); }
 .rows a:hover::after, .rows .router-link-active::after { transform: none; }
 .fit { margin-left: auto; }

@@ -19,7 +19,7 @@ const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sk
 </script>
 
 <template>
-  <li class="line" :class="`rod-${line.size_class}`">
+  <li class="item" :class="`rod-${line.size_class}`">
     <RouterLink class="pic" :to="to" tabindex="-1" aria-hidden="true"><Photo :photo="line.photo" alt="" sizes="(max-width: 40rem) 88px, 128px" /></RouterLink>
     <div class="what">
       <SizeRod class="rod" :rod="line.size_class" :mm="longest(line.size)" />
@@ -43,7 +43,7 @@ const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sk
 </template>
 
 <style scoped>
-.line { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 0.75rem 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.item { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; gap: 0.75rem 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
 .pic { grid-row: span 2; width: 8.5rem; height: 8.5rem; padding: 0.75rem; background: var(--wash); border-radius: var(--r); }
 .pic img { width: 100%; height: 100%; object-fit: contain; }
 .what { display: grid; gap: 0.125rem; justify-items: start; align-content: start; }
@@ -54,7 +54,7 @@ h3 a:hover { text-decoration: underline; }
 .do { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; align-self: end; }
 .do .link { font-size: var(--t-2); min-height: 2rem; }
 @media (max-width: 40rem) {
-  .line { grid-template-columns: 5.75rem minmax(0, 1fr); gap: 0.75rem 1rem; }
+  .item { grid-template-columns: 5.75rem minmax(0, 1fr); gap: 0.75rem 1rem; }
   .pic { width: 5.75rem; height: 5.75rem; padding: 0.5rem; grid-row: span 2; }
   .cost { grid-column: 2; text-align: left; }
   .do { grid-column: 1 / -1; }

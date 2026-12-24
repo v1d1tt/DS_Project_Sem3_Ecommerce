@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { store } from "../shop/catalogue";
-defineProps<{ light?: boolean }>();
 </script>
 
 <template>

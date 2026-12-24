@@ -11,7 +11,12 @@ const { cards } = defineProps<{ cards: Card[] }>();
 const box = ref<HTMLElement>();
 const width = ref(1000);
 let watcher: ResizeObserver | undefined;
-onMounted(() => { watcher = new ResizeObserver(([e]) => { width.value = e!.contentRect.width; }); watcher.observe(box.value!); });
+onMounted(() => {
+  width.value = box.value!.clientWidth;
+  // The height of the shelves follows from the width, so a new width waits for the next frame.
+  watcher = new ResizeObserver(([e]) => requestAnimationFrame(() => { width.value = e!.contentRect.width; }));
+  watcher.observe(box.value!);
+});
 onBeforeUnmount(() => watcher?.disconnect());
 
 const STICK = 76;

@@ -75,11 +75,11 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
 .add { position: absolute; z-index: 2; right: 0.5rem; bottom: 0.5rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; min-width: 2.75rem; height: 2.75rem; padding: 0 0.625rem; background: var(--ink); color: #fff; font-weight: 700; font-size: var(--t-2); border-radius: var(--r); transition: background var(--quick), transform var(--move) var(--out), opacity var(--quick); }
 .add:hover { background: var(--ink-2); }
 .add span { display: none; }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 1.75rem; }
-.colours { position: relative; z-index: 2; display: flex; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; min-height: 1.75rem; }
+.colours { position: relative; z-index: 2; display: flex; min-width: 0; }
 .colours button { display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border-bottom: 3px solid transparent; }
 .colours [aria-pressed="true"] { border-color: var(--ink); }
-@media (pointer: coarse) { .colours button { min-width: 2rem; height: 2.25rem; } }
+@media (pointer: coarse) { .colours button { flex: 0 1 2rem; min-width: 1.5rem; height: 2.25rem; } }
 .out .cut { opacity: 0.55; }
 @media (hover: hover) and (min-width: 48rem) {
   .second { inset: 3rem 0.125rem auto auto; }

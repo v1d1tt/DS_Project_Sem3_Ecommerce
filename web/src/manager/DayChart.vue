@@ -8,7 +8,8 @@ import { dollars } from "./sums";
 const { days, last } = defineProps<{ days: Desk["days"]; /** So many days at the end stand out. */ last: number }>();
 const HIGH = 220;
 const now = Date.now();
-const top = computed(() => Math.max(1, ...days.map((d) => d.revenue)) * 1.04);
+/** At least $100, so that days without orders have a scale too. */
+const top = computed(() => Math.max(100_00, ...days.map((d) => d.revenue)) * 1.04);
 /** Lines at round amounts: 1, 2 or 5 with zeros, at most four of them. */
 const lines = computed(() => {
   const rough = top.value / 4;

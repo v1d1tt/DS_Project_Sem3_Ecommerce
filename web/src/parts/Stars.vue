@@ -15,7 +15,7 @@ const fill = computed(() => { const half = Math.round(rating * 2) / 2; return Ma
 </template>
 
 <style scoped>
-.stars { display: inline-flex; align-items: center; gap: 0.375rem; color: var(--ink); }
+.stars { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; color: var(--ink); }
 svg { fill: var(--line); }
 svg svg { fill: var(--ink); }
 .count { font-size: var(--t-2); color: var(--soft); }
