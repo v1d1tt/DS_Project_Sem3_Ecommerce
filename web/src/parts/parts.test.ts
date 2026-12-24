@@ -37,10 +37,11 @@ describe("the price", () => {
   const price = (props: { price: number; was: number | null; from?: boolean }) => mount(Price, { props }).text().replace(/\s+/g, " ");
   it("shows one amount", () => expect(price({ price: 1900, was: null })).toBe("$19.00"));
   it("says 'from' when sizes have other prices", () => expect(price({ price: 1900, was: null, from: true })).toBe("from$19.00"));
-  it("shows the old price of an offer, struck through, with the word 'was'", () => {
+  it("shows the old price of an offer, struck through, and what the shopper saves", () => {
     const part = mount(Price, { props: { price: 1900, was: 2500 } });
-    expect([part.get("s").text(), part.get(".hide").text(), part.classes()]).toEqual(["$25.00", ", was", ["price", "num", "deal"]]);
+    expect([part.get("s").text(), part.text().replace(/\s+/g, " ")]).toEqual(["$25.00", "$19.00, was $25.00, Save $6"]);
   });
+  it("keeps the cents of a saving that is not whole", () => expect(price({ price: 1950, was: 2500 })).toContain("Save $5.50"));
 });
 
 describe("the stars", () => {
