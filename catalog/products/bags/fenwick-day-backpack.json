@@ -6,7 +6,7 @@
   "price": 22,
   "added": "2026-04-19",
   "summary": "A plain one-compartment backpack with a zipped front pocket.",
-  "description": "Fenwick is the bag most people mean when they say backpack: one large compartment, a zipped pocket in front and a bottle pocket at the side. It takes a tablet and a few notebooks. The back and straps are black on every colour, so the part that rubs does not show it.",
+  "description": "Fenwick is the bag most people mean when they say backpack: one large compartment, a zipped pocket in front and a bottle pocket at the side. It takes a tablet and a few notebooks. The back panel is black on every colour, so the part that rubs does not show dirt.",
   "highlights": [
     "Double zip on the main compartment",
     "Side pocket for a water bottle",
@@ -61,12 +61,6 @@
           "source": "94/94532982.jpg"
         },
         {
-          "file": "sky-4",
-          "kind": "angle",
-          "note": "seen from the back, showing the straps",
-          "source": "4c/4c7c2e0b.jpg"
-        },
-        {
           "file": "sky-5",
           "kind": "detail",
           "note": "unzipped to show the grey lining",
@@ -91,12 +85,6 @@
           "kind": "scene",
           "note": "worn over a striped top",
           "source": "e2/e25c78a5.jpg"
-        },
-        {
-          "file": "royal-blue-3",
-          "kind": "angle",
-          "note": "seen from the side",
-          "source": "95/95bb3265.jpg"
         }
       ]
     }
