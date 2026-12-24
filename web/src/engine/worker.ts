@@ -11,9 +11,12 @@ const ready = Promise.all([init(), fetch(catalogUrl).then((r) => {
   throw new Error("The store did not load completely. Check your connection and try again.");
 });
 
-/** The engine explains a refusal in one sentence for the shopper. Anything else is a fault in the engine. */
+/** After a fault in the engine its later answers make no sense any more. */
+let stopped = false;
+/** The engine explains a refusal in one sentence for the shopper. */
 function sentence(error: unknown): string {
-  if (error instanceof WebAssembly.RuntimeError) {
+  if (stopped || error instanceof WebAssembly.RuntimeError) {
+    stopped = true;
     console.error(error);
     return "The store stopped. Reload the page to go on. Your cart is saved.";
   }
