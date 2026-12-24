@@ -31,7 +31,7 @@ defineProps<{ rod: number; title: string; line?: string; low?: boolean; /** Thin
 .head :deep(.crumbs li + li::before) { border-color: currentcolor; opacity: 0.7; }
 h1 { font-size: clamp(2.125rem, 1.2rem + 3.6vw, 4.25rem); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; overflow-wrap: anywhere; }
 .low h1 { font-size: clamp(2rem, 1.3rem + 2.6vw, 3.375rem); }
-.line { margin-top: 0.75rem; max-width: 27rem; font-size: var(--t-4); }
+.line { margin-top: 0.75rem; max-width: 27rem; font-size: var(--t-4); overflow-wrap: anywhere; }
 .goods { flex: 0 1 52%; min-width: 0; align-self: flex-end; height: clamp(9rem, 17vw, 15.75rem); }
 .low .goods { height: clamp(7rem, 11vw, 10.25rem); }
 .pair { display: none; }

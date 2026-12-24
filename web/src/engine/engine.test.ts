@@ -138,13 +138,20 @@ describe("save and load", () => {
   });
   it.each([
     ["half a text", () => engine.save().slice(0, 200)], ["another version", () => engine.save().replace('"version":1', '"version":99')],
-    ["a list", () => "[]"], ["null", () => "null"], ["a wrong type", () => engine.save().replace('"cart":[', '"cart":7,"x":[')],
+    ["a list", () => "[]"], ["null", () => "null"],
   ] as [string, () => string][])("start fresh from %s, and say so", (_, damaged) => {
     used();
     const shop = engine.load(damaged());
     expect([shop.cart.lines, shop.orders, shop.saved, shop.reviews]).toEqual([[], [], [], []]);
     expect(shop.notices).toEqual(["We could not read what was saved on this device, so the store starts fresh."]);
     expect(engine.save()).toBe(open().save());
+  });
+  it("lose only the part that has a wrong type, and say so", () => {
+    const before = used();
+    const shop = engine.load(engine.save().replace('"cart":[', '"cart":7,"x":['));
+    expect(shop.cart.lines).toEqual([]);
+    expect([shop.orders.length, shop.cart.later.length, shop.saved.length, shop.reviews.length]).toEqual([before.orders.length, before.cart.later.length, before.saved.length, before.reviews.length]);
+    expect(shop.notices).toEqual(["We could not read a part of what was saved on this device. The rest is here."]);
   });
 });
 

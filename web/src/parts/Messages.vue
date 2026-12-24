@@ -1,15 +1,31 @@
 <script setup lang="ts">
+import { nextTick, ref } from "vue";
 import Icon from "./Icon.vue";
-import { dismiss, hold, messages } from "../shop/say";
+import { dismiss, hold, messages, type Message } from "../shop/say";
+
+const box = ref<HTMLElement>();
+/** The part that had the focus before a message got it. The keyboard goes back there. */
+let before: HTMLElement | null = null;
+function enter(event: FocusEvent) {
+  hold(true);
+  const from = event.relatedTarget as HTMLElement | null;
+  if (from && !box.value!.contains(from)) before = from;
+}
+function close(message: Message, run?: () => void) {
+  const inside = box.value!.contains(document.activeElement);
+  run?.();
+  dismiss(message.id);
+  if (inside) void nextTick(() => (before?.isConnected ? before : document.getElementById("main"))?.focus({ preventScroll: true }));
+}
 </script>
 
 <template>
-  <div class="messages no-print" role="status" aria-live="polite" @mouseenter="hold(true)" @mouseleave="hold(false)" @focusin="hold(true)" @focusout="hold(false)">
+  <div ref="box" class="messages no-print" role="status" aria-live="polite" @mouseenter="hold(true)" @mouseleave="hold(false)" @focusin="enter" @focusout="hold(false)">
     <TransitionGroup name="msg">
       <p v-for="m in messages" :key="m.id" class="msg" :class="m.tone">
         <span>{{ m.text }}</span>
-        <button v-if="m.action" type="button" class="do" @click="m.action.run(); dismiss(m.id)">{{ m.action.name }}</button>
-        <button type="button" class="x" aria-label="Close message" @click="dismiss(m.id)"><Icon name="close" :size="16" /></button>
+        <button v-if="m.action" type="button" class="do" @click="close(m, m.action.run)">{{ m.action.name }}</button>
+        <button type="button" class="x" aria-label="Close message" @click="close(m)"><Icon name="close" :size="16" /></button>
       </p>
     </TransitionGroup>
   </div>

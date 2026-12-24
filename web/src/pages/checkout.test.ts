@@ -4,6 +4,7 @@ import type { Event, Shop } from "../engine/types";
 import AddressFields from "../cart/AddressFields.vue";
 import { SAMPLE } from "../cart/address";
 import { buyer } from "../shop/prefs";
+import { messages } from "../shop/say";
 import { apply, shop } from "../shop/store";
 import CheckoutPage from "./CheckoutPage.vue";
 
@@ -30,4 +31,14 @@ it("keeps the cart on the screen until the page of the order comes, and sends no
 it("says what is sold out", () => {
   shop.value = holding([line, { ...line, sku: "2-red", qty: 0 }], ["Clock is sold out."]);
   expect(open().get("[role=status]").text()).toBe("Clock is sold out.");
+});
+it("gives a typed address back after the sample details", async () => {
+  shop.value = holding([line]);
+  const typed = { ...SAMPLE, name: "Ada Hill", line1: "4 Mill Lane" };
+  buyer.value = { ...typed };
+  const page = open();
+  await page.findAll("button").find((b) => b.text() === "Use sample details")!.trigger("click");
+  expect(buyer.value.name).toBe(SAMPLE.name);
+  messages.value.at(-1)!.action!.run();
+  expect(buyer.value).toEqual(typed);
 });

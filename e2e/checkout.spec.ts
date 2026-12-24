@@ -38,8 +38,7 @@ test("a missing or wrong field gets the focus and says what is wrong", async ({ 
   await expect(page).toHaveURL("/checkout");
 });
 
-// FAULT: the store accepts any text as a postcode, for example '!' for the United States.
-test.fixme("a wrong postcode gets the focus and says what is wrong", async ({ page }) => {
+test("a wrong postcode gets the focus and says what is wrong", async ({ page }) => {
   await addToCart(page, MIRROR);
   await visit(page, "/checkout");
   await fillAddress(page);

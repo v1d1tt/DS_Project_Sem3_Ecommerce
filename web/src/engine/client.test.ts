@@ -36,14 +36,20 @@ describe("the engine client", () => {
     await expect(call).rejects.toBeInstanceOf(EngineError);
   });
   it("gives up after the time limit, and drops a reply that comes later", async () => {
-    const engine = createClient(port, 1000);
-    const slow = expect(engine.shop()).rejects.toThrow("The store takes too long to answer. Try again.");
-    await vi.advanceTimersByTimeAsync(1000);
-    await slow;
+    const engine = createClient(port, 1000, 5000);
+    const late = "The store takes too long to answer. Try again.";
+    const first = expect(engine.shop()).rejects.toThrow(late);
+    await vi.advanceTimersByTimeAsync(4999);
+    expect(vi.getTimerCount()).toBe(1);
+    await vi.advanceTimersByTimeAsync(1);
+    await first;
     reply({ id: 1, ok: true, value: {} });
     const next = engine.save();
     reply({ id: 2, ok: true, value: "text" });
     expect(await next).toBe("text");
+    const slow = expect(engine.shop()).rejects.toThrow(late);
+    await vi.advanceTimersByTimeAsync(1000);
+    await slow;
   });
   it.each([
     ["onerror", "The store did not load completely. Check your connection and try again."],

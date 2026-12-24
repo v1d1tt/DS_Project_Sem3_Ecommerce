@@ -19,8 +19,10 @@ export class EngineError extends Error {}
  */
 type Health = { state: "up" } | { state: "down"; reason: string };
 
-export function createClient(port: Port, timeoutMs = 15_000): Engine {
+/** The first answer comes after the engine and the catalogue are loaded. On a slow line that takes longer than any question. */
+export function createClient(port: Port, timeoutMs = 15_000, startMs = 60_000): Engine {
   let nextId = 1;
+  let answered = false;
   let health: Health = { state: "up" };
   const waiting = new Map<number, { resolve: (value: unknown) => void; reject: (e: Error) => void; timer: ReturnType<typeof setTimeout> }>();
 
@@ -36,6 +38,7 @@ export function createClient(port: Port, timeoutMs = 15_000): Engine {
   port.onerror = () => fail("The store did not load completely. Check your connection and try again.");
   port.onmessageerror = () => fail("The store stopped. Reload the page to go on. Your cart is saved.");
   port.onmessage = ({ data }) => {
+    answered = true;
     const w = waiting.get(data.id);
     if (!w) return;
     waiting.delete(data.id);
@@ -51,7 +54,7 @@ export function createClient(port: Port, timeoutMs = 15_000): Engine {
       const timer = setTimeout(() => {
         waiting.delete(id);
         reject(new EngineError("The store takes too long to answer. Try again."));
-      }, timeoutMs);
+      }, answered ? timeoutMs : startMs);
       waiting.set(id, { resolve, reject, timer });
       port.postMessage({ id, method, args });
     });

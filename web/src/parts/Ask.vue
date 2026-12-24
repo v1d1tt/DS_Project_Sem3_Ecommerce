@@ -1,16 +1,17 @@
 <script setup lang="ts">
 // A question before a step that cannot be taken back. The safe answer has the focus.
-import { ref } from "vue";
+import { ref, useId } from "vue";
 defineProps<{ title: string; text: string; yes: string; no?: string }>();
 const emit = defineEmits<{ yes: [] }>();
 const box = ref<HTMLDialogElement>();
+const name = useId();
 defineExpose({ open: () => box.value!.showModal() });
 </script>
 
 <template>
-  <dialog ref="box" class="ask" aria-labelledby="ask-title" @click="$event.target === box && box!.close()">
+  <dialog ref="box" class="ask" :aria-labelledby="name" @click="$event.target === box && box!.close()">
     <form method="dialog">
-      <h2 id="ask-title">{{ title }}</h2>
+      <h2 :id="name">{{ title }}</h2>
       <p>{{ text }}</p>
       <div class="do"><button class="btn" value="yes" @click="emit('yes')">{{ yes }}</button><button class="btn line" value="no" autofocus>{{ no ?? "No, go back" }}</button></div>
     </form>

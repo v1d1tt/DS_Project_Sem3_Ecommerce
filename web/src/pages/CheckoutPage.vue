@@ -15,6 +15,7 @@ import Photo from "../parts/Photo.vue";
 import { money, plural } from "../shop/format";
 import type { Cart } from "../engine/types";
 import { buyer } from "../shop/prefs";
+import { say } from "../shop/say";
 import { apply, shop } from "../shop/store";
 
 const router = useRouter();
@@ -25,7 +26,12 @@ const lines = computed(() => cart.value?.lines.filter((l) => l.qty > 0) ?? []);
 const fields = ref<InstanceType<typeof AddressFields>>();
 const note = ref("");
 const refused = ref("");
-const fill = () => { buyer.value = { ...SAMPLE }; fields.value!.reset(); };
+function fill() {
+  const typed = { ...buyer.value };
+  buyer.value = { ...SAMPLE };
+  fields.value!.reset();
+  if (typed.name || typed.line1 || typed.email) say("The sample details took the place of yours.", { name: "Undo", run: () => { buyer.value = typed; } });
+}
 
 async function place() {
   refused.value = "";

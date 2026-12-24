@@ -79,8 +79,7 @@ test.fixme("a colour is no longer marked as sold out when its stock comes back",
   await expect(page.getByRole("radio", { name: "Gold, sold out" })).toHaveCount(0);
 });
 
-// FAULT: a product that I pick before the best seller has loaded is replaced by the best seller.
-test.fixme("the product that I pick stays, also on a slow line", async ({ page }) => {
+test("the product that I pick stays, also on a slow line", async ({ page }) => {
   let release = () => {};
   const held = new Promise<void>((done) => { release = done; });
   await page.route("**/data/p/*.json", async (route) => { await held; await route.continue(); });
