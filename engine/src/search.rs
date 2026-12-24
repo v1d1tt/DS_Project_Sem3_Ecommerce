@@ -361,49 +361,50 @@ impl Search {
     }
 
     /// "Barstools" is "bar stools" when a thing in the store is a stool and has
-    /// the word "bar".
+    /// the word "bar". Gives the place between the two words.
     fn split(&self, word: &str) -> Option<usize> {
-        let shared = |at: usize| {
-            let (first, second) = (self.exact(&word[..at]), self.exact(&word[at..]));
-            let things = second.iter().filter(|p| p.head);
-            let both = |p: &&Posting| {
-                first
-                    .binary_search_by_key(&p.product, |f| f.product)
-                    .is_ok()
-            };
-            things.filter(both).count()
-        };
-        let places = (3..word.len().saturating_sub(2)).filter(|_| word.is_ascii());
-        let best = places.map(|at| (shared(at), at)).max()?;
+        if !word.is_ascii() {
+            return None;
+        }
+        let mut best = (0, 0);
+        for at in 3..word.len().saturating_sub(2) {
+            let mut has = Bits::none(self.size);
+            for p in self.exact(&word[..at]) {
+                has.set(p.product, true);
+            }
+            let second = self.exact(&word[at..]).iter();
+            let shared = second.filter(|p| p.head && has.has(p.product)).count();
+            best = best.max((shared, at));
+        }
         (best.0 > 0).then_some(best.1)
     }
 
-    /// For every word the synonym groups of the phrases it is part of.
-    fn meanings(&self, words: &[Word]) -> Vec<Vec<usize>> {
-        let mut out = vec![Vec::new(); words.len()];
+    /// For every word the lists of the phrases it is part of: their synonyms, and
+    /// the word that they make together, "bookcase" for "book case".
+    fn meanings(&self, words: &[Word]) -> Vec<Lists<'_>> {
+        let mut out = vec![Lists::new(); words.len()];
         let texts: Vec<String> = words.iter().map(|w| w.text.clone()).collect();
         for from in 0..texts.len() {
             for to in from + 1..=texts.len().min(from + LONGEST_PHRASE) {
-                // "Night stand" is written "nightstand" in the list.
-                let whole = self.groups.get(&stem(&texts[from..to].concat()));
-                let groups = self.groups.get(&phrase_key(&texts[from..to])).or(whole);
-                for word in &mut out[from..to] {
-                    word.extend(groups.into_iter().flatten());
+                let phrase = &texts[from..to];
+                let mut groups = self.groups.get(&phrase_key(phrase));
+                let mut together: &[Posting] = &[];
+                if phrase.len() > 1 && !phrase.iter().any(|w| is_filler(w)) {
+                    let whole = phrase.concat();
+                    groups = groups.or_else(|| self.groups.get(&stem(&whole)));
+                    together = self.exact(&whole);
+                }
+                for lists in &mut out[from..to] {
+                    for &g in groups.into_iter().flatten() {
+                        lists.push((&self.group_postings[g], SYNONYM));
+                    }
+                    if !together.is_empty() {
+                        lists.push((together, EXACT));
+                    }
                 }
             }
         }
         out
-    }
-
-    /// The products with the word that this one and a neighbour make together:
-    /// "book case" for "bookcase".
-    fn joined(&self, words: &[Word], i: usize) -> Vec<&[Posting]> {
-        let pairs = [i.checked_sub(1).map(|before| (before, i)), Some((i, i + 1))];
-        let pairs = pairs.into_iter().flatten();
-        let texts = pairs.filter_map(|(a, b)| Some((words.get(a)?, words.get(b)?)));
-        let texts = texts.filter(|(a, b)| !is_filler(&a.text) && !is_filler(&b.text));
-        let lists = texts.map(|(a, b)| self.exact(&format!("{}{}", a.text, b.text)));
-        lists.filter(|list| !list.is_empty()).collect()
     }
 
     /// Repair words that nothing in the store is called: one mistake in words of
@@ -411,9 +412,6 @@ impl Search {
     pub fn repair(&self, words: &mut Vec<Word>) {
         let meanings = self.meanings(words);
         let count = words.len();
-        let joined: Vec<bool> = (0..count)
-            .map(|i| !self.joined(words, i).is_empty())
-            .collect();
         let mut splits = Vec::new();
         for (i, word) in words.iter_mut().enumerate().take(MOST_WORDS) {
             let letters = word.text.chars().count();
@@ -426,7 +424,6 @@ impl Search {
             if is_filler(&word.text)
                 || word.text.starts_with(|c: char| c.is_ascii_digit())
                 || !meanings[i].is_empty()
-                || joined[i]
                 || !self.exact(&word.text).is_empty()
                 || !self.longer(&word.text, i + 1 == count).is_empty()
             {
@@ -500,32 +497,24 @@ impl Search {
     /// For every word the lists of products, each with how sure the match is.
     /// Small words have none.
     fn lists(&self, words: &[Word]) -> Vec<Lists<'_>> {
-        let meanings = self.meanings(words);
-        let one = |(i, word): (usize, &Word)| {
+        let mut out = self.meanings(words);
+        for (i, (word, lists)) in words.iter().zip(&mut out).enumerate() {
             if is_filler(&word.text) {
-                return Lists::new();
+                lists.clear();
+                continue;
             }
-            let same = meanings[i]
-                .iter()
-                .map(|&g| (&self.group_postings[g][..], SYNONYM));
-            let joined = self.joined(words, i).into_iter().map(|list| (list, EXACT));
-            let mut lists: Lists = [(self.exact(&word.text), EXACT)]
-                .into_iter()
-                .chain(joined)
-                .chain(same)
-                .collect();
+            lists.push((self.exact(&word.text), EXACT));
             // A word that names a thing is complete: "cup" is not a cupboard and
             // "pan" is not a panel.
-            if !names_a_thing(&lists) {
+            if !names_a_thing(lists) {
                 let longer = self.longer(&word.text, i + 1 == words.len()).into_iter();
                 lists.extend(longer.map(|(term, sure)| (&self.postings[term as usize][..], sure)));
             }
             if word.repaired {
                 lists.iter_mut().for_each(|l| l.1 = l.1 * REPAIRED / 100);
             }
-            lists
-        };
-        words.iter().enumerate().map(one).collect()
+        }
+        out
     }
 
     /// Count the words of every product. Of the word that the shopper asks for,

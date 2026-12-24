@@ -38,6 +38,121 @@ enum Side {
     Near,
 }
 
+/// What the number after some words is, and the side that they name.
+#[rustfmt::skip]
+const BEFORE: [(&str, (Side, Option<ReadingKind>)); 36] = [
+    ("less than", (Side::Most, None)),
+    ("cheaper than", (Side::Most, None)),
+    ("smaller than", (Side::Most, None)),
+    ("up to", (Side::Most, None)),
+    ("at most", (Side::Most, None)),
+    ("under", (Side::Most, None)),
+    ("below", (Side::Most, None)),
+    ("max", (Side::Most, None)),
+    ("maximum", (Side::Most, None)),
+    ("within", (Side::Most, None)),
+    ("budget", (Side::Most, None)),
+    ("more than", (Side::Least, None)),
+    ("bigger than", (Side::Least, None)),
+    ("larger than", (Side::Least, None)),
+    ("greater than", (Side::Least, None)),
+    ("at least", (Side::Least, None)),
+    ("starting at", (Side::Least, None)),
+    ("starting from", (Side::Least, None)),
+    ("over", (Side::Least, None)),
+    ("above", (Side::Least, None)),
+    ("from", (Side::Least, None)),
+    ("min", (Side::Least, None)),
+    ("minimum", (Side::Least, None)),
+    ("about", (Side::Near, None)),
+    ("around", (Side::Near, None)),
+    ("approximately", (Side::Near, None)),
+    ("roughly", (Side::Near, None)),
+    ("narrower than", (Side::Most, Some(ReadingKind::Width))),
+    ("wider than", (Side::Least, Some(ReadingKind::Width))),
+    ("lower than", (Side::Most, Some(ReadingKind::Height))),
+    ("higher than", (Side::Least, Some(ReadingKind::Height))),
+    ("taller than", (Side::Least, Some(ReadingKind::Height))),
+    ("shallower than", (Side::Most, Some(ReadingKind::Depth))),
+    ("deeper than", (Side::Least, Some(ReadingKind::Depth))),
+    ("shorter than", (Side::Most, Some(ReadingKind::Length))),
+    ("longer than", (Side::Least, Some(ReadingKind::Length))),
+];
+
+/// The same behind a number: "$50 or less", "80 cm max".
+const AFTER: [(&str, Side); 15] = [
+    ("or less", Side::Most),
+    ("or under", Side::Most),
+    ("or below", Side::Most),
+    ("or cheaper", Side::Most),
+    ("or smaller", Side::Most),
+    ("and under", Side::Most),
+    ("max", Side::Most),
+    ("maximum", Side::Most),
+    ("or more", Side::Least),
+    ("or over", Side::Least),
+    ("or above", Side::Least),
+    ("and up", Side::Least),
+    ("and over", Side::Least),
+    ("and above", Side::Least),
+    ("min", Side::Least),
+];
+
+const UNITS: [(&str, Unit); 25] = [
+    ("dollar", Unit::Dollar),
+    ("dollars", Unit::Dollar),
+    ("usd", Unit::Dollar),
+    ("bucks", Unit::Dollar),
+    ("mm", Unit::Length(1.0)),
+    ("millimetre", Unit::Length(1.0)),
+    ("millimetres", Unit::Length(1.0)),
+    ("millimeter", Unit::Length(1.0)),
+    ("millimeters", Unit::Length(1.0)),
+    ("cm", Unit::Length(10.0)),
+    ("centimetre", Unit::Length(10.0)),
+    ("centimetres", Unit::Length(10.0)),
+    ("centimeter", Unit::Length(10.0)),
+    ("centimeters", Unit::Length(10.0)),
+    ("m", Unit::Length(1000.0)),
+    ("metre", Unit::Length(1000.0)),
+    ("metres", Unit::Length(1000.0)),
+    ("meter", Unit::Length(1000.0)),
+    ("meters", Unit::Length(1000.0)),
+    ("inch", INCH),
+    ("inches", INCH),
+    ("ft", FOOT),
+    ("foot", FOOT),
+    ("feet", FOOT),
+    ("buck", Unit::Dollar),
+];
+
+/// The longer words come first: "new arrivals", then "new".
+const SORTS: [(&str, Sort); 23] = [
+    ("best rated", Sort::Rating),
+    ("top rated", Sort::Rating),
+    ("highest rated", Sort::Rating),
+    ("best seller", Sort::Popular),
+    ("best sellers", Sort::Popular),
+    ("best selling", Sort::Popular),
+    ("most popular", Sort::Popular),
+    ("popular", Sort::Popular),
+    ("bestseller", Sort::Popular),
+    ("bestsellers", Sort::Popular),
+    ("bestselling", Sort::Popular),
+    ("most expensive", Sort::PriceDown),
+    ("cheap", Sort::PriceUp),
+    ("cheapest", Sort::PriceUp),
+    ("smallest", Sort::SmallFirst),
+    ("biggest", Sort::LargeFirst),
+    ("largest", Sort::LargeFirst),
+    ("new arrival", Sort::Newest),
+    ("new arrivals", Sort::Newest),
+    ("new in", Sort::Newest),
+    ("new", Sort::Newest),
+    ("newest", Sort::Newest),
+    ("latest", Sort::Newest),
+];
+
 /// "About $50" is a fifth less to a fifth more.
 const NEAR: f64 = 0.2;
 /// After one of these a number is no price: "under 60 pieces".
@@ -64,6 +179,23 @@ impl Reader<'_> {
             Some(Kind::Word(w)) => w,
             _ => "",
         }
+    }
+
+    /// The token after some words, when they stand at token `i`.
+    fn after(&self, mut i: usize, text: &str) -> Option<usize> {
+        for word in text.split(' ') {
+            if self.word(i) != word {
+                return None;
+            }
+            i += 1;
+        }
+        Some(i)
+    }
+
+    /// The first entry that stands at token `i`, and the token after it.
+    fn listed<T: Copy>(&self, i: usize, list: &[(&str, T)]) -> Option<(T, usize)> {
+        let mut found = list.iter();
+        found.find_map(|&(text, value)| Some((value, self.after(i, text)?)))
     }
 
     fn sign(&self, i: usize, sign: char) -> bool {
@@ -105,7 +237,6 @@ impl Reader<'_> {
     /// "under", "no more than", "at least", "wider than": what the number is, the
     /// side it names and the next token.
     fn comparison(&self, i: usize) -> Option<(Side, Option<ReadingKind>, usize)> {
-        use ReadingKind::{Depth, Height, Length, Width};
         if ["no", "not"].contains(&self.word(i)) {
             let (side, kind, end) = self.comparison(i + 1)?;
             let other = match side {
@@ -115,44 +246,20 @@ impl Reader<'_> {
             };
             return Some((other, kind, end));
         }
-        let (side, kind, count) = match (self.word(i), self.word(i + 1)) {
-            ("less" | "cheaper" | "smaller", "than") => (Side::Most, None, 2),
-            ("more" | "bigger" | "larger" | "greater", "than") => (Side::Least, None, 2),
-            ("narrower", "than") => (Side::Most, Some(Width), 2),
-            ("wider", "than") => (Side::Least, Some(Width), 2),
-            ("lower", "than") => (Side::Most, Some(Height), 2),
-            ("higher" | "taller", "than") => (Side::Least, Some(Height), 2),
-            ("shallower", "than") => (Side::Most, Some(Depth), 2),
-            ("deeper", "than") => (Side::Least, Some(Depth), 2),
-            ("shorter", "than") => (Side::Most, Some(Length), 2),
-            ("longer", "than") => (Side::Least, Some(Length), 2),
-            ("up", "to") | ("at", "most") => (Side::Most, None, 2),
-            ("at", "least") | ("starting", "at" | "from") => (Side::Least, None, 2),
-            ("under" | "below" | "max" | "maximum" | "within" | "budget", _) => {
-                (Side::Most, None, 1)
-            }
-            ("over" | "above" | "from" | "min" | "minimum", _) => (Side::Least, None, 1),
-            ("about" | "around" | "approximately" | "roughly", _) => (Side::Near, None, 1),
-            _ if self.sign(i, '<') => (Side::Most, None, 1),
-            _ if self.sign(i, '>') => (Side::Least, None, 1),
-            _ => return None,
-        };
-        Some((side, kind, i + count))
+        match self.listed(i, &BEFORE) {
+            Some(((side, kind), end)) => Some((side, kind, end)),
+            None if self.sign(i, '<') => Some((Side::Most, None, i + 1)),
+            None if self.sign(i, '>') => Some((Side::Least, None, i + 1)),
+            None => None,
+        }
     }
 
     /// The same behind a number: "$50 or less", "$100+", "80 cm max".
     fn comparison_after(&self, i: usize) -> Option<(Side, usize)> {
-        let (side, end) = match (self.word(i), self.word(i + 1)) {
-            ("or" | "and", "less" | "under" | "below" | "cheaper" | "smaller") => {
-                (Side::Most, i + 2)
-            }
-            ("or" | "and", "more" | "over" | "above" | "up" | "bigger" | "larger") => {
-                (Side::Least, i + 2)
-            }
-            ("max" | "maximum", _) => (Side::Most, i + 1),
-            ("min" | "minimum", _) => (Side::Least, i + 1),
-            _ if self.sign(i, '+') && self.glued(i) => (Side::Least, i + 1),
-            _ => return None,
+        let plus = self.sign(i, '+') && self.glued(i);
+        let (side, end) = match self.listed(i, &AFTER) {
+            None if plus => (Side::Least, i + 1),
+            found => found?,
         };
         // In "$50 max 60 cm high" the word belongs to the next number.
         let next = self.of(end + usize::from(self.side(end).is_some()));
@@ -162,15 +269,10 @@ impl Reader<'_> {
     /// The unit after a number and the next token.
     fn unit(&self, i: usize) -> (Option<Unit>, usize) {
         let at = self.dash(i);
+        if let Some((unit, end)) = self.listed(at, &UNITS) {
+            return (Some(unit), end);
+        }
         let unit = match self.word(at) {
-            "dollar" | "dollars" | "usd" | "buck" | "bucks" => Unit::Dollar,
-            "mm" | "millimetre" | "millimetres" | "millimeter" | "millimeters" => Unit::Length(1.0),
-            "cm" | "centimetre" | "centimetres" | "centimeter" | "centimeters" => {
-                Unit::Length(10.0)
-            }
-            "m" | "metre" | "metres" | "meter" | "meters" => Unit::Length(1000.0),
-            "inch" | "inches" => INCH,
-            "ft" | "foot" | "feet" => FOOT,
             // "Set of 3 in blue", "12-in-1": alone, "in" is not a unit.
             "in" if self.side(self.dash(at + 1)).is_some()
                 || at + 1 == self.tokens.len()
@@ -310,19 +412,17 @@ impl Reader<'_> {
         let bare = compared && named.is_none() && !counted;
         let unit = stated.or(bare.then_some(Unit::Dollar))?;
         let (mut from, mut to) = (from, to);
-        let mut turn = |end: &mut usize| {
-            if let Some((side, after)) = self.comparison_after(*end).filter(|_| alone) {
-                (from, to) = Self::ends(side, to.or(from)?);
-                (alone, *end) = (false, after);
+        // "80 cm wide or less" and "80 cm or less wide".
+        for _ in 0..2 {
+            if let Some((side, after)) = self.comparison_after(end).filter(|_| alone) {
+                (from, to) = Self::ends(side, to?);
+                (alone, end) = (false, after);
             }
-            Some(())
-        };
-        turn(&mut end);
-        let back = self.dash(end);
-        if unit != Unit::Dollar && named.is_none() && self.side(back).is_some() {
-            named = self.side(back);
-            end = back + 1;
-            turn(&mut end);
+            let back = self.dash(end);
+            if unit != Unit::Dollar && named.is_none() && self.side(back).is_some() {
+                named = self.side(back);
+                end = back + 1;
+            }
         }
         let whole = |a: Amount| {
             let factor = match a.unit.unwrap_or(unit) {
@@ -349,23 +449,6 @@ impl Reader<'_> {
             sort: None,
             tokens: (i, end),
         })
-    }
-
-    fn sorting(&self, i: usize) -> Option<(Sort, usize)> {
-        let (sort, count) = match (self.word(i), self.word(i + 1)) {
-            ("best" | "top" | "highest", "rated") => (Sort::Rating, 2),
-            ("best", "seller" | "sellers" | "selling") => (Sort::Popular, 2),
-            ("most", "expensive") => (Sort::PriceDown, 2),
-            ("most", "popular") => (Sort::Popular, 2),
-            ("new", "arrival" | "arrivals" | "in") => (Sort::Newest, 2),
-            ("cheap" | "cheapest", _) => (Sort::PriceUp, 1),
-            ("smallest", _) => (Sort::SmallFirst, 1),
-            ("biggest" | "largest", _) => (Sort::LargeFirst, 1),
-            ("new" | "newest" | "latest", _) => (Sort::Newest, 1),
-            ("popular" | "bestseller" | "bestsellers" | "bestselling", _) => (Sort::Popular, 1),
-            _ => return None,
-        };
-        Some((sort, i + count))
     }
 
     fn sale(&self, i: usize) -> Option<usize> {
@@ -410,7 +493,7 @@ pub fn read(tokens: &[Token], whom: &dyn Fn(&str) -> Option<String>) -> Vec<Phra
             })
             .or_else(|| Some(simple(ReadingKind::Sale, None, None, reader.sale(i)?)))
             .or_else(|| {
-                let (sort, end) = reader.sorting(i)?;
+                let (sort, end) = reader.listed(i, &SORTS)?;
                 let name = serde_json::to_value(sort).ok()?;
                 let name = name.as_str().map(str::to_string);
                 Some(simple(ReadingKind::Sort, name, Some(sort), end))
