@@ -29,6 +29,17 @@ test("I save a thing, find it on the saved page, remove it and take that back", 
   await expect(kept(page, chair.name)).toBeVisible();
 });
 
+test("the choice of photos or scale is the same on every list", async ({ page }) => {
+  await saveFromProductPage(page, chair.slug);
+  await page.getByRole("link", { name: /^Saved/ }).click();
+  await page.getByRole("button", { name: "To scale" }).click();
+  await visit(page, "/d/lighting");
+  await expect(page.getByRole("button", { name: "To scale" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Photos" }).click();
+  await visit(page, "/saved");
+  await expect(page.getByRole("button", { name: "Photos" })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("I compare four things and can hide the rows that are the same", async ({ page }) => {
   // Cheap parcels all come the same way, so at least the delivery row is the same.
   await visit(page, "/d/kitchen?price=-7000");

@@ -7,6 +7,7 @@ import Filters from "../list/Filters.vue";
 import ListHead from "../list/ListHead.vue";
 import NoMatch from "../list/NoMatch.vue";
 import ScaleView from "../list/ScaleView.vue";
+import ViewSwitch from "../list/ViewSwitch.vue";
 import { chipsOf, cut, type Edit } from "../list/chips";
 import Icon from "../parts/Icon.vue";
 import ProductCard from "../parts/ProductCard.vue";
@@ -82,10 +83,7 @@ watch(() => route.path, () => sheet.value?.close());
         <div class="bar">
           <p class="total" aria-live="polite"><strong class="num">{{ plural(page.listing.total, "product") }}</strong></p>
           <button type="button" class="btn line slim filter" @click="openSheet"><Icon name="filter" :size="20" />Filter<span v-if="chips.length" class="num">({{ chips.length }})</span></button>
-          <div class="views" role="group" aria-label="View">
-            <button type="button" :aria-pressed="!scaled" @click="view(false)">Photos</button>
-            <button type="button" :aria-pressed="scaled" @click="view(true)"><Icon name="ruler" :size="20" />To scale</button>
-          </div>
+          <ViewSwitch :scaled="scaled" @pick="view" />
           <label class="sort"><span>Sort by</span>
             <select class="input" :value="page.query.sort === 'popular' && !page.query.text ? 'best' : page.query.sort" @change="(e) => change((q) => { q.sort = (e.target as HTMLSelectElement).value as Sort; })">
               <option v-for="s in sorts" :key="s.id" :value="s.id">{{ s.name }}</option>
@@ -132,10 +130,6 @@ watch(() => route.path, () => sheet.value?.close());
 .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; min-height: 3rem; margin-bottom: 1rem; }
 .total { margin-right: auto; font-size: var(--t-4); }
 .filter { display: none; }
-.views { display: inline-flex; border: 2px solid var(--ink); border-radius: var(--r); }
-.views button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding: 0 0.875rem; font-weight: 650; }
-.views button:hover { background: var(--ground-2); }
-.views [aria-pressed="true"] { background: var(--ink); color: #fff; }
 .sort { display: inline-flex; align-items: center; gap: 0.625rem; font-weight: 650; }
 .sort .input { width: auto; min-height: 2.75rem; padding-block: 0.25rem; font-weight: 400; }
 .note { margin-bottom: 0.75rem; }
@@ -173,8 +167,6 @@ watch(() => route.path, () => sheet.value?.close());
   .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
   .total { order: -2; }
   .sort { order: -1; }
-  .views button { flex: 1; justify-content: center; padding: 0 0.375rem; }
-  .views .icon { display: none; }
   .sort span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sort .input { width: 100%; min-width: 0; padding-right: 1.75rem; background-position: right 0.5rem center; }
   .grid { gap: 1.75rem 0.875rem; }
