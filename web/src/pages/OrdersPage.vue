@@ -1,25 +1,21 @@
 <script setup lang="ts">
 // All orders from this browser, the newest first.
 import { computed } from "vue";
-import { useRouter } from "vue-router";
 import { largest, standing } from "../cart/lines";
 import StepRod from "../orders/StepRod.vue";
+import { useAgain } from "../orders/again";
 import { isOpen, sentenceOf } from "../orders/steps";
 import PageHead from "../parts/PageHead.vue";
 import Standing from "../parts/Standing.vue";
 import { dateText, money, plural } from "../shop/format";
-import { act } from "../shop/say";
 import { shop } from "../shop/store";
 
-const router = useRouter();
 const orders = computed(() => shop.value?.orders ?? []);
 const line = computed(() => {
   const open = orders.value.filter(isOpen).length;
   return open ? `${plural(open, "order")} on the way to you.` : "Everything is delivered or closed.";
 });
-async function again(number: string) {
-  if (await act({ type: "reorder", number }, "The same things are in your cart.", "undo")) void router.push("/cart");
-}
+const again = useAgain();
 </script>
 
 <template>
