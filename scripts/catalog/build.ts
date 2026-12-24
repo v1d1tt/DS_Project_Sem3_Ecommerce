@@ -190,7 +190,15 @@ function write(path: string, data: unknown) {
 
 export function buildCatalog({ draft = false, quiet = false } = {}): string[] {
   const start = performance.now();
-  const { catalog, problems } = readCatalog();
+  let read: ReturnType<typeof readCatalog>;
+  try {
+    read = readCatalog();
+  } catch (error) {
+    // A shared file such as departments.json: nothing else can be checked without it.
+    const { message } = error as Error;
+    return [message.startsWith("catalog") ? message : `catalog: a shared file has a field that is missing or wrong (${message})`];
+  }
+  const { catalog, problems } = read;
   const real = draft ? problems.filter((p) => !/photo ".*" is missing|does not exist/.test(p)) : problems;
   if (real.length) return real;
   const index = engineCatalog(catalog);
