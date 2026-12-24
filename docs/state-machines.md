@@ -18,21 +18,21 @@ stateDiagram-v2
   arriving --> delivered
   delivered --> asked: in the first 60 days
   asked --> returned
-  asked --> delivered: 'Keep it after all'
+  asked --> delivered: 'Cancel the return'
 ```
 
 | Step | Button that leads there | The visitor sees |
 | --- | --- | --- |
 | placed | 'Place demo order' on the checkout | 'Order placed' and a thank-you page |
 | packed | 'Pack it': order page, store manager | 'Packed' |
-| sent | 'Send it': order page, store manager | 'On its way' |
-| arriving | 'Put it in the van': order page, store manager | 'Arrives today' |
-| delivered | 'Deliver it': order page, store manager. After a return is asked: 'Keep it after all' on the order page | 'Delivered on' and the date |
-| cancelled | 'Cancel the order': order page, store manager, after a question | 'Cancelled. Nothing was charged' |
-| return asked | 'Send it back': order page only, after a question | 'Return started' |
-| returned | 'Money back': order page, store manager | 'Returned. The money is on its way back' |
+| sent | 'Ship it': order page, store manager | 'On its way' |
+| arriving | 'Load the van': order page, store manager | 'Out for delivery' |
+| delivered | 'Mark as delivered': order page, store manager. After a return is asked: 'Cancel the return' on the order page | 'Delivered on' and the date |
+| cancelled | 'Cancel order': order page, store manager, after a question | 'Cancelled. Nothing was charged' |
+| return asked | 'Return items': order page only, after a question | 'Return started' |
+| returned | 'Refund it': order page, store manager | 'Returned. Your refund is on its way' |
 
-- The engine checks only the table. It does not know who asks. The order page offers the steps of the store too, under 'You are also the store'.
+- The engine checks only the table. It does not know who asks. The order page offers the steps of the store too, under 'Demo: move this order to the next step'.
 - A cancelled or returned order puts its units back in the stock.
 - The number of days for a return is in `catalog/store.json`.
 - A step on a made-up order of the manager saves a copy of it. Made-up orders never show in the orders of the visitor.
@@ -43,12 +43,12 @@ Files: `engine/src/checkout.rs`, `engine/src/basket.rs`, `web/src/cart/CartLine.
 
 | State | How it gets there | The visitor sees |
 | --- | --- | --- |
-| In the cart | 'Add to cart', 'Move to cart', 'Buy it again' | Quantity, price, 'Save for later', 'Remove' |
+| In the cart | 'Add to cart', 'Move to cart', 'Buy again' | Quantity, price, 'Save for later', 'Remove' |
 | Few left | Stock is 4 or less | 'Only N left' |
 | Lowered | The stock, or the limit of 20 for one line, is less than the number asked for | The smaller number and a notice |
-| Sold out | Stock is 0 | 'Sold out now. Save it for later or remove it.' The line takes no part in the sums |
+| Sold out | Stock is 0 | 'Now sold out. Save it for later or remove it.' The line takes no part in the sums |
 | For later | 'Save for later' | 'Move to cart', or 'Sold out' with the button off |
-| Removed | 'Remove', 'Empty the cart' | A message with 'Undo' |
+| Removed | 'Remove', 'Empty cart' | A message with 'Undo' |
 | Dropped | The product or colour is not in the catalogue any more | A notice on the cart page |
 
 Stock changes with an order, a cancelled or returned order, and the store manager. The cart keeps the number that the visitor asked for. When stock comes back, the line shows it again.
@@ -65,9 +65,9 @@ Files: `web/src/main.ts`, `web/src/shop/page.ts`, `web/public/early.js`, `web/sr
 | Shell | An address `/orders/:number` | The frame, then the order |
 | Waiting | The next page takes more than 0.12 seconds | A bar of ten colours at the top |
 | Failed, later page | The data of the next page does not come | A message. The old page stays |
-| Failed, first page | The script of the page or the data of an asks page does not come. On a page with the visitor's own things: the engine does not start | 'This page did not load', one sentence why, and the button 'Try again' |
+| Failed, first page | The script of the page or the data of an asks page does not come. On a page with the visitor's own things: the engine does not start | 'This page didn't load', one sentence why, and the button 'Try again' |
 | Newer version | A script of the next page is gone | The browser opens the address again |
-| Not found | No such product, department or address | 'This page is not here' |
+| Not found | No such product, department or address | 'We can't find this page' |
 
 ## The engine
 
@@ -88,14 +88,14 @@ stateDiagram-v2
 | --- | --- |
 | Starting | Cart, saved items and orders are not there yet |
 | Ready | The store works |
-| Failed to start | 'The store did not load completely. Check your connection and try again.' Cart, checkout, orders, saved items, compare, account and store manager show it in place of the page, other pages as a message |
-| Down | 'The store stopped. Reload the page to go on. Your cart is saved.' |
+| Failed to start | 'The store didn't load completely. Check your connection and try again.' Cart, checkout, orders, saved items, compare, account and store manager show it in place of the page, other pages as a message |
+| Down | 'Something went wrong. Reload the page to continue. Your cart is saved.' |
 | Saved state refused | The store starts fresh and says: 'We could not read what was saved on this device, so the store starts fresh.' |
 | A part of the saved state refused | The rest is there, and the store says: 'We could not read a part of what was saved on this device. The rest is here.' |
 | Deleted in another tab | The store in this tab is empty too |
 | Storage refused | No message. The store works until the tab closes, and writes nothing over what it cannot read |
 
-One call of the engine waits, then gets an answer, a refusal with one sentence, or after 15 seconds 'The store takes too long to answer. Try again.' A late answer is dropped.
+One call of the engine waits, then gets an answer, a refusal with one sentence, or after 15 seconds 'That took too long. Try again.' A late answer is dropped.
 
 ## The search panel
 
@@ -126,7 +126,7 @@ stateDiagram-v2
 | --- | --- |
 | Loading | The photo and a bar of progress |
 | Ready | The model with measuring rods |
-| Failed | 'The 3D view did not load.' and 'Try again' |
+| Failed | 'The 3D view didn't load.' and 'Try again' |
 
 A colour without a model has no '3D' button. A change to such a colour goes back to the photo.
 
@@ -151,7 +151,7 @@ Files: `web/src/pages/CheckoutPage.vue`, `web/src/cart/AddressFields.vue`.
 | State | What leads there | The visitor sees |
 | --- | --- | --- |
 | Waiting | The engine is not ready | The form with an empty summary. The button is off |
-| Empty | No line can be bought | 'Nothing to pay for yet' |
+| Empty | No line can be bought | 'Your cart is empty' |
 | Less than asked | A thing in the cart is sold out, or there are fewer than asked for | One sentence for each such thing, under the list |
 | Filling | The start | The fields. A wrong field says so after the visitor leaves it |
 | Stopped | 'Place demo order' with a wrong field | All problems, with the focus on the first one |
@@ -167,7 +167,7 @@ File: `web/src/product/Reviews.vue`.
 | --- | --- | --- |
 | Closed | The start | 'Write a review' |
 | Open | The button | Stars, size, title, text and name |
-| Stopped | No stars, or no text | 'Choose how many stars you give.' or 'Write one or two sentences.' |
+| Stopped | No stars, or no text | 'Choose a star rating.' or 'Write one or two sentences.' |
 | Refused | The engine says no | A message. The form stays open |
 | Posted | The engine accepts | The review of the visitor first, with 'Delete my review' |
 

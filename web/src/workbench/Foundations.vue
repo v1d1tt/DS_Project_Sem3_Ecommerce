@@ -54,7 +54,7 @@ const spaces = ["--r", "--tap-row", "--tap", "--side", "--max"].map((name) => ({
     <h3>Buttons</h3>
     <div class="row">
       <button type="button" class="btn">Add to cart</button>
-      <button type="button" class="btn line">Use code</button>
+      <button type="button" class="btn line">Apply</button>
       <button type="button" class="btn slim">Compare</button>
       <button type="button" class="btn line slim">Order 10 more</button>
       <button type="button" class="btn" disabled>Sold out</button>
@@ -70,9 +70,9 @@ const spaces = ["--r", "--tap-row", "--tap", "--side", "--max"].map((name) => ({
     <div class="fields">
       <div class="field"><label for="w-text">Full name</label><input id="w-text" class="input" placeholder="Placeholder" /></div>
       <div class="field"><label for="w-select">Country</label><select id="w-select" class="input"><option>Choose a country</option><option>India</option></select></div>
-      <div class="field"><label for="w-wrong">Email</label><input id="w-wrong" class="input" value="sam@" aria-invalid="true" /><p class="wrong">This email address is not complete.</p></div>
+      <div class="field"><label for="w-wrong">Email</label><input id="w-wrong" class="input" value="sam@" aria-invalid="true" /><p class="wrong">Enter a complete email address, for example kim@example.com.</p></div>
       <div class="field"><label for="w-off">Disabled</label><input id="w-off" class="input" value="No change" disabled /><p class="hint">A hint under a field.</p></div>
-      <div class="field"><label for="w-area">What is good, what is not?</label><textarea id="w-area" class="input" rows="3"></textarea></div>
+      <div class="field"><label for="w-area">What do you like, and what not?</label><textarea id="w-area" class="input" rows="3"></textarea></div>
       <div class="row"><label><input type="checkbox" checked /> Checkbox</label><label><input type="radio" checked /> Radio</label><input type="range" aria-label="Range" /></div>
     </div>
 

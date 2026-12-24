@@ -18,7 +18,7 @@ The example is one click on 'Add to cart' for the Edgeware low armchair in brick
 8. `engine/src/checkout.rs` `cart` builds the lines and sums. Subtotal 38900 cents. The chair weighs 28.5 kg, which is above 25 kg, so the only delivery is two-person at 4900. Total 43800. Free delivery needs 51100 more.
 9. `store.ts` gets the new shop, writes the text of `save` to IndexedDB with a new `rev`, and posts the `rev` to the other tabs.
 
-Undo and redo. One click is one `Change`, a list of small edits. Each edit holds the old and the new value, so undo applies the reverse. 'Empty the cart' is one change with many edits. The history keeps 100 changes.
+Undo and redo. One click is one `Change`, a list of small edits. Each edit holds the old and the new value, so undo applies the reverse. 'Empty cart' is one change with many edits. The history keeps 100 changes.
 
 Money. All sums are whole cents in `u64`. A percent code rounds half up: `(subtotal * pct + 50) / 100`.
 
