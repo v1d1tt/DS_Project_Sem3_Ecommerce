@@ -2,7 +2,14 @@
 
 Goal: the general store must be better than version 0.1.0 in user interface (UI), user experience (UX) and developer experience (DX). Agent experience (AX) is measured too, because shoppers now send assistants to shops.
 
-Every number below comes from a script in `scripts/metrics/` or from the tool named in the row. 'Before' was measured on version 0.1.0 on 2026-12-23, on a MacBook (Apple silicon, 10 cores) with the production build.
+'Before' was measured on version 0.1.0 on 2026-12-23, on a MacBook (Apple silicon, 10 cores) with the production build.
+
+`npm run build`, then `npm run metrics` measures the speed rows, the two search rows, the shopper rows, the developer rows and the agentic browsing score. One part runs alone with `npm run metrics -- speed` (or `use`, `search`, `dev`). The times are true only on a quiet computer. The other rows come from a test or from the tool named in the row.
+
+How the script counts:
+- A tap target is the area that takes the tap, which can be larger than the control. A link inside a sentence does not count.
+- A new visitor types each address field that the page shows. 'Buy the same thing again' starts at 'Your orders' and ends with a placed order.
+- 'Fresh clone' takes the last commit, with a warm npm cache. The Rust edit is timed after one build in the clone.
 
 One honest note: Lighthouse was already at 99 to 100 for version 0.1.0, because that shop had no photos. Speed is therefore a limit to keep, not a place to gain. The gains must show in what a shopper can do.
 
@@ -13,10 +20,10 @@ One honest note: Lighthouse was already at 99 to 100 for version 0.1.0, because 
 | Real photos per product | 0 | 3 or more | |
 | Pages with accessibility rule failures (axe, 2 widths) | 6 of 6 | 0 | |
 | Tap targets under 24 px on the home page at 375 px | 83 of 211 | 0 | |
-| Main controls of 44 px or more at 375 px | 42 of 211 | 90 % or more | |
+| Main controls of 44 px or more on the home page at 375 px | 42 of 211 | 90 % or more | |
 | Widths from 320 to 1920 px with sideways scroll | 0 of 6 | 0 of 6 | |
 | Text and ground pairs with contrast under 4.5 to 1 | not checked | 0, checked in tests | |
-| Lighthouse performance, mobile (home, product, cart) | 99, 100, 100 | 95 or more, with photos | |
+| Lighthouse performance, mobile (home, department with a filter, product, cart) | 99 (home), 100 (product), 100 (cart) | 95 or more, with photos | |
 | Largest paint, mobile (home, product) | 1.7 to 2.0 s, 1.1 s | under 2.5 s, with photos | |
 | Layout shift | 0 | under 0.02 | |
 
@@ -24,7 +31,7 @@ One honest note: Lighthouse was already at 99 to 100 for version 0.1.0, because 
 
 | Metric | Before | Target | After |
 |---|---|---|---|
-| Search: right product in the first 5 results, 30 test queries | 13 (43 %) | 28 or more (95 %) | |
+| Search: right product in the first 5 results | 13 of 30 test queries (43 %) | 95 % or more of 100 test queries | |
 | Search: test queries that end with an empty page | 16 of 30 | 0 | |
 | Store features a shopper expects, from the list of 40 below | 12 | 38 or more | |
 | Steps from product page to placed order, new visitor | not realistic (no address, no delivery choice) | 8 fields or fewer, 4 screens or fewer | |
