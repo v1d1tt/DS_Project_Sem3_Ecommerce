@@ -50,7 +50,7 @@ const height = (event: Event) => { bodyHeight.value = Number((event.target as HT
       <div class="things" role="group" aria-label="Next to">
         <button v-for="t in THINGS" :key="t.id" type="button" :aria-pressed="t.id === id" @click="id = t.id">{{ t.name }}</button>
       </div>
-      <label v-if="id === 'person'" class="height"><span>Your height</span><input type="range" min="1000" max="2100" :step="units === 'cm' ? 10 : 25.4" :value="bodyHeight" @input="height" /><output class="num">{{ length(bodyHeight) }}</output></label>
+      <label v-if="id === 'person'" class="height"><span>Your height</span><input type="range" :min="units === 'cm' ? 1000 : 990.6" :max="units === 'cm' ? 2100 : 2108.2" :step="units === 'cm' ? 10 : 25.4" :value="bodyHeight" @input="height" /><output class="num">{{ length(bodyHeight) }}</output></label>
     </div>
   </div>
 </template>

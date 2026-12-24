@@ -1,8 +1,8 @@
 // Answers about one product that need no engine: does it fit, when does it arrive.
-import type { Size, Space } from "../engine/types";
+import type { Photo, Size, Space } from "../engine/types";
 import type { Side } from "../shop/product";
 import { store } from "../shop/catalogue";
-import { workingDay } from "../shop/format";
+import { longest, workingDay } from "../shop/format";
 
 export const SIDE_NAMES: Record<Side, string> = { w: "Width", d: "Depth", h: "Height" };
 
@@ -19,6 +19,17 @@ export function fitIn(size: Size, space: Space, turns: boolean): Fit | null {
   const straight = tight(size.w, size.d, false);
   const turned = turns ? tight(size.d, size.w, true) : null;
   return straight && turned && !straight.fits && turned.fits ? turned : straight;
+}
+
+/**
+ * The main photo for another size of the same product. All sizes share one photo, so only its real width changes.
+ * A photo that is much narrower than the product shows it folded or rolled up. That looks the same in each size.
+ */
+export function photoFor(photo: Photo, sides: { across: Side | null; up: Side | null }, base: Size, own: Size): Photo {
+  if (!photo.mm) return photo;
+  const side = sides.across ?? sides.up;
+  const part = side ? own[side] / base[side] : photo.mm < longest(base) / 2 ? 1 : longest(own) / longest(base);
+  return { ...photo, mm: photo.mm * part };
 }
 
 /** The ratings of a product with the visitor's own stars, when there are any. `given` counts 1 to 5 stars. The average has one decimal. */

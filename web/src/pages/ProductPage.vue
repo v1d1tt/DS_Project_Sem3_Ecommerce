@@ -15,9 +15,11 @@ import Rod from "../product/Rod.vue";
 import Reviews from "../product/Reviews.vue";
 import Stage from "../product/Stage.vue";
 import type { ProductPage } from "../router";
-import { category, department } from "../shop/catalogue";
+import { photoFor } from "../product/facts";
+import { category, classOf, department } from "../shop/catalogue";
 import { longest } from "../shop/format";
 import { usePage } from "../shop/page";
+import { say } from "../shop/say";
 import { apply, engine, shop } from "../shop/store";
 
 const page = usePage<ProductPage>();
@@ -39,6 +41,7 @@ const size = computed(() => {
   return asked?.id ?? (detail.value.scale ? null : (detail.value.sizes[0]?.id ?? null));
 });
 const own = computed(() => detail.value.sizes.find((s) => s.id === size.value) ?? null);
+const real = computed(() => own.value ?? detail.value.size);
 const pick = (change: { colour?: string; size?: string }) => { at.value = 0; void router.replace({ query: { ...route.query, ...change } }); };
 
 const choices = shallowRef<Choice[] | null>(null);
@@ -48,21 +51,29 @@ const view = ref<"photo" | "next" | "3d" | "life">("photo");
 const at = ref(0);
 const shown = computed(() => detail.value.colours[colour.value]!);
 const photo = computed(() => shown.value.photos[at.value] ?? shown.value.photos[0]!);
-const main = computed(() => shown.value.photos[0]!);
+const main = computed(() => photoFor(shown.value.photos[0]!, shown.value.sides, detail.value.size, real.value));
 const altOf = (i: number) => { const p = shown.value.photos[i]!; return `${card.value.name} in ${card.value.colours[colour.value]!.name.toLowerCase()}${p.note ? `, ${p.note}` : ""}`; };
 /** Real size on a screen makes sense for things that fit on a desk. */
 const VIEWS = computed(() => {
   const all: { id: typeof view.value; name: string }[] = [{ id: "photo", name: "Photo" }, { id: "next", name: "Next to…" }];
   if (shown.value.model) all.push({ id: "3d", name: "3D" });
-  if (longest(detail.value.size) <= 450 && main.value.mm! <= 450) all.push({ id: "life", name: "Real size" });
+  if (longest(real.value) <= 450 && main.value.mm! <= 450) all.push({ id: "life", name: "Real size" });
   return all;
 });
 const show = (i: number) => { view.value = "photo"; at.value = i; };
 // The 3D view and its library load only when a visitor opens it. defineAsyncComponent would add bytes to every page.
 const ModelView = shallowRef<Component>();
-watch(view, async (v) => { if (v === "3d") ModelView.value ??= (await import("../product/ModelView.vue")).default; });
-// A colour without a model goes back to the photo.
-watch(shown, (c) => { if (view.value === "3d" && !c.model) view.value = "photo"; });
+watch(view, async (v) => {
+  if (v !== "3d") return;
+  try {
+    ModelView.value ??= (await import("../product/ModelView.vue")).default;
+  } catch {
+    view.value = "photo";
+    say("The 3D view did not load. Check your connection and try again.", undefined, "bad");
+  }
+});
+// A colour or a size without this view goes back to the photo.
+watch(VIEWS, (all) => { if (!all.some((v) => v.id === view.value)) view.value = "photo"; });
 
 const box = useTemplateRef<InstanceType<typeof BuyBox>>("box");
 const buying = ref(true);
@@ -80,30 +91,28 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 </script>
 
 <template>
-  <div class="product" :class="`rod-${card.size_class}`">
+  <div class="product" :class="`rod-${classOf(longest(real))}`">
     <div class="wrap">
       <Crumbs class="crumbs" :trail="[{ name: d.name, to: `/d/${d.id}` }, { name: c.name, to: `/d/${d.id}/${c.id}` }]" :here="card.name" />
       <div class="split">
-        <div class="left">
-          <section class="look" aria-label="Photos">
-            <div class="stage">
-              <Stage v-if="view === 'photo'" :photo="photo" :size="own ?? detail.size" :sides="shown.sides" :alt="altOf(at)" />
-              <NextTo v-else-if="view === 'next'" :photo="main" :size="own ?? detail.size" :name="card.name" />
-              <component :is="ModelView" v-else-if="view === '3d' && shown.model" :key="shown.model" :src="shown.model" :name="card.name" :size="own ?? detail.size" :photo="main" :rod="Rod" />
-              <LifeSize v-else :photo="main" :name="card.name" />
-              <div class="views" role="group" aria-label="View">
-                <button v-for="v in VIEWS" :key="v.id" type="button" :aria-pressed="view === v.id" @click="view = v.id">{{ v.name }}</button>
-              </div>
+        <section class="look" aria-label="Photos">
+          <div class="stage">
+            <Stage v-if="view === 'photo' || (view === '3d' && !ModelView)" :photo="photo" :size="real" :sides="shown.sides" :alt="altOf(at)" />
+            <NextTo v-else-if="view === 'next'" :photo="main" :size="real" :name="card.name" />
+            <component :is="ModelView" v-else-if="view === '3d' && shown.model" :key="shown.model" :src="shown.model" :name="card.name" :size="real" :photo="main" :rod="Rod" />
+            <LifeSize v-else :photo="main" :name="card.name" />
+            <div class="views" role="group" aria-label="View">
+              <button v-for="v in VIEWS" :key="v.id" type="button" :aria-pressed="view === v.id" @click="view = v.id">{{ v.name }}</button>
             </div>
-            <ul v-if="shown.photos.length > 1" class="thumbs">
-              <li v-for="(p, i) in shown.photos" :key="p.src">
-                <button type="button" :aria-label="altOf(i)" :aria-current="view === 'photo' && i === at" :class="p.kind" @click="show(i)"><Photo :photo="p" alt="" sizes="88px" /></button>
-              </li>
-            </ul>
-          </section>
-          <Details class="text" :card="card" :detail="detail" :size="own" />
-        </div>
+          </div>
+          <ul v-if="shown.photos.length > 1" class="thumbs">
+            <li v-for="(p, i) in shown.photos" :key="p.src">
+              <button type="button" :aria-label="altOf(i)" :aria-current="view === 'photo' && i === at" :class="p.kind" @click="show(i)"><Photo :photo="p" alt="" sizes="88px" /></button>
+            </li>
+          </ul>
+        </section>
         <div class="right"><BuyBox ref="box" :card="card" :detail="detail" :colour="colour" :size="size" :choices="choices" @colour="(id) => pick({ colour: id })" @size="(id) => pick({ size: id })" /></div>
+        <Details class="text" :card="card" :detail="detail" :size="own" />
       </div>
       <Reviews class="part" :card="card" :detail="detail" />
       <CardRow v-if="page.related.together.length" class="part" title="Often bought with it" :cards="page.related.together" />
@@ -112,7 +121,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
     </div>
     <Transition name="up">
       <div v-if="!buying" class="bar no-print" data-foot>
-        <div class="wrap"><Photo :photo="main" alt="" sizes="48px" /><p><strong>{{ card.name }}</strong><Price :price="box?.price ?? card.price" :was="box?.was ?? null" /></p><button type="button" class="btn" @click="box?.add()">Add to cart</button></div>
+        <div class="wrap"><Photo :photo="main" alt="" sizes="48px" /><p><strong>{{ card.name }}</strong><Price :price="box?.price ?? card.price" :was="box?.was ?? null" /></p><button type="button" class="btn" :disabled="box?.out" @click="box?.add()">{{ box?.out ? "Sold out" : "Add to cart" }}</button></div>
       </div>
     </Transition>
   </div>
@@ -120,7 +129,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 
 <style scoped>
 .crumbs { padding-block: 1rem; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); gap: 0 clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
 .stage { position: relative; height: clamp(24rem, 46vw, 41rem); background: var(--wash); border-radius: var(--r); overflow: hidden; }
 .views { position: absolute; left: 1rem; top: 1rem; display: inline-flex; background: #fff; border: 2px solid var(--ink); border-radius: var(--r); }
 .views button { min-height: var(--tap); padding: 0 0.875rem; font-weight: 650; }
@@ -134,7 +143,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 .thumbs .scene img { object-fit: cover; }
 .thumbs button:hover { box-shadow: 0 0 0 2px var(--line-2); }
 .thumbs [aria-current="true"] { box-shadow: 0 0 0 3px var(--ink) !important; }
-.right { position: sticky; top: 1.25rem; padding-bottom: 1rem; }
+.right { grid-area: 1 / 2 / span 2; position: sticky; top: 1.25rem; padding-bottom: 1rem; }
 .text { margin-top: 3rem; }
 .part { margin-top: clamp(3rem, 6vw, 5rem); }
 .bar { position: sticky; bottom: 0; z-index: 25; background: #fff; border-top: 2px solid var(--ink); margin-top: 2rem; }
@@ -146,11 +155,9 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 .up-enter-active, .up-leave-active { transition: transform var(--move) var(--out); }
 .up-enter-from, .up-leave-to { transform: translateY(100%); }
 @media (max-width: 64rem) {
-  .split { grid-template-columns: minmax(0, 1fr); }
-  .left { display: contents; }
-  .look { order: 1; }
-  .right { order: 2; position: static; margin-top: 1.5rem; }
-  .text { order: 3; margin-top: 2.5rem; }
+  .split { grid-template: none / minmax(0, 1fr); }
+  .right { grid-area: auto; position: static; margin-top: 1.5rem; }
+  .text { margin-top: 2.5rem; }
   .stage { height: clamp(23rem, 100vw, 38rem); margin-inline: calc(var(--side) * -1); border-radius: 0; }
 }
 </style>

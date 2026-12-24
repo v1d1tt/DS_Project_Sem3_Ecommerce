@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Choose a colour and a size, see if it is there and when it comes, put it in the cart.
-import { computed, onMounted, ref, useTemplateRef } from "vue";
+import { computed, onMounted, ref, useTemplateRef, watch } from "vue";
 import { arrival, deliveryOf, fitIn, ratingsOf, SIDE_NAMES } from "./facts";
 import CompareButton from "../parts/CompareButton.vue";
 import Icon from "../parts/Icon.vue";
@@ -12,7 +12,7 @@ import SizeRod from "../parts/SizeRod.vue";
 import SpaceFields from "../parts/SpaceFields.vue";
 import Stars from "../parts/Stars.vue";
 import type { Card, Choice } from "../engine/types";
-import { store } from "../shop/catalogue";
+import { classOf, store } from "../shop/catalogue";
 import { classText, dayText, length, longest, money, plural, sizeText } from "../shop/format";
 import { space } from "../shop/prefs";
 import type { ProductDetail } from "../shop/product";
@@ -41,7 +41,9 @@ const stock = computed(() => {
   return level === "low" ? { tone: "low", text: left ? `Only ${left} left` : "Only a few left" } : { tone: "good", text: "In stock" };
 });
 const max = computed(() => Math.min(store.maxPerLine, chosen.value?.left ?? store.maxPerLine));
-const qty = ref(1);
+const asked = ref(1);
+/** Another colour or size can have less left than the shopper asked for. */
+const qty = computed(() => Math.max(1, Math.min(asked.value, max.value)));
 
 // The date needs the visitor's clock, so the ready-made page gives the number of days.
 const now = ref<number | null>(null);
@@ -68,17 +70,21 @@ const inCart = computed(() => shop.value?.cart.lines.filter((l) => l.item === ca
 const pickSize = (id: string) => { missing.value = false; emit("size", id); };
 
 const fit = computed(() => fitIn(real.value, space.value, detail.turns));
+/** Opens when there is an answer, and stays open while the visitor changes the numbers. */
+const checking = ref(false);
+watch(fit, (f) => { if (f) checking.value = true; }, { immediate: true });
 const fitText = computed(() => {
   const f = fit.value;
   if (!f) return "";
   const side = SIDE_NAMES[f.side].toLowerCase();
-  return f.fits ? `It fits${f.turned ? " when you turn it" : ""}. ${f.mm < 10 ? "There is no room" : `You have ${length(f.mm)}`} to spare in the ${side}.` : `It does not fit. It is ${length(-f.mm)} too long for the ${side}.`;
+  return f.fits ? `It fits${f.turned ? " when you turn it" : ""}. ${f.mm < 10 ? "There is no room" : `You have ${length(f.mm)}`} to spare in the ${side}.` : `It does not fit. It is ${f.mm > -10 ? `less than ${length(10)}` : length(-f.mm)} too long for the ${side}.`;
 });
 const say = computed(() => {
   const seen = detail.reviews.filter((r) => r.fit === "expected").length;
   return detail.scale ? `${seen} of ${detail.reviews.length} reviewers say the size is right.` : "";
 });
-defineExpose({ add, price, was });
+const out = computed(() => stock.value.tone === "bad");
+defineExpose({ add, price, was, out });
 </script>
 
 <template>
@@ -87,7 +93,7 @@ defineExpose({ add, price, was });
       <RouterLink class="maker tap" :to="{ path: '/search', query: { maker: card.maker } }">{{ card.maker }}</RouterLink>
       <h1>{{ card.name }}</h1>
       <a v-if="ratings.all" href="#reviews" class="stars tap"><Stars :rating="ratings.average" /><span class="num">{{ ratings.average.toFixed(1) }} from {{ plural(ratings.all, "rating") }}</span></a>
-      <SizeRod class="rod" :rod="card.size_class" :mm="longest(real)" :title="classText(card.size_class)" />
+      <SizeRod class="rod" :rod="classOf(longest(real))" :mm="longest(real)" :title="classText(classOf(longest(real)))" />
       <p class="num measures">{{ sizeText(real) }}</p>
       <Price big :price="price" :was="was" :from="card.price_from && !size" />
     </div>
@@ -119,8 +125,8 @@ defineExpose({ add, price, was });
     <p class="stock" :class="stock.tone" aria-live="polite"><Icon :name="stock.tone === 'bad' ? 'close' : stock.tone ? 'check' : 'info'" :size="20" />{{ stock.text }}</p>
 
     <div class="add">
-      <Qty :value="Math.min(qty, max)" :max="max" label="How many" @change="(n) => (qty = n)" />
-      <button id="add" type="button" class="btn" :disabled="stock.tone === 'bad'" @click="add">{{ stock.tone === "bad" ? "Sold out" : "Add to cart" }}</button>
+      <Qty :value="qty" :max="max" label="How many" @change="(n) => (asked = n)" />
+      <button id="add" type="button" class="btn" :disabled="out" @click="add">{{ out ? "Sold out" : "Add to cart" }}</button>
     </div>
     <p v-if="inCart" class="incart">{{ inCart }} in your cart. <RouterLink to="/cart" class="link">Go to cart</RouterLink></p>
     <div class="more"><SaveButton text :item="card.item" :name="card.name" /><CompareButton text :item="card.item" :name="card.name" /></div>
@@ -130,7 +136,7 @@ defineExpose({ add, price, was });
       <li><Icon name="back" /><p><strong>{{ store.returnsDays }} days</strong> to send it back. <RouterLink to="/help#returns" class="link">How returns work</RouterLink></p></li>
       <li>
         <Icon name="ruler" />
-        <details :open="Boolean(fit)">
+        <details :open="checking">
           <summary><strong>Will it fit?</strong> <span v-if="!fit" class="link">Type the size of your space</span></summary>
           <SpaceFields v-model="space" />
           <p v-if="fit" class="fit" :class="{ no: !fit.fits }" aria-live="polite"><Icon :name="fit.fits ? 'check' : 'close'" :size="20" />{{ fitText }}</p>

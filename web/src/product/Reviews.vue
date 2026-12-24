@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Ratings and reviews. The shop is a demonstration, so the page says that its reviews are samples.
-import { computed, ref } from "vue";
+import { computed, nextTick, ref, type Ref } from "vue";
 import Stars from "../parts/Stars.vue";
 import { ratingsOf } from "./facts";
 import type { Card } from "../engine/types";
@@ -18,13 +18,25 @@ const FITS = { smaller: "Smaller than expected", expected: "Size as expected", l
 const open = ref(false);
 const form = ref({ stars: 0, fit: "expected" as keyof typeof FITS, title: "", text: "", name: "" });
 const problem = ref("");
+const opener = ref<HTMLElement>();
+const own = ref<HTMLElement>();
 async function send() {
   const f = form.value;
   if (!f.stars) { problem.value = "Choose how many stars you give."; return; }
   if (!f.text.trim()) { problem.value = "Write one or two sentences."; return; }
   problem.value = "";
   const done = await act({ type: "review", item: card.item, at: Date.now(), ...f, title: f.title.trim(), text: f.text.trim(), name: f.name.trim() || "You" }, "Your review is on the page. Only this browser keeps it.");
-  if (done) open.value = false;
+  if (!done) return;
+  open.value = false;
+  await focusOn(own);
+}
+async function remove() {
+  if (await act({ type: "remove-review", item: card.item }, "Your review is gone.")) await focusOn(opener);
+}
+/** The button that had the focus is gone, so the focus moves to what took its place. */
+async function focusOn(part: Ref<HTMLElement | undefined>) {
+  await nextTick();
+  part.value?.focus();
 }
 </script>
 
@@ -46,7 +58,7 @@ async function send() {
         </tbody>
       </table>
       <p class="hint">This is a demonstration store. We wrote these reviews and numbers to show how the page works.</p>
-      <button v-if="!mine" type="button" class="btn line" :aria-expanded="open" @click="open = !open">Write a review</button>
+      <button v-if="!mine" ref="opener" type="button" class="btn line" :aria-expanded="open" @click="open = !open">Write a review</button>
     </div>
 
     <div class="list">
@@ -62,10 +74,10 @@ async function send() {
         <button type="submit" class="btn">Post review</button>
       </form>
 
-      <article v-if="mine" class="mine">
+      <article v-if="mine" ref="own" class="mine" tabindex="-1">
         <Stars :rating="mine.stars" /><h3>{{ mine.title || "Your review" }}</h3>
         <p>{{ mine.text }}</p>
-        <p class="by">{{ mine.name }}, {{ dateText(mine.at) }}. {{ FITS[mine.fit] }}. <button type="button" class="link" @click="act({ type: 'remove-review', item: card.item }, 'Your review is gone.')">Delete my review</button></p>
+        <p class="by">{{ mine.name }}, {{ dateText(mine.at) }}. {{ FITS[mine.fit] }}. <button type="button" class="link" @click="remove">Delete my review</button></p>
       </article>
       <article v-for="r in detail.reviews" :key="r.title">
         <Stars :rating="r.stars" /><h3>{{ r.title }}</h3>
