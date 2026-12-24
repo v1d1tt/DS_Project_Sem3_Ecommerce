@@ -12,7 +12,7 @@ export interface ProductDetail {
   item: number; slug: string; summary: string; description: string; highlights: string[]; size: Size; /** False for things that hang on a wall. */ turns: boolean; size_from: string | null;
   measures: { name: string; mm: number }[]; materials: string[]; specs: { name: string; value: string }[]; care: string | null;
   scale: "eu-women" | "eu-men" | "eu-kids" | null; sizes: DetailSize[];
-  colours: { id: string; /** The sides that the main photo shows at their true length. */ sides: { across: Side | null; up: Side | null }; photos: Photo[]; model: string | null }[];
+  colours: { id: string; /** The size to open with: the first one in stock. */ first_size: string | null; /** The sides that the main photo shows at their true length. */ sides: { across: Side | null; up: Side | null }; photos: Photo[]; model: string | null }[];
   /** How many people gave 1, 2, 3, 4 and 5 stars. */
   ratings: number[];
   reviews: DetailReview[];

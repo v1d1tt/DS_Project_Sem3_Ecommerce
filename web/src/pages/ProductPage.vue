@@ -42,8 +42,13 @@ const colour = computed(() => {
 const choices = shallowRef<Choice[] | null>(null);
 const size = computed(() => {
   const asked = live.value ? detail.value.sizes.find((s) => s.id === route.query.size) : undefined;
-  return asked?.id ?? (detail.value.scale ? null : (detail.value.sizes[0]?.id ?? null));
+  return asked?.id ?? (detail.value.scale ? null : firstSize(card.value.colours[colour.value]!.id));
 });
+/** The first size in stock. Until the stock of today is here, the stock from the time when the page was made. */
+function firstSize(colour: string) {
+  const there = choices.value ? choices.value.find((c) => c.colour === colour && c.left > 0)?.size : detail.value.colours.find((c) => c.id === colour)!.first_size;
+  return there ?? detail.value.sizes[0]?.id ?? null;
+}
 const own = computed(() => detail.value.sizes.find((s) => s.id === size.value) ?? null);
 const real = computed(() => own.value ?? detail.value.size);
 const pick = (change: { colour?: string; size?: string }) => { at.value = 0; void router.replace({ query: { ...route.query, ...change } }); };
@@ -138,7 +143,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
             </li>
           </ul>
         </section>
-        <div ref="side" class="right"><BuyBox ref="box" :card="card" :detail="detail" :colour="colour" :size="size" :choices="choices" @colour="(id) => pick({ colour: id })" @size="(id) => pick({ size: id })" /></div>
+        <div ref="side" class="right"><BuyBox ref="box" :card="card" :detail="detail" :colour="colour" :size="size" :choices="choices" @colour="(id) => pick({ colour: id, ...(size && { size }) })" @size="(id) => pick({ size: id })" /></div>
         <Details class="text" :card="card" :detail="detail" :size="own" />
       </div>
       <Reviews class="part" :card="card" :detail="detail" />

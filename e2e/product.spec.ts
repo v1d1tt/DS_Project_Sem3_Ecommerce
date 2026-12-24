@@ -43,6 +43,16 @@ test("a colour and a size change the photo, the price, the stock and the address
   await expect(page.getByRole("radio", { name: "Brick red" })).toBeChecked();
 });
 
+test("a product opens on the first size in stock, and another colour keeps the size", async ({ page }) => {
+  await visit(page, "/p/snowflake-flannel-duvet-set");
+  await expect(page.getByRole("radio", { name: /^Single/ })).toBeChecked();
+  await expect(page.getByRole("button", { name: "Add to cart", exact: true }).first()).toBeEnabled();
+  await visit(page, `/p/${suitcase.slug}?colour=navy`);
+  await expect(page.getByRole("radio", { name: /^Medium/ })).toBeChecked();
+  await colour(page, "Brick red").click();
+  await expect(page).toHaveURL(/colour=brick-red&size=medium/);
+});
+
 test("the other photos show large when I choose them", async ({ page }) => {
   await visit(page, `/p/${chair.slug}`);
   const second = page.getByRole("button", { name: `${chair.name} in peacock blue, seen from the side` });

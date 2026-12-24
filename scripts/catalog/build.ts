@@ -98,7 +98,8 @@ export function productDetail(catalog: Catalog, p: PlacedProduct, ratings: numbe
     sizes: sizesOf(p),
     colours: p.colours.map((c) => {
       const facts = catalog.photos[`${p.item}/${c.photos[0]!.file}`];
-      return { id: slugify(c.name), sides: facts ? shownSides(p, facts) : { across: null, up: null }, photos: c.photos.map((x) => photo(catalog, p, x)), model: catalog.models[modelKey(p.item, c.name)]?.bytes ? `/models/${modelKey(p.item, c.name)}.glb` : null };
+      const there = p.sizes?.find((_, i) => [c.stock].flat()[i]);
+      return { id: slugify(c.name), first_size: there ? slugify(there.name) : null, sides: facts ? shownSides(p, facts) : { across: null, up: null }, photos: c.photos.map((x) => photo(catalog, p, x)), model: catalog.models[modelKey(p.item, c.name)]?.bytes ? `/models/${modelKey(p.item, c.name)}.glb` : null };
     }),
     ratings,
     reviews: p.reviews,
