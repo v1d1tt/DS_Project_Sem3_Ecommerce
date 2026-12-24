@@ -11,7 +11,7 @@ use engine::Engine;
 use engine::types::{Card, Listing, Query};
 
 /// The text, and a category or a part of a product name.
-const TABLE: [(&str, &str); 125] = [
+const TABLE: [(&str, &str); 136] = [
     // Plain words and plurals.
     ("sofa", "sofas"),
     ("sofas", "sofas"),
@@ -154,6 +154,18 @@ const TABLE: [(&str, &str); 125] = [
     // The store has a category for one of the words, but not this thing.
     ("yoga block", "yoga-stretching"),
     ("glass table", "coffee-side-tables"),
+    // More words that mean the same.
+    ("drawers", "chest of drawers"),
+    ("tallboy", "dresser"),
+    ("area rug", "rugs"),
+    ("fanny pack", "Pico sling bag"),
+    ("weekend bag", "Portage rolling duffel"),
+    ("coin purse", "Snap coin wallet"),
+    ("docking station", "Three-port hub"),
+    ("multicoloured rug", "Paisley wool rug"),
+    ("non-stick frying pan", "Speckled deep frying pan"),
+    ("paintings", "wall-art"),
+    ("gift for mum", "Flower heart pendant necklace"),
 ];
 
 /// Plain words: what the first result must be, and what must not show at all
