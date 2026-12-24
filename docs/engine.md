@@ -6,8 +6,8 @@
 
 `Engine::browse` answers every list in the store. The steps are in this order:
 
-1. **Read the text** (`limits.rs`, `find.rs`). "red sofa under $700 max 2 m wide" becomes the word "sofa", a colour, a price limit and a width limit. The page gets every limit back as a reading, with the text that is left when the shopper removes it.
-2. **Find the words** (`search.rs`). Each word gives points to products: an exact word most, then the start of a word, a synonym, and a repaired typing mistake least. The last word that names a thing says what the shopper wants, so "sofa throw" finds throws and "sofa" does not. Products that only mention the words in passing drop out when others match well.
+1. **Read the text** (`limits.rs`, `find.rs`). "red sofa under $700 max 2 m wide" becomes the word "sofa", a colour, a price limit and a width limit. "No more than $50", "$50 or less" and "<50" say the same, and "about $50" is $40 to $60. The page gets every limit back as a reading, with the text that is left when the shopper removes it.
+2. **Find the words** (`search.rs`). Each word gives points to products: an exact word most, then the start of a word, a synonym, and a repaired typing mistake least. The last word that names a thing says what the shopper wants, so "sofa throw" finds throws and "sofa" does not. "Bathmat" also finds a bath mat, and "book case" a bookcase. Products that only mention the words in passing drop out when others match well.
 3. **Filter** (`filters.rs`). Each active filter is one set of products. The result is what all sets share.
 4. **Count** (`facets.rs`). A facet uses all sets but its own. That is why a second colour still shows its count after the first one is on.
 5. **Pick the page** (`browse.rs`). A small heap finds the best products, so the full result is not sorted.
@@ -71,7 +71,7 @@ Events come in through one flat struct (`event.rs`), because the usual serde cod
 | Next to each structure | The structure against a simple reference, with random input |
 | `tests/browse.rs` | Lists, order, pages and facet counts against a plain filter and sort |
 | `tests/shop.rs` | Cart, money, stock, orders and saved state under random events, against a second calculation |
-| `tests/search.rs` | 100 things that shoppers type; a right product must be in the first five. For 16 plain words the first result must be the thing itself |
+| `tests/search.rs` | 136 things that shoppers type; a right product must be in the first five. For 16 plain words the first result must be the thing itself |
 | `tests/fuzz.rs` | Random text, odd numbers and damaged saved text: the engine must always answer |
 
 The tests use a copy of the catalogue in `engine/tests/data/`, so a new catalogue does not break them.
