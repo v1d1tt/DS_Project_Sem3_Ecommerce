@@ -11,6 +11,21 @@ import { TYPES, isFresh, pinned, usePath, version } from "./tools.ts";
 const run = promisify(execFile);
 const QUICK = "target/engine";
 
+/** The first error of cargo, for the terminal and for the page. The rest often follows from it. */
+export function firstError(output: string) {
+  const errors = output.trim().split(/\n\s*\n/).filter((part) => /^error/.test(part) && !/^error: (could not compile|aborting)/.test(part));
+  const [first] = errors;
+  if (!first) return { message: output.trim() };
+  const [head, ...rest] = first.split("\n");
+  const at = first.match(/--> (.+):(\d+):(\d+)/);
+  const more = errors.length > 1 ? ` (and ${errors.length - 1} more)` : "";
+  return {
+    message: `${head}${more}`,
+    ...(at ? { loc: { file: resolve(at[1]!), line: Number(at[2]), column: Number(at[3]) } } : {}),
+    frame: rest.filter((line) => !line.includes("--> ")).join("\n"),
+  };
+}
+
 export function engine(): Plugin {
   let ready = false;
   let busy = false;
@@ -34,9 +49,9 @@ export function engine(): Plugin {
       server.ws.send({ type: "full-reload" });
       logger.info(`engine built in ${((performance.now() - start) / 1000).toFixed(1)} s`, { timestamp: true });
     } catch (error) {
-      const message = String((error as { stderr?: string }).stderr || error).trim();
-      logger.error(message, { timestamp: true });
-      server.ws.send({ type: "error", err: { message, stack: "" } });
+      const problem = firstError(String((error as { stderr?: string }).stderr || error));
+      logger.error([problem.message, problem.loc && `${problem.loc.file}:${problem.loc.line}:${problem.loc.column}`, problem.frame].filter(Boolean).join("\n"), { timestamp: true });
+      server.ws.send({ type: "error", err: { ...problem, stack: "" } });
     }
     busy = false;
     if (again) { again = false; await build(server); }
