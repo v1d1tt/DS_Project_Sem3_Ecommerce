@@ -178,7 +178,9 @@ fn attribute(
     let chosen = chosen.unwrap_or(&none);
     if let Some(column) = &own.column {
         let different = own.values.list.iter().filter(|v| v.bits.meets(&within));
-        if different.count() > MOST_NUMBERS {
+        // Single numbers that are on need a list: a slider cannot show them.
+        let single = chosen.iter().any(|v| attribute_range(v).is_none());
+        if different.count() > MOST_NUMBERS && !single {
             let unit = match a.kind {
                 AttributeKind::Cm => Unit::Mm,
                 AttributeKind::Litre => Unit::Ml,

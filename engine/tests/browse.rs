@@ -422,6 +422,22 @@ fn a_limit_in_the_text_is_the_same_as_a_filter() {
 }
 
 #[test]
+fn a_filter_that_is_on_shows_in_its_facet() {
+    let mut engine = store();
+    // Many different numbers make a slider, but these two were picked one by one.
+    let picked = vec!["4".to_string(), "18".to_string()];
+    let mut filters = Filters::default();
+    filters.attributes.insert("pieces".into(), picked.clone());
+    let found = engine.browse(&Query {
+        filters,
+        ..Query::default()
+    });
+    let facet = found.facets.iter().find(|f| f.id == "pieces").unwrap();
+    let on = facet.values.iter().filter(|v| v.on);
+    assert_eq!(on.map(|v| v.id.clone()).collect::<Vec<_>>(), picked);
+}
+
+#[test]
 fn similar_and_together() {
     let engine = store();
     let c = catalog();

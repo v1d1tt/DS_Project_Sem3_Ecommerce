@@ -216,14 +216,14 @@ pub fn ends(range: Option<Range>) -> Option<(u32, u32)> {
     if from.is_none() && to.is_none() {
         return None;
     }
+    let (from, to) = match (from, to) {
+        (Some(a), Some(b)) if a > b => (to, from),
+        ends => ends,
+    };
     // `as` stops at 0 and at the largest number.
     let lo = from.map_or(0, |v| v.ceil() as u32);
     let hi = to.map_or(u32::MAX, |v| v.floor() as u32);
-    Some(if from > to && to.is_some() {
-        (hi, lo)
-    } else {
-        (lo, hi)
-    })
+    Some((lo, hi))
 }
 
 /// A side of a space, or nothing when it does not limit.
@@ -449,6 +449,7 @@ mod tests {
         assert_eq!(r(Some(1.5), None), Some((2, u32::MAX)));
         assert_eq!(r(Some(-4.0), Some(9.9)), Some((0, 9)));
         assert_eq!(r(Some(9.0), Some(3.0)), Some((3, 9)));
+        assert_eq!(r(Some(9.5), Some(3.5)), Some((4, 9)));
         assert_eq!(r(Some(f64::NAN), Some(f64::INFINITY)), None);
     }
 }
