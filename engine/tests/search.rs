@@ -181,7 +181,7 @@ const PLAIN: [(&str, &str, &str); 16] = [
     ("headphones", "headphones", "speaker"),
     ("stool", "stool", "bench"),
     ("desk", "desk", "dining table"),
-    ("pan", "frying pan", "mirror"),
+    ("pan", "pan", "mirror"),
     ("ladder", "ladder", "hinges"),
     ("cat", "cat-trees", "dog bed"),
     ("weights", "dumbbell", "cooker"),
