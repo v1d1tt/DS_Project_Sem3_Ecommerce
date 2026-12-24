@@ -25,7 +25,8 @@ impl Engine {
         if found.matched.is_none() && found.readings.is_empty() {
             return Suggestions {
                 corrected: Vec::new(),
-                searches: Vec::new(),
+                // "To" is a small word, or the start of "towel".
+                searches: self.searches(&query, &found.words),
                 categories: Vec::new(),
                 cards: Vec::new(),
                 total: 0,
@@ -56,24 +57,34 @@ impl Engine {
         }
     }
 
-    /// Longer searches that start with the words so far and find something.
+    /// Longer searches that start with the words so far and find something. The
+    /// limits of the text stay in them.
     fn searches(&self, query: &Query, words: &[Word]) -> Vec<String> {
         let Some((last, front)) = words.split_last() else {
             return Vec::new();
         };
-        let texts = |words: &[Word]| -> String {
-            let texts: Vec<&str> = words.iter().map(|w| w.text.as_str()).collect();
-            texts.join(" ")
-        };
-        let typed = texts(words);
-        let phrases = self.search.phrases(&typed);
-        let mut ideas: Vec<String> = phrases.iter().take(TRIED).map(|p| p.to_string()).collect();
-        let front = texts(front);
-        for w in self.search.completions(&last.text).into_iter().take(TRIED) {
-            if !is_filler(w) {
-                ideas.push(format!("{front} {w}").trim().to_string());
-            }
+        if is_filler(&last.text) && !front.is_empty() {
+            return Vec::new();
         }
+        let mut before = String::new();
+        let mut at = 0;
+        for w in front {
+            before += &query.text[at..w.start];
+            before += &w.text;
+            at = w.end;
+        }
+        before += &query.text[at..last.start];
+        let after = &query.text[last.end..];
+        let whole = |end: &str| -> String {
+            let text = format!("{before}{end}{after}").to_lowercase();
+            text.split_whitespace().collect::<Vec<_>>().join(" ")
+        };
+        let front: String = front.iter().map(|w| w.text.clone() + " ").collect();
+        let phrases = self.search.phrases(&(front.clone() + &last.text));
+        let ends = phrases.iter().filter_map(|p| p.strip_prefix(&front));
+        let mut ideas: Vec<String> = ends.take(TRIED).map(whole).collect();
+        let words = self.search.completions(&last.text).into_iter().take(TRIED);
+        ideas.extend(words.filter(|w| !is_filler(w)).map(whole));
         // One form of a phrase is enough, and what is typed already is no idea.
         let mut said = HashSet::from([phrase_key(&text::words(&query.text))]);
         let mut out: Vec<String> = Vec::new();

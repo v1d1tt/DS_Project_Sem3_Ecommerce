@@ -143,7 +143,15 @@ pub fn words(text: &str) -> Vec<String> {
 
 /// The word without its plural ending, by the simple rules of English. Both
 /// sides of a comparison are cut the same way, so an odd result does no harm.
+/// A small number in letters is the same as in digits: "four" and "4".
 pub fn stem(word: &str) -> String {
+    const NUMBERS: [&str; 12] = [
+        "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+        "twelve",
+    ];
+    if let Some(i) = NUMBERS.iter().position(|n| *n == word) {
+        return (i + 1).to_string();
+    }
     let cut = |n: usize| word[..word.len() - n].to_string();
     match word {
         "halves" | "calves" | "wolves" | "elves" => return cut(3) + "f",
@@ -173,9 +181,10 @@ pub fn stem(word: &str) -> String {
 
 /// Words that say nothing about a product. They never block a match.
 pub fn is_filler(word: &str) -> bool {
-    const FILLER: [&str; 26] = [
+    const FILLER: [&str; 27] = [
         "a", "an", "the", "for", "with", "and", "or", "of", "in", "on", "to", "from", "by", "at",
         "is", "it", "that", "my", "me", "i", "some", "please", "buy", "need", "want", "under",
+        "size",
     ];
     FILLER.contains(&word)
 }
@@ -225,6 +234,7 @@ mod tests {
             ("mugs", "mug"),
             ("headphones", "headphone"),
             ("shoes", "shoe"),
+            ("four", "4"),
         ] {
             assert_eq!(stem(many), stem(one), "{many}");
         }

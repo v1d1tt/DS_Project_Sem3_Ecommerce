@@ -11,7 +11,7 @@ use engine::Engine;
 use engine::types::{Card, Listing, Query};
 
 /// The text, and a category or a part of a product name.
-const TABLE: [(&str, &str); 100] = [
+const TABLE: [(&str, &str); 125] = [
     // Plain words and plurals.
     ("sofa", "sofas"),
     ("sofas", "sofas"),
@@ -124,6 +124,36 @@ const TABLE: [(&str, &str); 100] = [
     ("cat 6 cable", "Network cable"),
     ("bowl", "Pasta bowl"),
     ("weights", "strength"),
+    // One word as two, and two as one.
+    ("bathmat", "Plush bath mat set"),
+    ("barstools", "Zest bar stools"),
+    ("bedsheets", "sheet set"),
+    ("book case", "bookcase"),
+    ("arm chair", "armchairs"),
+    ("night stand", "bedside table"),
+    ("ear phones", "earphones"),
+    ("key board", "Mechanical keyboard"),
+    // Numbers in letters and in digits.
+    ("4 port charger", "Four-port wall charger"),
+    ("5 step ladder", "Five-step ladder"),
+    ("king size bed", "king bed"),
+    // Limits, said in other ways.
+    ("lamp no more than $50", "Ribwell table lamp"),
+    ("under 50 lamp", "Ribwell table lamp"),
+    ("lamp $50 or less", "Ribwell table lamp"),
+    ("lamp <50", "Ribwell table lamp"),
+    ("lamp $100 or more", "floor-lamps"),
+    ("bookcase taller than 1 m", "bookcase"),
+    ("table 24-inch wide", "coffee-side-tables"),
+    ("rug 5 ft 6 in", "Round tile pattern rug"),
+    ("top rated sofa", "sofas"),
+    ("most expensive sofa", "Harcourt chesterfield sofa"),
+    // Two words for one colour.
+    ("navy blue sofa", "Harcourt chesterfield sofa"),
+    ("off white lamp", "Threeshelf floor lamp"),
+    // The store has a category for one of the words, but not this thing.
+    ("yoga block", "yoga-stretching"),
+    ("glass table", "coffee-side-tables"),
 ];
 
 /// Plain words: what the first result must be, and what must not show at all
@@ -145,6 +175,17 @@ const PLAIN: [(&str, &str, &str); 16] = [
     ("weights", "dumbbell", "cooker"),
     ("kettle", "kettle", "pendant"),
     ("padlock", "padlock", "pliers"),
+];
+
+/// Numbers that must hold for every result of a text: the lowest and the highest
+/// price in cents.
+const PRICES: [(&str, u32, u32); 6] = [
+    ("lamp no more than $50", 0, 5000),
+    ("lamp not over $50", 0, 5000),
+    ("under 50 lamp for the bedroom", 0, 5000),
+    ("lamp $100+", 10_000, u32::MAX),
+    ("lamp min $100", 10_000, u32::MAX),
+    ("lamp around $50", 4000, 6000),
 ];
 
 fn is(card: &Card, wanted: &str) -> bool {
@@ -245,4 +286,58 @@ fn no_result_comes_with_help() {
     assert_eq!(found.total, 0);
     assert!(found.rescue.iter().any(|r| r.query.text == "kettle"));
     assert!(found.near.iter().any(|c| c.name.contains("kettle")));
+}
+
+#[test]
+fn a_price_in_the_text_holds_for_every_result() {
+    let mut engine = store();
+    for (text, from, to) in PRICES {
+        let found = ask(&mut engine, text);
+        assert!(found.total > 0 && !found.partial, "{text}");
+        for card in &found.cards {
+            assert!((from..=to).contains(&card.price), "{text}: {}", card.name);
+        }
+    }
+}
+
+#[test]
+fn the_same_question_in_other_words_finds_the_same() {
+    let mut engine = store();
+    for (one, other) in [
+        ("jewelry", "jewellery"),
+        ("navy sofa", "navy blue sofa"),
+        ("bathmat", "bath mat"),
+        ("two seater sofa", "2 seater sofa"),
+        ("dining chairs", "dining chairs size"),
+    ] {
+        let found = ask(&mut engine, one).total;
+        assert_eq!(found, ask(&mut engine, other).total, "{one}, {other}");
+    }
+    // A room is no thing: more than the one chair from "Outdoor living".
+    assert!(ask(&mut engine, "living room").total > 5);
+}
+
+#[test]
+fn a_word_with_another_first_letter_is_no_typing_mistake() {
+    let mut engine = store();
+    for text in ["drill", "fish"] {
+        let found = ask(&mut engine, text);
+        assert_eq!((found.total, found.corrected.len()), (0, 0), "{text}");
+    }
+}
+
+#[test]
+fn a_suggestion_keeps_the_limits_of_the_text() {
+    let engine = store();
+    let searches = |text: &str| engine.suggest(text, None).searches;
+    assert!(searches("black boo").contains(&"black boots".to_string()));
+    for text in ["black boo", "cheap la", "table under $50 la"] {
+        let all = searches(text);
+        let kept = text.rsplit_once(' ').unwrap().0;
+        assert!(!all.is_empty(), "{text}");
+        assert!(all.iter().all(|s| s.starts_with(kept)), "{text}: {all:?}");
+    }
+    // "For" is complete; alone, "to" can become "towel".
+    assert!(searches("chair for").is_empty());
+    assert!(!searches("to").is_empty());
 }

@@ -68,6 +68,8 @@ struct Posting {
     /// It says so in the name of the product or of its category. Then the word
     /// names a thing in every query.
     names: bool,
+    /// The category is called so, not only this product.
+    category: bool,
 }
 
 /// Sorted by product.
@@ -85,6 +87,7 @@ struct Field {
     synonyms: bool,
     /// The name of the product or of its category.
     names: bool,
+    category: bool,
     /// The head is the only word.
     alone: bool,
 }
@@ -97,6 +100,7 @@ struct Hits {
     /// The best weight of a field where the word is the head.
     head: Option<u32>,
     names: bool,
+    category: bool,
     alone: bool,
 }
 
@@ -167,6 +171,7 @@ impl Hits {
         if head {
             self.head = self.head.max(Some(field.weight));
             self.names |= field.names;
+            self.category |= field.category;
             self.alone |= field.alone;
         }
     }
@@ -182,6 +187,7 @@ impl Hits {
             weight: best.max(head) + (all - best) / 10 + alone,
             head: self.head.is_some(),
             names: self.names,
+            category: self.category,
         }
     }
 }
@@ -354,27 +360,61 @@ impl Search {
         out
     }
 
+    /// "Barstools" is "bar stools" when a thing in the store is a stool and has
+    /// the word "bar".
+    fn split(&self, word: &str) -> Option<usize> {
+        let shared = |at: usize| {
+            let (first, second) = (self.exact(&word[..at]), self.exact(&word[at..]));
+            let things = second.iter().filter(|p| p.head);
+            let both = |p: &&Posting| {
+                first
+                    .binary_search_by_key(&p.product, |f| f.product)
+                    .is_ok()
+            };
+            things.filter(both).count()
+        };
+        let places = (3..word.len().saturating_sub(2)).filter(|_| word.is_ascii());
+        let best = places.map(|at| (shared(at), at)).max()?;
+        (best.0 > 0).then_some(best.1)
+    }
+
     /// For every word the synonym groups of the phrases it is part of.
     fn meanings(&self, words: &[Word]) -> Vec<Vec<usize>> {
         let mut out = vec![Vec::new(); words.len()];
         let texts: Vec<String> = words.iter().map(|w| w.text.clone()).collect();
         for from in 0..texts.len() {
             for to in from + 1..=texts.len().min(from + LONGEST_PHRASE) {
-                if let Some(groups) = self.groups.get(&phrase_key(&texts[from..to])) {
-                    for word in &mut out[from..to] {
-                        word.extend(groups);
-                    }
+                // "Night stand" is written "nightstand" in the list.
+                let whole = self.groups.get(&stem(&texts[from..to].concat()));
+                let groups = self.groups.get(&phrase_key(&texts[from..to])).or(whole);
+                for word in &mut out[from..to] {
+                    word.extend(groups.into_iter().flatten());
                 }
             }
         }
         out
     }
 
+    /// The products with the word that this one and a neighbour make together:
+    /// "book case" for "bookcase".
+    fn joined(&self, words: &[Word], i: usize) -> Vec<&[Posting]> {
+        let pairs = [i.checked_sub(1).map(|before| (before, i)), Some((i, i + 1))];
+        let pairs = pairs.into_iter().flatten();
+        let texts = pairs.filter_map(|(a, b)| Some((words.get(a)?, words.get(b)?)));
+        let texts = texts.filter(|(a, b)| !is_filler(&a.text) && !is_filler(&b.text));
+        let lists = texts.map(|(a, b)| self.exact(&format!("{}{}", a.text, b.text)));
+        lists.filter(|list| !list.is_empty()).collect()
+    }
+
     /// Repair words that nothing in the store is called: one mistake in words of
-    /// 4 to 7 letters, two in longer ones.
-    pub fn repair(&self, words: &mut [Word]) {
+    /// 4 to 7 letters, two in longer ones. Two words without a space get one.
+    pub fn repair(&self, words: &mut Vec<Word>) {
         let meanings = self.meanings(words);
         let count = words.len();
+        let joined: Vec<bool> = (0..count)
+            .map(|i| !self.joined(words, i).is_empty())
+            .collect();
+        let mut splits = Vec::new();
         for (i, word) in words.iter_mut().enumerate() {
             let letters = word.text.chars().count();
             let max = match letters {
@@ -386,9 +426,16 @@ impl Search {
             if is_filler(&word.text)
                 || word.text.starts_with(|c: char| c.is_ascii_digit())
                 || !meanings[i].is_empty()
+                || joined[i]
                 || !self.exact(&word.text).is_empty()
                 || !self.longer(&word.text, i + 1 == count).is_empty()
             {
+                continue;
+            }
+            // A folded accent has another length than the letter: no place to split.
+            let plain = word.end - word.start == word.text.len();
+            if let Some(at) = self.split(&word.text).filter(|_| plain) {
+                splits.push((i, at));
                 continue;
             }
             let first = word.text.chars().next();
@@ -397,14 +444,23 @@ impl Search {
                 .map(|(id, mistakes)| (mistakes, &self.written[id as usize]))
                 .filter(|(_, w)| w.text.chars().count() > 2)
                 .filter(|(_, w)| w.use_ > 0 || self.groups.contains_key(&stem(&w.text)))
-                .min_by_key(|(mistakes, w)| {
-                    let other_start = w.text.chars().next() != first;
-                    (*mistakes, other_start, u32::MAX - w.use_, &w.text)
+                .map(|(mistakes, w)| (mistakes, w.text.chars().next() != first, w))
+                // Few people miss the first letter: "drill" is not "grill".
+                .filter(|(mistakes, other_start, _)| !other_start || (letters > 7 && *mistakes < 2))
+                .min_by_key(|(mistakes, other_start, w)| {
+                    (*mistakes, *other_start, u32::MAX - w.use_, &w.text)
                 });
-            if let Some((_, w)) = best {
+            if let Some((_, _, w)) = best {
                 word.text = w.text.clone();
                 word.repaired = true;
             }
+        }
+        for (i, at) in splits.into_iter().rev() {
+            let mut second = words[i].clone();
+            second.text = words[i].text.split_off(at);
+            second.start += at;
+            words[i].end = second.start;
+            words.insert(i + 1, second);
         }
     }
 
@@ -421,6 +477,23 @@ impl Search {
                 return other;
             }
         }
+        // "Yoga block": the only block is for knives, but there is a category for
+        // yoga, and that is closer.
+        let category = |i: usize| {
+            lists[i]
+                .iter()
+                .any(|(list, _)| list.iter().any(|p| p.category))
+        };
+        if found.partial && asked.is_some_and(|i| !category(i)) {
+            let wider = (0..words.len()).find(|&i| category(i));
+            if let Some(i) = wider {
+                let found = self.count(&words[i..=i], &lists[i..=i], Some(0), true);
+                return Matches {
+                    partial: true,
+                    ..found
+                };
+            }
+        }
         found
     }
 
@@ -435,8 +508,10 @@ impl Search {
             let same = meanings[i]
                 .iter()
                 .map(|&g| (&self.group_postings[g][..], SYNONYM));
+            let joined = self.joined(words, i).into_iter().map(|list| (list, EXACT));
             let mut lists: Lists = [(self.exact(&word.text), EXACT)]
                 .into_iter()
+                .chain(joined)
                 .chain(same)
                 .collect();
             // A word that names a thing is complete: "cup" is not a cupboard and
@@ -455,7 +530,8 @@ impl Search {
 
     /// Count the words of every product. Of the word that the shopper asks for,
     /// only things that are this count. Without `strict` it is enough that a name,
-    /// a keyword or a material says it.
+    /// a keyword or a material says it, if another word says what the thing is or
+    /// the name has the word: a pendant for a "dining table" is no "glass table".
     fn count(
         &self,
         words: &[Word],
@@ -470,11 +546,15 @@ impl Search {
         // The best match of the current word, for the products in `touched`.
         let mut best = vec![(0u32, false); self.size];
         let mut touched: Vec<u32> = Vec::new();
+        let mut is_named = Bits::none(self.size);
         let needed = words.iter().filter(|w| !is_filler(&w.text)).count() as u8;
         for (i, lists) in lists.iter().enumerate() {
             let is_asked = asked == Some(i);
             for (postings, sure) in lists {
                 for p in *postings {
+                    if p.head {
+                        is_named.set(p.product, true);
+                    }
                     let slot = &mut best[p.product as usize];
                     if slot.0 == 0 {
                         touched.push(p.product);
@@ -492,6 +572,13 @@ impl Search {
                 if counts && is_asked {
                     of_kind.set(p, true);
                 }
+            }
+        }
+        if let Some(asked) = asked.filter(|_| !strict) {
+            let term = self.known_term(&words[asked].text);
+            let says = |p: u32| self.names[p as usize].iter().any(|t| Some(*t) == term);
+            for p in of_kind.clone().iter() {
+                of_kind.set(p, is_named.has(p) || says(p));
             }
         }
         // "Gaming chair" when no chair is for games: a chair is a better answer
@@ -568,7 +655,12 @@ fn names_a_thing(lists: &Lists) -> bool {
 fn asked(words: &[Word], lists: &[Lists]) -> Option<usize> {
     let cut = words.iter().position(|w| CUTS.contains(&w.text.as_str()));
     let cut = cut.unwrap_or(words.len());
-    let last = |from: usize, to: usize| (from..to).rev().find(|&i| names_a_thing(&lists[i]));
+    // "Living" in "living room rug" and "office" in "home office" name a room.
+    let text = |i: usize| words.get(i).map_or("", |w| w.text.as_str());
+    let room =
+        |i: usize| text(i + 1) == "room" || i > 0 && [text(i - 1), text(i)] == ["home", "office"];
+    let names = |&i: &usize| names_a_thing(&lists[i]) && !room(i);
+    let last = |from: usize, to: usize| (from..to).rev().find(names);
     last(0, cut).or_else(|| last(cut, words.len()))
 }
 
@@ -622,6 +714,7 @@ fn fields(
         weight,
         synonyms: false,
         names: false,
+        category: false,
         alone: false,
     };
     let named = |text: &str, weight: u32| Field {
@@ -659,12 +752,17 @@ fn fields(
         out.push(Field {
             heads: if of { field.heads } else { Vec::new() },
             names: true,
+            category: true,
             alone: field.words.len() == 1,
             ..field
         });
     }
     // A clock from "Rugs and decor" is decor, but it is not a rug.
-    let mut whole = plain(&department.name, DEPARTMENT);
+    // "Jewelry" is the department "Jewellery", but not every bag is luggage.
+    let mut whole = Field {
+        synonyms: !department.name.contains(" and "),
+        ..plain(&department.name, DEPARTMENT)
+    };
     whole
         .words
         .retain(|w| !kinds.alone.contains(&stem(w)) || category.name == department.name);

@@ -223,9 +223,19 @@ impl Engine {
             if named {
                 continue;
             }
+            // "Navy blue" is navy, not any blue.
+            if let Some(shade) = maybes.last_mut().filter(|m| {
+                m.words.last() == i.checked_sub(1).as_ref()
+                    && m.kind == ReadingKind::Colour
+                    && self.index.colour.get(&m.value).is_none()
+            }) {
+                shade.words.push(i);
+                shade.end = word.end;
+                continue;
+            }
             // "Light blue" is a blue, not a lamp.
-            let shade =
-                before.is_some_and(|b| ["light", "dark", "pale"].contains(&b.text.as_str()));
+            const SHADES: [&str; 6] = ["light", "dark", "pale", "bright", "deep", "off"];
+            let shade = before.is_some_and(|b| SHADES.contains(&b.text.as_str()));
             let first = i - usize::from(shade);
             maybes.push(Maybe {
                 kind: ReadingKind::Colour,
