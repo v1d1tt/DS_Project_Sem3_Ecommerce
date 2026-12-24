@@ -9,7 +9,7 @@ use proptest::prelude::*;
 use std::cell::RefCell;
 
 /// Pieces that the readers of the text care about.
-const PIECES: [&str; 44] = [
+const PIECES: [&str; 54] = [
     "under",
     "over",
     "between",
@@ -54,6 +54,16 @@ const PIECES: [&str; 44] = [
     "less",
     "than",
     "x",
+    "no",
+    "about",
+    "max",
+    "+",
+    "<",
+    "'6",
+    "room",
+    "bathmat",
+    "book",
+    "case",
 ];
 
 fn text() -> impl Strategy<Value = String> {

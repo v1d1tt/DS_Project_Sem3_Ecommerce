@@ -415,7 +415,7 @@ impl Search {
             .map(|i| !self.joined(words, i).is_empty())
             .collect();
         let mut splits = Vec::new();
-        for (i, word) in words.iter_mut().enumerate() {
+        for (i, word) in words.iter_mut().enumerate().take(MOST_WORDS) {
             let letters = word.text.chars().count();
             let max = match letters {
                 0..4 => continue,
