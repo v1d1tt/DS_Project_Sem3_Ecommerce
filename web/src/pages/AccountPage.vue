@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // Everything that the browser knows about this visitor, in one place: to look at, change, download or delete.
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import AddressFields from "../cart/AddressFields.vue";
 import { isOpen } from "../orders/steps";
 import Ask from "../parts/Ask.vue";
@@ -9,6 +9,7 @@ import SpaceFields from "../parts/SpaceFields.vue";
 import TextPage from "../parts/TextPage.vue";
 import { length, plural } from "../shop/format";
 import { bodyHeight, buyer, dotsPerMm, space, units } from "../shop/prefs";
+import { say } from "../shop/say";
 import { cartCount, engine, forgetAll, shop } from "../shop/store";
 
 const PARTS = [{ id: "lists", name: "Orders and lists" }, { id: "measures", name: "Your measures" }, { id: "address", name: "Your address" }, { id: "data", name: "Your data" }];
@@ -22,9 +23,10 @@ const lists = computed(() => {
     { name: "Compare", to: "/compare", text: s?.compare.length ? plural(s.compare.length, "product") : "Nothing to compare" },
   ];
 });
-onMounted(() => void engine());
 
 const height = (event: Event) => { bodyHeight.value = Number((event.target as HTMLInputElement).value); };
+/** Runs a button that needs the engine or the storage, and says when that did not work. */
+const run = (work: () => Promise<void>) => work().catch((error: unknown) => { say((error as Error).message, undefined, "bad"); });
 async function download() {
   const kept = JSON.parse(await (await engine()).save()) as unknown;
   const text = JSON.stringify({ shop: kept, address: buyer.value, units: units.value, space: space.value, height: bodyHeight.value, screen: dotsPerMm.value }, null, 2);
@@ -73,9 +75,9 @@ const ask = ref<InstanceType<typeof Ask>>();
     <section id="data" class="prose">
       <h2>Your data</h2>
       <p>Download everything as one file, or delete it. After that the store does not know you any more.</p>
-      <p class="do"><button type="button" class="btn line" @click="download">Download my data</button><button type="button" class="btn line" @click="ask!.open()">Delete everything</button></p>
+      <p class="do"><button type="button" class="btn line" @click="run(download)">Download my data</button><button type="button" class="btn line" @click="ask!.open()">Delete everything</button></p>
     </section>
-    <Ask ref="ask" title="Delete everything?" text="Your orders, cart, saved items, reviews, address and measures go away for good." yes="Delete everything" no="Keep it" @yes="forgetAll" />
+    <Ask ref="ask" title="Delete everything?" text="Your orders, cart, saved items, reviews, address and measures go away for good." yes="Delete everything" no="Keep it" @yes="run(forgetAll)" />
   </TextPage>
 </template>
 
