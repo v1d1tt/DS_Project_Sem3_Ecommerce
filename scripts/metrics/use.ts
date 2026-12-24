@@ -60,9 +60,8 @@ function counter(page: Page) {
   };
 }
 
-/** From the cart button to a placed order. Types each address field, or only the empty ones. The second line stays closed. */
+/** On the checkout, to a placed order. Types each address field, or only the empty ones. The second line stays closed. */
 async function checkOut(page: Page, shopper: ReturnType<typeof counter>, everyField: boolean) {
-  await shopper.click(page.getByRole("link", { name: "Go to checkout" }));
   await page.locator("#f-email").waitFor();
   for (const [id, text] of Object.entries(ADDRESS)) {
     const field = page.locator(`#f-${id}`);
@@ -107,6 +106,7 @@ export const use = () => withPreview(async (base) => {
     const first = counter(page);
     await first.click(page.getByRole("button", { name: "Add to cart", exact: true }).first());
     await first.click(page.getByRole("banner").getByRole("link", { name: /^Cart/ }));
+    await first.click(page.getByRole("link", { name: "Go to checkout" }));
     await checkOut(page, first, true);
     const { clicks, fields, pages } = first.count;
     row("Steps from product page to placed order, new visitor", `${fields} fields, ${pages.size} screens, ${clicks} clicks`, "8 fields or fewer, 4 screens or fewer", fields <= 8 && pages.size <= 4);

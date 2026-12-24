@@ -146,7 +146,7 @@ used.describe("on a small touch phone", () => {
     const faults: string[] = [];
     for (const path of ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/cart", "/checkout", "/manager"]) {
       await ready(page, path, usedShop.order);
-      faults.push(...(await page.evaluate(() => {
+      const found = (await page.evaluate(() => {
         const name = (e: Element) => e.textContent!.trim().replace(/\s+/g, " ").slice(0, 30);
         // The text itself is measured: the larger tap area around a link is no fault, nor is a count badge set at a corner.
         const leaves = (e: HTMLElement) => {
@@ -174,8 +174,11 @@ used.describe("on a small touch phone", () => {
         const over = bar.flatMap((a, i) => bar.slice(i + 1)
           .filter((b) => Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1)
           .map((b) => `links overlap: ${name(a.e)} and ${name(b.e)}`));
-        return bar.length ? [...wide, ...over] : ["no department links found"];
-      })).map((fault) => `${path}: ${fault}`));
+        return [...wide, ...over, `${bar.length ? "has" : "no"} department links`];
+      })).map((fault) => `${path}: ${fault}`);
+      // On the way to buy a phone has no department links, because the menu has them too.
+      const bare = /^\/(p\/|cart|checkout)/.test(path);
+      faults.push(...found.filter((fault) => fault !== `${path}: ${bare ? "no" : "has"} department links`));
     }
     expect(faults).toEqual([]);
   });

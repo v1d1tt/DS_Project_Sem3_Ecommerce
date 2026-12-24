@@ -91,7 +91,7 @@ test.describe("on a phone", () => {
     await page.getByRole("link", { name: "Go to checkout" }).tap();
     await expect(page).toHaveURL("/checkout");
     const head = page.getByRole("banner");
-    await expect(head.getByRole("link")).toHaveText(["", "Back to cart", "Help"]);
+    await expect(head.getByRole("link")).toHaveText(["Yardstick", "Back to cart", "Help"]);
     await expect(page.getByRole("searchbox")).toHaveCount(0);
     await head.getByRole("link", { name: "Back to cart" }).tap();
     await expect(page.getByRole("region", { name: "In your cart" }).getByRole("heading", { name: mirror.name })).toBeVisible();
