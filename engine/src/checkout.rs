@@ -52,7 +52,6 @@ impl Catalog {
         let max = self.most(variant);
         let qty = wish.min(max);
         let side = longest(&size.size);
-        let large = self.store.large;
         Line {
             sku: v.sku.clone(),
             item: p.item,
@@ -74,7 +73,7 @@ impl Catalog {
             max,
             total: u64::from(size.price) * u64::from(qty),
             stock: v.stock,
-            large: side > large.side || size.size.g.is_some_and(|g| g > large.g),
+            large: self.store.large.holds(&size.size),
         }
     }
 

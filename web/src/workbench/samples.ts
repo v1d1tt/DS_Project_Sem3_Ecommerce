@@ -18,7 +18,7 @@ export const onSale = pick((c) => c.was !== null && !c.sizes);
 export const sized = pick((c) => c.sizes > 1);
 export const shoes = pick((c) => c.department === "shoes" && c.sizes > 1);
 export const small = pick((c) => c.size_class <= 2);
-export const large = pick((c) => c.size_class === 10);
+export const large = pick((c) => c.size_class === 10 && c.category === "sofas");
 export const longName = most((c) => c.name.length);
 export const tall = most((c) => c.size.h / Math.max(c.size.w, c.size.d));
 export const wide = most((c) => c.size.w / c.size.h);

@@ -6,7 +6,7 @@ mod common;
 use common::{CATALOG, Dice, catalog, store};
 use engine::Engine;
 use engine::catalog::{Catalog, PromoKind};
-use engine::types::{Address, Cart, Event, Order, Shop, Step};
+use engine::types::{Address, Cart, Event, Order, Shop, Size, Step};
 use proptest::prelude::*;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -35,6 +35,16 @@ fn address() -> Address {
     }
 }
 
+/// The rule for large things, written a second time: count the sides over each limit.
+fn two_people(c: &Catalog, s: &Size) -> bool {
+    let rule = c.store.large;
+    let over = |mm| [s.w, s.d, s.h].iter().filter(|side| **side > mm).count();
+    let wide = over(rule.side) >= 1 && over(rule.middle) >= 2;
+    let heavy =
+        s.g.is_some_and(|g| g > rule.g || (wide && g >= rule.side_g));
+    heavy || (s.g.is_none() && wide && over(rule.thick) == 3)
+}
+
 /// The cart calculated a second time, line by line, in the plainest way.
 fn check_money(c: &Catalog, cart: &Cart, ordered: bool) -> Result<(), TestCaseError> {
     let (mut list, mut sub, mut grams, mut count, mut large) = (0i128, 0i128, 0i128, 0, false);
@@ -52,8 +62,7 @@ fn check_money(c: &Catalog, cart: &Cart, ordered: bool) -> Result<(), TestCaseEr
             list += i128::from(size.was.unwrap_or(size.price));
             grams += i128::from(size.size.g.unwrap_or(0));
             count += 1;
-            let side = size.size.w.max(size.size.d).max(size.size.h);
-            large |= side > c.store.large.side || size.size.g.unwrap_or(0) > c.store.large.g;
+            large |= two_people(c, &size.size);
         }
     }
     prop_assert_eq!(i128::from(cart.subtotal), sub);
@@ -663,6 +672,45 @@ fn plain(c: &Catalog, large: bool, stock: u32) -> (String, u32) {
     });
     let v = fits.unwrap();
     (v.sku.clone(), c.products[v.product as usize].item)
+}
+
+#[test]
+fn two_people_bring_a_sofa_but_not_a_yoga_towel() {
+    let c = catalog();
+    let large = |slug: &str| {
+        let p = c.products.iter().position(|p| p.slug == slug).unwrap();
+        let own = (0..c.variants.len()).filter(|v| c.variants[*v].product as usize == p);
+        let mut answers: Vec<_> = own.map(|v| c.line(v as u32, 1).large).collect();
+        answers.dedup();
+        answers
+    };
+    for slug in [
+        "yoga-towel",
+        "brushstroke-rug",
+        "paisley-wool-rug",
+        "seaglass-pendant",
+        "faux-fur-throw",
+    ] {
+        assert_eq!(large(slug), [false], "{slug}");
+    }
+    for slug in ["sorrel-tufted-sofa", "comb-textured-chest-of-drawers"] {
+        assert_eq!(large(slug), [true], "{slug}");
+    }
+}
+
+#[test]
+fn a_thing_is_large_only_over_the_limits() {
+    let rule = catalog().store.large;
+    let (side, middle, thick) = (rule.side, rule.middle, rule.thick);
+    let holds = |w, d, h, g| rule.holds(&Size { w, d, h, g });
+    assert!(!holds(10, 10, 10, Some(rule.g)));
+    assert!(holds(10, 10, 10, Some(rule.g + 1)));
+    assert!(holds(10, middle + 1, side + 1, Some(rule.side_g)));
+    assert!(!holds(10, middle + 1, side + 1, Some(rule.side_g - 1)));
+    assert!(!holds(middle, 10, side + 1, Some(rule.side_g)));
+    assert!(!holds(side, side, side, Some(rule.side_g)));
+    assert!(holds(side + 1, thick + 1, middle + 1, None));
+    assert!(!holds(side + 1, thick, middle + 1, None));
 }
 
 fn add(sku: &str, qty: u32) -> Event {

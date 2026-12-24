@@ -19,7 +19,7 @@ export interface ShopFile {
     lowStock: number; maxPerLine: number;
     sizeClasses: { id: number; mm: number | null }[];
     /** Money in cents, lengths in mm, weights in g, as everywhere. */
-    delivery: { large: { side: number; g: number }; options: DeliveryInfo[] };
+    delivery: { large: { g: number; side: number; middle: number; side_g: number; thick: number }; options: DeliveryInfo[] };
     promos: { code: string; text: string }[];
   };
   makers: string[];

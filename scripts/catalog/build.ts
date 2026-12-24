@@ -28,6 +28,7 @@ export function sizesOf(p: PlacedProduct) {
   return (p.sizes ?? []).map((s) => ({ id: slugify(s.name), name: s.name, ...size({ ...p.size, ...s }), price: cents(s.price) }));
 }
 
+const largeRule = ({ delivery: { large } }: Catalog["store"]) => ({ g: large.kg * 1000, side: mm(large.side), middle: mm(large.middle), side_g: large.sideKg * 1000, thick: mm(large.thick) });
 const turns = (catalog: Catalog, p: PlacedProduct) => !catalog.departments.departments.some((d) => d.categories.some((c) => c.id === p.category && c.hangs));
 
 export function engineCatalog(catalog: Catalog) {
@@ -42,7 +43,7 @@ export function engineCatalog(catalog: Catalog) {
       low_stock: store.lowStock,
       max_per_line: store.maxPerLine,
       returns_days: store.returns.days,
-      large: { side: mm(store.delivery.large.side), g: store.delivery.large.kg * 1000 },
+      large: largeRule(store),
       size_classes: store.sizeClasses.map((c) => (c.upTo === null ? null : mm(c.upTo))),
       delivery: store.delivery.options.map((o) => ({ id: o.id, name: o.name, days: o.days, price: cents(o.price), free_from: o.freeFrom === null ? null : cents(o.freeFrom), large: o.for === "large" })),
       promos: store.promos.map((p) => ({ code: p.code, text: p.text, kind: p.kind, value: p.kind === "amount" ? cents(p.value) : p.value, from: cents(p.from), first_order: p.firstOrder ?? false })),
@@ -157,8 +158,8 @@ const rooms = (catalog: Catalog) => catalog.rooms.map((r) => {
 export function shopFile(catalog: Catalog) {
   const { store, departments, products } = catalog;
   // Cents, mm and grams, as in the index.
-  const { large, options } = store.delivery;
-  const delivery = { large: { side: mm(large.side), g: large.kg * 1000 }, options: options.map((o) => ({ ...o, price: cents(o.price), freeFrom: o.freeFrom === null ? null : cents(o.freeFrom) })) };
+  const { options } = store.delivery;
+  const delivery = { large: largeRule(store), options: options.map((o) => ({ ...o, price: cents(o.price), freeFrom: o.freeFrom === null ? null : cents(o.freeFrom) })) };
   return {
     store: { name: store.name, tagline: store.tagline, description: store.description, url: store.url, email: store.email, currency: store.currency, returnsDays: store.returns.days, lowStock: store.lowStock, maxPerLine: store.maxPerLine, sizeClasses: store.sizeClasses.map((c) => ({ id: c.id, mm: c.upTo === null ? null : mm(c.upTo) })), delivery, promos: store.promos },
     makers: [...new Set(products.map((p) => (p.maker === "store" ? store.ownLabel : p.maker)))].sort(),

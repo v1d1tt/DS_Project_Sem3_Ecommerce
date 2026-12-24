@@ -26,7 +26,7 @@ const half = (n: number) => `${Math.floor(n)}${n % 1 ? "½" : ""}`;
           <tbody><tr v-for="o in options" :key="o.id"><th scope="row">{{ o.name }}</th><td class="num">{{ o.days[0] }} to {{ o.days[1] }}</td><td class="num">{{ money(o.price) }}</td><td class="num">{{ o.freeFrom === null ? "Never" : money(o.freeFrom) }}</td></tr></tbody>
         </table>
       </div>
-      <p>A thing is large when one side is over {{ length(large.side) }} or when it weighs over {{ weight(large.g) }}. Two people bring it to the room you choose. When one thing in the cart is large, everything comes with it in one trip.</p>
+      <p>Two people bring large and heavy things to the room you choose. That is each thing over {{ weight(large.g) }}. It is also each thing of {{ weight(large.side_g) }} or more that has one side over {{ length(large.side) }} and another over {{ length(large.middle) }}. If we do not know the weight of such a thing, two people bring it when it is over {{ length(large.thick) }} thick. When one thing in the cart is large, everything comes with it in one trip.</p>
     </section>
 
     <section id="orders" class="prose">

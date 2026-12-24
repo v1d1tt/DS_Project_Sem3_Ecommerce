@@ -27,7 +27,7 @@ describe("the width of what a photo shows", () => {
 describe("products next to each other", () => {
   const product = (item: number, w: number, h: number) => ({ item, slug: `p${item}`, name: "n", price: 1, size: { w, d: w, h }, maker: "m", department: "d", category: "c", colours: [{ name: "Red", photos: [{ file: "1", kind: "main" }] }] });
   const stand = (entries: object[]) => shopFile({
-    store: { sizeClasses: [{ id: 1, upTo: null }], delivery: { large: { side: 1, kg: 1 }, options: [] }, promos: [], returns: {} },
+    store: { sizeClasses: [{ id: 1, upTo: null }], delivery: { large: { kg: 1, side: 1, middle: 1, sideKg: 1, thick: 1 }, options: [] }, promos: [], returns: {} },
     departments: { departments: [{ id: "d", sign: { item: 1, colour: "red" }, row: entries, categories: [] }] },
     products: [product(1, 10, 10), product(2, 100, 50)], photos: { "1/1": facts(100, 100), "2/1": facts(100, 50) }, models: {}, lineup: entries, rooms: [],
   } as unknown as Catalog);

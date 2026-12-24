@@ -28,9 +28,15 @@ describe("ratings", () => {
 describe("delivery of one product", () => {
   const { large, options } = store.delivery;
   it("sends large or heavy things with two people", () => {
-    expect(deliveryOf(size(large.side, 10, 10, large.g), 100).option.for).toBe("parcel");
-    expect(deliveryOf(size(large.side + 1, 10, 10), 100).option.for).toBe("large");
-    expect(deliveryOf(size(10, 10, 10, large.g + 1), 100).option.for).toBe("large");
+    const way = (...of: Parameters<typeof size>) => deliveryOf(size(...of), 100).option.for;
+    expect(way(10, 10, 10, large.g)).toBe("parcel");
+    expect(way(10, 10, 10, large.g + 1)).toBe("large");
+    expect(way(large.side + 1, 10, large.middle + 1, large.side_g - 1)).toBe("parcel");
+    expect(way(large.side + 1, 10, large.middle + 1, large.side_g)).toBe("large");
+    expect(way(large.side + 1, large.thick, large.middle + 1)).toBe("parcel");
+    expect(way(large.side + 1, large.thick + 1, large.middle + 1)).toBe("large");
+    // A yoga towel, a rug without a weight, a pendant lamp and a sofa.
+    expect([way(610, 1830, 3, 390), way(2388, 3200, 32), way(236, 236, 1524, 1680), way(2029, 909, 841, 47_600)]).toEqual(["parcel", "parcel", "parcel", "large"]);
   });
   it("is free from the price in the store settings", () => {
     const from = options.find((o) => o.for === "parcel")!.freeFrom!;

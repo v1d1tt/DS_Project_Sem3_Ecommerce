@@ -142,7 +142,11 @@ export interface StoreFile {
   currency: string;
   ownLabel: string;
   sizeClasses: { id: number; upTo: number | null; name: string }[];
-  delivery: { large: { side: number; kg: number }; options: DeliveryOption[] };
+  delivery: {
+    /** Needs two people: over `kg`; or over `side` and `middle`, and `sideKg` or more. Without a weight, over `thick` counts in place of `sideKg`. Sides in cm. */
+    large: { kg: number; side: number; middle: number; sideKg: number; thick: number };
+    options: DeliveryOption[];
+  };
   returns: { days: number };
   promos: Promo[];
   lowStock: number;

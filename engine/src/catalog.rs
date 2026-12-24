@@ -41,13 +41,32 @@ pub struct StoreInfo {
     pub promos: Vec<PromoRule>,
 }
 
-/// Over one of these a thing needs two people.
+/// What needs two people: heavy things, and long and wide things that are not light.
 #[derive(Debug, Clone, Copy, Deserialize)]
 pub struct Large {
+    /// Over this weight in grams a thing is large at any size.
+    pub g: u32,
     /// Longest side in mm.
     pub side: u32,
-    /// Weight in grams.
-    pub g: u32,
+    /// Middle side in mm. A long lamp or a rolled mat stays under it.
+    pub middle: u32,
+    /// A long and wide thing is large from this weight in grams.
+    pub side_g: u32,
+    /// Shortest side in mm, for a thing without a weight. A rug or a sheet stays under it.
+    pub thick: u32,
+}
+
+impl Large {
+    pub fn holds(&self, size: &Size) -> bool {
+        let mut sides = [size.w, size.d, size.h];
+        sides.sort_unstable();
+        let [short, middle, long] = sides;
+        let wide = long > self.side && middle > self.middle;
+        match size.g {
+            Some(g) => g > self.g || (wide && g >= self.side_g),
+            None => wide && short > self.thick,
+        }
+    }
 }
 
 /// One way to deliver.

@@ -19,7 +19,7 @@
     { "id": 10, "upTo": null, "name": "over 2 m" }
   ],
   "delivery": {
-    "large": { "side": 120, "kg": 25 },
+    "large": { "kg": 25, "side": 120, "middle": 60, "sideKg": 15, "thick": 10 },
     "options": [
       { "id": "standard", "name": "Standard", "days": [3, 5], "price": 6.5, "freeFrom": 75, "for": "parcel" },
       { "id": "express", "name": "Express", "days": [1, 2], "price": 16, "freeFrom": null, "for": "parcel" },

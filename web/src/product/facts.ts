@@ -39,11 +39,16 @@ export function ratingsOf(given: number[], own = 0) {
   return { counts, all, average: all ? Math.round((counts.reduce((sum, n, i) => sum + n * (i + 1), 0) / all) * 10) / 10 : 0 };
 }
 
-/** The usual delivery for one product. Large and heavy things come with two people. */
+/** Needs two people: a heavy thing, or a long and wide one that is not light. The engine has the same rule. */
+function isLarge({ w, d, h, g }: Size) {
+  const { large } = store.delivery;
+  const [short, middle, long] = [w, d, h].sort((a, b) => a - b) as [number, number, number];
+  const wide = long > large.side && middle > large.middle;
+  return g === null ? wide && short > large.thick : g > large.g || (wide && g >= large.side_g);
+}
+/** The usual delivery for one product. */
 export function deliveryOf(size: Size, price: number) {
-  const { large, options } = store.delivery;
-  const big = Math.max(size.w, size.d, size.h) > large.side || (size.g ?? 0) > large.g;
-  const option = options.find((o) => o.for === (big ? "large" : "parcel"))!;
+  const option = store.delivery.options.find((o) => o.for === (isLarge(size) ? "large" : "parcel"))!;
   return { option, free: option.freeFrom !== null && price >= option.freeFrom };
 }
 export const arrival = (now: number, days: [number, number]) => [workingDay(now, days[0]), workingDay(now, days[1])] as const;
