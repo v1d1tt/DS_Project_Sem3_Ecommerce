@@ -34,7 +34,7 @@ The last 32 answers are kept. A new price, stock, order or review empties them.
 
 `Engine::apply` takes one event and returns the whole shop state, or one sentence for the shopper. An event that fails changes nothing.
 
-- **Cart** (`basket.rs`, `checkout.rs`). A change is a short list of edits, and each edit knows the state before and after it. Undo plays the edits backwards. All money is whole cents.
+- **Cart** (`basket.rs`, `checkout.rs`). A change is a short list of edits, and each edit knows the state before and after it. Undo plays the edits backwards. All money is whole cents. The limit for free delivery counts the products before a code, so a code never makes a cart dearer.
 - **Orders** (`orders.rs`, `shop.rs`). A new order takes its units out of the stock. A cancelled or returned order puts them back.
 - **Reviews** (`shop.rs`). The review of the visitor counts in the rating of the product.
 - **Saved state** (`save.rs`). `save` gives a text and `load` reads it. The text can be old or damaged, so `load` checks everything and starts fresh when it cannot read it. Stock is saved as a difference from the catalogue file.

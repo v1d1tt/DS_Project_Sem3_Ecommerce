@@ -102,7 +102,7 @@ fn check_money(c: &Catalog, cart: &Cart, ordered: bool) -> Result<(), TestCaseEr
         prop_assert_eq!(d.price, rule.price);
     }
     let rule = c.store.delivery.iter().find(|r| r.id == on.id).unwrap();
-    let missing = rule.free_from.map(|from| i128::from(from) - (sub - off));
+    let missing = rule.free_from.map(|from| i128::from(from) - sub);
     let free = free_code || missing.is_some_and(|m| m <= 0);
     prop_assert_eq!(on.free, free);
     let pay = if free || count == 0 {
@@ -652,4 +652,44 @@ fn choices_are_every_colour_in_every_size_with_what_is_left() {
     engine.apply(Event::Stock { sku, count }).unwrap();
     assert_eq!(engine.choices(c.products[0].item).unwrap()[0].left, count);
     assert!(engine.choices(1).is_err());
+}
+
+/// A SKU of a product with one size, with this many units left or more.
+fn plain(c: &Catalog, large: bool, stock: u32) -> (String, u32) {
+    let fits = c.variants.iter().find(|v| {
+        let p = &c.products[v.product as usize];
+        let line = c.line(c.variant(&v.sku).unwrap(), 1);
+        p.sizes.len() == 1 && v.stock >= stock && line.large == large
+    });
+    let v = fits.unwrap();
+    (v.sku.clone(), c.products[v.product as usize].item)
+}
+
+fn add(sku: &str, qty: u32) -> Event {
+    Event::Add {
+        sku: sku.into(),
+        qty,
+    }
+}
+
+#[test]
+fn a_code_never_makes_the_cart_dearer() {
+    let c = catalog();
+    for (large, price, code) in [
+        (true, 90_000, "BIGFIT"),
+        (true, 93_999, "BIGFIT"),
+        (false, 7_500, "FIRSTINCH"),
+        (false, 8_000, "FIRSTINCH"),
+    ] {
+        let mut e = store();
+        let (sku, item) = plain(&c, large, 1);
+        let was = None;
+        e.apply(Event::Price { item, price, was }).unwrap();
+        let before = e.apply(add(&sku, 1)).unwrap().cart;
+        assert_eq!(before.delivery_price, 0);
+        let code = code.into();
+        let after = e.apply(Event::Promo { code }).unwrap().cart;
+        let off = after.promo.unwrap().amount;
+        assert_eq!(after.total, before.total - off, "{price}");
+    }
 }

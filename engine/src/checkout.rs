@@ -137,13 +137,14 @@ impl Catalog {
         let chosen = chosen.or(options.first()).copied();
         let discount = self.discount(promo, subtotal, chosen, large, ordered);
         let after = subtotal - discount.promo.as_ref().map_or(0, |p| p.amount);
+        // Before the code, or a code could make a cart dearer.
         let is_free = |d: &Delivery| {
-            d.free_from.is_some_and(|from| after >= u64::from(from))
+            d.free_from.is_some_and(|from| subtotal >= u64::from(from))
                 || discount.free.as_ref() == Some(&d.id)
         };
         let to_pay = chosen.filter(|d| count > 0 && !is_free(d));
         let delivery_price = to_pay.map_or(0, |d| d.price);
-        let to_free = to_pay.and_then(|d| Some(u64::from(d.free_from?) - after));
+        let to_free = to_pay.and_then(|d| Some(u64::from(d.free_from?) - subtotal));
         let delivery = options.iter().map(|d| DeliveryChoice {
             id: d.id.clone(),
             name: d.name.clone(),
