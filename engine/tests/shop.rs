@@ -756,7 +756,7 @@ fn an_order_of_the_dearest_things_survives_a_reload() {
     }
     e.apply(place(START)).unwrap();
     let shop = e.load(&e.save());
-    assert_eq!(shop.notices, [String::new(); 0]);
+    assert!(shop.notices.is_empty(), "{:?}", shop.notices);
     assert_eq!(shop.orders.len(), 1);
     assert!(answer.is_err());
 }
@@ -860,6 +860,8 @@ fn no_saved_number_is_too_large_for_a_page() {
 fn one_bad_part_of_the_saved_text_does_not_harm_the_rest() {
     let mut e = store();
     let whole = full();
+    let cut = whole.to_string().replace("}]", "");
+    assert!(e.load(&cut).notices[0].contains("starts fresh"));
     let good = e.load(&whole.to_string());
     for name in [
         "names", "cart", "later", "done", "undone", "saved", "recent", "compare", "reviews",
