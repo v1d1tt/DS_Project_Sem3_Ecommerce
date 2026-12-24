@@ -4,15 +4,19 @@ import type { Address, Space } from "../engine/types";
 
 export type Units = "cm" | "in";
 
-/** A ref with a copy in localStorage. The page starts with `first`, the same as the ready-made HTML, and reads the copy after it is mounted. */
+/** A ref with a copy in localStorage, the same in all tabs. The page starts with `first`, the same as the ready-made HTML, and reads the copy after it is mounted. */
 function kept<T>(key: string, first: T): Ref<T> & { read: () => void } {
-  const value = ref(first) as Ref<T>;
+  const value = ref(structuredClone(first)) as Ref<T>;
   const name = `yardstick:${key}`;
   const read = () => {
     try {
       const text = localStorage.getItem(name);
       if (text !== null) value.value = JSON.parse(text) as T;
     } catch { /* no storage: keep the first value */ }
+    // Another tab wrote or deleted the copy.
+    window.addEventListener("storage", ({ key, newValue }) => {
+      if (key === name || key === null) value.value = newValue === null ? structuredClone(first) : (JSON.parse(newValue) as T);
+    });
     watch(value, (v) => { try { localStorage.setItem(name, JSON.stringify(v)); } catch { /* same */ } }, { deep: true });
   };
   return Object.assign(value, { read });
