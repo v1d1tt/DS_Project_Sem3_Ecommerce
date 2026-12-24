@@ -5,6 +5,7 @@ import { units } from "../shop/prefs";
 import Price from "./Price.vue";
 import Qty from "./Qty.vue";
 import Rich from "./Rich.vue";
+import SpaceFields from "./SpaceFields.vue";
 import Stars from "./Stars.vue";
 
 afterEach(() => { units.value = "cm"; });
@@ -59,5 +60,20 @@ describe("rich text", () => {
     units.value = "in";
     await nextTick();
     expect(part.text()).toBe("32½ in wide");
+  });
+});
+
+describe("the fields for a free space", () => {
+  const type = async (text: string) => {
+    const part = mount(SpaceFields, { props: { modelValue: { w: null, d: null, h: null } } });
+    const field = part.get("input");
+    await field.setValue(text);
+    await field.trigger("change");
+    return [field.element.value, (part.emitted("update:modelValue")!.at(-1)![0] as { w: number | null }).w];
+  };
+  it.each([["30.3", "30.3", 303], ["30,5", "30.5", 305], ["0", "", null], ["abc", "", null], ["-5", "", null], ["99999999", "9999.9", 99_999]])("reads '%s' as %s", async (text, shown, mm) => expect(await type(text)).toEqual([shown, mm]));
+  it("keeps a tenth of an inch", async () => {
+    units.value = "in";
+    expect(await type("31.3")).toEqual(["31.3", 795]);
   });
 });

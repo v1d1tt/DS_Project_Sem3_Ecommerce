@@ -28,8 +28,12 @@ const list = (v: LocationQuery[string] | undefined) => one(v).split(",").filter(
 const whole = (text: string) => (/^\d{1,9}$/.test(text) ? Number(text) : null);
 const range = (v: LocationQuery[string] | undefined): Range | null => {
   const [from, to] = one(v).split("-").map(whole);
-  return (from ?? null) === null && (to ?? null) === null ? null : { from: from ?? null, to: to ?? null };
+  if ((from ?? null) === null && (to ?? null) === null) return null;
+  return from != null && to != null && from > to ? { from: to, to: from } : { from: from ?? null, to: to ?? null };
 };
+/** One side of a space in mm. A side of 0 is an open side, as in the fields. */
+export const MOST_SPACE = 99_999;
+const side = (text: string) => { const n = whole(text); return n ? Math.min(n, MOST_SPACE) : null; };
 
 /** Reads an address. Anything that makes no sense is ignored, so an old or broken link still gives a page. */
 export function readQuery(q: LocationQuery, place: { department?: string; category?: string } = {}): Query {
@@ -39,7 +43,7 @@ export function readQuery(q: LocationQuery, place: { department?: string; catego
   f.size_class = list(q.size).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 10);
   for (const key of ["price", "width", "depth", "height"] as const) f[key] = range(q[key]);
   const fits = one(q.fits).split("x");
-  if (fits.length === 3 && fits.some((s) => whole(s))) f.fits = { w: whole(fits[0]!), d: whole(fits[1]!), h: whole(fits[2]!) };
+  if (fits.length === 3 && fits.some(side)) f.fits = { w: side(fits[0]!), d: side(fits[1]!), h: side(fits[2]!) };
   f.rating = whole(one(q.rating));
   f.sale = one(q.sale) === "1";
   f.in_stock = one(q.stock) === "1";

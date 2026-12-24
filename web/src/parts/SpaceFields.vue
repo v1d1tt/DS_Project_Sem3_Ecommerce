@@ -2,14 +2,18 @@
 // Width, depth and height of a free space, typed in the visitor's units and kept in mm.
 import type { Space } from "../engine/types";
 import { units } from "../shop/prefs";
+import { MOST_SPACE } from "../shop/query";
 
 defineProps<{ dark?: boolean }>();
 const space = defineModel<Space>({ required: true });
 const SIDES = [{ id: "w", name: "Width" }, { id: "d", name: "Depth" }, { id: "h", name: "Height" }] as const;
-const shown = (mm: number | null) => (mm === null ? "" : String(Math.round((units.value === "cm" ? mm / 10 : mm / 25.4) * 2) / 2));
+const shown = (mm: number | null) => (mm === null ? "" : String(Number((units.value === "cm" ? mm / 10 : mm / 25.4).toFixed(1))));
 function typed(id: "w" | "d" | "h", event: Event) {
-  const n = parseFloat((event.target as HTMLInputElement).value.replace(",", "."));
-  space.value = { ...space.value, [id]: n > 0 ? Math.min(99_999, Math.round(n * (units.value === "cm" ? 10 : 25.4))) : null };
+  const box = event.target as HTMLInputElement;
+  const n = parseFloat(box.value.replace(",", "."));
+  const mm = n > 0 ? Math.min(MOST_SPACE, Math.max(1, Math.round(n * (units.value === "cm" ? 10 : 25.4)))) : null;
+  box.value = shown(mm);
+  space.value = { ...space.value, [id]: mm };
 }
 </script>
 

@@ -84,4 +84,6 @@ describe("an old or broken address", () => {
   it("ignores flags and ranges that it cannot read", () => expect(readQuery(parseQuery("sale=yes&price=abc-def&fits=0x0x0&page=-3&sort=x")).filters).toEqual(noFilters()));
   it("cuts a very long search text to 120 characters", () => expect(readQuery({ q: long }).text).toBe("x".repeat(120)));
   it("ignores a size class that is not a whole number", () => expect(readQuery({ size: "2.5" }).filters.size_class).toEqual([]));
+  it("puts the ends of a range in order", () => expect(readQuery({ price: "900-100" }).filters.price).toEqual({ from: 100, to: 900 }));
+  it("reads a side of 0 as open, and stops at the largest space", () => expect(readQuery({ fits: "0x50x999999999" }).filters.fits).toEqual({ w: null, d: 50, h: 99_999 }));
 });
