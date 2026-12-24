@@ -188,7 +188,7 @@ function write(path: string, data: unknown) {
   return text.length;
 }
 
-export function buildCatalog({ draft = false, quiet = false } = {}): string[] {
+export function buildCatalog({ quiet = false } = {}): string[] {
   const start = performance.now();
   let read: ReturnType<typeof readCatalog>;
   try {
@@ -199,8 +199,7 @@ export function buildCatalog({ draft = false, quiet = false } = {}): string[] {
     return [message.startsWith("catalog") ? message : `catalog: a shared file has a field that is missing or wrong (${message})`];
   }
   const { catalog, problems } = read;
-  const real = draft ? problems.filter((p) => !/photo ".*" is missing|does not exist/.test(p)) : problems;
-  if (real.length) return real;
+  if (problems.length) return problems;
   const index = engineCatalog(catalog);
   const bytes = write("web/src/generated/catalog.json", index);
   write("web/src/generated/shop.json", shopFile(catalog));
@@ -213,8 +212,7 @@ export function buildCatalog({ draft = false, quiet = false } = {}): string[] {
 }
 
 if (import.meta.main) {
-  if (process.argv.includes("--clean")) for (const p of ["web/src/generated", "web/public/data"]) rmSync(p, { recursive: true, force: true });
-  const problems = buildCatalog({ draft: process.argv.includes("--draft") });
+  const problems = buildCatalog();
   if (problems.length) {
     console.error(problems.slice(0, 40).join("\n"));
     console.error(`\n${problems.length} problem${problems.length > 1 ? "s" : ""} in the catalogue.`);
