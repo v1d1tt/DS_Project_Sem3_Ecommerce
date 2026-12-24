@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // One product. The address holds the chosen colour and size, so a link shows the same thing.
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch, type Component } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useTemplateRef, watch, type Component } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import CardRow from "../parts/CardRow.vue";
 import Crumbs from "../parts/Crumbs.vue";
+import Icon from "../parts/Icon.vue";
 import Photo from "../parts/Photo.vue";
 import Price from "../parts/Price.vue";
 import type { Choice } from "../engine/types";
@@ -15,6 +16,7 @@ import Rod from "../product/Rod.vue";
 import Reviews from "../product/Reviews.vue";
 import Stage from "../product/Stage.vue";
 import { useBox } from "../product/useBox";
+import { around, swipe } from "../product/photos";
 import type { ProductPage } from "../router";
 import { photoFor } from "../product/facts";
 import { category, classOf, department } from "../shop/catalogue";
@@ -51,7 +53,9 @@ const load = async () => { choices.value = await (await engine()).choices(detail
 const view = ref<"photo" | "next" | "3d" | "life">("photo");
 const at = ref(0);
 const shown = computed(() => detail.value.colours[colour.value]!);
-const photo = computed(() => shown.value.photos[at.value] ?? shown.value.photos[0]!);
+/** Which photo the stage shows. Another colour can have less photos. */
+const nth = computed(() => (shown.value.photos[at.value] ? at.value : 0));
+const photo = computed(() => shown.value.photos[nth.value]!);
 const main = computed(() => photoFor(shown.value.photos[0]!, shown.value.sides, detail.value.size, real.value));
 const altOf = (i: number) => { const p = shown.value.photos[i]!; return `${card.value.name} in ${card.value.colours[colour.value]!.name.toLowerCase()}${p.note ? `, ${p.note}` : ""}`; };
 /** Real size on a screen makes sense for things that fit on a desk. */
@@ -73,6 +77,20 @@ watch(view, async (v) => {
     say("The 3D view did not load. Check your connection and try again.", undefined, "bad");
   }
 });
+// The close-up loads only when a visitor opens it, like the 3D view.
+const CloseUp = shallowRef<Component>();
+const closeUp = useTemplateRef<{ open: () => void }>("closeUp");
+async function enlarge() {
+  try {
+    CloseUp.value ??= (await import("../product/CloseUp.vue")).default;
+  } catch {
+    say("The large photo did not load. Check your connection and try again.", undefined, "bad");
+    return;
+  }
+  await nextTick();
+  closeUp.value?.open();
+}
+const swiping = swipe((by) => { at.value = around(nth.value, by, shown.value.photos.length); });
 // A colour or a size without this view goes back to the photo.
 watch(VIEWS, (all) => { if (!all.some((v) => v.id === view.value)) view.value = "photo"; });
 
@@ -103,17 +121,18 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
       <div class="split">
         <section class="look" aria-label="Photos">
           <div class="stage">
-            <Stage v-if="view === 'photo' || (view === '3d' && !ModelView)" :photo="photo" :size="real" :sides="shown.sides" :alt="altOf(at)" />
+            <Stage v-if="view === 'photo' || (view === '3d' && !ModelView)" :photo="photo" :size="real" :sides="shown.sides" :alt="altOf(nth)" />
             <NextTo v-else-if="view === 'next'" :photo="main" :size="real" :name="card.name" />
             <component :is="ModelView" v-else-if="view === '3d' && shown.model" :key="shown.model" :src="shown.model" :name="card.name" :size="real" :photo="main" :rod="Rod" />
             <LifeSize v-else :photo="main" :name="card.name" />
+            <button v-if="view === 'photo'" type="button" class="enlarge no-print" :aria-label="`Enlarge photo ${nth + 1} of ${shown.photos.length}`" v-on="swiping" @click="enlarge"><span><Icon name="expand" /></span></button>
             <div class="views" role="group" aria-label="View">
               <button v-for="v in VIEWS" :key="v.id" type="button" :aria-pressed="view === v.id" @click="view = v.id">{{ v.name }}</button>
             </div>
           </div>
           <ul v-if="shown.photos.length > 1" class="thumbs">
             <li v-for="(p, i) in shown.photos" :key="p.src">
-              <button type="button" :aria-label="altOf(i)" :aria-current="view === 'photo' && i === at" :class="p.kind" @click="show(i)"><Photo :photo="p" alt="" sizes="88px" /></button>
+              <button type="button" :aria-label="altOf(i)" :aria-current="view === 'photo' && i === nth" :class="p.kind" @click="show(i)"><Photo :photo="p" alt="" sizes="88px" /></button>
             </li>
           </ul>
         </section>
@@ -125,6 +144,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
       <CardRow v-if="page.related.similar.length" class="part" title="Similar things" :cards="page.related.similar" :to="`/d/${d.id}/${c.id}`" :more="`All ${c.name.toLowerCase()}`" />
       <CardRow v-if="recent.length" class="part" title="You looked at" :cards="recent" />
     </div>
+    <component :is="CloseUp" v-if="CloseUp" ref="closeUp" :at="nth" :photos="shown.photos" :alts="shown.photos.map((_, i) => altOf(i))" @update:at="(i: number) => (at = i)" />
     <Transition name="up">
       <div v-if="!buying" class="bar no-print" data-foot>
         <div class="wrap"><Photo :photo="main" alt="" sizes="48px" /><p><strong>{{ card.name }}</strong><Price :price="box?.price ?? card.price" :was="box?.was ?? null" /></p><button type="button" class="btn" :disabled="box?.out" @click="box?.add()">{{ box?.out ? "Sold out" : "Add to cart" }}</button></div>
@@ -137,6 +157,11 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 .crumbs { padding-block: 1rem; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
 .stage { position: relative; height: clamp(24rem, 46vw, 41rem); background: var(--wash); border-radius: var(--r); overflow: hidden; }
+/* The whole photo is one button. The mark in the corner says so; the view buttons lie above it. */
+.enlarge { position: absolute; inset: 0; cursor: zoom-in; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
+.enlarge span { position: absolute; right: 0.5rem; bottom: 0.5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: #fff; border: 2px solid var(--ink); border-radius: var(--r); }
+.enlarge:hover span { background: var(--ink); color: #fff; }
+.enlarge:focus-visible { outline-offset: -3px; box-shadow: inset 0 0 0 6px #fff; }
 .views { position: absolute; left: 1rem; top: 1rem; display: inline-flex; background: #fff; border: 2px solid var(--ink); border-radius: var(--r); }
 .views button { min-height: var(--tap); padding: 0 0.875rem; font-weight: 650; }
 .views button:hover { background: var(--ground-2); }

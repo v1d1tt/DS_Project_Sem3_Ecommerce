@@ -1,4 +1,5 @@
-import type { Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import type { Locator, Page } from "@playwright/test";
 import { CHAIR, SOFA, delivery, expect, measures, money, product, productNamed, reload, saved, store, test, visit } from "./shop";
 
 const chair = product(CHAIR);
@@ -49,6 +50,73 @@ test("the other photos show large when I choose them", async ({ page }) => {
   await expect(second).toHaveAttribute("aria-current", "true");
   const large = page.getByRole("img", { name: `${chair.name} in peacock blue, seen from the side`, exact: true });
   await expect.poll(() => large.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(500);
+});
+
+const closeUp = (page: Page) => page.getByRole("dialog", { name: "Close-up" });
+const enlarge = (page: Page) => page.getByRole("button", { name: /^Enlarge photo/ });
+
+test("a photo opens large, I go through the photos and come back to the one I looked at", async ({ page }) => {
+  await visit(page, `/p/${chair.slug}`);
+  const thumbs = page.getByRole("region", { name: "Photos" }).getByRole("listitem").getByRole("button");
+  const count = await thumbs.count();
+  const photoOf = (n: number) => closeUp(page).getByText(`Photo ${n} of ${count}`);
+  await enlarge(page).click();
+  await expect(photoOf(1)).toBeVisible();
+  await closeUp(page).getByRole("button", { name: "Previous photo" }).click();
+  await expect(photoOf(count)).toBeVisible();
+  await closeUp(page).getByRole("button", { name: "Next photo" }).click();
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowLeft");
+  await expect(photoOf(2)).toBeVisible();
+
+  const photo = closeUp(page).getByRole("button", { name: /^Zoom/ });
+  const wide = () => photo.evaluate((el) => el.clientWidth / el.parentElement!.clientWidth);
+  await photo.click();
+  await expect(photo).toHaveAccessibleName(/^Zoom out of/);
+  expect(await wide()).toBe(2);
+  await page.keyboard.press("ArrowRight");
+  await expect(photo).toHaveAccessibleName(/^Zoom in on/);
+  expect(await wide()).toBe(1);
+  expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
+
+  await page.keyboard.press("Escape");
+  await expect(closeUp(page)).toBeHidden();
+  await expect(enlarge(page)).toBeFocused();
+  await expect(enlarge(page)).toHaveAccessibleName(`Enlarge photo 3 of ${count}`);
+  await expect(thumbs.nth(2)).toHaveAttribute("aria-current", "true");
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("the close-up fits, and a swipe changes the photo on the page and in the close-up", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "only Chromium can send a moving finger");
+    await visit(page, `/p/${sofa.slug}`);
+    const finger = await page.context().newCDPSession(page);
+    /** A finger that moves to the left over the middle of this element. */
+    const swipe = async (on: Locator) => {
+      const { x, y, width, height } = (await on.boundingBox())!;
+      const at = (dx: number) => [{ x: x + width / 2 + dx, y: y + height / 2 }];
+      await finger.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: at(60) });
+      await finger.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: at(-60) });
+      await finger.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    await swipe(enlarge(page));
+    await expect(enlarge(page)).toHaveAccessibleName(/^Enlarge photo 2 of/);
+    await expect(closeUp(page)).toBeHidden();
+
+    await enlarge(page).tap();
+    await swipe(closeUp(page).getByRole("button", { name: /^Zoom in on/ }));
+    await expect(closeUp(page).getByText(/^Photo 3 of/)).toBeVisible();
+    // The swipe is not also a tap: the photo stays at its normal size.
+    await expect(closeUp(page).getByRole("button", { name: /^Zoom out/ })).toHaveCount(0);
+    for (const control of [...(await closeUp(page).getByRole("button").all()), closeUp(page).getByText(/^Photo 3 of/)]) {
+      await expect(control).toBeInViewport({ ratio: 1 });
+    }
+    expect(await closeUp(page).evaluate((el) => [el.scrollWidth, el.scrollHeight])).toEqual([390, 844]);
+    expect((await new AxeBuilder({ page }).include("dialog").analyze()).violations).toEqual([]);
+  });
 });
 
 test("a small thing shows at its real size after I measure the screen", async ({ page }) => {

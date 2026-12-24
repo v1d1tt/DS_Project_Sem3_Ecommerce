@@ -3,6 +3,7 @@
 - **Asks page:** a page where the query of the address changes what shows; parts that depend on it have `data-asks`.
 - **Bridge:** the `engine-wasm/` crate, which lets the page call the engine.
 - **Card:** the short record of one product that lists show.
+- **Close-up:** one photo of a product over the whole window.
 - **Colour:** one colour in which a product is sold, with its own photos and stock; it is not the colour of a rod.
 - **Cut-out:** a main photo with the white ground removed.
 - **Desk:** what the store manager shows: orders to pack, orders on the way, low stock and sales.
