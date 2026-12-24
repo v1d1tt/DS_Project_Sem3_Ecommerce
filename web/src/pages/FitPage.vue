@@ -69,7 +69,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
 </script>
 
 <template>
-  <div>
+  <div data-asks>
     <SpaceBand :space="space" :cards="listing.cards" :picked="picked" aria-labelledby="fit">
       <h1 id="fit">Will it fit?</h1>
       <p>Measure the free space: along the wall, into the room, and up to the next thing above.</p>

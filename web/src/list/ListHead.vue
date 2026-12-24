@@ -29,7 +29,7 @@ const trail = computed(() => (c.value && d.value ? [{ name: d.value.name, to: `/
 </script>
 
 <template>
-  <PageHead :rod="rod" :title="title" :line="line" :low="!d || Boolean(c)" :row="row" :pair="pair">
+  <PageHead :data-asks="d ? undefined : ''" :rod="rod" :title="title" :line="line" :low="!d || Boolean(c)" :row="row" :pair="pair">
     <template v-if="d" #before><Crumbs :trail="trail" :here="title" /></template>
   </PageHead>
 

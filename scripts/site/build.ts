@@ -3,7 +3,7 @@
 //   2. two Vite builds: the scripts for the browser, and the same pages for Node
 //   3. one finished HTML file for each address, with its data in it, so a page needs no script to show
 //   4. a picture of each product for links, and the files for search engines and assistants
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { build, type Manifest } from "vite";
@@ -48,10 +48,11 @@ function filesOf(names: string[], js = new Set<string>(), css = new Set<string>(
 }
 const base = filesOf(["index.html"]);
 const font = Object.values(manifest).flatMap((c) => c.assets ?? []).find((f) => f.endsWith(".woff2"))!;
-const linksOf = (parts: string[], asks: boolean) => {
+const worker = readdirSync(join(OUT, "assets")).find((f) => /^worker-.*\.js$/.test(f))!;
+const linksOf = (parts: string[], early: string | null) => {
   const { js, css } = filesOf(parts.filter((p) => manifest[p]?.isDynamicEntry));
   return [
-    ...(asks ? [`<script src="/early.js"></script>`] : []),
+    ...(early === null ? [] : [`<script src="/early.js" data-engine="/assets/${worker}"${early}></script>`]),
     `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${font}">`,
     ...[...css].filter((f) => !base.css.has(f)).map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`),
     ...[...js].filter((f) => !base.js.has(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`),
@@ -74,14 +75,14 @@ const addresses = [
 const open: string[] = [];
 let bytes = 0;
 for (const path of addresses) {
-  const { html, head, data, parts, noindex, asks } = await page.render(path, tools);
-  const file = fill(head, linksOf(parts, asks), html, `<script type="application/json" id="page">${data}</script>`);
+  const { html, head, data, parts, noindex, early } = await page.render(path, tools);
+  const file = fill(head, linksOf(parts, early), html, `<script type="application/json" id="page">${data}</script>`);
   bytes += file.length;
   write(path === "/" ? "index.html" : `${path.slice(1)}.html`, file);
   if (!noindex) open.push(path);
 }
 // Pages about one order have no ready-made HTML: their number is known only to the visitor's browser.
-write("shell.html", fill(`<title>${page.store.name}</title>\n    <meta name="robots" content="noindex" />`, "", "", ""));
+write("shell.html", fill(`<title>${page.store.name}</title>\n    <meta name="robots" content="noindex" />`, linksOf(["pages/OrderPage.vue"], " data-shop"), "", ""));
 console.log(`${addresses.length} pages ok, ${Math.round(bytes / 1024 / addresses.length)} KB each, ${lap()}`);
 
 for (const [name, content] of Object.entries(searchFiles(page, products, open))) write(name, content);

@@ -16,7 +16,7 @@ export { classOf, departments, longest, money, rich, sizeText, store };
 export const inPromises = (engine: EngineApi): Engine =>
   Object.fromEntries(METHODS.map((m) => [m, async (...args: unknown[]) => (engine[m] as (...a: unknown[]) => unknown)(...args)])) as unknown as Engine;
 
-export interface Rendered { html: string; head: string; data: string; /** The source files of the parts on this page. */ parts: string[]; noindex: boolean; /** Its address can hold filters. */ asks: boolean }
+export interface Rendered { html: string; head: string; data: string; /** The source files of the parts on this page. */ parts: string[]; noindex: boolean; /** The attributes of web/public/early.js, for a page that needs it. */ early: string | null }
 export async function render(path: string, tools: Tools): Promise<Rendered> {
   const router = makeRouter(createMemoryHistory());
   const app = createSSRApp(App);
@@ -28,5 +28,5 @@ export async function render(path: string, tools: Tools): Promise<Rendered> {
   const context: { modules?: Set<string> } = {};
   const html = await renderToString(app, context);
   const head = headOf(route, data);
-  return { html, head: headHtml(head, path), data: safeJson({ path, data }), parts: [...(context.modules ?? [])], noindex: head.noindex ?? false, asks: route.meta.asks ?? false };
+  return { html, head: headHtml(head, path), data: safeJson({ path, data }), parts: [...(context.modules ?? [])], noindex: head.noindex ?? false, early: route.meta.shop ? " data-shop" : route.meta.asks ? "" : null };
 }

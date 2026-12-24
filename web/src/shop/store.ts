@@ -22,7 +22,9 @@ let channel: BroadcastChannel | undefined;
 /** Starts the engine once. Every later call gets the same one. */
 export function engine(): Promise<Engine> {
   return (started ??= (async () => {
-    const client = createClient(new Worker(new URL("../engine/worker.ts", import.meta.url), { type: "module" }) as unknown as Port);
+    // See web/public/early.js.
+    const early = (window as { earlyEngine?: Worker }).earlyEngine;
+    const client = createClient((early ?? new Worker(new URL("../engine/worker.ts", import.meta.url), { type: "module" })) as unknown as Port);
     channel = "BroadcastChannel" in window ? new BroadcastChannel(KEY) : undefined;
     channel?.addEventListener("message", () => void alone(() => refresh(client)));
     await alone(() => refresh(client));

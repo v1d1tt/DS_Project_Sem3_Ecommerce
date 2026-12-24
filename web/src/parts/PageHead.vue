@@ -15,8 +15,8 @@ defineProps<{ rod: number; title: string; line?: string; low?: boolean; /** Thin
         <p v-if="line" class="line">{{ line }}</p>
         <slot />
       </div>
-      <Standing v-if="row?.items.length" class="goods" :class="{ all: pair?.items.length }" :row="row" />
-      <Standing v-if="pair?.items.length" class="goods pair" :row="pair" />
+      <Standing v-if="row?.items.length" data-asks class="goods" :class="{ all: pair?.items.length }" :row="row" />
+      <Standing v-if="pair?.items.length" data-asks class="goods pair" :row="pair" />
     </div>
   </header>
 </template>

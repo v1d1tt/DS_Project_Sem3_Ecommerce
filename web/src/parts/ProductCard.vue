@@ -18,14 +18,17 @@ const at = computed(() => picked.value ?? card.colour);
 const colour = computed(() => card.colours[at.value]!);
 const to = computed(() => ({ path: `/p/${card.slug}`, query: at.value === 0 ? {} : { colour: colour.value.id } }));
 const tile = ref<HTMLElement>();
+/** A mouse has been here. Only then the photo of the product in a room loads: a finger never sees it. */
+const visited = ref(false);
+const visit = (e: PointerEvent) => { if (e.pointerType === "mouse") visited.value = true; };
 const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty: 1 }, `${card.name} is in your cart.`, "undo");
 </script>
 
 <template>
-  <article class="card" :class="[`rod-${card.size_class}`, { out: colour.stock === 'out' }]">
+  <article class="card" :class="[`rod-${card.size_class}`, { out: colour.stock === 'out' }]" @pointerenter="visit">
     <div ref="tile" class="tile">
       <Photo class="cut" :photo="colour.photo" alt="" :sizes="sizes" :room="0.82" :eager="eager" />
-      <Photo v-if="colour.scene" class="scene" :photo="colour.scene" alt="" :sizes="sizes" />
+      <Photo v-if="colour.scene && visited" class="scene" :photo="colour.scene" alt="" :sizes="sizes" />
       <p v-if="card.was || card.is_new || colour.stock === 'out'" class="flag">
         <template v-if="colour.stock === 'out'">Sold out</template>
         <template v-else-if="card.was">{{ Math.round((1 - card.price / card.was) * 100) }}% off</template>
@@ -86,6 +89,7 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
   .add span { display: inline; }
   .card:hover .add, .add:focus-visible { opacity: 1; transform: none; }
   .tile:hover .scene { opacity: 1; }
+  @starting-style { .tile:hover .scene { opacity: 0; } }
   .card:hover .cut { transform: scale(1.03); }
 }
 </style>

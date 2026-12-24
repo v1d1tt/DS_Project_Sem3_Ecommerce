@@ -17,8 +17,10 @@ declare module "vue-router" {
   interface RouteMeta {
     load?: Loader;
     head?: (data: never, route: RouteLocationNormalized) => Head;
-    /** The query of the address changes what the page shows. */
+    /** The query of the address changes what the page shows. Parts that depend on it have the attribute data-asks. */
     asks?: true;
+    /** The page shows what this browser keeps, so it needs the engine at once. */
+    shop?: true;
   }
 }
 

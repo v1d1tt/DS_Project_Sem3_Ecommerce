@@ -18,7 +18,7 @@ const moving = ref(false);
 const picked = ref<number | null>(null);
 const pointed = ref<LineupItem | null>(null);
 const focused = ref<LineupItem | null>(null);
-const large = ref(new Set([lineup[0]!.item]));
+const large = ref(new Set<number>());
 const behind = ref(new Set<number>());
 
 const box = ref<HTMLElement>();
@@ -49,7 +49,7 @@ const marks = computed<Mark[]>(() => {
   const wide = !live.value ? [lineup[0]!] : f.w < 700 ? [last] : [lineup[0]!, last, ...lineup.filter((i) => i.rod === 8)];
   const list = new Set(own.length ? own : wide);
   if (pointed.value) list.add(pointed.value);
-  return [...list].filter((i) => !behind.value.has(i.item)).map((i) => {
+  const all = [...list].filter((i) => !behind.value.has(i.item)).map((i): Mark => {
     const r = place(i, camera.value, f);
     if (r.right - r.left < 20) {
       // Too small for a line along it: the text goes above its neighbours, with a line down to it.
@@ -65,7 +65,19 @@ const marks = computed<Mark[]>(() => {
     const anchor = at < 90 ? "start" : at > f.w - 90 ? "end" : "middle";
     return { id: i.item, line, y, text: length(i.side), name: i.name, at: anchor === "start" ? r.left : anchor === "end" ? r.right : at, anchor };
   });
+  // The product under the pointer comes first. A label that would run into it goes away.
+  const top = all.find((m) => m.id === pointed.value?.item);
+  if (!top) return all;
+  const { x, y, width, height } = ring(pointed.value!);
+  const taken = [label(top), { left: x - 14, right: x + width, top: y, bottom: y + height }];
+  return all.filter((m) => m === top || !taken.some((r) => touches(r, label(m))));
 });
+/** The place of the two text lines of a mark. */
+function label(m: Mark): Rect {
+  const w = m.name.length * 7.4;
+  const left = m.anchor === "start" ? m.at : m.anchor === "end" ? m.at - w : m.at - w / 2;
+  return { left, right: left + w, top: m.y - 42, bottom: m.y - 6 };
+}
 
 /** The frame around the product that has the keyboard focus. */
 function ring(i: LineupItem) {
@@ -135,6 +147,7 @@ onMounted(() => {
   const at = svg.value!.getBoundingClientRect();
   camera.value = { s: camera.value.s * m.a, x: camera.value.x * m.a + (m.e - at.left) };
   live.value = true;
+  void sharpen(camera.value);
   go(target(), open, 2600, 650);
   let first = true;
   watcher = new ResizeObserver(() => {
@@ -157,11 +170,11 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
     >
       <g :transform="`translate(${camera.x.toFixed(2)} ${frame.h}) scale(${camera.s.toFixed(4)})`">
         <a
-          v-for="i in lineup" :key="i.item" class="thing" :class="{ behind: behind.has(i.item) }" :href="productPath(i)" :aria-label="textOf(i)" :tabindex="behind.has(i.item) ? -1 : 0"
+          v-for="(i, n) in lineup" :key="i.item" class="thing" :class="{ behind: behind.has(i.item) }" :href="productPath(i)" :aria-label="textOf(i)" :tabindex="behind.has(i.item) ? -1 : 0"
           @click.exact.prevent="router.push(productPath(i))" @pointerenter="pointed = i" @pointerleave="pointed = null" @focus="pointed = focused = i" @blur="pointed = focused = null"
         >
-          <svg v-if="i.crop" :x="i.x" :y="-i.high" :width="i.wide" :height="i.high" :viewBox="`${i.x} ${-i.high} ${i.wide} ${i.high}`"><image :href="photoOf(i)" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" /></svg>
-          <image v-else :href="photoOf(i)" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" />
+          <svg v-if="i.crop" :x="i.x" :y="-i.high" :width="i.wide" :height="i.high" :viewBox="`${i.x} ${-i.high} ${i.wide} ${i.high}`"><image :href="live || n === 0 ? photoOf(i) : undefined" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" /></svg>
+          <image v-else :href="live || n === 0 ? photoOf(i) : undefined" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" />
         </a>
       </g>
       <g class="marks" aria-hidden="true">

@@ -2,7 +2,8 @@
 //   1. gets the original (from the source data set, or from catalog/originals/)
 //   2. cuts main photos out of their white ground (scripts/photos/cutout.py, needs uv)
 //   3. writes AVIF files in two sizes to web/public/photos/<item>/
-//   4. notes size, object box and mean colour in catalog/photos.json
+//   4. makes a tiny file of each main photo and room photo, for menus and lists
+//   5. notes size, object box and mean colour in catalog/photos.json
 // Options: --only <text in the path>  --encode (skip step 2 if the cutout is missing)
 import { existsSync, mkdirSync, readFileSync, writeFileSync, globSync, statSync } from "node:fs";
 import { availableParallelism } from "node:os";
@@ -22,6 +23,7 @@ const SIZES = {
   angle: { large: [860, 40], small: [220, 40] },
   detail: { large: [860, 34], small: [220, 40] },
 } as const;
+const TINY = 240;
 
 /** These have a white or open middle that belongs to the product. */
 const SOLID = new Set(["clocks", "mirrors", "dinnerware", "wall-art", "rugs", "cushions", "towels-mats", "bedding", "pillows-throws", "pet-beds", "smart-shoes", "trainers", "sandals", "boots"]);
@@ -122,6 +124,8 @@ await pool(jobs, Math.max(2, Math.floor(availableParallelism() / 2) - 1), async 
   await encode(j);
   for (const f of [`${j.key}.avif`, `${j.key}-s.avif`]) if (existsSync(join(OUT, f))) bytes += statSync(join(OUT, f)).size;
 });
+const tiny = globSync("catalog/products/*/*.json").flatMap((path) => { const p = JSON.parse(readFileSync(path, "utf8")) as Product; return p.colours.flatMap((c) => c.photos.filter((x) => x.kind === "main" || x.kind === "scene").map((x) => join(OUT, `${p.item}/${x.file}`))); }).filter((f) => existsSync(`${f}.avif`) && !existsSync(`${f}-t.avif`));
+await pool(tiny, Math.max(2, Math.floor(availableParallelism() / 2) - 1), async (f) => { await sharp(`${f}.avif`).resize(TINY, TINY, { fit: "inside", withoutEnlargement: true }).avif({ quality: 46, effort: 5 }).toFile(`${f}-t.avif`); });
 const keep = new Set(globSync("catalog/products/*/*.json").flatMap((path) => { const p = JSON.parse(readFileSync(path, "utf8")) as Product; return p.colours.flatMap((c) => c.photos.map((x) => `${p.item}/${x.file}`)); }));
 writeFileSync(FACTS, `{\n${Object.keys(facts).filter((k) => keep.has(k)).sort().map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(facts[k])}`).join(",\n")}\n}\n`);
-console.log(`done: ${jobs.length} photos, ${(bytes / 1048576).toFixed(1)} MB`);
+console.log(`done: ${jobs.length} photos, ${tiny.length} tiny files, ${(bytes / 1048576).toFixed(1)} MB`);

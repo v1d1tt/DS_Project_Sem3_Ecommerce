@@ -10,7 +10,14 @@ export default defineConfig({
   plugins: [catalogue(), hosting(), vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "model-viewer" } } })],
   // assetsInlineLimit 0: no data: URLs, so the CSP can stay at font-src 'self'.
   // cssCodeSplit false: all styles are 16 KB, so one file is faster than one for each part.
-  build: { outDir: "../dist", emptyOutDir: true, target: "es2023", assetsInlineLimit: 0, cssCodeSplit: false },
+  // groups: without them a page asks for more than 20 very small files.
+  build: {
+    outDir: "../dist", emptyOutDir: true, target: "es2023", assetsInlineLimit: 0, cssCodeSplit: false, chunkSizeWarningLimit: 1200,
+    rolldownOptions: { output: { codeSplitting: { groups: [
+      { name: "vue", test: /node_modules\/(@vue|vue|vue-router)\//, priority: 2 },
+      { name: "shop", test: /web\/src\/(shop|parts|engine|generated)\//, minShareCount: 2, priority: 1 },
+    ] } } },
+  },
   worker: { format: "es" },
   server: { port: 5173, watch: { ignored: ["**/public/photos/**", "**/public/data/**"] } },
   test: {

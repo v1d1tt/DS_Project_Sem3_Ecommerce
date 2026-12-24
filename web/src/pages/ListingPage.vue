@@ -64,7 +64,7 @@ watch(() => route.path, () => sheet.value?.close());
   <div class="list">
     <ListHead :page="page" :name="name" />
 
-    <div class="wrap body">
+    <div class="wrap body" data-asks>
       <aside class="side" aria-label="Filters"><Filters :query="page.query" :facets="page.listing.facets" :fixed="fixed" @edit="change" /></aside>
 
       <section ref="top" class="main" aria-label="Products">

@@ -19,10 +19,11 @@ import { waiting } from "./shop/page";
 
 <style>
 #app { display: flex; flex-direction: column; min-height: 100dvh; }
-#main { flex: 1; }
+/* The footer starts under the window, so it does not move when the cart or the orders arrive. */
+#main { flex: 1; min-height: calc(100dvh - 9rem); }
 #main:focus { outline: 0; box-shadow: none; }
-/* See web/public/early.js. */
-.asks #main { visibility: hidden; }
+/* See web/public/early.js. Photos of the wrong list do not load when they have no box. */
+.asks [data-asks] { display: none !important; }
 
 .busy { position: fixed; inset: 0 0 auto; z-index: 60; display: grid; grid-template-columns: repeat(10, 1fr); height: 5px; pointer-events: none; opacity: 0; transition: opacity var(--quick); }
 .busy.on, .asks .busy { opacity: 1; }
