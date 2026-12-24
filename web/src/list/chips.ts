@@ -78,7 +78,7 @@ function fromReading(r: Reading): string {
   if (r.kind === "depth") return `${text("mm")} deep`;
   if (r.kind === "height") return `${text("mm")} high`;
   if (r.kind === "length") return `${text("mm")} long`;
-  if (r.kind === "sale") return "on offer";
+  if (r.kind === "sale") return "on sale";
   if (r.kind === "sort") return (SORTS.find((s) => s.id === r.value)?.name ?? r.phrase).toLowerCase();
   if (r.kind === "for") return `for ${r.value}`;
   return r.value ?? r.phrase;

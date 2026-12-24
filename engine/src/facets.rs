@@ -96,7 +96,7 @@ pub fn facets(catalog: &Catalog, index: &Index, sets: &Sets, limits: &Limits) ->
     }
     out.push(rating(index, &sets.without(Key::Rating), f.rating));
     for (id, name, key, bits, on) in [
-        ("sale", "On offer", Key::Sale, &index.sale, f.sale),
+        ("sale", "On sale", Key::Sale, &index.sale, f.sale),
         (
             "in_stock",
             "In stock",

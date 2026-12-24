@@ -90,13 +90,13 @@ test("filters show counts, take two values at once and come off one by one or al
   expect(both).toBeLessThanOrEqual(blue + grey);
   await expect(facet(page, "Grey")).toHaveAccessibleName(`Grey ${grey}`);
 
-  await filters(page).getByRole("button", { name: /^On offer \d+$/ }).click();
-  await expect(chip(page, "On offer")).toBeVisible();
+  await filters(page).getByRole("button", { name: /^On sale \d+$/ }).click();
+  await expect(chip(page, "On sale")).toBeVisible();
   await chip(page, "Blue").click();
   await expect(chip(page, "Blue")).toBeHidden();
   await expect(facet(page, "Blue")).not.toBeChecked();
   await expect(facet(page, "Grey")).toBeChecked();
-  await chip(page, "On offer").click();
+  await chip(page, "On sale").click();
   await expect(total(page)).toHaveText(`${grey} products`);
 
   await page.getByRole("button", { name: "Clear all" }).click();

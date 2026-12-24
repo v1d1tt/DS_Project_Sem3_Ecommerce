@@ -73,6 +73,6 @@ describe("chips", () => {
   it("words each kind of limit that was read from the text", () => {
     const read = (kind: Reading["kind"], from: number | null, to: number | null, word: string | null = null) => ({ kind, label_from: from, label_to: to, value: word, phrase: kind, without: "" }) as Reading;
     const readings = [read("price", null, 5000), read("width", null, 900), read("height", 500, null), read("sale", null, null), read("sort", null, null, "price-up"), read("for", null, null, "cats")];
-    expect(chipsOf(readQuery({}), listing([], readings), new Set()).map((c) => c.text)).toEqual(["Up to $50", "Up to 90 cm wide", "50 cm and up high", "On offer", "Price, low to high", "For cats"]);
+    expect(chipsOf(readQuery({}), listing([], readings), new Set()).map((c) => c.text)).toEqual(["Up to $50", "Up to 90 cm wide", "50 cm and up high", "On sale", "Price, low to high", "For cats"]);
   });
 });
