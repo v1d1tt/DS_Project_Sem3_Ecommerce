@@ -57,7 +57,7 @@ pub fn check_time(at: i64) -> Result<i64, String> {
     if TIMES.contains(&at) {
         Ok(at)
     } else {
-        Err("The clock of this device is not right.".into())
+        Err("The clock of this device is not right. Set the date and try again.".into())
     }
 }
 

@@ -35,7 +35,7 @@ pub(crate) struct Visitor {
     pub orders: Vec<Order>,
     /// New prices: item number, price and old price.
     pub prices: Vec<(u32, u32, Option<u32>)>,
-    /// The latest time that an event told. The engine has no clock.
+    /// The time that the last event told. The engine has no clock.
     pub seen: i64,
 }
 
@@ -297,10 +297,9 @@ impl Engine {
         self.catalog.variant(sku).ok_or(NO_PRODUCT.into())
     }
 
-    /// Check a time and remember the latest one.
+    /// Check a time and remember it. A clock that was far ahead can go back.
     fn now(&mut self, at: i64) -> Result<i64, String> {
-        let at = check_time(at)?;
-        self.visitor.seen = self.visitor.seen.max(at);
+        self.visitor.seen = check_time(at)?;
         Ok(at)
     }
 

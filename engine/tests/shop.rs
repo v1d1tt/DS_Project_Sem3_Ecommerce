@@ -672,6 +672,23 @@ fn add(sku: &str, qty: u32) -> Event {
     }
 }
 
+fn place(at: i64) -> Event {
+    Event::Place {
+        at,
+        email: "a@b.co".into(),
+        address: address(),
+        note: String::new(),
+    }
+}
+
+fn step(number: &str, to: Step, at: i64) -> Event {
+    Event::Step {
+        number: number.into(),
+        to,
+        at,
+    }
+}
+
 #[test]
 fn a_code_never_makes_the_cart_dearer() {
     let c = catalog();
@@ -692,4 +709,26 @@ fn a_code_never_makes_the_cart_dearer() {
         let off = after.promo.unwrap().amount;
         assert_eq!(after.total, before.total - off, "{price}");
     }
+}
+
+#[test]
+fn a_clock_that_was_wrong_once_does_not_end_the_time_for_returns() {
+    let mut e = store();
+    let (sku, item) = plain(&catalog(), false, 2);
+    e.apply(add(&sku, 1)).unwrap();
+    e.apply(place(START)).unwrap();
+    for to in [Step::Packed, Step::Sent, Step::Arriving, Step::Delivered] {
+        e.apply(step("Y-10482", to, START)).unwrap();
+    }
+    let review = |at| Event::Review {
+        item,
+        stars: 5,
+        fit: "expected".into(),
+        title: String::new(),
+        text: "Good.".into(),
+        name: String::new(),
+        at,
+    };
+    assert!(!e.apply(review(START + 900 * DAY)).unwrap().orders[0].can_return);
+    assert!(e.apply(review(START + DAY)).unwrap().orders[0].can_return);
 }
