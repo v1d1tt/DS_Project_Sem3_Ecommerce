@@ -1,13 +1,14 @@
 import { defineConfig } from "vitest/config";
 import vue from "@vitejs/plugin-vue";
 import { catalogue } from "./scripts/catalog/vite.ts";
+import { engine } from "./scripts/engine/vite.ts";
 import { hosting } from "./scripts/site/hosting.ts";
 
 export default defineConfig({
   root: "web",
   publicDir: "public",
   // <model-viewer> is a web component, not a Vue one.
-  plugins: [catalogue(), hosting(), vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "model-viewer" } } })],
+  plugins: [catalogue(), engine(), hosting(), vue({ template: { compilerOptions: { isCustomElement: (tag) => tag === "model-viewer" } } })],
   // assetsInlineLimit 0: no data: URLs, so the CSP can stay at font-src 'self'.
   // cssCodeSplit false: all styles are 16 KB, so one file is faster than one for each part.
   // groups: without them a page asks for more than 20 very small files.
@@ -19,7 +20,7 @@ export default defineConfig({
     ] } } },
   },
   worker: { format: "es" },
-  server: { port: 5173, watch: { ignored: ["**/public/photos/**", "**/public/data/**"] } },
+  server: { port: 5173, watch: { ignored: ["**/target/**"] } },
   test: {
     root: ".",
     environment: "jsdom",

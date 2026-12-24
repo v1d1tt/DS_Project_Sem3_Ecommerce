@@ -8,19 +8,21 @@
     "node": ">=24"
   },
   "scripts": {
+    "start": "node scripts/start.js",
     "dev": "vite",
     "build": "node scripts/site/build.ts",
     "preview": "vite preview --port 4173 --strictPort",
     "catalog": "node scripts/catalog/build.ts",
+    "new:product": "node scripts/catalog/new.ts",
     "photos": "node scripts/photos/build.ts",
     "models": "node scripts/models/build.ts",
     "pictures": "node scripts/site/pictures.ts",
     "engine": "node scripts/engine/build.ts",
-    "lint": "oxlint --deny-warnings web/src scripts e2e && vue-tsc --noEmit -p tsconfig.app.json && vue-tsc --noEmit -p tsconfig.node.json",
+    "lint": "oxlint --deny-warnings web/src scripts e2e",
     "test": "vitest run",
     "test:engine": "cargo test --workspace",
     "e2e": "playwright test",
-    "check": "npm run engine -- --check && cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && npm run test:engine && npm run catalog && npm run lint && npm test"
+    "check": "node scripts/check.ts"
   },
   "dependencies": {
     "@fontsource-variable/national-park": "5.3.1",

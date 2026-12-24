@@ -1,19 +1,21 @@
 // npm run photos: makes the web photos for products that do not have them yet.
 //   1. gets the original (from the source data set, or from catalog/originals/)
-//   2. cuts main photos out of their white ground (scripts/photos/cutout.py, needs uv)
+//   2. cuts main photos out of their white ground: with scripts/photos/cutout.py when uv is installed,
+//      else with scripts/photos/cut.ts
 //   3. writes AVIF files in two sizes to web/public/photos/<item>/
 //   4. makes a tiny file of each main photo and room photo, for menus and lists
 //   5. notes size, object box and mean colour in catalog/photos.json
 // Options: --only <text in the path>  --encode (skip step 2 if the cutout is missing)
-import { existsSync, mkdirSync, readFileSync, writeFileSync, globSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync, globSync, statSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { execFileSync } from "node:child_process";
-import { dirname, join, basename } from "node:path";
+import { dirname, join } from "node:path";
 import sharp from "sharp";
+import { version } from "../engine/tools.ts";
+import { CACHE, cutoutPath, cutPlain } from "./cut.ts";
 import type { PhotoFacts, Product, ProductPhoto } from "../catalog/files.ts";
 
 const SOURCE = "https://amazon-berkeley-objects.s3.us-east-1.amazonaws.com/images/original/";
-const CACHE = ".cache/photos";
 const OUT = "web/public/photos";
 const FACTS = "catalog/photos.json";
 /** Long side in pixels and AVIF quality for each kind of photo: the large file and the small one. */
@@ -40,13 +42,17 @@ const args = process.argv.slice(2);
 const only = args.includes("--only") ? args[args.indexOf("--only") + 1]! : "";
 const facts: PhotoFacts = existsSync(FACTS) ? (JSON.parse(readFileSync(FACTS, "utf8")) as PhotoFacts) : {};
 
+/** Own photos by <item>/<file>. A photo that is newer than its web files is made again. */
+const own = new Map(globSync("catalog/originals/*/*.*").map((path) => [path.split(/[\\/]/).slice(-2).join("/").replace(/\.\w+$/, ""), path]));
+const changed = (key: string) => own.has(key) && statSync(own.get(key)!).mtimeMs > statSync(join(OUT, `${key}.avif`)).mtimeMs;
+
 const jobs: Job[] = [];
 for (const path of globSync("catalog/products/*/*.json").sort()) {
   if (!path.includes(only)) continue;
   const p = JSON.parse(readFileSync(path, "utf8")) as Product;
   for (const c of p.colours) for (const photo of c.photos) {
     const key = `${p.item}/${photo.file}`;
-    if (facts[key] && facts[key].cut === photo.cut && existsSync(join(OUT, `${key}.avif`)) && existsSync(join(OUT, `${key}-s.avif`))) continue;
+    if (facts[key] && facts[key].cut === photo.cut && existsSync(join(OUT, `${key}.avif`)) && existsSync(join(OUT, `${key}-s.avif`)) && !changed(key)) continue;
     jobs.push({ key, item: p.item, category: p.category, family: c.family, photo });
   }
 }
@@ -56,11 +62,8 @@ async function pool<T>(list: T[], width: number, work: (x: T) => Promise<void>) 
   await Promise.all(Array.from({ length: width }, async () => { while (next < list.length) await work(list[next++]!); }));
 }
 
-const originalOf = (j: Job) => {
-  const own = globSync(`catalog/originals/${j.key}.*`)[0];
-  return own ?? (j.photo.source ? join(CACHE, "original", j.photo.source.replace("/", "-")) : null);
-};
-const cutoutOf = (j: Job) => join(CACHE, "cutout", `${basename(originalOf(j) ?? j.key).replace(/\.\w+$/, "")}${j.photo.cut ? `.${j.photo.cut}` : ""}.png`);
+const originalOf = (j: Job) => own.get(j.key) ?? (j.photo.source ? join(CACHE, "original", j.photo.source.replace("/", "-")) : null);
+const cutoutOf = (j: Job) => cutoutPath(own.has(j.key) || !j.photo.source ? j.key : j.photo.source, j.photo.cut);
 
 /** Fetches a file and tries again when the connection breaks. */
 async function get(url: string, tries = 4): Promise<Buffer> {
@@ -86,9 +89,18 @@ async function download() {
   });
 }
 
-function cutouts() {
-  const list = jobs.filter((j) => j.photo.kind === "main" && !existsSync(cutoutOf(j)));
+async function cutouts() {
+  const old = (j: Job) => own.has(j.key) && existsSync(cutoutOf(j)) && statSync(own.get(j.key)!).mtimeMs > statSync(cutoutOf(j)).mtimeMs;
+  const list = jobs.filter((j) => j.photo.kind === "main" && (!existsSync(cutoutOf(j)) || old(j)));
   if (!list.length || args.includes("--encode")) return;
+  for (const j of list) rmSync(cutoutOf(j), { force: true });
+  if (!version("uv")) {
+    for (const j of list) {
+      const problem = await cutPlain(originalOf(j)!, cutoutOf(j));
+      if (problem) throw new Error(`${originalOf(j)}: ${problem} Or install uv (https://docs.astral.sh/uv): then a model finds the product.`);
+    }
+    return;
+  }
   const file = join(CACHE, "jobs.json");
   writeFileSync(file, JSON.stringify(list.map((j) => ({ in: originalOf(j), out: cutoutOf(j), mode: j.photo.cut ?? (j.family === "clear" ? "glass" : SOLID.has(j.category) ? "solid" : "object") }))));
   execFileSync("uv", ["run", "-q", "scripts/photos/cutout.py", file], { stdio: "inherit", env: { ...process.env, OMP_NUM_THREADS: "4" } });
@@ -107,6 +119,7 @@ async function encode(j: Job) {
   const image = sharp(buffer);
   const { width: w, height: h } = await image.metadata();
   await image.clone().avif({ quality: large[1], effort: 5 }).toFile(`${to}.avif`);
+  rmSync(`${to}-t.avif`, { force: true });
   await image.clone().resize(small[0], small[0], { fit: "inside", withoutEnlargement: true }).avif({ quality: small[1], effort: 5 }).toFile(`${to}-s.avif`);
   const flat = await image.clone().resize(1, 1, { fit: "fill" }).ensureAlpha().raw().toBuffer();
   const tone = `#${[...flat.subarray(0, 3)].map((n) => n.toString(16).padStart(2, "0")).join("")}`;
@@ -117,7 +130,7 @@ async function encode(j: Job) {
 console.log(`${jobs.length} photos to make`);
 await download();
 console.log("originals ready");
-cutouts();
+await cutouts();
 sharp.concurrency(2);
 let bytes = 0;
 await pool(jobs, Math.max(2, Math.floor(availableParallelism() / 2) - 1), async (j) => {
