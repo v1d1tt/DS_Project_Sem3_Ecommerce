@@ -28,6 +28,8 @@ export function sizesOf(p: PlacedProduct) {
   return (p.sizes ?? []).map((s) => ({ id: slugify(s.name), name: s.name, ...size({ ...p.size, ...s }), price: cents(s.price) }));
 }
 
+const turns = (catalog: Catalog, p: PlacedProduct) => !catalog.departments.departments.some((d) => d.categories.some((c) => c.id === p.category && c.hangs));
+
 export function engineCatalog(catalog: Catalog) {
   const { store, departments, synonyms, products } = catalog;
   const newest = new Set([...products].sort((a, b) => (a.added < b.added ? 1 : -1)).slice(0, NEW_COUNT).map((p) => p.item));
@@ -61,6 +63,7 @@ export function engineCatalog(catalog: Catalog) {
       is_new: newest.has(p.item),
       summary: p.summary,
       size: size(p.size),
+      turns: turns(catalog, p),
       materials: p.materials,
       attributes: p.attributes ?? {},
       keywords: p.keywords,
@@ -84,6 +87,7 @@ export function productDetail(catalog: Catalog, p: PlacedProduct, ratings: numbe
     description: p.description,
     highlights: p.highlights,
     size: size(p.size),
+    turns: turns(catalog, p),
     size_from: p.sizeFrom ?? null,
     measures: Object.entries(p.measures ?? {}).map(([name, cm]) => ({ name, mm: mm(cm) })),
     materials: p.materials,
@@ -156,7 +160,7 @@ export function shopFile(catalog: Catalog) {
   const { large, options } = store.delivery;
   const delivery = { large: { side: mm(large.side), g: large.kg * 1000 }, options: options.map((o) => ({ ...o, price: cents(o.price), freeFrom: o.freeFrom === null ? null : cents(o.freeFrom) })) };
   return {
-    store: { name: store.name, tagline: store.tagline, description: store.description, url: store.url, email: store.email, currency: store.currency, returnsDays: store.returns.days, sizeClasses: store.sizeClasses.map((c) => ({ id: c.id, mm: c.upTo === null ? null : mm(c.upTo) })), delivery, promos: store.promos },
+    store: { name: store.name, tagline: store.tagline, description: store.description, url: store.url, email: store.email, currency: store.currency, returnsDays: store.returns.days, lowStock: store.lowStock, maxPerLine: store.maxPerLine, sizeClasses: store.sizeClasses.map((c) => ({ id: c.id, mm: c.upTo === null ? null : mm(c.upTo) })), delivery, promos: store.promos },
     makers: [...new Set(products.map((p) => (p.maker === "store" ? store.ownLabel : p.maker)))].sort(),
     products: products.length,
     sizes: store.sizeClasses.map((c) => products.filter((p) => rodOf(catalog, longest(p.size)) === c.id).length),

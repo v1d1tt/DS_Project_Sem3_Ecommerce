@@ -8,8 +8,8 @@ export const SIDE_NAMES: Record<Side, string> = { w: "Width", d: "Depth", h: "He
 
 export interface Fit { fits: boolean; turned: boolean; /** The side with the least room, and how much. Negative when it is too long. */ side: Side; mm: number }
 
-/** Tries a thing in a space as it is and turned by a quarter on the floor. The better of the two counts. */
-export function fitIn(size: Size, space: Space): Fit | null {
+/** Tries a thing in a space as it is and, when it `turns`, sideways. The better of the two counts. The engine has the same rule. */
+export function fitIn(size: Size, space: Space, turns: boolean): Fit | null {
   const tight = (w: number, d: number, turned: boolean): Fit | null => {
     const rooms = ([["w", space.w, w], ["d", space.d, d], ["h", space.h, size.h]] as const).filter(([, room]) => room !== null);
     if (!rooms.length) return null;
@@ -17,8 +17,15 @@ export function fitIn(size: Size, space: Space): Fit | null {
     return { fits: room! >= own, turned, side, mm: room! - own };
   };
   const straight = tight(size.w, size.d, false);
-  const turned = tight(size.d, size.w, true);
+  const turned = turns ? tight(size.d, size.w, true) : null;
   return straight && turned && !straight.fits && turned.fits ? turned : straight;
+}
+
+/** The ratings of a product with the visitor's own stars, when there are any. `given` counts 1 to 5 stars. The average has one decimal. */
+export function ratingsOf(given: number[], own = 0) {
+  const counts = given.map((n, i) => n + (own === i + 1 ? 1 : 0));
+  const all = counts.reduce((a, b) => a + b, 0);
+  return { counts, all, average: all ? Math.round((counts.reduce((sum, n, i) => sum + n * (i + 1), 0) / all) * 10) / 10 : 0 };
 }
 
 /** The usual delivery for one product. Large and heavy things come with two people. */

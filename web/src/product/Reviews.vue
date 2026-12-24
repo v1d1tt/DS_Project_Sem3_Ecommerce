@@ -2,6 +2,7 @@
 // Ratings and reviews. The shop is a demonstration, so the page says that its reviews are samples.
 import { computed, ref } from "vue";
 import Stars from "../parts/Stars.vue";
+import { ratingsOf } from "./facts";
 import type { Card } from "../engine/types";
 import type { ProductDetail } from "../shop/product";
 import { dateText, plural, rich } from "../shop/format";
@@ -10,10 +11,8 @@ import { shop } from "../shop/store";
 
 const { card, detail } = defineProps<{ card: Card; detail: ProductDetail }>();
 const mine = computed(() => shop.value?.reviews.find((r) => r.item === card.item) ?? null);
-const counts = computed(() => detail.ratings.map((n, i) => n + (mine.value?.stars === i + 1 ? 1 : 0)));
-const all = computed(() => counts.value.reduce((a, b) => a + b, 0));
-const average = computed(() => (all.value ? counts.value.reduce((sum, n, i) => sum + n * (i + 1), 0) / all.value : 0));
-const most = computed(() => Math.max(1, ...counts.value));
+const ratings = computed(() => ratingsOf(detail.ratings, mine.value?.stars));
+const most = computed(() => Math.max(1, ...ratings.value.counts));
 const FITS = { smaller: "Smaller than expected", expected: "Size as expected", larger: "Larger than expected" } as const;
 
 const open = ref(false);
@@ -33,16 +32,16 @@ async function send() {
   <section id="reviews" class="reviews" aria-labelledby="reviews-title">
     <div class="sum">
       <h2 id="reviews-title">Reviews</h2>
-      <p class="big num">{{ average.toFixed(1) }}</p>
-      <Stars :rating="Math.round(average * 10) / 10" :size="22" />
-      <p class="num">{{ plural(all, "rating") }}</p>
+      <p class="big num">{{ ratings.average.toFixed(1) }}</p>
+      <Stars :rating="ratings.average" :size="22" />
+      <p class="num">{{ plural(ratings.all, "rating") }}</p>
       <table>
         <caption class="hide">How many people gave each number of stars</caption>
         <tbody>
           <tr v-for="n in [5, 4, 3, 2, 1]" :key="n">
             <th scope="row" class="num">{{ n }}<span class="hide"> stars</span></th>
-            <td class="bar"><svg width="100%" height="12" aria-hidden="true"><rect class="ground" width="100%" height="12" rx="2" /><rect v-if="counts[n - 1]" :width="`${(counts[n - 1]! / most) * 100}%`" height="12" rx="2" /></svg></td>
-            <td class="num">{{ counts[n - 1] }}</td>
+            <td class="bar"><svg width="100%" height="12" aria-hidden="true"><rect class="ground" width="100%" height="12" rx="2" /><rect v-if="ratings.counts[n - 1]" :width="`${(ratings.counts[n - 1]! / most) * 100}%`" height="12" rx="2" /></svg></td>
+            <td class="num">{{ ratings.counts[n - 1] }}</td>
           </tr>
         </tbody>
       </table>

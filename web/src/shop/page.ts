@@ -30,6 +30,8 @@ export class NotFound extends Error {}
 const state = shallowRef<PageState>({ path: "", data: null });
 /** True while the next page is on its way for longer than a moment. */
 export const waiting = shallowRef(false);
+/** Why the first page did not load, in one sentence. Empty when all is well. */
+export const broken = shallowRef("");
 
 export const setPage = (path: string, data: unknown) => { state.value = { path, data }; };
 export const pageData = () => state.value.data;

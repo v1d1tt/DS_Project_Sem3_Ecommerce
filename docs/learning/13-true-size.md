@@ -14,7 +14,7 @@ The example is the Edgeware low armchair, 86.4 cm wide.
 4. `web/src/shop/shelf.ts` `shown` and `scaleFor` turn mm into pixels, with one scale for all products in a row. `web/src/list/ScaleView.vue` uses them for a list.
 5. `web/src/product/Stage.vue` draws rods along the sides that the photo shows truly (`shownSides`).
 
-The planner. Open `/fit?fits=2000x900x1200&with=102012` (sizes in mm). The loader in `web/src/router.ts` takes the widths of the picked things off the space, so 1136 mm stay. It asks the engine for all products that fit, largest first: 265 go in next to the chair. `engine/src/index.rs` `fits` allows a turn by 90 degrees, except for flat decor and wall lights.
+The planner. Open `/fit?fits=2000x900x1200&with=102012` (sizes in mm). The loader in `web/src/router.ts` takes the widths of the picked things off the space, so 1136 mm stay. It asks the engine for all products that fit, largest first: 265 go in next to the chair. `engine/src/index.rs` `fits` allows a turn by 90 degrees, except for things that hang on a wall.
 
 Next to something. `web/src/product/NextTo.vue` draws the product beside a shape from `web/src/product/things.ts`. The person has the visitor's own height.
 
@@ -56,4 +56,4 @@ A photo from an angle mixes width and depth, and a wrong size in the source data
 It checks three lengths of a box. It does not know if a thing stands on the floor, so a chandelier can show for a floor space. It also does not check a door or stairs on the way in.
 
 **Is one fit rule used everywhere?**
-No. The product page has its own check in `web/src/product/facts.ts` `fitIn`, and it turns every product. The engine does not turn mirrors, so the two can disagree. One rule in the engine would fix that.
+The engine answers for lists, and `web/src/product/facts.ts` `fitIn` answers on the product page, where no engine is needed. Which things may turn stands in one place: a category with `hangs` in `catalog/departments.json`. A test in `web/src/engine/engine.test.ts` compares the two for all products in seven spaces.

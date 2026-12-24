@@ -33,9 +33,24 @@ export function spaceText(s: Space): string {
   return sides.join(" × ");
 }
 
-/** Turns one value of a facet on or off. */
-export function flip(facet: Facet, id: string): Edit {
+/** Text without a phrase. */
+export const cut = (text: string, phrase: string) => text.replace(phrase, " ").replace(/\s+/g, " ").trim();
+
+/** "Red lamp" sets the colour red. When the shopper then changes the colours by hand, red moves from the words to the filters. */
+function lift(q: Query, facet: Facet, readings: Reading[]) {
+  for (const r of readings) {
+    if (r.kind !== facet.id) continue;
+    q.text = cut(q.text, r.phrase);
+    if (r.kind === "colour") q.filters.colour = [...new Set([...q.filters.colour, r.value!])];
+    if (r.kind === "for") q.filters.attributes.for = [...new Set([...(q.filters.attributes.for ?? []), r.value!])];
+    if (r.kind === "sale") q.filters.sale = true;
+  }
+}
+
+/** Turns one value of a facet on or off. `readings` are the limits in the words of the search. */
+export function flip(facet: Facet, id: string, readings: Reading[] = []): Edit {
   return (q) => {
+    lift(q, facet, readings);
     const f = q.filters;
     if (LISTS.has(facet.id)) f[facet.id as ListKey] = toggle(f[facet.id as ListKey], id);
     else if (facet.id === "size_class") f.size_class = toggle(f.size_class, Number(id));
@@ -46,8 +61,9 @@ export function flip(facet: Facet, id: string): Edit {
 }
 
 /** Sets the limits of a facet with a range. */
-export function limit(facet: Facet, from: number | null, to: number | null): Edit {
+export function limit(facet: Facet, from: number | null, to: number | null, readings: Reading[] = []): Edit {
   return (q) => {
+    lift(q, facet, readings);
     const open = from === null && to === null;
     if (facet.id === "price") q.filters.price = open ? null : { from, to };
     else if (open) delete q.filters.attributes[facet.id];
@@ -70,14 +86,18 @@ function fromReading(r: Reading): string {
 
 /** `fixed` names the facets that the address path sets. They are part of the page, not a limit of the shopper. */
 export function chipsOf(query: Query, listing: Listing, fixed: Set<string>): Chip[] {
-  const out: Chip[] = listing.readings.map((r) => ({ key: `text-${r.phrase}`, text: fromReading(r), off: (q) => { q.text = r.without; } }));
+  const out: Chip[] = listing.readings.map((r) => {
+    const facet = listing.facets.find((f) => f.id === r.kind && f.kind !== "range");
+    const off: Edit = facet && !fixed.has(facet.id) ? flip(facet, r.value ?? facet.id, listing.readings) : (q) => { q.text = r.without; };
+    return { key: `text-${r.phrase}`, text: fromReading(r), off };
+  });
   for (const facet of listing.facets) {
     if (fixed.has(facet.id)) continue;
     const r = facet.range;
-    if (r && (r.from !== null || r.to !== null)) out.push({ key: facet.id, text: facet.id === "price" ? between(r.from, r.to, facet.unit) : `${facet.name} ${between(r.from, r.to, facet.unit)}`, off: limit(facet, null, null) });
+    if (r && (r.from !== null || r.to !== null)) out.push({ key: facet.id, text: facet.id === "price" ? between(r.from, r.to, facet.unit) : `${facet.name} ${between(r.from, r.to, facet.unit)}`, off: limit(facet, null, null, listing.readings) });
     for (const v of facet.values) if (v.on) {
       const plain = LISTS.has(facet.id) || facet.kind === "flag" || /[a-z]{3}/i.test(v.name);
-      out.push({ key: `${facet.id}-${v.id}`, text: facet.id === "size_class" ? classText(Number(v.id)) : facet.id === "rating" ? `${v.name.split(" ")[0]} stars and up` : plain ? v.name : `${facet.name} ${v.name}`, off: flip(facet, v.id) });
+      out.push({ key: `${facet.id}-${v.id}`, text: facet.id === "size_class" ? classText(Number(v.id)) : facet.id === "rating" ? `${v.name.split(" ")[0]} stars and up` : plain ? v.name : `${facet.name} ${v.name}`, off: flip(facet, v.id, listing.readings) });
     }
   }
   const sides: [keyof Pick<Query["filters"], "width" | "depth" | "height">, string][] = [["width", "wide"], ["depth", "deep"], ["height", "high"]];

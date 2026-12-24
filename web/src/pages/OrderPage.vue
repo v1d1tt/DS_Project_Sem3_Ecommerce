@@ -30,7 +30,7 @@ const line = computed(() => {
   return fresh.value ? `Your order ${o.number} is placed. A real store would send a receipt to ${o.email}. This one sends no email.` : `Placed on ${dateText(o.at)}, ${plural(o.lines.reduce((n, l) => n + l.qty, 0), "thing")}.`;
 });
 const move = (to: Step, done?: string) => act({ type: "step", number: order.value!.number, to, at: Date.now() }, done);
-const next = computed(() => order.value?.next.find((s) => s !== "cancelled" && s !== "return-asked"));
+const next = computed(() => (order.value?.step === "return-asked" ? "returned" : order.value?.next.find((s) => s !== "cancelled" && s !== "return-asked")));
 async function again() {
   if (await act({ type: "reorder", number: order.value!.number }, "The same things are in your cart.", "undo")) void router.push("/cart");
 }
@@ -80,6 +80,7 @@ const print = () => window.print();
             <button type="button" class="btn line wide" @click="print"><Icon name="print" :size="20" />Print the receipt</button>
             <button v-if="order.can_cancel" type="button" class="btn line wide" @click="cancel!.open()">Cancel the order</button>
             <button v-if="order.can_return" type="button" class="btn line wide" @click="giveBack!.open()">Send it back</button>
+            <button v-if="order.step === 'return-asked'" type="button" class="btn line wide" @click="move('delivered', 'The return is stopped. You keep the order.')">Keep it after all</button>
             <p v-if="order.can_return && order.return_until" class="hint">You can send it back until {{ dateText(order.return_until) }}.</p>
             <p v-else-if="isOpen(order)" class="hint">After delivery you have {{ store.returnsDays }} days to send it back.</p>
           </div>

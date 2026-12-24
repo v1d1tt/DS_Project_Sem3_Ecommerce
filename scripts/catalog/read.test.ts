@@ -120,12 +120,10 @@ describe("readCatalog", () => {
     expect(problems[0]).toMatch(sentence);
   });
 
-  // FAULT: a broken departments.json, lineup.json or other shared file stops with a JSON error that has no file name.
-  it.fails("names a shared file that is not JSON", () => {
+  it("names a shared file that is not JSON", () => {
     expect(() => read((f) => { f.raw["departments.json"] = "{,"; })).toThrow(/departments\.json/);
   });
-  // FAULT: a product file in a folder that is no department is left out with no message.
-  it.fails("tells about a product in a folder that is not a department", () => {
-    expect(read((f) => { f.products["tool/mallet"] = product(OTHER); }).problems).not.toEqual([]);
+  it("tells about a product in a folder that is not a department", () => {
+    expect(read((f) => { f.products["tool/mallet"] = product(OTHER); }).problems).toEqual([expect.stringMatching(/there is no department "tool"\. Use one of: /)]);
   });
 });

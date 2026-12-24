@@ -37,7 +37,7 @@ describe("the engine client", () => {
   });
   it("gives up after the time limit, and drops a reply that comes later", async () => {
     const engine = createClient(port, 1000);
-    const slow = expect(engine.shop()).rejects.toThrow("The shop takes too long to answer. Try again.");
+    const slow = expect(engine.shop()).rejects.toThrow("The store takes too long to answer. Try again.");
     await vi.advanceTimersByTimeAsync(1000);
     await slow;
     reply({ id: 1, ok: true, value: {} });
@@ -46,8 +46,8 @@ describe("the engine client", () => {
     expect(await next).toBe("text");
   });
   it.each([
-    ["onerror", "The shop did not load completely. Reload the page."],
-    ["onmessageerror", "The shop stopped. Reload the page."],
+    ["onerror", "The store did not load completely. Check your connection and try again."],
+    ["onmessageerror", "The store stopped. Reload the page to go on. Your cart is saved."],
   ] as const)("fails the open calls and all later ones after %s", async (event, sentence) => {
     const engine = createClient(port);
     const open = [engine.shop(), engine.save()].map((call) => expect(call).rejects.toThrow(sentence));

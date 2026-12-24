@@ -14,8 +14,6 @@ use crate::types::{Range, Space};
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
-/// Wall things thinner than this hang flat: turning them makes no sense.
-const FLAT: u32 = 150;
 /// How many steps a slider shows.
 pub const BARS: u64 = 16;
 
@@ -309,8 +307,7 @@ impl Index {
                 }
             }
             index.is_new.set(i, p.is_new);
-            let flat = p.size.d < FLAT && department.id == "decor" || category.id == "wall-lights";
-            index.turns.set(i, !flat);
+            index.turns.set(i, p.turns);
             index.price_changed(catalog, i);
             index.stock_changed(catalog, i);
             index.rating_changed(catalog, i);

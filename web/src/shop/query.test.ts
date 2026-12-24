@@ -83,6 +83,5 @@ describe("an old or broken address", () => {
   });
   it("ignores flags and ranges that it cannot read", () => expect(readQuery(parseQuery("sale=yes&price=abc-def&fits=0x0x0&page=-3&sort=x")).filters).toEqual(noFilters()));
   it("cuts a very long search text to 120 characters", () => expect(readQuery({ q: long }).text).toBe("x".repeat(120)));
-  // FAULT: a size that is not a whole number stays in the query, and the engine then refuses the whole question.
-  it.fails("ignores a size class that is not a whole number", () => expect(readQuery({ size: "2.5" }).filters.size_class).toEqual([]));
+  it("ignores a size class that is not a whole number", () => expect(readQuery({ size: "2.5" }).filters.size_class).toEqual([]));
 });

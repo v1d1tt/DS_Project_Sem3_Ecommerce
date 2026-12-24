@@ -191,6 +191,7 @@
         {
           "id": "wall-lights",
           "name": "Wall lights",
+          "hangs": true,
           "attributes": {
             "place": [
               "indoor",
@@ -233,6 +234,7 @@
         {
           "id": "mirrors",
           "name": "Mirrors",
+          "hangs": true,
           "attributes": {
             "shape": [
               "round",
@@ -246,6 +248,7 @@
         {
           "id": "clocks",
           "name": "Clocks",
+          "hangs": true,
           "attributes": {}
         },
         {
@@ -261,6 +264,7 @@
         {
           "id": "wall-art",
           "name": "Wall art",
+          "hangs": true,
           "attributes": {}
         }
       ]

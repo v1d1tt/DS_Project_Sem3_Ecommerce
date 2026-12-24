@@ -1,9 +1,12 @@
 <script setup lang="ts">
 import CompareBar from "./parts/CompareBar.vue";
 import Messages from "./parts/Messages.vue";
+import PageHead from "./parts/PageHead.vue";
 import SiteFooter from "./parts/SiteFooter.vue";
 import SiteHeader from "./parts/SiteHeader.vue";
-import { waiting } from "./shop/page";
+import { broken, waiting } from "./shop/page";
+
+const again = () => location.reload();
 </script>
 
 <template>
@@ -11,7 +14,7 @@ import { waiting } from "./shop/page";
   <a class="skip" href="#main">Skip to the content</a>
   <div class="busy" :class="{ on: waiting }" role="progressbar" aria-label="Page is loading" :aria-hidden="!waiting"><span v-for="n in 10" :key="n" :class="`rod-${n}`"></span></div>
   <SiteHeader />
-  <main id="main" tabindex="-1"><RouterView v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></RouterView></main>
+  <main id="main" tabindex="-1"><PageHead v-if="broken" :rod="2" title="This page did not load" :line="broken"><p class="again"><button type="button" class="btn" @click="again">Try again</button></p></PageHead><RouterView v-else v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></RouterView></main>
   <SiteFooter />
   <CompareBar />
   <Messages />
@@ -22,6 +25,7 @@ import { waiting } from "./shop/page";
 /* The footer starts under the window, so it does not move when the cart or the orders arrive. */
 #main { flex: 1; min-height: calc(100dvh - 9rem); }
 #main:focus { outline: 0; box-shadow: none; }
+.again { margin-top: 1.25rem; }
 /* See web/public/early.js. Photos of the wrong list do not load when they have no box. */
 .asks [data-asks] { display: none !important; }
 

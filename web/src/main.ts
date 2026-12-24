@@ -4,9 +4,9 @@ import { createWebHistory } from "vue-router";
 import App from "./App.vue";
 import { makeRouter } from "./router";
 import { headOf, setHead } from "./shop/head";
-import { NotFound, pageData, setPage, waiting, type Tools } from "./shop/page";
+import { broken, NotFound, pageData, setPage, waiting, type Tools } from "./shop/page";
 import { readPrefs } from "./shop/prefs";
-import { engine } from "./shop/store";
+import { engine, news } from "./shop/store";
 import { say } from "./shop/say";
 import "./styles/fonts.css";
 import "./styles/tokens.css";
@@ -52,7 +52,8 @@ router.beforeResolve(async (to, from) => {
   } catch (error) {
     if (error instanceof NotFound) return { name: "nowhere", params: { rest: to.path.slice(1).split("/") }, query: to.query, hash: to.hash, replace: true };
     if (started) { say((error as Error).message, undefined, "bad"); return false; }
-    throw error;
+    broken.value = (error as Error).message;
+    return false;
   } finally {
     clearTimeout(slow);
     waiting.value = false;
@@ -61,6 +62,7 @@ router.beforeResolve(async (to, from) => {
 
 router.afterEach(async (to, from, failure) => {
   if (failure) { finish?.(); return; }
+  broken.value = "";
   setHead(headOf(to, pageData()), trim(to.path));
   await nextTick();
   finish?.();
@@ -82,5 +84,9 @@ if (!first && location.hash) document.getElementById(location.hash.slice(1))?.sc
 
 // The engine loads after the first paint, when the browser has time.
 const soon = "requestIdleCallback" in window ? (f: () => void) => requestIdleCallback(f, { timeout: 1500 }) : (f: () => void) => setTimeout(f, 300);
-soon(() => void engine().catch((error: unknown) => say((error as Error).message, undefined, "bad")));
+soon(() => void engine().then(
+  // The cart page shows what changed since the last visit in its own place.
+  () => { if (location.pathname !== "/cart") for (const text of news.value.slice(0, 2)) say(text); },
+  (error: unknown) => { if (!broken.value) say((error as Error).message, undefined, "bad"); },
+));
 if ("modelContext" in document) soon(() => void import("./shop/assistant").then((a) => a.offerTools()));

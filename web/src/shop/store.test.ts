@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Event } from "../engine/types";
 
 /** What all tabs share: the storage of the browser. */
-const disk = vi.hoisted(() => ({ value: undefined as { rev: string; text: string } | undefined, full: false }));
+const disk = vi.hoisted(() => ({ value: undefined as { rev: string; text: string } | undefined, full: false, closed: false }));
 /** A small engine in place of the real one. Its shop is the list of what was added. */
 const fake = vi.hoisted(() => {
   let list: string[] = [];
@@ -13,7 +13,7 @@ const fake = vi.hoisted(() => {
     reset() { list = []; log.length = 0; },
     client: {
       shop: async () => view(),
-      load: async (text: string) => { log.push(`load ${text}`); list = JSON.parse(text) as string[]; return view(); },
+      load: async (text: string) => { log.push(`load ${text}`); list = JSON.parse(text || "[]") as string[]; return view(); },
       apply: async (event: { sku: string }) => {
         log.push(`apply ${event.sku}`);
         if (event.sku === "gone") throw new Error("This product is not in the store.");
@@ -27,7 +27,7 @@ const fake = vi.hoisted(() => {
 
 vi.mock("../engine/client", () => ({ createClient: () => fake.client }));
 vi.mock("idb-keyval", () => ({
-  get: async () => disk.value,
+  get: async () => { if (disk.closed) throw new Error("UnknownError"); return disk.value; },
   set: async (_key: string, value: { rev: string; text: string }) => { if (disk.full) throw new Error("QuotaExceededError"); disk.value = value; },
   clear: async () => { disk.value = undefined; },
 }));
@@ -53,6 +53,7 @@ const other = (items: string[]) => { disk.value = { rev: `other ${items.join()}`
 beforeEach(async () => {
   disk.value = undefined;
   disk.full = false;
+  disk.closed = false;
   channels.length = 0;
   fake.reset();
   let last: Promise<unknown> = Promise.resolve();
@@ -104,8 +105,7 @@ describe("the shop state", () => {
     await store.apply(add("b"));
     expect(list()).toEqual(["a", "b"]);
   });
-  // FAULT: after a refused save the next change loads the old saved text, and the change before it is lost.
-  it.fails("keeps each change when the browser stops saving and older data is there", async () => {
+  it("keeps each change when the browser stops saving and older data is there", async () => {
     other(["old"]);
     await store.engine();
     disk.full = true;
@@ -113,8 +113,13 @@ describe("the shop state", () => {
     await store.apply(add("b"));
     expect(list()).toEqual(["old", "a", "b"]);
   });
-  // FAULT: 'delete everything' in another tab leaves the data in this tab, and its next change saves it again.
-  it.fails("does not bring back data that another tab deleted", async () => {
+  it("writes nothing over older data that it cannot read", async () => {
+    other(["old"]);
+    disk.closed = true;
+    await store.apply(add("a"));
+    expect([list(), written()]).toEqual([["a"], ["old"]]);
+  });
+  it("does not bring back data that another tab deleted", async () => {
     await store.apply(add("a"));
     disk.value = undefined;
     channels[0]!.receive("forget");

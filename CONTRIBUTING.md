@@ -33,9 +33,9 @@ The words of the code are in the [glossary](GLOSSARY.md). The working rules are 
 ## I want to add a product
 
 1. Run `npm run new:product`. It asks for the name, category, price, size and photo.
-2. Fill in the rest of the new file. Write measures as tokens, for example `{28cm}`, `{2.5kg}` or `{0.4L}`.
+2. Fill in the rest of the new file. The editor completes the fields. Write measures as tokens, for example `{28cm}`, `{2.5kg}` or `{0.4L}`.
 3. Say what the product does. The check refuses words that only sell.
-4. If a photo is missing, run `npm run photos`. Your own photo goes to `catalog/originals/<item>/<file>.jpg`. The cut of a main photo needs [uv](https://docs.astral.sh/uv/).
+4. For more photos, put the files in `catalog/originals/<item>/<file>.jpg`, add them to the product file, and run `npm run photos`. A main photo needs a plain white ground. With [uv](https://docs.astral.sh/uv/) a model finds the product on other grounds too.
 5. Commit the product file, `web/public/photos/<item>/` and `catalog/photos.json`.
 
 ## I want to change a page or a part

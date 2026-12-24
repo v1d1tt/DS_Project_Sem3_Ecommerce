@@ -122,7 +122,9 @@ proptest! {
     fn load_reads_any_text(text in "\\PC{0,200}") {
         STORE.with_borrow_mut(|engine| {
             let shop = engine.load(&text);
-            prop_assert!(!shop.notices.is_empty() && shop.cart.lines.is_empty());
+            // An empty text means that nothing is saved. That is no news.
+            prop_assert_eq!(shop.notices.is_empty(), text.is_empty());
+            prop_assert!(shop.cart.lines.is_empty());
             Ok(())
         })?;
     }

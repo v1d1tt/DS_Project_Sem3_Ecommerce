@@ -5,10 +5,10 @@ import FacetRange from "./FacetRange.vue";
 import Icon from "../parts/Icon.vue";
 import SpaceFields from "../parts/SpaceFields.vue";
 import { flip, limit, spaceText, type Edit } from "./chips";
-import type { Facet, Query, Space } from "../engine/types";
+import type { Facet, Query, Reading, Space } from "../engine/types";
 import { hasSpace, space } from "../shop/prefs";
 
-const { query, facets, fixed } = defineProps<{ query: Query; facets: Facet[]; fixed: Set<string> }>();
+const { query, facets, fixed, readings } = defineProps<{ query: Query; facets: Facet[]; fixed: Set<string>; /** Limits in the words of the search. */ readings: Reading[] }>();
 const emit = defineEmits<{ edit: [edit: Edit] }>();
 
 const flags = computed(() => facets.filter((f) => f.kind === "flag" && !fixed.has(f.id)));
@@ -27,7 +27,7 @@ function fits(next: Space) {
 <template>
   <div class="filters">
     <ul v-if="flags.length" class="flags">
-      <li v-for="f in flags" :key="f.id"><button type="button" :aria-pressed="f.values[0]!.on" @click="emit('edit', flip(f, f.values[0]!.id))">{{ f.name }} <span class="num">{{ f.values[0]!.count }}</span></button></li>
+      <li v-for="f in flags" :key="f.id"><button type="button" :aria-pressed="f.values[0]!.on" @click="emit('edit', flip(f, f.values[0]!.id, readings))">{{ f.name }} <span class="num">{{ f.values[0]!.count }}</span></button></li>
     </ul>
 
     <details open>
@@ -42,8 +42,8 @@ function fits(next: Space) {
     <details v-for="(f, i) in groups" :key="f.id" :open="open(f, i)">
       <summary>{{ f.name }}<Icon name="down" :size="18" /></summary>
       <div class="body">
-        <FacetRange v-if="f.kind === 'range'" :facet="f" @pick="(from, to) => emit('edit', limit(f, from, to))" />
-        <FacetList v-else :facet="f" @flip="(id) => emit('edit', flip(f, id))" />
+        <FacetRange v-if="f.kind === 'range'" :facet="f" @pick="(from, to) => emit('edit', limit(f, from, to, readings))" />
+        <FacetList v-else :facet="f" @flip="(id) => emit('edit', flip(f, id, readings))" />
       </div>
     </details>
   </div>

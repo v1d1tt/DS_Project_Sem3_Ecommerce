@@ -7,7 +7,7 @@ import Filters from "../list/Filters.vue";
 import ListHead from "../list/ListHead.vue";
 import NoMatch from "../list/NoMatch.vue";
 import ScaleView from "../list/ScaleView.vue";
-import { chipsOf, type Edit } from "../list/chips";
+import { chipsOf, cut, type Edit } from "../list/chips";
 import Icon from "../parts/Icon.vue";
 import ProductCard from "../parts/ProductCard.vue";
 import type { Sort } from "../engine/types";
@@ -50,7 +50,7 @@ async function change(edit: Edit) {
   await router.push(address(edit));
   await showTop();
 }
-const clear = () => change((q) => { q.filters = { ...noFilters(), category: page.value.place.category ? q.filters.category : [] }; for (const r of page.value.listing.readings) q.text = q.text.replace(r.phrase, " ").replace(/\s+/g, " ").trim(); });
+const clear = () => change((q) => { q.filters = { ...noFilters(), category: page.value.place.category ? q.filters.category : [] }; for (const r of page.value.listing.readings) q.text = cut(q.text, r.phrase); });
 const view = (scale: boolean) => { const to = address(() => undefined); if (page.value.query.page > 1) to.query.page = page.value.query.page; if (scale) to.query.view = "scale"; else delete to.query.view; void router.replace(to); };
 const pageLink = (n: number) => address((q) => { q.page = n; });
 
@@ -65,7 +65,7 @@ watch(() => route.path, () => sheet.value?.close());
     <ListHead :page="page" :name="name" />
 
     <div class="wrap body" data-asks>
-      <aside class="side" aria-label="Filters"><Filters :query="page.query" :facets="page.listing.facets" :fixed="fixed" @edit="change" /></aside>
+      <aside class="side" aria-label="Filters"><Filters :query="page.query" :facets="page.listing.facets" :readings="page.listing.readings" :fixed="fixed" @edit="change" /></aside>
 
       <section ref="top" class="main" aria-label="Products">
         <div class="bar">
@@ -107,7 +107,7 @@ watch(() => route.path, () => sheet.value?.close());
     <dialog ref="sheet" class="sheet" aria-label="Filters" @click.self="sheet!.close()">
       <div class="inside">
         <div class="top"><h2>Filters</h2><button type="button" class="close" aria-label="Close filters" @click="sheet!.close()"><Icon name="close" /></button></div>
-        <div class="scroll"><Filters :query="page.query" :facets="page.listing.facets" :fixed="fixed" @edit="change" /></div>
+        <div class="scroll"><Filters :query="page.query" :facets="page.listing.facets" :readings="page.listing.readings" :fixed="fixed" @edit="change" /></div>
         <div class="foot"><button type="button" class="btn line" :disabled="!chips.length" @click="clear">Clear all</button><button type="button" class="btn" @click="sheet!.close()">{{ page.listing.total ? `Show ${plural(page.listing.total, "product")}` : "No products" }}</button></div>
       </div>
     </dialog>

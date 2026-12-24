@@ -177,6 +177,10 @@ struct RawColour {
     model: bool,
 }
 
+fn yes() -> bool {
+    true
+}
+
 #[derive(Debug, Deserialize)]
 struct RawProduct {
     item: u32,
@@ -194,6 +198,8 @@ struct RawProduct {
     #[serde(default)]
     summary: String,
     size: Size,
+    #[serde(default = "yes")]
+    turns: bool,
     #[serde(default)]
     materials: Vec<String>,
     #[serde(default)]
@@ -276,6 +282,8 @@ pub struct Product {
     pub summary: String,
     /// The main size: this one is filtered and shown in lists.
     pub size: Size,
+    /// It may stand sideways in a space. False for things that hang on a wall.
+    pub turns: bool,
     pub materials: Vec<String>,
     pub attributes: BTreeMap<String, AttributeValue>,
     pub keywords: Vec<String>,
@@ -503,6 +511,7 @@ impl Catalog {
                 is_new: r.is_new,
                 summary: r.summary,
                 size: r.size,
+                turns: r.turns,
                 materials: r.materials,
                 attributes: r.attributes,
                 keywords: r.keywords,

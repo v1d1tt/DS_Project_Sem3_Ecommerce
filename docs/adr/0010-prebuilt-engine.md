@@ -23,4 +23,4 @@ Most changes are to products and pages. Those changes need only Node. The host b
 - Work on pages needs only Node.
 - A change in Rust needs one more command, and a commit with a binary file. The git history grows with each one.
 - An update in `Cargo.lock` alone reaches the store only at the next engine build.
-- CI compares the fingerprint, not the bytes. It does not prove that the file in git came from that code.
+- CI compares the fingerprint, not the bytes. It does not prove that the file in git came from that code. The unit tests and the browser tests run with the file in git.

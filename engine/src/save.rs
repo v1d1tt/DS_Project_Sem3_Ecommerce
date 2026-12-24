@@ -87,12 +87,14 @@ impl Engine {
     }
 
     /// Start again from a saved text. Things that are gone are dropped with a
-    /// notice, and a text that cannot be read gives a fresh start.
+    /// notice, and a text that cannot be read gives a fresh start. An empty text
+    /// means that nothing is saved.
     pub fn load(&mut self, text: &str) -> Shop {
         self.start_fresh();
         let mut news = News::default();
         match serde_json::from_str::<Saved>(text) {
             Ok(saved) if saved.version == VERSION => self.restore(saved, &mut news),
+            _ if text.is_empty() => {}
             _ => news.shop.push(
                 "We could not read what was saved on this device, so the store starts fresh."
                     .into(),

@@ -39,7 +39,7 @@ defineExpose({ check, reset: () => seen.clear() });
     <template v-for="f in FIELDS" :key="f.id">
       <div v-if="f.id !== 'line2' || second" class="field" :class="{ half: f.half }">
         <label :for="`f-${f.id}`">{{ f.name }}<span v-if="f.optional" class="soft"> (optional)</span></label>
-        <input :id="`f-${f.id}`" v-model="buyer[f.id]" class="input" :type="f.type ?? 'text'" :autocomplete="f.auto" :aria-invalid="shown(f.id) ? true : undefined" :aria-describedby="shown(f.id) ? `e-${f.id}` : undefined" @blur="buyer[f.id] && seen.add(f.id)" />
+        <input :id="`f-${f.id}`" v-model="buyer[f.id]" class="input" :type="f.type ?? 'text'" :autocomplete="f.auto" :maxlength="f.id === 'email' ? 254 : 100" :aria-invalid="shown(f.id) ? true : undefined" :aria-describedby="shown(f.id) ? `e-${f.id}` : undefined" @blur="buyer[f.id] && seen.add(f.id)" />
         <p v-if="shown(f.id)" :id="`e-${f.id}`" class="wrong">{{ shown(f.id) }}</p>
       </div>
       <p v-else class="add"><button type="button" class="link" @click="opened = true">Add flat, floor or company</button></p>

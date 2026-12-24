@@ -5,13 +5,14 @@ import { readFileSync } from "node:fs";
 import { parseQuery } from "vue-router";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { problemsOf, SAMPLE } from "../cart/address";
-import { flip } from "../list/chips";
+import { flip, limit } from "../list/chips";
+import { fitIn } from "../product/facts";
 import { classOf } from "../shop/catalogue";
 import { dayText, longest, workingDay } from "../shop/format";
 import { readQuery, SORTS } from "../shop/query";
 import { METHODS, type EngineApi, type Method } from "./api";
 import { Engine, initSync } from "./pkg/engine.js";
-import type { Event, Shop } from "./types";
+import type { Event, Shop, Size } from "./types";
 
 const NOW = Date.UTC(2026, 11, 24, 15);
 let catalog: string;
@@ -85,6 +86,9 @@ describe("an event with a wrong value", () => {
     ["an unknown order", () => ({ type: "step", number: "Y-00000", to: "packed", at: NOW })],
     ["six stars", () => ({ type: "review", item: items[0], stars: 6, fit: "expected", title: "", text: "", name: "", at: NOW })],
     ["a clock that is wrong", () => order({ at: 0 })],
+    ["a name of 101 letters", () => order({ address: { ...SAMPLE, name: "x".repeat(101) } })],
+    ["a note of 201 letters", () => order({ note: "x".repeat(201) })],
+    ["a review of 601 letters", () => ({ type: "review", item: items[0], stars: 5, fit: "expected", title: "", text: "x".repeat(601), name: "", at: NOW })],
     ["a price that is too high", () => ({ type: "price", item: items[0], price: 4_000_000_000, was: null })],
   ];
   it.each(events)("with %s gives a sentence and changes nothing", (_, event) => {
@@ -98,6 +102,16 @@ describe("an event with a wrong value", () => {
     for (const item of items.slice(0, 4)) engine.apply({ type: "compare", item, on: true });
     expect(refused({ type: "compare", item: items[4], on: true })).toBe("You can compare 4 products. Remove one first.");
     expect(engine.shop().compare).toHaveLength(4);
+  });
+});
+
+describe("a space", () => {
+  it.each([[600, 300, 900], [300, 700, 2000], [82, 660, 964], [1200, 40, 1200], [40, 1200, 1200], [2000, null, 700], [null, 500, null]] as const)("of %s x %s x %s mm fits the same products in a list and on their pages", (w, d, h) => {
+    const space = { w, d, h };
+    const query = readQuery({});
+    query.filters.fits = space;
+    const products = (JSON.parse(catalog) as { products: { size: Size; turns: boolean }[] }).products;
+    expect(engine.browse(query).total).toBe(products.filter((p) => fitIn(p.size, space, p.turns)!.fits).length);
   });
 });
 
@@ -123,7 +137,7 @@ describe("save and load", () => {
     expect(next).toEqual({ ...shop, notices: [] });
   });
   it.each([
-    ["no text", () => ""], ["half a text", () => engine.save().slice(0, 200)], ["another version", () => engine.save().replace('"version":1', '"version":99')],
+    ["half a text", () => engine.save().slice(0, 200)], ["another version", () => engine.save().replace('"version":1', '"version":99')],
     ["a list", () => "[]"], ["null", () => "null"], ["a wrong type", () => engine.save().replace('"cart":[', '"cart":7,"x":[')],
   ] as [string, () => string][])("start fresh from %s, and say so", (_, damaged) => {
     used();
@@ -131,6 +145,14 @@ describe("save and load", () => {
     expect([shop.cart.lines, shop.orders, shop.saved, shop.reviews]).toEqual([[], [], [], []]);
     expect(shop.notices).toEqual(["We could not read what was saved on this device, so the store starts fresh."]);
     expect(engine.save()).toBe(open().save());
+  });
+});
+
+describe("an empty store", () => {
+  it("is what an empty text gives, without a message", () => {
+    used();
+    const shop = engine.load("");
+    expect([shop.cart.lines, shop.orders, shop.saved, shop.reviews, shop.notices]).toEqual([[], [], [], [], []]);
   });
 });
 
@@ -144,11 +166,19 @@ describe("addresses", () => {
     expect(list.page).toBeGreaterThanOrEqual(1);
     expect(list.page).toBeLessThanOrEqual(list.pages);
   });
-  // FAULT: the search words set the filter, and a click on the checked box only adds the same filter.
-  it.fails("lets the shopper untick a filter that the search words set", () => {
+  it("lets the shopper change by hand what the search words set", () => {
+    const query = readQuery({ q: "red lamp under $50" });
+    const facet = (id: string) => engine.browse(query).facets.find((f) => f.id === id)!;
+    expect(facet("colour").values.find((v) => v.id === "red")!.on).toBe(true);
+    flip(facet("colour"), "red", engine.browse(query).readings)(query);
+    expect(facet("colour").values.some((v) => v.on)).toBe(false);
+    limit(facet("price"), null, 9000, engine.browse(query).readings)(query);
+    expect([query.text, facet("price").range!.to]).toEqual(["lamp", 9000]);
+  });
+  it("adds a second colour to the one in the words", () => {
     const query = readQuery({ q: "red lamp" });
-    const colour = () => engine.browse(query).facets.find((f) => f.id === "colour")!;
-    flip(colour(), "red")(query);
-    expect(colour().values.find((v) => v.id === "red")!.on).toBe(false);
+    const { facets, readings } = engine.browse(query);
+    flip(facets.find((f) => f.id === "colour")!, "blue", readings)(query);
+    expect([query.text, query.filters.colour]).toEqual(["lamp", ["red", "blue"]]);
   });
 });

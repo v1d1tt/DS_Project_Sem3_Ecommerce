@@ -93,6 +93,14 @@ fn is_email(text: &str) -> bool {
     !name.is_empty() && dot && !host.contains('@') && !text.contains(char::is_whitespace)
 }
 
+/// Refuse a text that is much longer than what it is for.
+pub fn check_length(what: &str, text: &str, most: usize) -> Result<(), String> {
+    match text.trim().chars().count() {
+        n if n > most => Err(format!("{what} is too long. Use at most {most} letters.")),
+        _ => Ok(()),
+    }
+}
+
 /// Can we send something to this person? One sentence for each missing thing.
 pub fn check_address(address: &Address, email: &str) -> Result<(), String> {
     let needed = [
@@ -113,7 +121,19 @@ pub fn check_address(address: &Address, email: &str) -> Result<(), String> {
     if !is_email(email.trim()) {
         return Err("This email address is not complete.".into());
     }
-    Ok(())
+    let short = [
+        ("Your name", &address.name),
+        ("Your street", &address.line1),
+        ("The second line of your address", &address.line2),
+        ("Your city", &address.city),
+        ("Your region", &address.region),
+        ("Your postcode", &address.postcode),
+        ("Your country", &address.country),
+    ];
+    for (what, text) in short {
+        check_length(what, text, 100)?;
+    }
+    check_length("Your email address", email, 254)
 }
 
 /// "Y-10482" to 10482.

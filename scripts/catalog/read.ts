@@ -17,7 +17,13 @@ export interface Catalog {
   products: PlacedProduct[];
 }
 
-const json = <T>(path: string): T => JSON.parse(readFileSync(path, "utf8")) as T;
+function json<T>(path: string): T {
+  try {
+    return JSON.parse(readFileSync(path, "utf8")) as T;
+  } catch (error) {
+    throw new Error(`${path}: this is not valid JSON (${(error as Error).message})`);
+  }
+}
 
 /** Words that sell instead of tell. The shop does not use them. */
 const HYPE = /\b(perfect|stunning|amazing|elevate|luxurious|premium|versatile|sleek|timeless|vibrant|must-have|effortless|exquisite|seamless|game[- ]chang\w+|best in class)\b/i;
@@ -52,6 +58,10 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos", 
   const items = new Map<number, string>();
   const slugs = new Map<string, string>();
 
+  const folders = existsSync(join(root, "products")) ? readdirSync(join(root, "products")).filter((f) => !f.startsWith(".")) : [];
+  for (const folder of folders) {
+    if (!departments.departments.some((d) => d.id === folder)) problems.push(`${join(root, "products", folder)}: there is no department "${folder}". Use one of: ${departments.departments.map((d) => d.id).join(", ")}`);
+  }
   for (const department of departments.departments) {
     const dir = join(root, "products", department.id);
     if (!existsSync(dir)) continue;
@@ -63,11 +73,14 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos", 
       try {
         p = json<Product>(path);
       } catch (error) {
-        say(`this is not valid JSON (${(error as Error).message})`);
+        problems.push((error as Error).message);
         continue;
       }
       if (!valid(p)) {
-        for (const e of valid.errors ?? []) say(`${e.instancePath || "product"} ${e.message ?? "is wrong"}${e.keyword === "enum" ? `: ${(e.params as { allowedValues: string[] }).allowedValues.join(", ")}` : ""}`);
+        for (const e of valid.errors ?? []) {
+          const { allowedValues, additionalProperty } = e.params as { allowedValues?: string[]; additionalProperty?: string };
+          say(additionalProperty ? `there is no field "${additionalProperty}"${e.instancePath ? ` in ${e.instancePath}` : ""}` : `${e.instancePath || "product"} ${e.message ?? "is wrong"}${allowedValues ? `: ${allowedValues.join(", ")}` : ""}`);
+        }
         continue;
       }
       const slug = basename(file, ".json");

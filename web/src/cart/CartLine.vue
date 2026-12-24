@@ -7,6 +7,7 @@ import Qty from "../parts/Qty.vue";
 import SizeRod from "../parts/SizeRod.vue";
 import type { Line } from "../engine/types";
 import { colourInfo } from "./lines";
+import { store } from "../shop/catalogue";
 import { longest, money, sizeText } from "../shop/format";
 import { act } from "../shop/say";
 
@@ -26,7 +27,7 @@ const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sk
       <p>{{ kind }}</p>
       <p class="soft num">{{ sizeText(line.size) }}</p>
       <p v-if="out" class="wrong">Sold out now. Save it for later or remove it.</p>
-      <p v-else-if="line.stock <= 4 && !later" class="wrong">Only {{ line.stock }} left</p>
+      <p v-else-if="line.stock <= store.lowStock && !later" class="wrong">Only {{ line.stock }} left</p>
     </div>
     <div class="cost">
       <Price :price="later || out ? line.price : line.total" :was="line.was ? line.was * Math.max(1, line.qty) : null" />

@@ -7,7 +7,9 @@
 use crate::basket::{Basket, Edit, List};
 use crate::engine::Engine;
 use crate::lru::Lru;
-use crate::orders::{FIRST_NUMBER, LAST_NUMBER, check_address, check_time, number_of};
+use crate::orders::{
+    FIRST_NUMBER, LAST_NUMBER, check_address, check_length, check_time, number_of,
+};
 use crate::types::{Address, Cart, Event, Fit, Order, Review, Shop, Step};
 
 /// How many viewed products are remembered.
@@ -263,6 +265,9 @@ impl Engine {
                     "larger" => Fit::Larger,
                     _ => return Err("Tell us if the size is as you expected.".into()),
                 };
+                check_length("The title", &title, 60)?;
+                check_length("Your review", &text, 600)?;
+                check_length("Your name", &name, 40)?;
                 let at = self.now(at)?;
                 self.remove_review(item);
                 self.add_review(Review {
@@ -366,6 +371,7 @@ impl Engine {
             return Err("Everything in your cart is sold out.".into());
         }
         check_address(&address, &email)?;
+        check_length("Your note", &note, 200)?;
         let own = self.visitor.orders.iter().filter(|o| !o.sample);
         let last = own.filter_map(|o| number_of(&o.number)).max();
         let number = last.map_or(FIRST_NUMBER, |n| n + 1);

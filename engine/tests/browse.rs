@@ -36,8 +36,6 @@ impl Plain<'_> {
 
     /// How well a product fills a space, or nothing when it does not fit.
     fn fill(&self, p: &Product, space: &Space) -> Option<f64> {
-        let flat =
-            p.size.d < 150 && self.department(p) == "decor" || self.category(p) == "wall-lights";
         let share = |size: u32, end: Option<f64>| match end {
             Some(end) if f64::from(size) > end => None,
             Some(end) => Some(f64::from(size) / end),
@@ -45,7 +43,7 @@ impl Plain<'_> {
         };
         let one = |w, d| Some(share(w, space.w)? * share(d, space.d)?);
         let straight = one(p.size.w, p.size.d);
-        let turned = one(p.size.d, p.size.w).filter(|_| !flat);
+        let turned = one(p.size.d, p.size.w).filter(|_| p.turns);
         let best = match (straight, turned) {
             (Some(a), Some(b)) => a.max(b),
             (a, b) => a.or(b)?,

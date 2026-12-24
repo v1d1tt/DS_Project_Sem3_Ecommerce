@@ -78,6 +78,8 @@ export type AttributeKind = "number" | "cm" | "kg" | "litre" | "choice";
 export interface Category {
   id: string;
   name: string;
+  /** Hangs on a wall, so it has one right way round. Everything else may stand sideways in a space. */
+  hangs?: true;
   attributes: Record<string, string[] | null>;
 }
 

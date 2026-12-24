@@ -15,6 +15,8 @@ export interface Room extends ShownProduct { wide: number }
 export interface ShopFile {
   store: {
     name: string; tagline: string; description: string; url: string; email: string; currency: string; returnsDays: number;
+    /** From this number down a page says how many are left. */
+    lowStock: number; maxPerLine: number;
     sizeClasses: { id: number; mm: number | null }[];
     /** Money in cents, lengths in mm, weights in g, as everywhere. */
     delivery: { large: { side: number; g: number }; options: DeliveryInfo[] };

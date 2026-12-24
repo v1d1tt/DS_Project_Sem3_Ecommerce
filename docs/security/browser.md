@@ -26,7 +26,7 @@ There is no server and no account. Three things need protection:
 | `object-src 'none'` | No plug-ins |
 | `base-uri 'none'` | No tag can move where the addresses of the page point |
 | `frame-ancestors 'none'` | No other site can show the store in a frame |
-| `form-action 'none'` | No form sends data anywhere. Scripts handle the forms |
+| `form-action 'self'` | A form can only open a page of this site. The search works before the scripts are there. The button of the order form is off until the scripts run, so an address never gets into a link |
 
 The data blocks in the HTML are JSON, which the browser does not run.
 
@@ -51,7 +51,7 @@ The store sets no cookie. On `/account` the visitor can download all of it as `y
 ## Text from outside
 
 - **The address.** A value that makes no sense is ignored. Search text is cut at 120 characters, and the engine reads at most 300 bytes and 16 words. A product address may hold only small letters, digits and hyphens.
-- **Reviews and checkout.** The page limits the length. The engine checks the stars, one review for each product, the address fields and the shape of the email address.
+- **Reviews and checkout.** The page and the engine limit the length. The engine also checks the stars, one review for each product, the address fields and the shape of the email address.
 - **Saved state.** It can be old, damaged or changed by hand. The engine checks all of it, drops what it cannot use and limits quantities and prices (`engine/src/save.rs`). It reads an order only when its steps and sums fit.
 - **Assistants in the browser.** They get four tools. The same engine checks each call, and no tool places an order.
 - **On the page.** Vue escapes all text that it puts into the page. A search of `web/src`, `web/public` and `scripts` for `v-html`, `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `eval(`, `new Function`, `document.write` and `DOMParser` found nothing. The build escapes the text that goes into the head of a page.
@@ -67,10 +67,8 @@ The store sets no cookie. On `/account` the visitor can download all of it as `y
 
 ## What is not covered
 
-- CI does not compare the built engine in git with a new build of the code. It builds a new one and tests that. The host ships the file in git.
-- 'Delete everything' does not reach the memory of another open tab. That tab can save its old state again with its next change. Close the other tabs first.
-- When the browser cannot read the saved state for a moment, the next change can write over it.
-- The engine sets no limit on the length of the texts, and no limit on the size of the saved state. This affects only the browser of the visitor.
+- CI tests the built engine in git, and checks its fingerprint against the code. It does not compare the file byte by byte with a new build.
+- The engine sets no limit on the number of orders, so none on the size of the saved state. This affects only the browser of the visitor.
 - The data is not encrypted. Anyone who can use this browser can read it, and so can an extension with access to the site.
 - The host sees the internet address of a visitor and the files the browser asks for.
 - The tools that make photos run on the computer of a developer. Only `rembg` has a fixed version there, and the originals have no checksum.

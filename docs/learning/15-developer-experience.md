@@ -34,7 +34,7 @@ A change in the engine:
 4. It writes a fingerprint of the Rust files to `web/src/engine/pkg/made-from.txt`.
 5. If someone forgets step 2, `npm run engine -- --check` says 'The Rust code changed after the last engine build.'
 
-Catalogue in the editor. The JSON schema can mark mistakes while typing, in an editor that is told to use it.
+Catalogue in the editor. `.vscode/settings.json` connects the JSON schema to the product files, so VS Code completes the fields and marks mistakes while typing.
 
 ## Why this way
 

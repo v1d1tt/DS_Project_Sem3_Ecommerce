@@ -18,7 +18,7 @@ stateDiagram-v2
   arriving --> delivered
   delivered --> asked: in the first 60 days
   asked --> returned
-  asked --> delivered
+  asked --> delivered: 'Keep it after all'
 ```
 
 | Step | Button that leads there | The visitor sees |
@@ -27,13 +27,12 @@ stateDiagram-v2
 | packed | 'Pack it': order page, store manager | 'Packed' |
 | sent | 'Send it': order page, store manager | 'On its way' |
 | arriving | 'Put it in the van': order page, store manager | 'Arrives today' |
-| delivered | 'Deliver it': order page, store manager | 'Delivered on' and the date |
+| delivered | 'Deliver it': order page, store manager. After a return is asked: 'Keep it after all' on the order page | 'Delivered on' and the date |
 | cancelled | 'Cancel the order': order page, store manager, after a question | 'Cancelled. Nothing was charged' |
 | return asked | 'Send it back': order page only, after a question | 'Return started' |
 | returned | 'Money back': order page, store manager | 'Returned. The money is on its way back' |
 
 - The engine checks only the table. It does not know who asks. The order page offers the steps of the store too, under 'You are also the store'.
-- The table allows 'return asked' to go back to 'delivered'. No screen offers it.
 - A cancelled or returned order puts its units back in the stock.
 - The number of days for a return is in `catalog/store.json`.
 - A step on a made-up order of the manager saves a copy of it. Made-up orders never show in the orders of the visitor.
@@ -66,7 +65,7 @@ Files: `web/src/main.ts`, `web/src/shop/page.ts`, `web/public/early.js`, `web/sr
 | Shell | An address `/orders/:number` | The frame, then the order |
 | Waiting | The next page takes more than 0.12 seconds | A bar of ten colours at the top |
 | Failed, later page | The data of the next page does not come | A message. The old page stays |
-| Failed, first page | The data of an asks page does not come | The header and the footer, with an empty middle |
+| Failed, first page | The data of an asks page does not come | 'This page did not load', one sentence why, and the button 'Try again' |
 | Newer version | A script of the next page is gone | The browser opens the address again |
 | Not found | No such product, department or address | 'This page is not here' |
 
@@ -88,12 +87,13 @@ stateDiagram-v2
 | --- | --- |
 | Starting | Cart, saved items and orders are not there yet |
 | Ready | The store works |
-| Failed to start | A message. Pages that need the saved state stay in their waiting state |
-| Down | 'The shop did not load completely. Reload the page.' or 'The shop stopped. Reload the page.' |
-| Saved state refused | The store starts fresh. The cart page says: 'We could not read what was saved on this device, so the store starts fresh.' |
-| Storage refused | No message. The store works until the tab closes |
+| Failed to start | 'The store did not load completely. Check your connection and try again.' Pages that need the saved state stay in their waiting state |
+| Down | 'The store stopped. Reload the page to go on. Your cart is saved.' |
+| Saved state refused | The store starts fresh and says: 'We could not read what was saved on this device, so the store starts fresh.' |
+| Deleted in another tab | The store in this tab is empty too |
+| Storage refused | No message. The store works until the tab closes, and writes nothing over what it cannot read |
 
-One call of the engine waits, then gets an answer, a refusal with one sentence, or after 15 seconds 'The shop takes too long to answer. Try again.' A late answer is dropped.
+One call of the engine waits, then gets an answer, a refusal with one sentence, or after 15 seconds 'The store takes too long to answer. Try again.' A late answer is dropped.
 
 ## The search panel
 

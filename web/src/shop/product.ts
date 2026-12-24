@@ -9,7 +9,7 @@ export type Side = "w" | "d" | "h";
 export interface DetailSize extends Size { id: string; name: string; price: number }
 export interface DetailReview { stars: number; fit: "smaller" | "expected" | "larger"; title: string; text: string; name: string; date: string }
 export interface ProductDetail {
-  item: number; slug: string; summary: string; description: string; highlights: string[]; size: Size; size_from: string | null;
+  item: number; slug: string; summary: string; description: string; highlights: string[]; size: Size; /** False for things that hang on a wall. */ turns: boolean; size_from: string | null;
   measures: { name: string; mm: number }[]; materials: string[]; specs: { name: string; value: string }[]; care: string | null;
   scale: "eu-women" | "eu-men" | "eu-kids" | null; sizes: DetailSize[];
   colours: { id: string; /** The sides that the main photo shows at their true length. */ sides: { across: Side | null; up: Side | null }; photos: Photo[]; model: string | null }[];

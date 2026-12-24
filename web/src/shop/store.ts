@@ -14,9 +14,14 @@ export const shop = shallowRef<Shop | null>(null);
 export const cartCount = computed(() => shop.value?.cart.count ?? 0);
 export const savedItems = computed(() => new Set(shop.value?.saved.map((c) => c.item)));
 export const compareItems = computed(() => new Set(shop.value?.compare.map((c) => c.item)));
+/** What the engine said when it read the saved state, for example that a product is no longer sold. */
+export const news = shallowRef<string[]>([]);
 
 let started: Promise<Engine> | undefined;
+/** The saved state that the engine knows, by its revision. */
 let rev = "";
+/** False when the browser does not give its storage. Then nothing is written over what may be there. */
+let readable = true;
 let channel: BroadcastChannel | undefined;
 
 /** Starts the engine once. Every later call gets the same one. */
@@ -29,6 +34,7 @@ export function engine(): Promise<Engine> {
     channel?.addEventListener("message", () => void alone(() => refresh(client)));
     await alone(() => refresh(client));
     shop.value ??= await client.shop();
+    news.value = shop.value.notices;
     return client;
   })());
 }
@@ -36,12 +42,19 @@ export function engine(): Promise<Engine> {
 /** One change at a time, over all tabs. */
 const alone = <T>(work: () => Promise<T>): Promise<T> => ("locks" in navigator ? navigator.locks.request(KEY, work) : work()) as Promise<T>;
 
-/** Reads what another tab saved, if it did. */
+/** Reads what another tab saved or deleted, if it did. */
 async function refresh(client: Engine) {
-  const saved = await get<Saved>(KEY).catch(() => undefined);
-  if (!saved || saved.rev === rev) return;
-  shop.value = await client.load(saved.text);
-  rev = saved.rev;
+  let saved: Saved | undefined;
+  try {
+    saved = await get<Saved>(KEY);
+    readable = true;
+  } catch {
+    readable = false;
+    return;
+  }
+  if ((saved?.rev ?? "") === rev) return;
+  shop.value = await client.load(saved?.text ?? "");
+  rev = saved?.rev ?? "";
 }
 
 /** Changes the shop. It throws an EngineError with a sentence for the shopper when the change is not possible. */
@@ -51,10 +64,15 @@ export async function apply(event: Event): Promise<Shop> {
     await refresh(client);
     const next = await client.apply(event);
     shop.value = next;
-    rev = crypto.randomUUID();
-    // Private windows can refuse storage. The shop still works until the tab closes.
-    await set(KEY, { rev, text: await client.save() } satisfies Saved).catch(() => undefined);
-    channel?.postMessage(rev);
+    if (!readable) return next;
+    const saved: Saved = { rev: crypto.randomUUID(), text: await client.save() };
+    try {
+      await set(KEY, saved);
+      rev = saved.rev;
+      channel?.postMessage(rev);
+    } catch {
+      // The storage is full or closed. The engine keeps the change until the tab closes.
+    }
     return next;
   });
 }

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // Choose a colour and a size, see if it is there and when it comes, put it in the cart.
 import { computed, onMounted, ref, useTemplateRef } from "vue";
-import { arrival, deliveryOf, fitIn, SIDE_NAMES } from "./facts";
+import { arrival, deliveryOf, fitIn, ratingsOf, SIDE_NAMES } from "./facts";
 import CompareButton from "../parts/CompareButton.vue";
 import Icon from "../parts/Icon.vue";
 import Photo from "../parts/Photo.vue";
@@ -31,15 +31,16 @@ const leftOf = (id: string) => choices?.find((c) => c.colour === shade.value.id 
 const price = computed(() => chosen.value?.price ?? own.value?.price ?? card.price);
 const was = computed(() => (chosen.value ? chosen.value.was : own.value && card.price_from ? null : card.was));
 const real = computed(() => own.value ?? detail.size);
+const ratings = computed(() => ratingsOf(detail.ratings, shop.value?.reviews.find((r) => r.item === card.item)?.stars));
 
 const stock = computed(() => {
   if (detail.sizes.length && !size) return { tone: "", text: "Choose a size to see if we have it." };
   const left = chosen.value?.left;
-  const level = left === undefined ? shade.value.stock : left === 0 ? "out" : left <= 4 ? "low" : "in";
+  const level = left === undefined ? shade.value.stock : left === 0 ? "out" : left <= store.lowStock ? "low" : "in";
   if (level === "out") return { tone: "bad", text: `Sold out in ${[shade.value.name.toLowerCase(), own.value?.name].filter(Boolean).join(", ")}` };
   return level === "low" ? { tone: "low", text: left ? `Only ${left} left` : "Only a few left" } : { tone: "good", text: "In stock" };
 });
-const max = computed(() => Math.min(20, chosen.value?.left ?? 20));
+const max = computed(() => Math.min(store.maxPerLine, chosen.value?.left ?? store.maxPerLine));
 const qty = ref(1);
 
 // The date needs the visitor's clock, so the ready-made page gives the number of days.
@@ -66,7 +67,7 @@ async function add() {
 const inCart = computed(() => shop.value?.cart.lines.filter((l) => l.item === card.item).reduce((n, l) => n + l.qty, 0) ?? 0);
 const pickSize = (id: string) => { missing.value = false; emit("size", id); };
 
-const fit = computed(() => fitIn(real.value, space.value));
+const fit = computed(() => fitIn(real.value, space.value, detail.turns));
 const fitText = computed(() => {
   const f = fit.value;
   if (!f) return "";
@@ -85,7 +86,7 @@ defineExpose({ add, price, was });
     <div class="top">
       <RouterLink class="maker tap" :to="{ path: '/search', query: { maker: card.maker } }">{{ card.maker }}</RouterLink>
       <h1>{{ card.name }}</h1>
-      <a v-if="card.reviews" href="#reviews" class="stars tap"><Stars :rating="card.rating" /><span class="num">{{ card.rating.toFixed(1) }} from {{ plural(card.reviews, "rating") }}</span></a>
+      <a v-if="ratings.all" href="#reviews" class="stars tap"><Stars :rating="ratings.average" /><span class="num">{{ ratings.average.toFixed(1) }} from {{ plural(ratings.all, "rating") }}</span></a>
       <SizeRod class="rod" :rod="card.size_class" :mm="longest(real)" :title="classText(card.size_class)" />
       <p class="num measures">{{ sizeText(real) }}</p>
       <Price big :price="price" :was="was" :from="card.price_from && !size" />

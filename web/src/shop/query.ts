@@ -36,7 +36,7 @@ export function readQuery(q: LocationQuery, place: { department?: string; catego
   const f = noFilters();
   f.category = place.category ? [place.category] : list(q.category);
   for (const key of ["maker", "colour", "material"] as const) f[key] = list(q[key]);
-  f.size_class = list(q.size).map(Number).filter((n) => n >= 1 && n <= 10);
+  f.size_class = list(q.size).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 10);
   for (const key of ["price", "width", "depth", "height"] as const) f[key] = range(q[key]);
   const fits = one(q.fits).split("x");
   if (fits.length === 3 && fits.some((s) => whole(s))) f.fits = { w: whole(fits[0]!), d: whole(fits[1]!), h: whole(fits[2]!) };
