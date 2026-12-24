@@ -7,6 +7,7 @@ import { colourInfo, largest } from "../cart/lines";
 import type { Order, Step } from "../engine/types";
 import { WORK_NAMES } from "../orders/steps";
 import Ask from "../parts/Ask.vue";
+import PageHead from "../parts/PageHead.vue";
 import Photo from "../parts/Photo.vue";
 import { dayText, plural, sizeText, timeText, weight } from "../shop/format";
 import { act } from "../shop/say";
@@ -78,7 +79,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
           </li>
         </ul>
         <div class="to">
-          <div><h3>Label</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ order.address.city }}, {{ order.address.region }} {{ order.address.postcode }}<br />{{ countryName(order.address.country) }}</address></div>
+          <div><h3>Label</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ [order.address.city, order.address.region].filter(Boolean).join(", ") }} {{ order.address.postcode }}<br />{{ countryName(order.address.country) }}</address></div>
           <div><h3>Placed</h3><p>{{ timeText(order.at) }}</p><p class="soft small">{{ order.sample ? "A made-up order." : "Your own order." }}</p></div>
           <div v-if="order.note"><h3>Note for the driver</h3><p>{{ order.note }}</p></div>
         </div>
@@ -103,6 +104,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
     </div>
     <Ask ref="cancel" :title="`Cancel ${order.number}?`" text="The things go back to the shelf. This cannot be undone." yes="Cancel the order" no="Keep it" @yes="move('cancelled')" />
   </div>
+  <PageHead v-else :rod="5" title="Everything is delivered" line="No order waits here. A new order comes when somebody uses the checkout." low />
 </template>
 
 <style scoped>
@@ -111,7 +113,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
 .text { align-self: center; padding-block: 1.75rem; }
 .place { font-weight: 650; }
 h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
-.who { margin-top: 0.75rem; font-size: var(--t-4); }
+.who { margin-top: 0.75rem; font-size: var(--t-4); overflow-wrap: anywhere; }
 .do { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
 .do .btn { min-width: 9rem; border-color: var(--ink); }
 .rod-7 .do .btn { background: #fff; color: var(--ink); }
@@ -131,7 +133,7 @@ h2 { font-size: var(--t-4); margin-bottom: 0.5rem; }
 .qty { font-weight: 750; font-size: var(--t-4); }
 .list p { display: grid; }
 .list a { font-weight: 700; justify-self: start; }
-.to { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin-top: 2rem; }
+.to { display: flex; flex-wrap: wrap; gap: 1.5rem 4rem; margin-top: 2rem; overflow-wrap: anywhere; }
 .to p { display: block; }
 .to h3 { font-size: var(--t-3); margin-bottom: 0.25rem; }
 address { font-style: normal; }

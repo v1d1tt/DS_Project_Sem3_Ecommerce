@@ -7,7 +7,7 @@ import Photo from "../parts/Photo.vue";
 import ProductCard from "../parts/ProductCard.vue";
 import { money } from "../shop/format";
 import { loadDetail } from "../shop/product";
-import { act } from "../shop/say";
+import { act, say } from "../shop/say";
 import { engine } from "../shop/store";
 import { desk } from "./desk";
 
@@ -19,26 +19,42 @@ const was = ref("");
 const text = (cents: number | null) => (cents === null ? "" : (cents / 100).toFixed(2));
 const cents = (typed: string) => { const n = Number(typed.trim().replace(/^\$/, "")); return typed.trim() && Number.isFinite(n) ? Math.round(n * 100) : null; };
 
+/** The product that the visitor asked for last. An answer about another one comes too late. */
+let wanted: number | undefined;
 async function open(item: number) {
+  wanted = item;
   const e = await engine();
   const [next] = await e.cards([item]);
-  if (!next) return;
+  const [names, left] = await Promise.all([next?.sizes ? loadDetail(next.slug).then((d) => d.sizes) : [], e.choices(item)]);
+  if (!next || wanted !== item) return;
   const fresh = next.item !== card.value?.item || next.price !== card.value.price || next.was !== card.value.was;
-  if (next.sizes) sizes.value = (await loadDetail(next.slug)).sizes;
+  sizes.value = names;
   card.value = next;
-  choices.value = await e.choices(item);
+  choices.value = left;
   if (fresh) { price.value = text(next.price); was.value = text(next.was); }
 }
-watch(desk, (d) => { const item = card.value?.item ?? d?.top[0]?.card.item; if (item) void open(item); }, { immediate: true });
+const show = (item: number) => { open(item).catch((error: unknown) => {
+    if (wanted !== item) return;
+    wanted = card.value?.item;
+    say((error as Error).message, undefined, "bad");
+  }); };
+watch(desk, (d) => { const item = wanted ?? d?.top[0]?.card.item; if (item) show(item); }, { immediate: true });
 
 const looked = ref("");
 const found = shallowRef<Card[]>([]);
-watch(looked, async (t) => { found.value = t.trim().length < 2 ? [] : (await (await engine()).suggest(t, null)).cards.slice(0, 5); });
-function take(item: number) { looked.value = ""; void open(item); }
+watch(looked, async (t) => {
+  const cards = t.trim().length < 2 ? [] : (await (await engine()).suggest(t, null)).cards.slice(0, 5);
+  if (looked.value === t) found.value = cards;
+});
+function take(item: number) { looked.value = ""; show(item); }
+
+/** The engine takes no higher price. In cents. */
+const HIGHEST = 1_000_000_000;
 
 const problem = computed(() => {
   const [now, old] = [cents(price.value), cents(was.value)];
   if (now === null || now <= 0) return "Type a price, for example 49.00";
+  if (Math.max(now, old ?? 0) > HIGHEST) return `The highest price is ${money(HIGHEST)}`;
   if (was.value.trim() && (old === null || old <= now)) return "The old price must be higher than the new one";
   return "";
 });
@@ -73,7 +89,7 @@ function count(c: Choice, event: Event) {
       <template v-if="card">
         <h3>{{ card.name }}</h3>
         <form @submit.prevent="save">
-          <div class="field"><label for="price">Price in dollars</label><input id="price" v-model="price" class="input num" inputmode="decimal" autocomplete="off" :aria-invalid="problem.startsWith('Type') || undefined" aria-describedby="price-problem" /></div>
+          <div class="field"><label for="price">Price in dollars</label><input id="price" v-model="price" class="input num" inputmode="decimal" autocomplete="off" :aria-invalid="(problem && !problem.startsWith('The old')) || undefined" aria-describedby="price-problem" /></div>
           <div class="field"><label for="was">Old price, crossed out</label><input id="was" v-model="was" class="input num" inputmode="decimal" autocomplete="off" placeholder="None" :aria-invalid="problem.startsWith('The old') || undefined" aria-describedby="price-problem" /></div>
           <button type="submit" class="btn" :disabled="Boolean(problem) || same">Save the price</button>
           <p id="price-problem" class="wrong" role="status">{{ problem }}</p>
