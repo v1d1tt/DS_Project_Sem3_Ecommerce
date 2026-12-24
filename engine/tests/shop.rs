@@ -760,3 +760,37 @@ fn an_order_of_the_dearest_things_survives_a_reload() {
     assert_eq!(shop.orders.len(), 1);
     assert!(answer.is_err());
 }
+
+#[test]
+fn a_new_price_does_not_change_old_sales() {
+    let mut e = store();
+    let before = e.desk(START);
+    for p in &catalog().products {
+        let (item, price, was) = (p.item, 1, Some(2));
+        e.apply(Event::Price { item, price, was }).unwrap();
+    }
+    let after = e.desk(START);
+    assert_eq!(after.days, before.days);
+    assert_eq!(after.departments, before.departments);
+    let totals = |orders: &[Order]| {
+        orders
+            .iter()
+            .map(|o| (o.list_total, o.total))
+            .collect::<Vec<_>>()
+    };
+    assert_eq!(totals(&after.queue), totals(&before.queue));
+}
+
+#[test]
+fn one_more_of_a_thing_that_runs_out_does_not_lower_the_wish() {
+    let mut e = store();
+    let (sku, _) = plain(&catalog(), false, 8);
+    let stock = |count| Event::Stock {
+        sku: sku.clone(),
+        count,
+    };
+    e.apply(add(&sku, 8)).unwrap();
+    e.apply(stock(3)).unwrap();
+    assert_eq!(e.apply(add(&sku, 1)).unwrap().cart.lines[0].qty, 3);
+    assert_eq!(e.apply(stock(8)).unwrap().cart.lines[0].qty, 8);
+}
