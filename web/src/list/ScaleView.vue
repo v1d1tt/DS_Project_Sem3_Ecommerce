@@ -11,10 +11,12 @@ const { cards } = defineProps<{ cards: Card[] }>();
 const box = ref<HTMLElement>();
 const width = ref(1000);
 let watcher: ResizeObserver | undefined;
+/** A list that is still hidden has no width. It keeps the one it has. */
+const take = (w: number) => { if (w) width.value = w; };
 onMounted(() => {
-  width.value = box.value!.clientWidth;
+  take(box.value!.clientWidth);
   // The height of the shelves follows from the width, so a new width waits for the next frame.
-  watcher = new ResizeObserver(([e]) => requestAnimationFrame(() => { width.value = e!.contentRect.width; }));
+  watcher = new ResizeObserver(([e]) => requestAnimationFrame(() => take(e!.contentRect.width)));
   watcher.observe(box.value!);
 });
 onBeforeUnmount(() => watcher?.disconnect());
