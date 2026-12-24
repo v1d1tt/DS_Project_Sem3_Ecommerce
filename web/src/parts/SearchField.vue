@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The search box with suggestions. It follows the combobox pattern: arrows move, Enter opens, Escape closes.
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import Icon from "./Icon.vue";
 import Photo from "./Photo.vue";
@@ -35,8 +35,10 @@ watch(text, async (t) => {
   active.value = -1;
   const mine = ++turn;
   if (t.trim().length < 2) { found.value = null; return; }
-  const result = await (await engine()).suggest(t, null).catch(() => null);
-  if (mine === turn) found.value = result;
+  const result = await engine().then((e) => e.suggest(t, null)).catch(() => null);
+  if (mine !== turn) return;
+  found.value = result;
+  active.value = -1;
 });
 
 function go(to: string) {
@@ -57,6 +59,7 @@ function key(event: KeyboardEvent) {
     open.value = true;
     const step = event.key === "ArrowDown" ? 1 : -1;
     active.value = active.value < 0 && step < 0 ? n - 1 : (active.value + step + n) % n;
+    void nextTick(() => document.getElementById(`found-${active.value}`)?.scrollIntoView({ block: "nearest" }));
   }
 }
 const shown = computed(() => open.value && options.value.length > 0);
