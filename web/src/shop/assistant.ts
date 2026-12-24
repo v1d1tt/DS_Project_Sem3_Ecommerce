@@ -6,7 +6,7 @@ import { departments, store } from "./catalogue";
 import { rich } from "./format";
 import { loadDetail } from "./product";
 import { readQuery, SORTS } from "./query";
-import { act, say } from "./say";
+import { say, undo } from "./say";
 import { apply, engine } from "./store";
 
 interface Tool<In> { name: string; title: string; description: string; inputSchema: object; annotations?: { readOnlyHint: boolean }; execute: (input: In) => Promise<object> }
@@ -72,7 +72,7 @@ const add: Tool<{ sku: string; quantity?: number }> = {
     try {
       const shop = await apply({ type: "add", sku, qty: quantity });
       const line = shop.cart.lines.find((l) => l.sku === sku);
-      say(`Your assistant put ${line?.name ?? "a product"} in your cart.`, { name: "Undo", run: () => void act({ type: "undo" }) });
+      say(`Your assistant put ${line?.name ?? "a product"} in your cart.`, undo(shop));
       return cart(shop);
     } catch (error) { return { error: (error as Error).message }; }
   },
