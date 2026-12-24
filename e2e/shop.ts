@@ -146,6 +146,13 @@ export async function addToCart(page: Page, id: string, choice: { colour?: strin
   await expect(message(page, `${thing.name} is in your cart.`).last()).toBeVisible();
 }
 
+/** Opens a page and waits until it is quiet. ':number' in the path is the number of an order. */
+export async function ready(page: Page, path: string, order: string) {
+  await page.goto(path.replace(":number", order));
+  await mounted(page);
+  await page.waitForLoadState("networkidle");
+}
+
 /** The short message at the bottom of the screen that holds these words. */
 export const message = (page: Page, words: string) => page.getByRole("status").getByRole("paragraph").filter({ hasText: words });
 
