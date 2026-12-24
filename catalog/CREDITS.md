@@ -9,7 +9,7 @@ The product photos, the 3D models and the measures come from the [Amazon Berkele
 - Data, images and 3D models: Amazon.com.
 - Data set, archives and benchmarks: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com), Jasmine Collins and Jitendra Malik (UC Berkeley).
 
-We changed them. We cut out the backgrounds, cropped and resized the photos, made the 3D models smaller, rounded some measures and corrected others. Amazon and UC Berkeley have no part in Yardstick and do not recommend it.
+We changed them. We cut out the backgrounds, cropped and resized the photos, made the 3D models smaller, rounded some measures and corrected others. Some brand marks in the photos are painted over. Amazon and UC Berkeley have no part in Yardstick and do not recommend it.
 
 These changed files are in `web/public/photos/` and `web/public/models/`, and `web/public/share.jpg` and the pictures for links are made from them. The licence of the data set applies to them, not the licence of the code. A product file names the source of each photo (`source`) and of a 3D model (`model`).
 

@@ -150,7 +150,7 @@ export interface StoreFile {
 }
 
 /** What the photo script measured. Keys are "<item>/<file>". */
-export type PhotoFacts = Record<string, { w: number; h: number; box?: [number, number, number, number]; tone?: string; cut?: ProductPhoto["cut"] }>;
+export type PhotoFacts = Record<string, { w: number; h: number; box?: [number, number, number, number]; tone?: string; cut?: ProductPhoto["cut"]; retouch?: string }>;
 
 /** The 3D models that the shop wants, by "<item>-<colour id>". scripts/models/build.ts adds the facts. */
 export type ModelFacts = Record<string, { bytes?: number; mm?: { w: number; d: number; h: number }; triangles?: number }>;

@@ -14,7 +14,7 @@ const row = departments.find((d) => d.id === "decor")!.row;
         <li>Data, images and 3D models: Amazon.com.</li>
         <li>Data set, archives and benchmarks: Matthieu Guillaumin, Thomas Dideriksen, Kenan Deng and Himanshu Arora (Amazon.com), Jasmine Collins and Jitendra Malik (UC Berkeley).</li>
       </ul>
-      <p>We changed them. We cut out the backgrounds, cropped and resized the photos, made the 3D models smaller, rounded some measures and corrected others. Amazon and UC Berkeley have no part in {{ store.name }} and do not recommend it.</p>
+      <p>We changed them. We cut out the backgrounds, cropped and resized the photos, made the 3D models smaller, rounded some measures and corrected others. Some brand marks in the photos are painted over. Amazon and UC Berkeley have no part in {{ store.name }} and do not recommend it.</p>
     </section>
     <section class="prose">
       <h2>Names, texts and prices</h2>
