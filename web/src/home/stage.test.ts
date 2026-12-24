@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { lineup } from "../shop/catalogue";
-import { close, far, fly, near, open, place, touches, type Camera, type Frame } from "./stage";
+import { apart, close, far, fly, labelBox, near, open, place, touches, type Camera, type Frame, type Label } from "./stage";
 
 const WIDE: Frame[] = [{ w: 700, h: 544, left: 25, right: 675 }, { w: 1440, h: 560, left: 52, right: 1388 }, { w: 1920, h: 800, left: 240, right: 1680 }];
 const NARROW: Frame[] = [{ w: 320, h: 544, left: 16, right: 304 }, { w: 699, h: 700, left: 25, right: 674 }];
@@ -64,5 +64,24 @@ describe("camera moves", () => {
   it("calls two boxes with a shared edge apart", () => {
     const box = { left: 0, top: 0, right: 10, bottom: 10 };
     expect([touches(box, { ...box, left: 10, right: 20 }), touches(box, { ...box, left: 9, right: 20 })]).toEqual([false, true]);
+  });
+});
+
+describe("labels", () => {
+  const at = (name: string, x: number, y = 100): Label => ({ name, at: x, y, anchor: "start" });
+  const button = { left: 0, right: 200, top: 40, bottom: 90 };
+  it("drops a label that touches the words or the buttons", () => {
+    expect(apart([at("Blue halo ring set", 10), at("Sorrel tufted sofa", 400)], [button]).map((l) => l.name)).toEqual(["Sorrel tufted sofa"]);
+  });
+  it("drops the later one of two labels that touch", () => {
+    expect(apart([at("Quiet pedestal fan", 400), at("Sorrel tufted sofa", 450), at("Pomona circle bag", 700)], []).map((l) => l.name)).toEqual(["Quiet pedestal fan", "Pomona circle bag"]);
+  });
+  it("keeps the label of the product under the pointer", () => {
+    const own = at("Blue halo ring set", 10);
+    expect(apart([own, at("Hat and coat hooks", 20)], [button], own)).toEqual([own]);
+  });
+  it("counts the side on which the text starts", () => {
+    const box = { name: "0123456789", at: 100, y: 50 };
+    expect((["start", "middle", "end"] as const).map((anchor) => labelBox({ ...box, anchor }).left)).toEqual([100, 63, 26]);
   });
 });

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 // The first thing in the shop: products from a ring to a sofa on one floor, all at one scale.
 // The rods under them pick a size; the camera goes there.
-import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from "vue";
 import { useRouter } from "vue-router";
 import { lineup, productCount, productPath, sizeCounts, store, type LineupItem } from "../shop/catalogue";
 import { classText, length, money, plural } from "../shop/format";
 import { units } from "../shop/prefs";
-import { close, far, fly, near, open, place, touches, type Camera, type Frame, type Rect } from "./stage";
+import { apart, close, far, fly, labelWidth, near, open, place, touches, type Camera, type Frame, type Label, type Rect } from "./stage";
 
 const router = useRouter();
 // The ready-made HTML shows this frame; the browser scales it until the script has measured the real one.
@@ -20,6 +20,8 @@ const pointed = ref<LineupItem | null>(null);
 const focused = ref<LineupItem | null>(null);
 const large = ref(new Set<number>());
 const behind = ref(new Set<number>());
+/** Where the words and the buttons are on the stage. */
+const blocks = shallowRef<Rect[]>([]);
 
 const box = ref<HTMLElement>();
 const words = ref<HTMLElement>();
@@ -40,7 +42,7 @@ const photoOf = (i: LineupItem) => `${i.photo.src}${large.value.has(i.item) ? ""
 const textOf = (i: LineupItem) => `${i.name}, ${length(i.side)}, ${money(i.price)}`;
 
 /** Lines with the real measure, like in a drawing. In the wide view only three products have one, on a phone one. */
-interface Mark { id: number; line: string; y: number; text: string; name: string; at: number; anchor: "start" | "middle" | "end" }
+interface Mark extends Label { id: number; line: string; text: string }
 const marks = computed<Mark[]>(() => {
   if (moving.value) return [];
   const f = frame.value;
@@ -61,23 +63,19 @@ const marks = computed<Mark[]>(() => {
     const y = i.upright ? Math.max(38, r.top - 2) : Math.max(46, r.top - 16);
     // The line follows the side that it measures.
     const line = i.upright ? `M${r.left - 15} ${r.top}h10M${r.left - 15} ${r.bottom - 1}h10M${r.left - 10} ${r.top}V${r.bottom}` : `M${r.left} ${y - 5}v10M${r.right} ${y - 5}v10M${r.left} ${y}H${r.right}`;
+    // A long name over a narrow product goes to the left, away from the taller things on its right.
+    const left = r.right - labelWidth(i.name);
+    if (i.upright && r.right - r.left + 40 < labelWidth(i.name) && left > 8) return { id: i.item, line, y, text: length(i.side), name: i.name, at: r.right, anchor: "end" };
     const at = Math.min(f.w - 8, Math.max(8, (r.left + r.right) / 2));
     const anchor = at < 90 ? "start" : at > f.w - 90 ? "end" : "middle";
     return { id: i.item, line, y, text: length(i.side), name: i.name, at: anchor === "start" ? r.left : anchor === "end" ? r.right : at, anchor };
   });
-  // The product under the pointer comes first. A label that would run into it goes away.
+  // The product under the pointer comes first. A label that would run into it, or into the words, goes away.
   const top = all.find((m) => m.id === pointed.value?.item);
-  if (!top) return all;
+  if (!top) return apart(all, blocks.value);
   const { x, y, width, height } = ring(pointed.value!);
-  const taken = [label(top), { left: x - 14, right: x + width, top: y, bottom: y + height }];
-  return all.filter((m) => m === top || !taken.some((r) => touches(r, label(m))));
+  return apart([top, ...all.filter((m) => m !== top)], [...blocks.value, { left: x - 14, right: x + width, top: y, bottom: y + height }], top);
 });
-/** The place of the two text lines of a mark. */
-function label(m: Mark): Rect {
-  const w = m.name.length * 7.4;
-  const left = m.anchor === "start" ? m.at : m.anchor === "end" ? m.at - w : m.at - w / 2;
-  return { left, right: left + w, top: m.y - 42, bottom: m.y - 6 };
-}
 
 /** The frame around the product that has the keyboard focus. */
 function ring(i: LineupItem) {
@@ -85,14 +83,13 @@ function ring(i: LineupItem) {
   return { x: r.left - 5, y: r.top - 5, width: r.right - r.left + 10, height: r.bottom - r.top + 3 };
 }
 
-let blocks: Rect[] = [];
 function measure() {
   const stage = svg.value!.getBoundingClientRect();
   const inner = box.value!.querySelector(".wrap")!;
   const pad = parseFloat(getComputedStyle(inner).paddingLeft);
   const edge = inner.getBoundingClientRect();
   frame.value = { w: stage.width, h: stage.height, left: edge.left - stage.left + pad, right: edge.right - stage.left - pad };
-  blocks = [...words.value!.children].map((el) => {
+  blocks.value = [...words.value!.children].map((el) => {
     const r = el.getBoundingClientRect();
     return { left: r.left - stage.left - 16, right: r.right - stage.left + 16, top: r.top - stage.top - 8, bottom: r.bottom - stage.top + 8 };
   });
@@ -100,7 +97,7 @@ function measure() {
 /** A product that would stand behind the words is not shown. */
 function look(c: Camera) {
   camera.value = c;
-  const next = new Set(lineup.filter((i) => { const r = place(i, c, frame.value); return blocks.some((b) => touches(r, b)); }).map((i) => i.item));
+  const next = new Set(lineup.filter((i) => { const r = place(i, c, frame.value); return blocks.value.some((b) => touches(r, b)); }).map((i) => i.item));
   if (next.size !== behind.value.size || [...next].some((n) => !behind.value.has(n))) behind.value = next;
 }
 /** Large files only for products that are large on the screen. */
@@ -132,9 +129,12 @@ function go(to: Camera, path: typeof fly, ms: number, wait = 0) {
   request = requestAnimationFrame(step);
 }
 const target = () => (picked.value ? close(lineup, picked.value, frame.value) : far(lineup, frame.value));
-function pick(rod: number) {
+async function pick(rod: number) {
   picked.value = picked.value === rod ? null : rod;
   pointed.value = null;
+  // The buttons have other words now, so they take another place.
+  await nextTick();
+  measure();
   go(target(), fly, 850);
 }
 
@@ -200,6 +200,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
     </div>
 
     <div class="rods" role="group" aria-label="Pick a size">
+      <p class="what">Longest side, in {{ units === "cm" ? "cm" : "inches" }}</p>
       <button v-for="r in rods" :key="r.id" type="button" :class="[`rod-${r.id}`, `len-${r.id}`]" :aria-pressed="picked === r.id" :aria-label="`${r.name}, ${plural(r.count, 'product')}`" @click="pick(r.id)">
         <span class="num">{{ r.label }}<span v-if="r.id > 3" class="unit">&nbsp;{{ units }}</span></span> <span v-if="r.id > 5" class="count num">{{ plural(r.count, "product") }}</span>
       </button>
@@ -208,7 +209,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
 </template>
 
 <style scoped>
-.lineup { position: relative; display: grid; grid-template-rows: 1fr auto; height: clamp(34rem, calc(100dvh - 9.5rem), 50rem); overflow: hidden; background: var(--rod); color: var(--on); transition: background-color 500ms, color 300ms; }
+.lineup { position: relative; display: grid; grid-template-rows: 1fr auto; height: clamp(30rem, calc(100dvh - 9.5rem), 50rem); overflow: hidden; background: var(--rod); color: var(--on); transition: background-color 500ms, color 300ms; }
 .stage { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: calc(100% - 4.25rem); overflow: hidden; }
 .thing { transition: opacity 180ms; outline: 0; cursor: pointer; }
 .thing.behind { opacity: 0; pointer-events: none; }
@@ -234,6 +235,15 @@ p { max-width: 27rem; font-size: var(--t-4); line-height: 1.45; }
 .rods [aria-pressed="true"] { box-shadow: inset 0 0.5rem 0 0 var(--on); }
 .rods button:focus-visible { outline-offset: -5px; outline-color: var(--on); box-shadow: inset 0 0 0 2px var(--rod); z-index: 1; }
 .count { font-size: var(--t-2); font-weight: 500; }
+.what { display: none; }
+
+/* A low window: the words take less height, so that the small products have room under them. */
+@media (max-height: 50rem) and (min-width: 43.76rem) {
+  .over { padding-top: clamp(1rem, 3.5vh, 1.75rem); }
+  .words { gap: 0.875rem; }
+  h1 { max-width: 17ch; font-size: clamp(2.5rem, 1.2rem + 3.2vw, 3.75rem); }
+  p { max-width: 30rem; font-size: var(--t-3); }
+}
 
 @media (max-width: 43.75rem) {
   .lineup { height: auto; grid-template-rows: auto 17rem auto; }
@@ -246,6 +256,8 @@ p { max-width: 27rem; font-size: var(--t-4); line-height: 1.45; }
   .rods { grid-row: 3; height: 7.5rem; align-items: flex-end; }
   .rods button, .rods .len-1, .rods .len-2, .rods .len-3 { flex: 1 1 0; height: calc(2.25rem + var(--len) * 0.525rem); padding: 0.5rem 0 0; align-content: start; text-align: center; font-size: 0.8125rem; }
   .rods .count, .rods .unit { display: none; }
+  /* The low stairs on the left leave room for it. */
+  .what { display: block; position: absolute; left: var(--side); top: 0.375rem; font-size: var(--t-1); font-weight: 650; }
   .rods [aria-pressed="true"] { box-shadow: inset 0 0.3rem 0 0 var(--on); }
 }
 </style>

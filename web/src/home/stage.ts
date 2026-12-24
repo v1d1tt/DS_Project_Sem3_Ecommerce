@@ -62,3 +62,22 @@ export const place = (i: LineupItem, c: Camera, f: Frame): Rect =>
   ({ left: c.x + i.x * c.s, right: c.x + (i.x + i.wide) * c.s, top: f.h - i.high * c.s, bottom: f.h });
 
 export const touches = (a: Rect, b: Rect) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+
+/** Two lines of text above a product: its name and its measure. `y` is the line under them. */
+export interface Label { name: string; at: number; y: number; anchor: "start" | "middle" | "end" }
+export const labelWidth = (name: string) => name.length * 7.4;
+export function labelBox(l: Label): Rect {
+  const w = labelWidth(l.name);
+  const left = l.anchor === "start" ? l.at : l.anchor === "end" ? l.at - w : l.at - w / 2;
+  return { left, right: left + w, top: l.y - 42, bottom: l.y - 6 };
+}
+/** The labels that touch nothing: no block, and no label before them in the list. `sure` stays in any case. */
+export function apart<T extends Label>(labels: T[], blocks: Rect[], sure?: T): T[] {
+  const taken = [...blocks];
+  return labels.filter((l) => {
+    const box = labelBox(l);
+    if (l !== sure && taken.some((b) => touches(b, box))) return false;
+    taken.push(box);
+    return true;
+  });
+}
