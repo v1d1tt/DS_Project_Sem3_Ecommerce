@@ -183,3 +183,19 @@ used.describe("on a small touch phone", () => {
     expect(faults).toEqual([]);
   });
 });
+
+test("in high contrast colours the measures and the chosen button can be read", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari has no high contrast colours.");
+  await page.emulateMedia({ forcedColors: "active", colorScheme: "dark" });
+  const colours = (selector: string) => page.locator(selector).first().evaluate((e) => {
+    const { fill, color, backgroundColor } = getComputedStyle(e);
+    return { fill, color, backgroundColor, text: getComputedStyle(document.body).color };
+  });
+  for (const [path, text] of [["/", ".marks text"], ["/p/ambrose-spindle-armchair", ".stage text"]] as const) {
+    await ready(page, path, "");
+    const { fill, text: ink } = await colours(text);
+    expect(fill, `${path}: a measure in the colour of all text`).toBe(ink);
+  }
+  const { color, backgroundColor } = await colours('[aria-pressed="true"]');
+  expect(color).not.toBe(backgroundColor);
+});

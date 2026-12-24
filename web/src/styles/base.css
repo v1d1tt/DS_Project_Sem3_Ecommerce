@@ -91,6 +91,15 @@ select.input { appearance: none; padding-right: 2.25rem; background: #fff url(".
 html:has([data-foot]) { --foot: 4.5rem; scroll-padding-bottom: 6rem; }
 @media print { .no-print { display: none !important; } }
 
+/* High contrast: the system gives the colours. Drawings must take them by hand, rods keep their own colour,
+   and what is chosen looks like selected text. */
+@media (forced-colors: active) {
+  svg, svg[class*="rod-"], svg [class*="rod-"] { --ink: CanvasText; --on: CanvasText; --soft: CanvasText; --line: GrayText; --line-2: GrayText; }
+  .size .bar { forced-color-adjust: none; }
+  :is(.colours, .sizes, .shoes) label, .kinds button, .thumbs button { border: 1px solid; }
+  :is(a, button, label).on, .units .on, [aria-pressed="true"] { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+}
+
 /* A finger needs 44 px. The drawing stays as it is; only the part that takes the tap grows. */
 @media (pointer: coarse) {
   summary { min-height: var(--tap); }
