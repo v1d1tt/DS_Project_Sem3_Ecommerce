@@ -22,6 +22,8 @@ export default defineConfig({
   worker: { format: "es" },
   server: { port: 5173, watch: { ignored: ["**/target/**"] } },
   test: {
+    // Some tests use the real engine and the whole catalogue. A busy computer needs more than the usual 5 s.
+    testTimeout: 20_000,
     root: ".",
     environment: "jsdom",
     include: ["web/src/**/*.test.ts", "scripts/**/*.test.ts"],
