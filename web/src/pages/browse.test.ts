@@ -84,6 +84,17 @@ describe("a list", () => {
     const { page } = await open("/d/kitchen?price=-1999");
     expect([page.get(".chips li").text(), (page.findAll(".side .fields input")[1]!.element as HTMLInputElement).value]).toEqual(["Up to $19.99", "19.99"]);
   });
+  it("keeps the choice between photos and scale for the next list, and the address goes first", async () => {
+    const pressed = (page: Awaited<ReturnType<typeof open>>["page"]) => page.get(".views [aria-pressed=true]").text();
+    const first = await open("/d/furniture");
+    expect(pressed(first.page)).toBe("Photos");
+    await first.press("To scale");
+    expect([pressed(first.page), first.at()]).toEqual(["To scale", "/d/furniture?view=scale"]);
+    const next = await open("/d/lighting");
+    expect(pressed(next.page)).toBe("To scale");
+    await next.press("Photos");
+    expect([pressed(next.page), pressed((await open("/deals")).page), pressed((await open("/deals?view=scale")).page)]).toEqual(["Photos", "Photos", "To scale"]);
+  });
 });
 
 describe("the space planner", () => {
@@ -122,9 +133,23 @@ describe("the home page", () => {
     expect(button()).toMatch(/^See \d+ products that fit$/);
     expect(button()).not.toBe(before);
   });
+  it("shows the deals on one shelf from the largest down, each with its old price", async () => {
+    const { page } = await open("/");
+    expect(page.findAll("[aria-labelledby=deals] .shelf")).toHaveLength(1);
+    const labels = page.findAll("[aria-labelledby=deals] .label");
+    expect(labels).toHaveLength(6);
+    for (const label of labels) expect(label.text()).toMatch(/cm.*\$[\d,.]+, was \$[\d,.]+/);
+    const rods = labels.map((l) => Number(l.classes().find((c) => c.startsWith("rod-"))!.slice(4)));
+    expect(rods).toEqual([...rods].sort((a, b) => b - a));
+  });
 });
 
 describe("a product page", () => {
+  it("puts a ceiling light only next to things of the size of a room", async () => {
+    const { page, press } = await open("/p/seaglass-pendant");
+    await press("Next to");
+    expect(page.findAll(".things button").map((b) => b.text())).toEqual(["You", "Door"]);
+  });
   it("offers a colour again when its stock is back", async () => {
     await apply({ type: "stock", sku: "122028-gold", count: 0 });
     const { page } = await open("/p/round-mirror-with-shelf");

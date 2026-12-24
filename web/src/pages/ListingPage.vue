@@ -14,6 +14,7 @@ import type { Query, Sort } from "../engine/types";
 import type { ListingPage } from "../router";
 import { plural } from "../shop/format";
 import { usePage } from "../shop/page";
+import { listView } from "../shop/prefs";
 import { noFilters, SORTS, writeQuery } from "../shop/query";
 
 const page = usePage<ListingPage>();
@@ -24,7 +25,8 @@ const name = String(route.name);
 /** What the page itself sets. The shopper cannot take it away here, so it is no filter. */
 const fixed = new Set<string>([...(page.value.place.department ? ["category"] : []), ...(name === "deals" ? ["sale"] : []), ...(name === "new" ? ["is_new"] : [])]);
 const chips = computed(() => chipsOf(page.value.query, page.value.listing, fixed));
-const scaled = computed(() => route.query.view === "scale");
+/** What the address says, or else what the shopper chose last. */
+const scaled = computed(() => route.query.view === "scale" || (!route.query.view && listView.value === "scale"));
 const usual: Sort = name === "new" ? "newest" : "best";
 /** With no words to match, the best match is what sells most. */
 const sorts = computed(() => SORTS.filter((s) => s.id !== (page.value.query.text ? "" : "popular")).map((s) => (s.id === "best" && !page.value.query.text ? { ...s, name: "Most popular" } : s)));
@@ -60,7 +62,7 @@ function widen(q: Query) {
   return change((now) => Object.assign(now, q));
 }
 const clear = () => change((q) => { q.filters = { ...noFilters(), category: page.value.place.category ? q.filters.category : [] }; for (const r of page.value.listing.readings) q.text = cut(q.text, r.phrase); });
-const view = (scale: boolean) => { const to = address(() => undefined); if (page.value.query.page > 1) to.query.page = page.value.query.page; if (scale) to.query.view = "scale"; else delete to.query.view; void router.replace(to); };
+const view = (scale: boolean) => { listView.value = scale ? "scale" : "photos"; const to = address(() => undefined); if (page.value.query.page > 1) to.query.page = page.value.query.page; if (scale) to.query.view = "scale"; else delete to.query.view; void router.replace(to); };
 const pageLink = (n: number) => address((q) => { q.page = n; });
 
 // The filters are one part: a column on wide screens, a sheet on small ones.

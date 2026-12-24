@@ -1,4 +1,4 @@
-// Choices the browser remembers: units, the visitor's own space, the size of the screen.
+// Choices the browser remembers: units, how lists look, the visitor's own space, the size of the screen.
 import { onMounted, ref, watch, type Ref } from "vue";
 import type { Address, Space } from "../engine/types";
 
@@ -23,6 +23,8 @@ function kept<T>(key: string, first: T): Ref<T> & { read: () => void } {
 }
 
 export const units = kept<Units>("units", "cm");
+/** Lists of products as photos, or all at one scale. */
+export const listView = kept<"photos" | "scale">("view", "photos");
 export const space = kept<Space>("space", { w: null, d: null, h: null });
 /** Screen dots in one real millimetre, from the bank card test. Null until the visitor measures the screen. */
 export const dotsPerMm = kept<number | null>("screen", null);
@@ -36,7 +38,7 @@ export const hasSpace = () => space.value.w !== null || space.value.d !== null |
 
 const read = ref(false);
 export function readPrefs() {
-  for (const pref of [units, space, dotsPerMm, bodyHeight, buyer]) pref.read();
+  for (const pref of [units, listView, space, dotsPerMm, bodyHeight, buyer]) pref.read();
   read.value = true;
 }
 /** Runs `work` when the part is mounted and the browser's copy is read. On the first page that is a moment after onMounted. */

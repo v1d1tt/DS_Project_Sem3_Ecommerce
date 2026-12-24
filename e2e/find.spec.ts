@@ -155,6 +155,12 @@ test("the view to scale draws every product at one scale", async ({ page }) => {
   });
   expect(scales.length).toBeGreaterThan(10);
   expect(Math.max(...scales) / Math.min(...scales)).toBeLessThan(1.01);
+
+  // The next list opens the same way, also after a new start of the browser.
+  await visit(page, "/d/lighting");
+  await expect(page.getByRole("button", { name: "To scale" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Photos", exact: true }).click();
+  await expect(list(page).getByRole("article").first()).toBeVisible();
 });
 
 test("an empty result says which limit is in the way and offers a way out", async ({ page }) => {
