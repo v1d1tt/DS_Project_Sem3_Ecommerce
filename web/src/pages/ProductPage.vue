@@ -14,6 +14,7 @@ import NextTo from "../product/NextTo.vue";
 import Rod from "../product/Rod.vue";
 import Reviews from "../product/Reviews.vue";
 import Stage from "../product/Stage.vue";
+import { useBox } from "../product/useBox";
 import type { ProductPage } from "../router";
 import { photoFor } from "../product/facts";
 import { category, classOf, department } from "../shop/catalogue";
@@ -76,6 +77,11 @@ watch(view, async (v) => {
 watch(VIEWS, (all) => { if (!all.some((v) => v.id === view.value)) view.value = "photo"; });
 
 const box = useTemplateRef<InstanceType<typeof BuyBox>>("box");
+/** The height of the right column. One that is higher than the window must scroll, or its lower end is out of reach. */
+const side = ref<HTMLElement>();
+const column = useBox(side);
+// Not in the template: the finished page would get a style attribute.
+watch(() => column.h, (h) => side.value?.style.setProperty("--high", `${h}px`));
 const buying = ref(true);
 let watcher: IntersectionObserver | undefined;
 onMounted(() => {
@@ -111,7 +117,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
             </li>
           </ul>
         </section>
-        <div class="right"><BuyBox ref="box" :card="card" :detail="detail" :colour="colour" :size="size" :choices="choices" @colour="(id) => pick({ colour: id })" @size="(id) => pick({ size: id })" /></div>
+        <div ref="side" class="right"><BuyBox ref="box" :card="card" :detail="detail" :colour="colour" :size="size" :choices="choices" @colour="(id) => pick({ colour: id })" @size="(id) => pick({ size: id })" /></div>
         <Details class="text" :card="card" :detail="detail" :size="own" />
       </div>
       <Reviews class="part" :card="card" :detail="detail" />
@@ -143,7 +149,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 .thumbs .scene img { object-fit: cover; }
 .thumbs button:hover { box-shadow: 0 0 0 2px var(--line-2); }
 .thumbs [aria-current="true"] { box-shadow: 0 0 0 3px var(--ink) !important; }
-.right { grid-area: 1 / 2 / span 2; position: sticky; top: 1.25rem; padding-bottom: 1rem; }
+.right { grid-area: 1 / 2 / span 2; position: sticky; top: min(1.25rem, calc(100dvh - var(--high, 0px) - 6rem)); padding-bottom: 1rem; }
 .text { margin-top: 3rem; }
 .part { margin-top: clamp(3rem, 6vw, 5rem); }
 .bar { position: sticky; bottom: 0; z-index: 25; background: #fff; border-top: 2px solid var(--ink); margin-top: 2rem; }

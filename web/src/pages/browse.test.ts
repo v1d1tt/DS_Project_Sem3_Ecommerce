@@ -10,7 +10,7 @@ import { makeRouter } from "../router";
 import { setPage, type Tools } from "../shop/page";
 import type { ProductDetail } from "../shop/product";
 import { messages } from "../shop/say";
-import { engine, shop } from "../shop/store";
+import { apply, engine, shop } from "../shop/store";
 
 // The pages with the built engine and the real catalogue. The engine answers here and not in a worker.
 initSync({ module: Uint8Array.from(atob(wasm.split(",")[1]!), (c) => c.charCodeAt(0)) });
@@ -18,10 +18,14 @@ class Port {
   onmessage?: (event: { data: unknown }) => void;
   engine = new Engine(catalog) as unknown as Record<string, (...args: unknown[]) => unknown>;
   postMessage({ id, method, args }: Request) {
-    queueMicrotask(() => this.onmessage!({ data: { id, ok: true, value: this.engine[method]!(...args) } }));
+    const copy = structuredClone(args);
+    queueMicrotask(() => this.onmessage!({ data: { id, ok: true, value: this.engine[method]!(...copy) } }));
   }
 }
-vi.mock("idb-keyval", () => ({ get: async () => undefined, set: async () => {} }));
+vi.mock("idb-keyval", () => {
+  const disk = new Map<string, unknown>();
+  return { get: async (key: string) => disk.get(key), set: async (key: string, value: unknown) => { disk.set(key, value); } };
+});
 const files = import.meta.glob<string>("../../public/data/p/*.json", { query: "?raw", import: "default" });
 
 class Watcher { observe() {} disconnect() {} }
@@ -30,6 +34,7 @@ vi.stubGlobal("ResizeObserver", Watcher);
 vi.stubGlobal("IntersectionObserver", Watcher);
 vi.stubGlobal("matchMedia", () => ({ matches: false }));
 vi.stubGlobal("scrollTo", () => {});
+Object.assign(SVGElement.prototype, { getScreenCTM: () => ({ a: 1, e: 0 }) });
 enableAutoUnmount(afterEach);
 
 const tools: Tools = { engine, json: async <T>(path: string) => JSON.parse(await files[`../../public${path}`]!()) as T };
@@ -107,22 +112,46 @@ describe("the space planner", () => {
   });
 });
 
+describe("the home page", () => {
+  it("counts again after another width", async () => {
+    const { page } = await open("/");
+    const button = () => page.get(".band button[type=submit]").text();
+    const before = button();
+    await page.get(".band .space input").setValue("30");
+    await flushPromises();
+    expect(button()).toMatch(/^See \d+ products that fit$/);
+    expect(button()).not.toBe(before);
+  });
+});
+
 describe("a product page", () => {
+  it("offers a colour again when its stock is back", async () => {
+    await apply({ type: "stock", sku: "122028-gold", count: 0 });
+    const { page } = await open("/p/round-mirror-with-shelf");
+    const gold = () => page.findAll(".colours label").find((l) => l.text().startsWith("Gold"))!;
+    expect(gold().text()).toBe("Gold, sold out");
+    await apply({ type: "stock", sku: "122028-gold", count: 5 });
+    await flushPromises();
+    expect([gold().text(), gold().classes("gone")]).toEqual(["Gold", false]);
+  });
+  it("has one element with the name of the photo when a card under it opens", async () => {
+    const { page } = await open("/p/meridian-ridged-suitcase");
+    await page.get(".row .name a").trigger("click");
+    const named = page.findAll<HTMLElement>("[style*='view-transition-name']").map((e) => [e.classes("tile"), e.element.style.getPropertyValue("view-transition-name")]);
+    expect(named).toEqual([[false, "none"], [true, "product-photo"]]);
+  });
   it("gives a larger size the colour of its own length", async () => {
     const { page } = await open("/p/meridian-ridged-suitcase?size=large");
     expect([page.get(".buy .size").text(), page.get(".buy .size").classes("rod-7"), page.get(".product").classes("rod-7")]).toEqual(["78 cm", true, true]);
   });
   it("puts the number in the cart that it shows", async () => {
-    const { page, press } = await open("/p/clover-ceramic-garden-stool");
-    const stock = page.findAll(".colours label");
+    // Of the light blue one only four are left.
+    const { page, press } = await open("/p/clover-ceramic-garden-stool?colour=grey");
     await page.get(".buy .qty input").setValue("9");
-    for (const label of stock) {
-      await label.get("input").trigger("change");
-      await flushPromises();
-      if (page.get(".stock").text().startsWith("Only")) break;
-    }
+    await page.get("input[value=light-blue]").trigger("change");
+    await vi.waitFor(() => expect(page.get(".stock").text()).toBe("Only 4 left"));
     const shown = Number((page.get(".buy .qty input").element as HTMLInputElement).value);
-    expect(shown).toBeLessThan(9);
+    expect(shown).toBe(4);
     await press("Add to cart");
     expect([shop.value!.cart.count, messages.value.at(-1)!.text]).toEqual([shown, "Clover ceramic garden stool is in your cart."]);
   });

@@ -28,6 +28,11 @@ const sizes = computed(() => (detail.scale ? detail.sizes : [...detail.sizes].so
 const own = computed(() => detail.sizes.find((s) => s.id === size) ?? null);
 const chosen = computed(() => choices?.find((c) => c.colour === shade.value.id && c.size === size) ?? null);
 const leftOf = (id: string) => choices?.find((c) => c.colour === shade.value.id && c.size === id)?.left ?? 1;
+/** The stock right now. Until it is here, the stock from the time when the page was made. */
+function gone(c: Card["colours"][number]): boolean {
+  const own = choices?.filter((x) => x.colour === c.id);
+  return own?.length ? own.every((x) => x.left === 0) : c.stock === "out";
+}
 const price = computed(() => chosen.value?.price ?? own.value?.price ?? card.price);
 const was = computed(() => (chosen.value ? chosen.value.was : own.value && card.price_from ? null : card.was));
 const real = computed(() => own.value ?? detail.size);
@@ -101,9 +106,9 @@ defineExpose({ add, price, was, out });
     <fieldset v-if="card.colours.length > 1" class="group">
       <legend><span class="label">Colour</span> {{ shade.name }}</legend>
       <div class="colours">
-        <label v-for="(c, i) in card.colours" :key="c.id" :class="{ on: i === colour, gone: c.stock === 'out' }" :title="c.name">
+        <label v-for="(c, i) in card.colours" :key="c.id" :class="{ on: i === colour, gone: gone(c) }" :title="c.name">
           <input class="hide" type="radio" name="colour" :value="c.id" :checked="i === colour" @change="emit('colour', c.id)" />
-          <Photo :photo="c.photo" alt="" sizes="64px" /><span class="hide">{{ c.name }}{{ c.stock === "out" ? ", sold out" : "" }}</span>
+          <Photo :photo="c.photo" alt="" sizes="64px" /><span class="hide">{{ c.name }}{{ gone(c) ? ", sold out" : "" }}</span>
         </label>
       </div>
     </fieldset>
