@@ -15,5 +15,6 @@ if (!existsSync(installed) || statSync("package-lock.json").mtimeMs > statSync(i
   const { status } = spawnSync("npm", ["ci", "--no-audit", "--no-fund", "--loglevel=error"], { stdio: "inherit", shell });
   if (status !== 0) process.exit(status ?? 1);
 }
-const open = process.stdout.isTTY && !process.env.CI ? ["--open"] : [];
-process.exit(spawnSync("npx", ["vite", ...open, ...process.argv.slice(2)], { stdio: "inherit", shell }).status ?? 0);
+// In this process: one start less to wait for, and a stop of npm start also stops the store.
+if (process.stdout.isTTY && !process.env.CI) process.argv.push("--open");
+await import("../node_modules/vite/bin/vite.js");
