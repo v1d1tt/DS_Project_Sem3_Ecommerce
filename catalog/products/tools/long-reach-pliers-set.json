@@ -1,0 +1,95 @@
+{
+  "item": 191056,
+  "name": "Long reach pliers set",
+  "maker": "Gripstone",
+  "category": "hand-tools",
+  "price": 26,
+  "added": "2026-11-23",
+  "summary": "Three thin, long pliers with straight, half-bent and right-angle noses.",
+  "description": "These reach past hoses and into gaps where fingers and short pliers do not go. Pick the nose by the angle of the gap: straight, half bent or bent square. The dipped handles stay warm and grippy in a cold garage.",
+  "highlights": [
+    "Three nose angles",
+    "Long thin shanks for tight gaps",
+    "Dipped handles"
+  ],
+  "size": {
+    "w": 7.5,
+    "d": 29,
+    "h": 5,
+    "kg": 0.86
+  },
+  "photoWidth": 28,
+  "materials": [
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 3
+  },
+  "specs": {
+    "Pieces": "3",
+    "Length": "{28cm} each",
+    "Noses": "Straight, 45 and 90 degrees"
+  },
+  "keywords": [
+    "needle nose pliers",
+    "long nose",
+    "mechanic",
+    "retrieval",
+    "car repair"
+  ],
+  "colours": [
+    {
+      "name": "Black handles",
+      "family": "black",
+      "swatch": "#1c1c1c",
+      "stock": 39,
+      "source": "B07TWFCV44",
+      "photos": [
+        {
+          "file": "black-handles-1",
+          "kind": "main",
+          "source": "89/8993d0a8.jpg"
+        },
+        {
+          "file": "black-handles-2",
+          "kind": "angle",
+          "note": "the straight pair held open",
+          "source": "31/3199bf2d.jpg"
+        },
+        {
+          "file": "black-handles-3",
+          "kind": "angle",
+          "note": "the bent pair on its own",
+          "source": "31/3163f7c9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Saved a ring",
+      "text": "Fished an earring out of the drain pipe with the bent one.",
+      "name": "Rosa M.",
+      "date": "2026-04-18"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Some flex",
+      "text": "They flex a little if you squeeze hard. For picking and placing they are just right.",
+      "name": "Olu O.",
+      "date": "2026-07-07"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Longer than expected",
+      "text": "Measure your drawer. They are longer than my forearm is used to.",
+      "name": "Henrik D.",
+      "date": "2026-12-03"
+    }
+  ]
+}

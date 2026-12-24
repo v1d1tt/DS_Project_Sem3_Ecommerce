@@ -1,0 +1,100 @@
+{
+  "item": 163048,
+  "name": "Buttercup Mary Jane",
+  "maker": "Cobbe",
+  "category": "smart-shoes",
+  "price": 36,
+  "added": "2025-02-20",
+  "summary": "A yellow children's Mary Jane with a scalloped edge and a red flower strap.",
+  "description": "Bright yellow with a wavy edge round the opening and a small red flower on the strap. The touch fastening under the flower means a child can do it up without help. A crepe-look sole keeps it flexible. Yellow leather shows knocks, so keep a cloth near the door.",
+  "highlights": [
+    "One touch-fastening strap",
+    "Scalloped edge and flower",
+    "Flexible crepe-look sole"
+  ],
+  "size": {
+    "w": 7,
+    "d": 19,
+    "h": 8
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "kids"
+  },
+  "specs": {
+    "Fastening": "Strap",
+    "Toe": "Round",
+    "Sole": "Tan, crepe look"
+  },
+  "care": "Wipe clean and use a neutral leather cream.",
+  "keywords": [
+    "girls shoes",
+    "party shoes",
+    "yellow shoes",
+    "strap shoes",
+    "kids mary janes",
+    "flower girl"
+  ],
+  "scale": "eu-kids",
+  "colours": [
+    {
+      "name": "Sunflower",
+      "family": "yellow",
+      "swatch": "#f3c40c",
+      "stock": [
+        12,
+        3,
+        13,
+        13,
+        3,
+        11,
+        14
+      ],
+      "source": "B0721DL6KF",
+      "photos": [
+        {
+          "file": "sunflower-1",
+          "kind": "main",
+          "source": "cd/cd475893.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "sunflower-2",
+          "kind": "detail",
+          "note": "showing the sole",
+          "source": "b6/b60a4715.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Her wedding shoes",
+      "text": "She was a flower girl in them and has worn them weekly since. Very easy strap.",
+      "name": "Megan D.",
+      "date": "2026-06-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Scuffs show",
+      "text": "Gorgeous colour but the toes mark after one playground visit. A wipe sorts most of it.",
+      "name": "Ayesha S.",
+      "date": "2026-10-14"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Low across the instep",
+      "text": "My daughter has high feet and the strap only just closes.",
+      "name": "Peter J.",
+      "date": "2026-03-18"
+    }
+  ]
+}

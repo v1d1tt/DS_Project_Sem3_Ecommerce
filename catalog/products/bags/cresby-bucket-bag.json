@@ -1,0 +1,106 @@
+{
+  "item": 172031,
+  "name": "Cresby bucket bag",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 119,
+  "added": "2025-03-28",
+  "summary": "A suede and leather drawstring bucket with fringed tassels.",
+  "description": "The lower half of Cresby is grained leather and the collar is suede, joined in a shallow V. A drawstring with tassels closes the neck, and a flat rectangular base lets it stand on a table. There is a slip pocket and a zip pocket inside, so keys do not sink to the bottom.",
+  "highlights": [
+    "Flat base that stands up",
+    "One slip and one zip pocket",
+    "Handle and shoulder strap"
+  ],
+  "size": {
+    "w": 22,
+    "d": 13,
+    "h": 25,
+    "kg": 0.42
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "leather",
+    "suede"
+  ],
+  "specs": {
+    "Outer": "Leather and suede",
+    "Closure": "Drawstring",
+    "Hardware": "Gold tone"
+  },
+  "care": "Brush the suede when dry. Keep away from heavy rain.",
+  "keywords": [
+    "drawstring bag",
+    "suede bag",
+    "crossbody bucket",
+    "shoulder bag",
+    "boho bag"
+  ],
+  "colours": [
+    {
+      "name": "Tobacco",
+      "family": "brown",
+      "swatch": "#96582c",
+      "stock": 16,
+      "source": "B06VT332WS",
+      "photos": [
+        {
+          "file": "tobacco-1",
+          "kind": "main",
+          "source": "f7/f785d897.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "tobacco-2",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "4f/4f3ae406.jpg"
+        },
+        {
+          "file": "tobacco-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "c7/c75fda6e.jpg"
+        },
+        {
+          "file": "tobacco-4",
+          "kind": "detail",
+          "note": "open at the top to show the lining",
+          "source": "08/08c7ecdf.jpg"
+        },
+        {
+          "file": "tobacco-5",
+          "kind": "detail",
+          "note": "the flat leather base",
+          "source": "72/72935c76.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Soft and roomy enough",
+      "text": "It takes my full purse, glasses case and phone. The suede has a nice nap to it.",
+      "name": "Valentina P.",
+      "date": "2026-10-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Keep it out of rain",
+      "text": "The suede top darkens when wet and takes a day to come back. A protector spray helped.",
+      "name": "Hiro S.",
+      "date": "2026-05-14"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Bigger than the photo suggested",
+      "text": "I thought it would be a tiny evening thing. It is a real everyday size, which suits me.",
+      "name": "Dana K.",
+      "date": "2026-03-27"
+    }
+  ]
+}

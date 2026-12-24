@@ -1,0 +1,133 @@
+{
+  "item": 163071,
+  "name": "Cloister penny loafer",
+  "maker": "Pacewell",
+  "category": "smart-shoes",
+  "price": 65,
+  "added": "2026-04-05",
+  "summary": "A suede penny loafer with a stitched apron toe and a stacked low heel.",
+  "description": "Soft suede, a saddle strap across the front and a pale welt around the sole. It is the shoe for a warm office or a summer wedding, worn with trousers that end at the ankle. Suede hates puddles, so treat it first and leave it at home in heavy rain.",
+  "highlights": [
+    "Suede upper",
+    "Penny strap and apron toe",
+    "Stacked heel"
+  ],
+  "size": {
+    "w": 10,
+    "d": 29,
+    "h": 9
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "suede",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Suede",
+    "Fastening": "Slip on",
+    "Heel": "Low stacked"
+  },
+  "care": "Brush the suede and use a protector spray.",
+  "keywords": [
+    "loafers",
+    "slip on shoes",
+    "driving shoes",
+    "summer shoes",
+    "suede shoes",
+    "moccasin"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Stone",
+      "family": "beige",
+      "swatch": "#b4a68b",
+      "stock": [
+        20,
+        17,
+        15,
+        14,
+        5,
+        6,
+        0
+      ],
+      "source": "B0779WP95Z",
+      "photos": [
+        {
+          "file": "stone-1",
+          "kind": "main",
+          "source": "d8/d82f4706.jpg"
+        },
+        {
+          "file": "stone-2",
+          "kind": "scene",
+          "note": "worn with dark turned up trousers",
+          "source": "c2/c21a6445.jpg"
+        },
+        {
+          "file": "stone-3",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "39/39b3fce3.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Chocolate",
+      "family": "brown",
+      "swatch": "#3a2012",
+      "stock": [
+        11,
+        16,
+        0,
+        10,
+        3,
+        2,
+        13
+      ],
+      "source": "B0779X1J4W",
+      "photos": [
+        {
+          "file": "chocolate-1",
+          "kind": "main",
+          "source": "85/854894eb.jpg"
+        },
+        {
+          "file": "chocolate-2",
+          "kind": "scene",
+          "note": "worn with tan chinos",
+          "source": "fb/fbc76ba0.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sockless comfort",
+      "text": "Good with no-show socks. The stone colour marks, so I bought a brush.",
+      "name": "Mehdi Z.",
+      "date": "2026-06-29"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Easy to dress",
+      "text": "The dark brown goes with everything I own.",
+      "name": "Ben W.",
+      "date": "2026-09-30"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Snug when new",
+      "text": "Tight over the top for a week, then the suede gave.",
+      "name": "Ruben A.",
+      "date": "2026-12-03"
+    }
+  ]
+}

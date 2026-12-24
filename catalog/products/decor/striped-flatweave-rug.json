@@ -1,0 +1,199 @@
+{
+  "item": 121012,
+  "name": "Striped flatweave rug",
+  "maker": "store",
+  "category": "rugs",
+  "price": 119,
+  "added": "2025-05-16",
+  "summary": "A thin woven rug with two-tone stripes and a twisted fringe at each short end.",
+  "description": "This is a dhurrie, so there is no pile: the stripes are woven right through and the rug can be turned over. It lies low enough for most doors to swing across it. Put a pad under it, because a flat weave this light will creep on a wooden floor.",
+  "highlights": [
+    "Woven by hand, mostly wool",
+    "Reversible",
+    "Twisted fringe on the short ends"
+  ],
+  "size": {
+    "w": 152.4,
+    "d": 228.6,
+    "h": 0.6,
+    "kg": 4.99
+  },
+  "photoWidth": 250,
+  "materials": [
+    "wool",
+    "cotton",
+    "polyester"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Weave": "Hand woven flatweave",
+    "Fibre": "82% wool, 10% cotton, 8% other",
+    "Origin": "India",
+    "Care": "Vacuum, professional cleaning"
+  },
+  "keywords": [
+    "dhurrie",
+    "kilim",
+    "flat weave rug",
+    "striped carpet",
+    "farmhouse rug",
+    "area rug",
+    "fringed rug"
+  ],
+  "sizes": [
+    {
+      "name": "Medium",
+      "w": 152.4,
+      "d": 228.6,
+      "h": 0.6,
+      "kg": 4.99,
+      "price": 119
+    },
+    {
+      "name": "Small",
+      "w": 121.9,
+      "d": 198.1,
+      "h": 0.6,
+      "kg": 3.5,
+      "price": 85
+    },
+    {
+      "name": "Large",
+      "w": 243.8,
+      "d": 320,
+      "h": 0.6,
+      "kg": 11.2,
+      "price": 259
+    }
+  ],
+  "colours": [
+    {
+      "name": "Orange",
+      "family": "orange",
+      "swatch": "#c8622f",
+      "stock": [
+        15,
+        15,
+        0
+      ],
+      "source": "B075ZDWPQF",
+      "model": "B075ZDWPQF",
+      "photos": [
+        {
+          "file": "orange-1",
+          "kind": "main",
+          "source": "40/40f7017e.jpg"
+        },
+        {
+          "file": "orange-2",
+          "kind": "scene",
+          "note": "beside a dark sofa",
+          "source": "a0/a08a2f07.jpg"
+        },
+        {
+          "file": "orange-3",
+          "kind": "detail",
+          "note": "close view of the stripes",
+          "source": "66/66430dc3.jpg"
+        },
+        {
+          "file": "orange-4",
+          "kind": "detail",
+          "note": "with one corner rolled back",
+          "source": "ac/ac154438.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#2c3f6e",
+      "stock": [
+        2,
+        3,
+        18
+      ],
+      "source": "B075Z8GZ4Z",
+      "model": "B075Z8GZ4Z",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "16/1601014b.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "navy-2",
+          "kind": "scene",
+          "note": "beside a dark sofa",
+          "source": "b9/b951cbad.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "detail",
+          "note": "close view of the stripes",
+          "source": "4f/4f1b33d1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Olive",
+      "family": "green",
+      "swatch": "#6f7a28",
+      "stock": [
+        19,
+        6,
+        2
+      ],
+      "source": "B075Z8HXVK",
+      "model": "B075Z8HXVK",
+      "photos": [
+        {
+          "file": "olive-1",
+          "kind": "main",
+          "source": "0b/0bba5b56.jpg"
+        },
+        {
+          "file": "olive-2",
+          "kind": "scene",
+          "note": "beside a dark sofa",
+          "source": "f9/f99bcf04.jpg"
+        },
+        {
+          "file": "olive-3",
+          "kind": "detail",
+          "note": "close view of the stripes",
+          "source": "e7/e7510382.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Goes under the dining table",
+      "text": "Chairs slide over it without catching, which the old shag never allowed. The orange is warm, not loud.",
+      "name": "Hanne V.",
+      "date": "2026-07-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Use a pad",
+      "text": "Without a pad it walked half way across the hall in a week. With one it stays put. Nice weave.",
+      "name": "Kwame A.",
+      "date": "2026-09-02"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Thinner than I thought",
+      "text": "It is closer to a heavy tablecloth than a carpet. Fine in summer, cold on the feet in November.",
+      "name": "Petra S.",
+      "date": "2026-11-20"
+    }
+  ]
+}

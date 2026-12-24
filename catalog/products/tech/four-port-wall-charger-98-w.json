@@ -1,0 +1,94 @@
+{
+  "item": 153015,
+  "name": "Four-port wall charger, 98 W",
+  "maker": "Nodewell",
+  "category": "power-cables",
+  "price": 39,
+  "was": 49,
+  "added": "2026-08-28",
+  "summary": "A white charger with two USB-C and two USB-A sockets.",
+  "description": "One wall socket, four devices. The top USB-C port gives up to 60 W for a small laptop, the second gives 18 W for a phone or tablet, and two USB-A ports give 10 W each for older leads. It is a white block that stands proud of the wall by about {8cm}. Cables are not included, and the pins are the US type.",
+  "highlights": [
+    "USB-C ports of 60 W and 18 W",
+    "Two USB-A ports of 10 W",
+    "Folding US plug"
+  ],
+  "size": {
+    "w": 2.9,
+    "d": 8.1,
+    "h": 8,
+    "kg": 0.25
+  },
+  "photoWidth": 6.4,
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "specs": {
+    "Total": "98 W",
+    "Ports": "2 USB-C, 2 USB-A",
+    "Plug": "US, folding"
+  },
+  "keywords": [
+    "wall charger",
+    "usb c charger",
+    "laptop charger",
+    "multi port charger",
+    "gan charger",
+    "power adapter"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#eeeeec",
+      "stock": 0,
+      "source": "B087MFJY22",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "53/53688c36.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "in a wall socket feeding a phone and tablet",
+          "source": "11/11e85d6d.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "the four ports seen head on",
+          "source": "c1/c12b146c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cleared the bedside",
+      "text": "Three chargers became one. The laptop charges while the phone does.",
+      "name": "Leila H.",
+      "date": "2026-08-23"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Blocks the other socket",
+      "text": "It is tall enough to cover the outlet below on my wall plate.",
+      "name": "Gus P.",
+      "date": "2026-06-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Warm but fine",
+      "text": "Gets warm with all four in use. No complaints after two months.",
+      "name": "Mei C.",
+      "date": "2026-10-25"
+    }
+  ]
+}

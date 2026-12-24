@@ -1,0 +1,57 @@
+/* Colour means size. Ten rods, one for each size class. The length of a block decides its colour. */
+@property --z { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+:root {
+  /* The least height of a small control, and of a line in a list of controls. 44 px for a finger. */
+  --tap: 2.5rem;
+  --tap-row: 2rem;
+  --rod-1: #e6dcc6; --on-1: #1d1a22; --wash-1: #f6f1e6; --deep-1: #cfc2a5;
+  --rod-2: #d2372a; --on-2: #ffffff; --wash-2: #fbdfda; --deep-2: #ab2519;
+  --rod-3: #8fc241; --on-3: #1d1a22; --wash-3: #e4f0cc; --deep-3: #74a52b;
+  --rod-4: #7f2b7a; --on-4: #ffffff; --wash-4: #efdcee; --deep-4: #621c5e;
+  --rod-5: #ffc826; --on-5: #1d1a22; --wash-5: #ffeeb5; --deep-5: #e3a900;
+  --rod-6: #0f5f46; --on-6: #ffffff; --wash-6: #d0e6dc; --deep-6: #084632;
+  --rod-7: #1d1a22; --on-7: #ffffff; --wash-7: #e3e1e8; --deep-7: #000000;
+  --rod-8: #7c4727; --on-8: #ffffff; --wash-8: #eeddd0; --deep-8: #5f3317;
+  --rod-9: #2456c0; --on-9: #ffffff; --wash-9: #d8e3f9; --deep-9: #173f97;
+  --rod-10: #f57d22; --on-10: #1d1a22; --wash-10: #ffe0c6; --deep-10: #d86209;
+
+  --ink: #1d1a22;
+  --ink-2: #38333f;
+  --soft: #5a5463;
+  --line: #d9d7df;
+  --line-2: #b5b1bf;
+  --ground: #ffffff;
+  --ground-2: #f4f3f6;
+  --good: #0f5f46;
+  --bad: #b3261e;
+
+  --font: "National Park Variable", "National Park Fallback", Arial, sans-serif;
+  --t-1: 0.8125rem; --t-2: 0.875rem; --t-3: 1rem; --t-4: 1.125rem; --t-5: 1.375rem;
+  --t-6: clamp(1.5rem, 1.25rem + 1vw, 1.875rem);
+  --t-7: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+  --t-8: clamp(2.5rem, 1.4rem + 4.6vw, 5.25rem);
+
+  --r: 3px;
+  --side: clamp(1rem, 3.6vw, 3.5rem);
+  --max: 90rem;
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --quick: 140ms;
+  --move: 260ms;
+}
+
+/* .rod-n paints a block, .wash-n paints the ground behind a photo, .len-n sets a length in tens. */
+.rod-1 { --rod: var(--rod-1); --on: var(--on-1); --wash: var(--wash-1); --deep: var(--deep-1); }
+.rod-2 { --rod: var(--rod-2); --on: var(--on-2); --wash: var(--wash-2); --deep: var(--deep-2); }
+.rod-3 { --rod: var(--rod-3); --on: var(--on-3); --wash: var(--wash-3); --deep: var(--deep-3); }
+.rod-4 { --rod: var(--rod-4); --on: var(--on-4); --wash: var(--wash-4); --deep: var(--deep-4); }
+.rod-5 { --rod: var(--rod-5); --on: var(--on-5); --wash: var(--wash-5); --deep: var(--deep-5); }
+.rod-6 { --rod: var(--rod-6); --on: var(--on-6); --wash: var(--wash-6); --deep: var(--deep-6); }
+.rod-7 { --rod: var(--rod-7); --on: var(--on-7); --wash: var(--wash-7); --deep: var(--deep-7); }
+.rod-8 { --rod: var(--rod-8); --on: var(--on-8); --wash: var(--wash-8); --deep: var(--deep-8); }
+.rod-9 { --rod: var(--rod-9); --on: var(--on-9); --wash: var(--wash-9); --deep: var(--deep-9); }
+.rod-10 { --rod: var(--rod-10); --on: var(--on-10); --wash: var(--wash-10); --deep: var(--deep-10); }
+.len-1 { --len: 1; } .len-2 { --len: 2; } .len-3 { --len: 3; } .len-4 { --len: 4; } .len-5 { --len: 5; }
+.len-6 { --len: 6; } .len-7 { --len: 7; } .len-8 { --len: 8; } .len-9 { --len: 9; } .len-10 { --len: 10; }
+
+@media (pointer: coarse) { :root { --tap: 2.75rem; --tap-row: 2.75rem; } }

@@ -1,123 +1,42 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { RouterLink, RouterView } from "vue-router";
-import XrayPanel from "./xray/XrayPanel.vue";
-import { lastRun, stepsOf } from "./xray/xray";
-import { itemCount, notice, saveStatus, startError, startOver } from "./shop/session";
+import CheckoutHeader from "./parts/CheckoutHeader.vue";
+import CompareBar from "./parts/CompareBar.vue";
+import Messages from "./parts/Messages.vue";
+import PageHead from "./parts/PageHead.vue";
+import SiteFooter from "./parts/SiteFooter.vue";
+import SiteHeader from "./parts/SiteHeader.vue";
+import { broken, waiting } from "./shop/page";
 
-const sheetOpen = ref(false);
-
-// "Reset saved session": forget the saved log, then reload to start empty.
-const resetting = ref(false);
-const resetFailed = ref("");
-async function reset() {
-  resetting.value = true;
-  resetFailed.value = "";
-  try {
-    await startOver();
-  } catch (err) {
-    resetFailed.value = err instanceof Error ? err.message : String(err);
-    resetting.value = false;
-  }
-}
+const again = () => location.reload();
 </script>
 
 <template>
-  <a class="skip" href="#main">Skip to the shop</a>
-  <div class="shell">
-    <header class="top">
-      <RouterLink to="/" class="mark" aria-label="Trie and True, home">
-        <span class="mark-name">Trie &amp; True</span>
-        <span class="mark-sub mono">myth &amp; history, indexed by hand</span>
-      </RouterLink>
-      <nav aria-label="Main">
-        <RouterLink to="/">Shelf</RouterLink>
-        <RouterLink to="/lab">Lab</RouterLink>
-        <RouterLink to="/desk">Desk</RouterLink>
-        <RouterLink to="/cart" class="cart-link" :aria-label="itemCount ? `Cart, ${itemCount} ${itemCount === 1 ? 'item' : 'items'}` : 'Cart'">
-          Cart<span v-if="itemCount" class="badge num" aria-hidden="true">{{ itemCount }}</span>
-        </RouterLink>
-      </nav>
-    </header>
-    <div v-if="startError" class="banner failed" role="alert">
-      <p>Your saved cart and orders could not be loaded: {{ startError }}.</p>
-      <button type="button" class="btn" :disabled="resetting" @click="reset">Reset saved session</button>
-      <p v-if="resetFailed" class="note">The reset did not work: {{ resetFailed }}.</p>
-    </div>
-    <p v-else-if="notice" class="banner" role="status">{{ notice }}</p>
-    <div class="body">
-      <main id="main">
-        <RouterView />
-      </main>
-      <aside class="side" :class="{ open: sheetOpen }" aria-label="X-ray">
-        <button type="button" class="close" @click="sheetOpen = false">Close</button>
-        <XrayPanel />
-      </aside>
-    </div>
-    <footer class="foot">
-      <p>A demo shop: prices, stock and orders are made up and nothing is charged. Your cart and orders stay in this browser.</p>
-      <p v-if="saveStatus === 'blocked'" class="note" role="status">This browser blocks saving, so your cart will be lost when you close the tab.</p>
-      <p v-else-if="saveStatus === 'write_failed'" class="note" role="status">Your last change was not saved in this browser. It will be lost if you close the tab.</p>
-    </footer>
-  </div>
-  <button type="button" class="xray-fab mono" :aria-expanded="sheetOpen" @click="sheetOpen = !sheetOpen">
-    X-ray<span v-if="lastRun" class="num"> · {{ stepsOf(lastRun) }} {{ stepsOf(lastRun) === 1 ? "step" : "steps" }}</span>
-  </button>
+  <svg hidden><symbol id="stars"><path v-for="n in 5" :key="n" d="M8 .8l2.2 4.7 5.1.6-3.8 3.5 1 5L8 12.1 3.5 14.6l1-5L.7 6.1l5.1-.6z" :transform="`translate(${(n - 1) * 18})`" /></symbol></svg>
+  <a class="skip" href="#main">Skip to the content</a>
+  <div class="busy" :class="{ on: waiting }" role="progressbar" aria-label="Loading the page" :aria-hidden="!waiting"><span v-for="n in 10" :key="n" :class="`rod-${n}`"></span></div>
+  <CheckoutHeader v-if="$route.name === 'checkout'" />
+  <SiteHeader v-else />
+  <Messages />
+  <main id="main" tabindex="-1"><PageHead v-if="broken" stairs title="This page didn't load" :line="broken"><p class="again"><button type="button" class="btn" @click="again">Try again</button></p></PageHead><RouterView v-else v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></RouterView></main>
+  <SiteFooter />
+  <CompareBar />
 </template>
 
-<style scoped>
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 8px; background: var(--card); padding: 8px; z-index: 10; }
-.shell { max-width: 1320px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
-.top { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding: 20px 0 16px; border-bottom: 1px solid var(--ink); }
-.mark { text-decoration: none; display: grid; }
-.mark-name { font-family: var(--serif); font-size: 28px; font-weight: 650; letter-spacing: -0.01em; }
-.mark-sub { font-size: 12px; color: var(--ink-2); }
-nav { display: flex; gap: 20px; }
-nav a { text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 2px solid transparent; }
-nav a:hover { color: var(--ink); }
-nav a.router-link-exact-active, nav a.router-link-active:not([href="/"]) { color: var(--ink); border-bottom-color: var(--ink); }
-.badge { display: inline-block; margin-left: 6px; min-width: 1.6em; padding: 0 6px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; line-height: 1.6; text-align: center; }
-.note { margin: 6px 0 0; color: var(--danger); }
-.banner { margin: 16px 0 0; padding: 12px 16px; border: 1.5px solid var(--ink); border-radius: var(--r-2); background: var(--card); }
-.banner.failed { border-color: var(--danger); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.banner.failed p { margin: 0; }
-.banner.failed .note { flex-basis: 100%; }
-.btn { border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: var(--r-2); cursor: pointer; }
-.btn:active:not(:disabled) { transform: scale(0.97); }
-.btn:disabled { border-color: var(--rule); color: var(--ink-3); cursor: default; }
-.body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; padding: 28px 0 64px; }
-main { min-height: 60dvh; min-width: 0; }
-.side { position: sticky; top: 16px; align-self: start; }
-.close, .xray-fab { display: none; }
-.foot { border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 14px; padding: 16px 0 32px; }
+<style>
+#app { display: flex; flex-direction: column; min-height: 100dvh; }
+/* The footer starts under the window, so it does not move when the cart or the orders arrive. */
+#main { flex: 1; min-height: calc(100dvh - 9rem); }
+#main:focus { outline: 0; box-shadow: none; }
+.again { margin-top: 1.25rem; }
+/* See web/public/early.js. Photos of the wrong list do not load when they have no box. */
+.asks [data-asks] { display: none !important; }
 
-@media (max-width: 1040px) {
-  .body { grid-template-columns: minmax(0, 1fr); }
-  .side {
-    position: fixed; inset: auto 0 0 0; z-index: 20; max-height: 78dvh; overflow: auto;
-    padding: 12px; background: var(--paper); border-top: 1px solid var(--ink);
-    box-shadow: 0 -8px 30px oklch(20% 0.02 260 / 0.18);
-    transform: translateY(105%); transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); visibility: hidden;
-  }
-  .side.open { transform: none; visibility: visible; }
-  .close { display: block; margin: 0 0 8px auto; background: none; border: 1px solid var(--ink-3); border-radius: var(--r-1); padding: 4px 10px; cursor: pointer; }
-  .xray-fab {
-    display: block; position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 15;
-    background: var(--ink); color: var(--paper); border: 0; border-radius: var(--r-2); padding: 12px 16px; font-size: 13px; cursor: pointer;
-    box-shadow: var(--shadow);
-  }
-  .xray-fab:active { transform: scale(0.97); }
-}
-
-/* Phones: the name gets its own line and the nav sits under it, with 44 px tap targets. */
-@media (max-width: 640px) {
-  .top { flex-wrap: wrap; row-gap: 4px; padding-bottom: 0; }
-  .mark-name { font-size: 24px; }
-  nav { flex-basis: 100%; gap: 0; }
-  nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; }
-  nav a:first-child { padding-left: 0; }
-  .close { min-height: 44px; padding: 0 16px; }
-  .xray-fab { min-height: 44px; }
-}
+.busy { position: fixed; inset: 0 0 auto; z-index: 60; display: grid; grid-template-columns: repeat(10, 1fr); height: 5px; pointer-events: none; opacity: 0; transition: opacity var(--quick); }
+.busy.on, .asks .busy { opacity: 1; }
+.busy span { background: var(--rod); transform: scaleX(0); transform-origin: 0 50%; }
+.busy.on span, .asks .busy span { animation: grow 1.1s var(--out) infinite; }
+.busy span:nth-child(2) { animation-delay: 60ms !important; } .busy span:nth-child(3) { animation-delay: 120ms !important; } .busy span:nth-child(4) { animation-delay: 180ms !important; }
+.busy span:nth-child(5) { animation-delay: 240ms !important; } .busy span:nth-child(6) { animation-delay: 300ms !important; } .busy span:nth-child(7) { animation-delay: 360ms !important; }
+.busy span:nth-child(8) { animation-delay: 420ms !important; } .busy span:nth-child(9) { animation-delay: 480ms !important; } .busy span:nth-child(10) { animation-delay: 540ms !important; }
+@keyframes grow { 60%, 100% { transform: none; } }
 </style>

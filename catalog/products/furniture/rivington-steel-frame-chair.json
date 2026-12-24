@@ -1,0 +1,137 @@
+{
+  "item": 103051,
+  "name": "Rivington steel-frame chair",
+  "maker": "Fennick",
+  "category": "dining-chairs",
+  "price": 259,
+  "added": "2025-11-29",
+  "summary": "A channel-stitched chair held in two black steel side frames.",
+  "description": "Each side is one black metal frame that is both leg and arm. Between them sit a padded seat and back with stitched channels. It is compact for an armchair, so more places fit round a table.",
+  "highlights": [
+    "Matte black metal frame",
+    "Stitched channel seat and back",
+    "No assembly"
+  ],
+  "size": {
+    "w": 55.9,
+    "d": 62,
+    "h": 84.8,
+    "kg": 9.5
+  },
+  "measures": {
+    "Seat height": 48.8,
+    "Seat depth": 45,
+    "Arm height": 65.8
+  },
+  "materials": [
+    "leather",
+    "velvet",
+    "metal",
+    "foam"
+  ],
+  "attributes": {
+    "seat-height": 48.8
+  },
+  "specs": {
+    "Cover": "Top grain leather or velvet",
+    "Frame": "Metal, matte black",
+    "Assembly": "None"
+  },
+  "care": "Wipe with a soft, dry cloth.",
+  "keywords": [
+    "industrial chair",
+    "dining chair with arms",
+    "leather dining chair",
+    "office guest chair",
+    "metal frame chair",
+    "desk chair"
+  ],
+  "colours": [
+    {
+      "name": "Tan leather",
+      "family": "brown",
+      "swatch": "#b4733c",
+      "stock": 17,
+      "source": "B07B7B244W",
+      "model": "B07B7B244W",
+      "photos": [
+        {
+          "file": "tan-leather-1",
+          "kind": "main",
+          "source": "86/86bb70ad.jpg"
+        },
+        {
+          "file": "tan-leather-2",
+          "kind": "scene",
+          "note": "at a round table with crossed wooden legs",
+          "source": "a2/a22526e4.jpg"
+        },
+        {
+          "file": "tan-leather-3",
+          "kind": "detail",
+          "note": "close view of the arm and channels",
+          "source": "d8/d87d33bb.jpg"
+        },
+        {
+          "file": "tan-leather-4",
+          "kind": "detail",
+          "note": "close view of the leather grain",
+          "source": "fe/fe33ba2b.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dark green velvet",
+      "family": "green",
+      "swatch": "#1c261b",
+      "stock": 13,
+      "source": "B07B7B6W64",
+      "model": "B07B7B6W64",
+      "photos": [
+        {
+          "file": "dark-green-velvet-1",
+          "kind": "main",
+          "source": "0f/0f22ec61.jpg"
+        },
+        {
+          "file": "dark-green-velvet-2",
+          "kind": "scene",
+          "note": "at a round table with a plant on it",
+          "source": "40/4035cd3c.jpg"
+        },
+        {
+          "file": "dark-green-velvet-3",
+          "kind": "detail",
+          "note": "close view of the arm and seat",
+          "source": "c1/c1f52a33.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good in the office",
+      "text": "Bought four for a meeting table. They look serious and nobody fidgets in them.",
+      "name": "Omar Q.",
+      "date": "2026-03-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavy, in a good way",
+      "text": "They do not tip when the children climb. Dragging them on tiles is loud, so we added pads.",
+      "name": "Beatriz N.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Arms touch the apron",
+      "text": "The arms are too high to go under our table. Check that before you order.",
+      "name": "Liam O.",
+      "date": "2026-10-25"
+    }
+  ]
+}

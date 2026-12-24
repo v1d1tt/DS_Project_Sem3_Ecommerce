@@ -4,7 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  # By hand, also with Firefox and WebKit: gh workflow run ci.yml --ref <branch> -f browsers=all
   workflow_dispatch:
+    inputs:
+      browsers:
+        type: choice
+        options: [chromium, all]
 
 permissions:
   contents: read
@@ -14,12 +19,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
-    name: Lint and test
+  # Two jobs for Rust, because cargo runs only one build at a time in one folder.
+  # No restore-keys: an old target folder would come along each time, and the cache would only grow.
+  engine:
+    name: Engine
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
+    env:
+      CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Rust toolchain (from rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -28,43 +39,99 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
-          restore-keys: cargo-${{ runner.os }}-
+          key: cargo-test-${{ runner.os }}-${{ hashFiles('Cargo.lock', '**/Cargo.toml', 'rust-toolchain.toml') }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Format, lint, tests
+        run: npm run check -- rust
+
+  engine-build:
+    name: Engine build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-build-${{ runner.os }}-${{ hashFiles('Cargo.lock', '**/Cargo.toml', 'rust-toolchain.toml') }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: The engine builds, and its types are up to date
+        run: npm run engine && git diff --exit-code web/src/engine/types.ts
+      - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+        with:
+          tool: cargo-audit
+      - name: Known faults in packages
+        run: cargo audit
+
+  web:
+    name: Web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
-      - run: bash scripts/install-wasm-bindgen.sh
       - run: npm ci
-      - name: Rust format
-        run: cargo fmt --all --check
-      - name: Rust lint
-        run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Rust tests (unit + property)
-        run: cargo test --workspace
-      - name: Build (wasm + type check + bundle)
-        run: npm run build
-      - name: Web lint
-        run: npm run lint
-      - name: Web unit tests
-        run: npm test
-      - name: Dependency audit
-        run: npm audit --omit=dev --audit-level=high
-      - name: Dependency audit (all, including dev tools)
+      - name: Catalogue, types, lint, unit tests
+        run: npm run check -- web
+      - name: Known faults in packages
         run: npm audit --audit-level=high
-      - name: Install cargo-audit
-        uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
+
+  browser:
+    name: Browser tests ${{ matrix.part }} of 4
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.browsers == 'all' && 40 || 15 }}
+    env:
+      BROWSERS: ${{ inputs.browsers }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          tool: cargo-audit
-      - name: Rust dependency audit
-        run: cargo audit
-      - name: Playwright browsers
-        run: npx playwright install --with-deps chromium
-      - name: End-to-end tests
-        run: npm run e2e
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          # The host builds the site with the newest Node that package.json allows.
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Build the store
+        run: npm run build
+      - run: npx playwright install ${{ inputs.browsers == 'all' && '--with-deps' || 'chromium --only-shell' }}
+      - run: npm run e2e -- --shard=${{ matrix.part }}/4
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: playwright-report
+          name: playwright-report-${{ matrix.part }}
           path: test-results
           retention-days: 7
+
+  # The one check that main requires.
+  check:
+    name: Lint and test
+    needs: [engine, engine-build, web, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: All parts passed
+        run: test "${{ join(needs.*.result, ' ') }}" = "success success success success"

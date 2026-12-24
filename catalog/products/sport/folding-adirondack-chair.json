@@ -1,0 +1,99 @@
+{
+  "item": 204057,
+  "name": "Folding Adirondack chair",
+  "maker": "Fieldrow",
+  "category": "patio-camping",
+  "price": 119,
+  "was": 139,
+  "added": "2025-09-24",
+  "summary": "A dark brown wooden garden chair with wide arms, a cup holder and a fold.",
+  "description": "The low curved seat and fanned slat back make you sit back and stay there. The arms are wide enough for a plate and one has a ring for a cup. It folds for winter. The eucalyptus will fade to grey in the weather unless you oil it once a year.",
+  "highlights": [
+    "Eucalyptus wood",
+    "Cup holder in the arm",
+    "Folds for storage"
+  ],
+  "size": {
+    "w": 70,
+    "d": 86,
+    "h": 91,
+    "kg": 11.8
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "hardwood"
+  ],
+  "specs": {
+    "Wood": "Eucalyptus, stained",
+    "Care": "Oil yearly to keep the colour",
+    "Folds": "Yes"
+  },
+  "keywords": [
+    "garden chair",
+    "patio chair",
+    "deck chair",
+    "wooden chair",
+    "porch chair",
+    "fire pit chair"
+  ],
+  "colours": [
+    {
+      "name": "Chocolate",
+      "family": "brown",
+      "swatch": "#3a211a",
+      "stock": 42,
+      "source": "B004C046RM",
+      "photos": [
+        {
+          "file": "chocolate-1",
+          "kind": "main",
+          "source": "8d/8daa8629.jpg"
+        },
+        {
+          "file": "chocolate-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "d0/d08142ca.jpg"
+        },
+        {
+          "file": "chocolate-3",
+          "kind": "detail",
+          "note": "the slats and arm",
+          "source": "70/706c7b11.jpg"
+        },
+        {
+          "file": "chocolate-4",
+          "kind": "angle",
+          "note": "folded flat",
+          "source": "20/2046bc09.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Worth oiling",
+      "text": "Handsome on the porch. I oiled it in autumn and water still beads.",
+      "name": "Freya L.",
+      "date": "2026-10-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Low to get out of",
+      "text": "My father needs a hand up. Everyone else loves it.",
+      "name": "Anna K.",
+      "date": "2026-07-08"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Tighten the bolts",
+      "text": "It rocked slightly until I went round with a spanner.",
+      "name": "Rhys L.",
+      "date": "2026-04-23"
+    }
+  ]
+}

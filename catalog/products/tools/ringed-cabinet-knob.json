@@ -1,0 +1,140 @@
+{
+  "item": 193029,
+  "name": "Ringed cabinet knob",
+  "maker": "store",
+  "category": "handles-knobs",
+  "price": 24,
+  "added": "2026-07-01",
+  "summary": "A small round knob with a raised ring on its face. Sold as twenty five.",
+  "description": "One screw through the door holds each knob, which makes it the easy choice for a first try at changing hardware. The waisted stem gives two fingers somewhere to hook. Enough in the pack for a whole kitchen.",
+  "highlights": [
+    "Twenty five knobs with screws",
+    "Single screw fixing",
+    "Two screw lengths included"
+  ],
+  "size": {
+    "w": 2.9,
+    "d": 2.6,
+    "h": 2.9,
+    "kg": 1
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "pack": 25
+  },
+  "specs": {
+    "Pack": "25 knobs",
+    "Diameter": "{2.9cm}",
+    "Stands out": "{2.6cm}",
+    "Fixing": "One screw each"
+  },
+  "keywords": [
+    "drawer knob",
+    "cupboard knob",
+    "dresser knob",
+    "round knob",
+    "kitchen hardware"
+  ],
+  "colours": [
+    {
+      "name": "Golden champagne",
+      "family": "gold",
+      "swatch": "#b89b6c",
+      "stock": 11,
+      "source": "B07PD6BYF6",
+      "photos": [
+        {
+          "file": "golden-champagne-1",
+          "kind": "main",
+          "source": "6e/6e804323.jpg"
+        },
+        {
+          "file": "golden-champagne-2",
+          "kind": "scene",
+          "note": "on a pair of white cupboard doors",
+          "source": "c4/c48e518c.jpg"
+        },
+        {
+          "file": "golden-champagne-3",
+          "kind": "scene",
+          "note": "on a white drawer under a dark counter",
+          "source": "a2/a27f6c44.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Flat black",
+      "family": "black",
+      "swatch": "#232327",
+      "stock": 1,
+      "source": "B01MYAGFD2",
+      "photos": [
+        {
+          "file": "flat-black-1",
+          "kind": "main",
+          "source": "7f/7f4ffa02.jpg"
+        },
+        {
+          "file": "flat-black-2",
+          "kind": "angle",
+          "note": "side view of the waisted stem",
+          "source": "04/04da7729.jpg"
+        },
+        {
+          "file": "flat-black-3",
+          "kind": "angle",
+          "note": "tilted to show the ringed face",
+          "source": "b0/b07a5b73.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Satin nickel",
+      "family": "silver",
+      "swatch": "#b5ada6",
+      "stock": 43,
+      "source": "B01N4Q9AU8",
+      "photos": [
+        {
+          "file": "satin-nickel-1",
+          "kind": "main",
+          "source": "68/6804495e.jpg"
+        },
+        {
+          "file": "satin-nickel-2",
+          "kind": "angle",
+          "note": "side view of the stem",
+          "source": "8c/8cf4339c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Warm colour",
+      "text": "The champagne is soft, not shiny. It sits well on my green cabinets.",
+      "name": "Lena F.",
+      "date": "2026-04-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Check screws",
+      "text": "My drawer fronts are thin, so I bought a few washers. Knobs are solid.",
+      "name": "Andre S.",
+      "date": "2026-08-05"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Little knobs",
+      "text": "Smaller than they look in photos. Fine for my bathroom unit.",
+      "name": "Mina H.",
+      "date": "2026-11-14"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "item": 162024,
+  "name": "Alder suede Chelsea boot",
+  "maker": "Harbour Lane",
+  "category": "boots",
+  "price": 79,
+  "added": "2025-11-09",
+  "summary": "A low-heeled suede Chelsea boot with elastic sides and a flat sole, gum on the tan pair and black on the black.",
+  "description": "The classic pull-on: elastic at each side, a loop at the back and a slim toe that sits neatly under straight trousers. The suede is soft from the first day. Spray it before rain and brush it once it has dried, or the nap flattens into shiny patches.",
+  "highlights": [
+    "Elastic side panels",
+    "Back pull loop",
+    "Slim round toe"
+  ],
+  "size": {
+    "w": 10,
+    "d": 30,
+    "h": 15
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Shaft height": 12
+  },
+  "materials": [
+    "suede",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Suede",
+    "Fastening": "Pull on",
+    "Heel": "Low block"
+  },
+  "care": "Brush the suede when dry. Use a suede protector before wet weather.",
+  "keywords": [
+    "ankle boots",
+    "dealer boots",
+    "slip on boots",
+    "suede boots",
+    "smart boots",
+    "mens boots"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Tan",
+      "family": "brown",
+      "swatch": "#9c5325",
+      "stock": [
+        3,
+        5,
+        6,
+        13,
+        2,
+        4,
+        20
+      ],
+      "source": "B07TK4NQSJ",
+      "photos": [
+        {
+          "file": "tan-1",
+          "kind": "main",
+          "source": "72/72828a3d.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "tan-2",
+          "kind": "scene",
+          "note": "worn with navy suit trousers",
+          "source": "3d/3dc443f1.jpg"
+        },
+        {
+          "file": "tan-3",
+          "kind": "angle",
+          "note": "as a pair, seen from behind",
+          "source": "20/20e80743.jpg"
+        },
+        {
+          "file": "tan-4",
+          "kind": "detail",
+          "note": "seen from above",
+          "source": "44/4435ef11.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#17171a",
+      "stock": [
+        4,
+        18,
+        9,
+        6,
+        10,
+        11,
+        17
+      ],
+      "source": "B07TJ1DMHY",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "c8/c8c37ceb.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "worn with navy suit trousers",
+          "source": "0c/0c460747.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Office to dinner",
+      "text": "The tan works with navy and with denim. No breaking in needed.",
+      "name": "Vikram J.",
+      "date": "2026-09-19"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Half a size generous",
+      "text": "Slight gap at the heel until I added an insole. Good looking boot.",
+      "name": "Ethan B.",
+      "date": "2026-11-12"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Suede marks in rain",
+      "text": "Got caught out once without spraying them and the toes still show tide lines.",
+      "name": "Luca F.",
+      "date": "2026-12-05"
+    }
+  ]
+}

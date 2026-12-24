@@ -1,0 +1,126 @@
+{
+  "item": 172064,
+  "name": "Alder leather tote",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 149,
+  "added": "2026-06-04",
+  "summary": "A tall, unfussy leather tote with two shoulder straps.",
+  "description": "Alder is pebbled leather cut tall and narrow, with straps long enough to go over a winter coat. Seams run down the front from each strap, which is where the weight goes. Inside are two slip pockets and a zip pocket. The top is open, so fold a scarf over things on a crowded train.",
+  "highlights": [
+    "Long straps for over a coat",
+    "Two slip pockets and one zipped",
+    "Open top"
+  ],
+  "size": {
+    "w": 32,
+    "d": 10,
+    "h": 33,
+    "kg": 0.68
+  },
+  "photoWidth": 32,
+  "sizeFrom": "photo",
+  "materials": [
+    "leather"
+  ],
+  "specs": {
+    "Leather": "Pebbled leather",
+    "Top": "Open",
+    "Pockets": "Two slip, one zip"
+  },
+  "keywords": [
+    "shopper",
+    "shoulder tote",
+    "work bag",
+    "leather bag",
+    "large handbag"
+  ],
+  "colours": [
+    {
+      "name": "Cognac",
+      "family": "brown",
+      "swatch": "#9b5c3a",
+      "stock": 38,
+      "source": "B078TB372J",
+      "photos": [
+        {
+          "file": "cognac-1",
+          "kind": "main",
+          "source": "09/09f16b26.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "cognac-2",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "52/5258c44a.jpg"
+        },
+        {
+          "file": "cognac-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "b3/b3aa5506.jpg"
+        },
+        {
+          "file": "cognac-4",
+          "kind": "detail",
+          "note": "the base of the bag",
+          "source": "22/2248a2ca.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blush",
+      "family": "pink",
+      "swatch": "#e6bfa3",
+      "stock": 9,
+      "source": "B078TB6WWP",
+      "photos": [
+        {
+          "file": "blush-1",
+          "kind": "main",
+          "source": "85/856bb637.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "blush-2",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "e9/e95766b2.jpg"
+        },
+        {
+          "file": "blush-3",
+          "kind": "detail",
+          "note": "the base of the bag",
+          "source": "6a/6a46211c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bought for files",
+      "text": "A folder stands upright inside with room beside it. The leather smells good and has softened.",
+      "name": "Helen W.",
+      "date": "2026-10-18"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wish it had a zip on top",
+      "text": "Everything else is right. I keep my purse in the inner zip pocket.",
+      "name": "Sofia R.",
+      "date": "2026-08-09"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Tall bag, deep hunt",
+      "text": "Keys vanish to the bottom unless they go in the pocket. A nice bag that asks for habits.",
+      "name": "Min-jun C.",
+      "date": "2026-05-03"
+    }
+  ]
+}

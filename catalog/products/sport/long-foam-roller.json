@@ -1,0 +1,122 @@
+{
+  "item": 202044,
+  "name": "Long foam roller",
+  "maker": "Fieldrow",
+  "category": "yoga-stretching",
+  "price": 21,
+  "added": "2026-06-15",
+  "summary": "A firm, full-length roller, {91cm} long, for backs, legs and balance work.",
+  "description": "Long enough to lie on lengthways with head and hips both supported, which the short rollers cannot do. The foam is firm and holds its shape. Roll calves and thighs across it, or stand on it on its side for balance practice. It is nearly weightless to move about.",
+  "highlights": [
+    "{91cm} long, {15cm} across",
+    "Firm moulded foam",
+    "Weighs under half a kilo"
+  ],
+  "size": {
+    "w": 91.4,
+    "d": 15.2,
+    "h": 15.2,
+    "kg": 0.38
+  },
+  "photoWidth": 90,
+  "materials": [
+    "foam",
+    "plastic"
+  ],
+  "specs": {
+    "Length": "{91cm}",
+    "Diameter": "{15cm}",
+    "Feel": "Firm, smooth"
+  },
+  "keywords": [
+    "muscle roller",
+    "massage roller",
+    "back roller",
+    "physio roller",
+    "pilates roller",
+    "recovery"
+  ],
+  "colours": [
+    {
+      "name": "Lilac fleck",
+      "family": "purple",
+      "swatch": "#8e6cb8",
+      "stock": 20,
+      "source": "B07BH1VYXF",
+      "photos": [
+        {
+          "file": "lilac-fleck-1",
+          "kind": "main",
+          "source": "dd/dd94697b.jpg"
+        },
+        {
+          "file": "lilac-fleck-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "30/301b3dad.jpg"
+        },
+        {
+          "file": "lilac-fleck-3",
+          "kind": "angle",
+          "note": "stood on end",
+          "source": "99/9901d209.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black with yellow fleck",
+      "family": "black",
+      "swatch": "#25231c",
+      "stock": 7,
+      "source": "B07BH24T1Q",
+      "photos": [
+        {
+          "file": "black-with-yellow-fleck-1",
+          "kind": "main",
+          "source": "b2/b2eded10.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1c1a1a",
+      "stock": 37,
+      "source": "B00XM2MRGI",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "84/8426f16e.jpg",
+          "cut": "outline"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Upper back relief",
+      "text": "Ten minutes lying along it after a desk day and my shoulders drop.",
+      "name": "Helen W.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Very firm",
+      "text": "Painful on the thighs at first, which I am told is the idea.",
+      "name": "Mateo R.",
+      "date": "2026-07-31"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Long for a small room",
+      "text": "It does not fit in my cupboard. Lives behind the door.",
+      "name": "Joana V.",
+      "date": "2026-11-20"
+    }
+  ]
+}

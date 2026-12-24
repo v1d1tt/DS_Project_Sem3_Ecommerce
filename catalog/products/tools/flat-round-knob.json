@@ -1,0 +1,101 @@
+{
+  "item": 193060,
+  "name": "Flat round knob",
+  "maker": "store",
+  "category": "handles-knobs",
+  "price": 14,
+  "added": "2025-02-18",
+  "summary": "A wide, gently domed black knob on a single screw. Sold as ten.",
+  "description": "A broad face that is easy to find and easy to grip with stiff fingers. It suits drawers and doors alike and needs only one hole in each. Screws of two lengths are included for thin and thick fronts.",
+  "highlights": [
+    "Ten knobs with screws",
+    "Broad domed face",
+    "Single screw fixing"
+  ],
+  "size": {
+    "w": 3.5,
+    "d": 2.5,
+    "h": 3.5
+  },
+  "photoWidth": 4.2,
+  "sizeFrom": "bullets",
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "pack": 10
+  },
+  "specs": {
+    "Pack": "10 knobs",
+    "Diameter": "{3.5cm}",
+    "Stands out": "{2.5cm}",
+    "Fixing": "One screw each"
+  },
+  "keywords": [
+    "drawer knob",
+    "cupboard knob",
+    "black hardware",
+    "wardrobe knob",
+    "round pull"
+  ],
+  "colours": [
+    {
+      "name": "Flat black",
+      "family": "black",
+      "swatch": "#2b2b32",
+      "stock": 16,
+      "source": "B01N135WCU",
+      "photos": [
+        {
+          "file": "flat-black-1",
+          "kind": "main",
+          "source": "73/739ad2ee.jpg"
+        },
+        {
+          "file": "flat-black-2",
+          "kind": "scene",
+          "note": "on a pair of white cupboard doors",
+          "source": "bf/bf804056.jpg"
+        },
+        {
+          "file": "flat-black-3",
+          "kind": "scene",
+          "note": "seen side on against a white door",
+          "source": "86/869dcf66.jpg"
+        },
+        {
+          "file": "flat-black-4",
+          "kind": "angle",
+          "note": "side view of the domed cap",
+          "source": "20/207c63c1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Easy grip",
+      "text": "My mother can open the drawers again without pinching.",
+      "name": "Isabel N.",
+      "date": "2026-05-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Matte marks",
+      "text": "Good knobs. The black shows flour until wiped.",
+      "name": "Theo K.",
+      "date": "2026-08-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Ten is handy",
+      "text": "Did a chest of drawers with a few left over.",
+      "name": "Jia L.",
+      "date": "2026-10-31"
+    }
+  ]
+}

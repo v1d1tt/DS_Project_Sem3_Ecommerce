@@ -1,0 +1,134 @@
+{
+  "item": 121061,
+  "name": "Paisley wool rug",
+  "maker": "store",
+  "category": "rugs",
+  "price": 209,
+  "added": "2025-04-02",
+  "summary": "A cream wool rug with large paisley leaves in orange, blue and gold, fringed at the ends.",
+  "description": "Big curling shapes on a cream field make this one of the lighter patterned rugs, useful where a dark carpet would shrink the room. It is mostly wool with some cotton, tufted by hand. The fringe wants a straightening comb of the fingers after vacuuming.",
+  "highlights": [
+    "Wool and cotton, tufted by hand",
+    "Pale ground with strong colours",
+    "Fringe on both short ends"
+  ],
+  "size": {
+    "w": 152.4,
+    "d": 243.8,
+    "h": 1,
+    "kg": 6.35
+  },
+  "materials": [
+    "wool",
+    "cotton"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Fibre": "80% wool, 20% cotton",
+    "Weave": "Hand tufted",
+    "Origin": "India",
+    "Care": "Vacuum, professional cleaning"
+  },
+  "keywords": [
+    "paisley rug",
+    "farmhouse rug",
+    "floral carpet",
+    "colourful rug",
+    "wool rug",
+    "fringed rug"
+  ],
+  "sizes": [
+    {
+      "name": "Medium",
+      "w": 152.4,
+      "d": 243.8,
+      "h": 1,
+      "kg": 6.35,
+      "price": 209
+    },
+    {
+      "name": "Small",
+      "w": 121.9,
+      "d": 182.9,
+      "h": 1,
+      "kg": 3.8,
+      "price": 139
+    },
+    {
+      "name": "Large",
+      "w": 243.8,
+      "d": 304.8,
+      "h": 1,
+      "kg": 12.7,
+      "price": 419
+    }
+  ],
+  "colours": [
+    {
+      "name": "Cream multi",
+      "family": "multi",
+      "swatch": "#e6c9a0",
+      "stock": [
+        17,
+        6,
+        20
+      ],
+      "source": "B0735VB381",
+      "model": "B0735VB381",
+      "photos": [
+        {
+          "file": "cream-multi-1",
+          "kind": "main",
+          "source": "6d/6d69d130.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "cream-multi-2",
+          "kind": "detail",
+          "note": "close view of the paisley",
+          "source": "a0/a02be45b.jpg"
+        },
+        {
+          "file": "cream-multi-3",
+          "kind": "detail",
+          "note": "with one corner rolled back",
+          "source": "52/52b4668c.jpg"
+        },
+        {
+          "file": "cream-multi-4",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "21/217cf671.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Cheerful in a north room",
+      "text": "It brought colour without making the room darker. Coffee came out with cold water and patience.",
+      "name": "Nadia F.",
+      "date": "2026-05-05"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My grandchild counts birds",
+      "text": "There are no birds, but she finds them in the curls anyway. Soft enough to sit on.",
+      "name": "Józef Z.",
+      "date": "2026-07-23"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Fringe tangles",
+      "text": "The robot vacuum eats the fringe. I now lift it or fence it off, which is a nuisance.",
+      "name": "Chloe M.",
+      "date": "2026-12-02"
+    }
+  ]
+}

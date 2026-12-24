@@ -1,0 +1,133 @@
+{
+  "item": 105023,
+  "name": "Perch side table with basket",
+  "maker": "Larkwell",
+  "category": "coffee-side-tables",
+  "price": 89,
+  "added": "2025-07-26",
+  "summary": "A small round table with a walnut-look top and a fabric basket below.",
+  "description": "A tray-edged top holds a cup and a phone, and the basket under it takes magazines, knitting or a charger. It is narrow enough to stand between an armchair and a wall.",
+  "highlights": [
+    "Round top with a raised rim",
+    "Fabric storage basket",
+    "Black metal legs"
+  ],
+  "size": {
+    "w": 42.4,
+    "d": 42.4,
+    "h": 59.9,
+    "kg": 5.9
+  },
+  "materials": [
+    "mdf",
+    "metal",
+    "fabric"
+  ],
+  "attributes": {
+    "shape": "round"
+  },
+  "specs": {
+    "Top": "Engineered wood, walnut veneer",
+    "Frame": "Metal",
+    "Basket": "Fabric",
+    "Assembly": "Simple, by hand"
+  },
+  "care": "Wipe the top with a dry cloth.",
+  "keywords": [
+    "side table",
+    "end table",
+    "sofa table",
+    "bedside table",
+    "table with storage",
+    "round table"
+  ],
+  "colours": [
+    {
+      "name": "Sage",
+      "family": "green",
+      "swatch": "#8aab95",
+      "stock": 14,
+      "source": "B0792HBF59",
+      "model": "B0792HBF59",
+      "photos": [
+        {
+          "file": "sage-1",
+          "kind": "main",
+          "source": "fc/fc2a2b88.jpg"
+        },
+        {
+          "file": "sage-2",
+          "kind": "scene",
+          "note": "beside a grey armchair with a plant on top",
+          "source": "9d/9d3bd116.jpg"
+        },
+        {
+          "file": "sage-3",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "e1/e1fbece5.jpg"
+        },
+        {
+          "file": "sage-4",
+          "kind": "detail",
+          "note": "close view of the basket",
+          "source": "1a/1a9fc244.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#98969a",
+      "stock": 5,
+      "source": "B072ZK887F",
+      "model": "B072ZK887F",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "ae/ae0d52b1.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "beside a grey armchair with books in the basket",
+          "source": "7f/7fbbfc23.jpg"
+        },
+        {
+          "file": "grey-3",
+          "kind": "detail",
+          "note": "looking into the empty basket",
+          "source": "68/6803c115.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "smaller",
+      "title": "Little and useful",
+      "text": "It is smaller than a chair side table I had before, and that is why it fits now.",
+      "name": "Laura G.",
+      "date": "2026-05-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Basket sags a bit",
+      "text": "Full of magazines the fabric droops. With wool and needles it is fine.",
+      "name": "Tunde A.",
+      "date": "2026-08-22"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cat bed by accident",
+      "text": "The basket was for blankets. The cat moved in on the first evening.",
+      "name": "Silvia N.",
+      "date": "2026-11-01"
+    }
+  ]
+}

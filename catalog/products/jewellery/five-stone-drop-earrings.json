@@ -1,0 +1,101 @@
+{
+  "item": 181040,
+  "name": "Five stone drop earrings",
+  "maker": "Ines Marr",
+  "category": "earrings",
+  "price": 940,
+  "added": "2025-09-18",
+  "summary": "Five diamonds in a graded line under a platinum hook.",
+  "description": "The stones grow from top to bottom and are linked so each swings on its own. The metal is platinum 900 and the diamonds come to 1.0 carat in total. The hook is a long curve that sits close to the lobe and leaves the line to hang free.",
+  "highlights": [
+    "1.0 carat of diamonds in total",
+    "Platinum 900",
+    "Each stone moves freely"
+  ],
+  "size": {
+    "w": 0.3,
+    "d": 0.2,
+    "h": 3.2
+  },
+  "photoWidth": 1.5,
+  "materials": [
+    "metal",
+    "stone"
+  ],
+  "specs": {
+    "Metal": "Platinum 900",
+    "Stones": "Diamonds, 1.0 carat in total",
+    "Length": "{3.2cm}",
+    "Fitting": "Hook"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "diamond earrings",
+    "drop earrings",
+    "wedding earrings",
+    "platinum",
+    "dangle",
+    "formal"
+  ],
+  "colours": [
+    {
+      "name": "Platinum",
+      "family": "silver",
+      "swatch": "#d9dbde",
+      "stock": 29,
+      "source": "B01GTG8P6E",
+      "photos": [
+        {
+          "file": "platinum-1",
+          "kind": "main",
+          "source": "76/768a067a.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "platinum-2",
+          "kind": "scene",
+          "note": "worn, seen close at the ear",
+          "source": "60/606ff5d1.jpg"
+        },
+        {
+          "file": "platinum-3",
+          "kind": "detail",
+          "note": "hanging from a small bar",
+          "source": "55/553d9d04.jpg"
+        },
+        {
+          "file": "platinum-4",
+          "kind": "scene",
+          "note": "shown on a grey head outline for scale",
+          "source": "b8/b895b027.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Move beautifully",
+      "text": "Every turn of the head sets them going. I wore them to my brother's wedding.",
+      "name": "Celine O.",
+      "date": "2026-08-30"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Fine and delicate",
+      "text": "Smaller stones than my imagination had. Very bright though.",
+      "name": "Uchenna E.",
+      "date": "2026-03-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Long hair hides them",
+      "text": "Wear your hair up or nobody will see them at all.",
+      "name": "Ana P.",
+      "date": "2026-12-02"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "item": 173054,
+  "name": "Belmont soft suitcase",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 89,
+  "added": "2026-03-04",
+  "summary": "A soft-sided spinner with two front pockets, medium or large.",
+  "description": "A soft case gives a little when the car boot is nearly full, and Belmont has two zipped pockets on the front for the things you want first. It is made of 600D polyester and expands by up to a quarter. The medium holds {50L} and the large {77L}.",
+  "highlights": [
+    "Two zipped front pockets",
+    "Expands by up to a quarter",
+    "Three zip pockets inside"
+  ],
+  "size": {
+    "w": 41,
+    "d": 27,
+    "h": 66,
+    "kg": 3.2
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "polyester"
+  ],
+  "attributes": {
+    "capacity": 50
+  },
+  "specs": {
+    "Outer": "600D polyester",
+    "Capacity": "{50L} or {77L}",
+    "Wheels": "Four spinners",
+    "Handles": "Telescoping, top and side"
+  },
+  "keywords": [
+    "soft suitcase",
+    "check in luggage",
+    "expandable case",
+    "large trolley bag",
+    "fabric suitcase"
+  ],
+  "sizes": [
+    {
+      "name": "Medium",
+      "w": 41,
+      "d": 27,
+      "h": 66,
+      "price": 89,
+      "kg": 3.2
+    },
+    {
+      "name": "Large",
+      "w": 44.5,
+      "d": 33,
+      "h": 78.5,
+      "price": 109,
+      "kg": 3.5
+    }
+  ],
+  "colours": [
+    {
+      "name": "Rust",
+      "family": "red",
+      "swatch": "#b5473a",
+      "stock": [
+        12,
+        19
+      ],
+      "source": "B07HM66SXH",
+      "photos": [
+        {
+          "file": "rust-1",
+          "kind": "main",
+          "source": "f5/f5cb40c2.jpg"
+        },
+        {
+          "file": "rust-2",
+          "kind": "scene",
+          "note": "lying open on a bed, packed",
+          "source": "6c/6cda7316.jpg"
+        },
+        {
+          "file": "rust-3",
+          "kind": "detail",
+          "note": "unzipped to show the inside",
+          "source": "18/1829cf67.jpg"
+        },
+        {
+          "file": "rust-4",
+          "kind": "angle",
+          "note": "lying on its side",
+          "source": "1d/1dfe368e.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Heather grey",
+      "family": "grey",
+      "swatch": "#b7b4ae",
+      "stock": [
+        10,
+        11
+      ],
+      "source": "B07HMF7BQ8",
+      "photos": [
+        {
+          "file": "heather-grey-1",
+          "kind": "main",
+          "source": "16/166501ae.jpg"
+        },
+        {
+          "file": "heather-grey-2",
+          "kind": "detail",
+          "note": "lying open and packed, large size",
+          "source": "f3/f35f4b33.jpg"
+        },
+        {
+          "file": "heather-grey-3",
+          "kind": "scene",
+          "note": "lying open on a bed, large size",
+          "source": "fb/fbf070f5.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Pockets win",
+      "text": "Passport in front, shoes inside, done. It squeezed into a small hatchback beside two others.",
+      "name": "Rosa D.",
+      "date": "2026-09-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fabric collects fluff",
+      "text": "The grey looks smart until a dog leans on it. A lint roller sorts it.",
+      "name": "Owen T.",
+      "date": "2026-07-01"
+    },
+    {
+      "stars": 2,
+      "fit": "larger",
+      "title": "Too tall for my cupboard",
+      "text": "The large one did not fit where I store cases. That is my mistake, but check the height.",
+      "name": "Hana Y.",
+      "date": "2026-05-11"
+    }
+  ]
+}

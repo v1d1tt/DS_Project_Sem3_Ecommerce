@@ -1,0 +1,17 @@
+[
+  {"item": 183012, "colour": "silver-and-deep-blue"},
+  {"item": 194050, "colour": "antique-brass", "crop": [0, 0, 0.62, 1]},
+  {"item": 151043, "colour": "purple"},
+  {"item": 172015, "colour": "tangerine"},
+  {"item": 201046, "colour": "black"},
+  {"item": 163055, "colour": "tan"},
+  {"item": 135012, "colour": "black"},
+  {"item": 211037, "colour": "blush-pink"},
+  {"item": 171025, "colour": "coral-and-violet"},
+  {"item": 173021, "colour": "candy-pink"},
+  {"item": 103010, "colour": "natural"},
+  {"item": 102061, "colour": "maize"},
+  {"item": 155028, "colour": "white"},
+  {"item": 112011, "colour": "black"},
+  {"item": 101014, "colour": "denim", "gap": -46}
+]

@@ -1,0 +1,100 @@
+{
+  "item": 183046,
+  "name": "Stacking band trio",
+  "maker": "Small Orbit",
+  "category": "rings",
+  "price": 34,
+  "added": "2026-10-30",
+  "summary": "Three slim bands set with clear stones all the way round.",
+  "description": "Each band carries a full circle of cubic zirconia, so there is no front to keep turned up. Stack all three for one wide ring or spread them over two hands. Because the stones go right round, the fit cannot be altered later.",
+  "highlights": [
+    "Three separate bands",
+    "Stones all the way round",
+    "Plated sterling silver"
+  ],
+  "size": {
+    "w": 2.2,
+    "d": 0.8,
+    "h": 2.2
+  },
+  "photoWidth": 4.6,
+  "sizeFrom": "photo",
+  "materials": [
+    "silver",
+    "crystal"
+  ],
+  "specs": {
+    "Metal": "Plated sterling silver",
+    "Stones": "Cubic zirconia",
+    "Pieces": "3 bands"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "stackable rings",
+    "eternity band",
+    "three ring set",
+    "sparkle ring",
+    "thin bands"
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "family": "silver",
+      "swatch": "#cfd1d4",
+      "stock": 23,
+      "source": "B00MCK2QKI",
+      "photos": [
+        {
+          "file": "silver-1",
+          "kind": "main",
+          "source": "e1/e18319ab.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "silver-2",
+          "kind": "angle",
+          "note": "the three stacked, seen edge on",
+          "source": "ae/aeffe869.jpg"
+        },
+        {
+          "file": "silver-3",
+          "kind": "angle",
+          "note": "one band beside the other two",
+          "source": "55/55200a47.jpg"
+        },
+        {
+          "file": "silver-4",
+          "kind": "scene",
+          "note": "shown on a grey hand outline for scale",
+          "source": "20/20c65f14.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Mix and match",
+      "text": "I wear one with my wedding band and the other two on the right.",
+      "name": "Shira B.",
+      "date": "2026-04-08"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Rubs between fingers",
+      "text": "All three together is wide and the stones scratch my little finger.",
+      "name": "Ola N.",
+      "date": "2026-08-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bright",
+      "text": "Flashier than I had planned on, in a good way.",
+      "name": "Renee F.",
+      "date": "2026-11-22"
+    }
+  ]
+}

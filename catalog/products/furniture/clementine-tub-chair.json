@@ -1,0 +1,131 @@
+{
+  "item": 102038,
+  "name": "Clementine tub chair",
+  "maker": "Osterby",
+  "category": "armchairs",
+  "price": 379,
+  "added": "2025-11-20",
+  "summary": "A small round armchair with a scrolled back and deep buttons.",
+  "description": "The back curves round into the arms in one piece, rolled over at the top and buttoned inside. It is a compact chair for a bedroom or a corner by a window. Plastic glides under the legs protect a wooden floor.",
+  "highlights": [
+    "Hardwood and plywood frame",
+    "Glides to protect floors",
+    "Attach the legs in under 15 minutes"
+  ],
+  "size": {
+    "w": 86.4,
+    "d": 77.5,
+    "h": 80,
+    "kg": 22.7
+  },
+  "materials": [
+    "velvet",
+    "hardwood",
+    "plywood",
+    "foam"
+  ],
+  "specs": {
+    "Cover": "Velvet",
+    "Frame": "Hardwood and plywood",
+    "Seat support": "Web suspension",
+    "Legs": "Wood, dark finish",
+    "Assembly": "Legs only"
+  },
+  "care": "Brush with a soft brush. Blot spills at once.",
+  "keywords": [
+    "tub chair",
+    "barrel chair",
+    "bedroom chair",
+    "tufted armchair",
+    "velvet chair",
+    "reading chair"
+  ],
+  "colours": [
+    {
+      "name": "Teal",
+      "family": "blue",
+      "swatch": "#0c4a66",
+      "stock": 14,
+      "source": "B07DBGXG5V",
+      "model": "B07DBGXG5V",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "2b/2bb9566b.jpg"
+        },
+        {
+          "file": "teal-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "b5/b5ae5692.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "detail",
+          "note": "close view of the buttoned velvet",
+          "source": "3d/3d259338.jpg"
+        },
+        {
+          "file": "teal-4",
+          "kind": "detail",
+          "note": "close view of one tapered leg",
+          "source": "9e/9e741595.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Oyster",
+      "family": "beige",
+      "swatch": "#c4bcb2",
+      "stock": 6,
+      "source": "B07DBGPHM9",
+      "model": "B07DBGPHM9",
+      "photos": [
+        {
+          "file": "oyster-1",
+          "kind": "main",
+          "source": "dd/dd87139c.jpg"
+        },
+        {
+          "file": "oyster-2",
+          "kind": "scene",
+          "note": "at the foot of a staircase beside a pedestal table",
+          "source": "f3/f382d36a.jpg"
+        },
+        {
+          "file": "oyster-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "20/20d132af.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My morning chair",
+      "text": "It hugs you on three sides. I drink coffee in it facing the garden and nobody else is allowed.",
+      "name": "Zanele M.",
+      "date": "2026-05-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Legs took a moment",
+      "text": "One leg bolt was stiff to start. After that the chair was solid and it looks dearer than it was.",
+      "name": "Peter G.",
+      "date": "2026-08-03"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Wider than the gap",
+      "text": "The rolled arms stick out. I had to move a shelf to fit it beside the bed.",
+      "name": "Mei L.",
+      "date": "2026-11-12"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "item": 106021,
+  "name": "Nimbus narrow desk",
+  "maker": "store",
+  "category": "desks-dining-tables",
+  "price": 189,
+  "added": "2026-09-25",
+  "summary": "A slim white desk with a walnut drawer and an open slot beside it.",
+  "description": "Nimbus is narrow enough for a hall or the wall at the end of a bed. A drawer on ball bearing slides sits at one side and the open shelf next to it takes a closed laptop. It doubles as a dressing table.",
+  "highlights": [
+    "Drawer on ball bearing slides",
+    "Rubberwood legs",
+    "Some assembly needed"
+  ],
+  "size": {
+    "w": 106.7,
+    "d": 39.9,
+    "h": 76.2,
+    "kg": 16.8
+  },
+  "materials": [
+    "mdf",
+    "hardwood"
+  ],
+  "attributes": {
+    "seats": 1
+  },
+  "specs": {
+    "Material": "Rubberwood, fibreboard, walnut veneer",
+    "Finish": "White with walnut",
+    "Storage": "1 drawer, 1 open shelf"
+  },
+  "care": "Wipe clean with a soft, dry cloth.",
+  "keywords": [
+    "desk",
+    "small desk",
+    "white desk",
+    "dressing table",
+    "console desk",
+    "laptop table"
+  ],
+  "colours": [
+    {
+      "name": "White and walnut",
+      "family": "white",
+      "swatch": "#eceae4",
+      "stock": 8,
+      "source": "B07HSJDN75",
+      "model": "B07HSJDN75",
+      "photos": [
+        {
+          "file": "white-and-walnut-1",
+          "kind": "main",
+          "source": "ca/ca592256.jpg"
+        },
+        {
+          "file": "white-and-walnut-2",
+          "kind": "scene",
+          "note": "against a grey brick wall with an office chair",
+          "source": "6d/6dddfa26.jpg"
+        },
+        {
+          "file": "white-and-walnut-3",
+          "kind": "scene",
+          "note": "by a bright window with a cream chair",
+          "source": "d0/d0ae3626.jpg"
+        },
+        {
+          "file": "white-and-walnut-4",
+          "kind": "angle",
+          "note": "with the drawer open",
+          "source": "ea/eaddca5c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits the alcove",
+      "text": "It is shallow, which was the point. My laptop and a mug fit with space to write.",
+      "name": "Mina G.",
+      "date": "2026-07-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Instructions were thin",
+      "text": "It went together in the end. The drawer runs very nicely.",
+      "name": "Owen D.",
+      "date": "2026-03-24"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Knees meet the drawer",
+      "text": "On a high chair my left leg touches the drawer box. I lowered the seat.",
+      "name": "Alina V.",
+      "date": "2026-10-31"
+    }
+  ]
+}

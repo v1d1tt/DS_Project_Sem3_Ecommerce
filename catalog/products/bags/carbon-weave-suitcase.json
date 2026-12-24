@@ -1,0 +1,173 @@
+{
+  "item": 173047,
+  "name": "Carbon weave suitcase",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 85,
+  "added": "2026-09-23",
+  "summary": "A shiny woven-pattern hard case in cabin and large sizes.",
+  "description": "Three raised ribs run down a shell printed with a fine weave, so the colour shifts as it moves. It expands, locks with a built-in combination and rolls on four double wheels. The cabin size takes {39L} and the large {97L}, with zipped dividers on one side.",
+  "highlights": [
+    "Expands for extra packing",
+    "Built-in TSA lock",
+    "Four double wheels"
+  ],
+  "size": {
+    "w": 37.5,
+    "d": 25,
+    "h": 55.5,
+    "kg": 3.1
+  },
+  "materials": [
+    "plastic",
+    "polyester"
+  ],
+  "attributes": {
+    "capacity": 39
+  },
+  "specs": {
+    "Shell": "ABS and polycarbonate",
+    "Capacity": "{39L} or {97L}",
+    "Lock": "TSA combination"
+  },
+  "keywords": [
+    "hard shell luggage",
+    "spinner case",
+    "cabin suitcase",
+    "large suitcase",
+    "trolley"
+  ],
+  "sizes": [
+    {
+      "name": "Cabin",
+      "w": 37.5,
+      "d": 25,
+      "h": 55.5,
+      "price": 85,
+      "kg": 3.1
+    },
+    {
+      "name": "Large",
+      "w": 52,
+      "d": 32,
+      "h": 76.5,
+      "price": 125,
+      "kg": 4.9
+    }
+  ],
+  "colours": [
+    {
+      "name": "Pine green",
+      "family": "green",
+      "swatch": "#1d4a41",
+      "stock": [
+        17,
+        19
+      ],
+      "source": "B07FNP9LXT",
+      "photos": [
+        {
+          "file": "pine-green-1",
+          "kind": "main",
+          "source": "26/264dfa94.jpg"
+        },
+        {
+          "file": "pine-green-2",
+          "kind": "scene",
+          "note": "lying open and packed",
+          "source": "a9/a9d4f6ab.jpg"
+        },
+        {
+          "file": "pine-green-3",
+          "kind": "angle",
+          "note": "lying on its side, showing wheels and lock",
+          "source": "43/43df2c83.jpg"
+        },
+        {
+          "file": "pine-green-4",
+          "kind": "detail",
+          "note": "close view of the raised handle",
+          "source": "58/58ca28c0.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Copper red",
+      "family": "red",
+      "swatch": "#94352a",
+      "stock": [
+        7,
+        15
+      ],
+      "source": "B07FNJXDKT",
+      "photos": [
+        {
+          "file": "copper-red-1",
+          "kind": "main",
+          "source": "88/880dab34.jpg"
+        },
+        {
+          "file": "copper-red-2",
+          "kind": "scene",
+          "note": "lying open and packed",
+          "source": "cd/cd9ee6d7.jpg"
+        },
+        {
+          "file": "copper-red-3",
+          "kind": "angle",
+          "note": "lying on its side",
+          "source": "80/801b4e48.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ultramarine",
+      "family": "blue",
+      "swatch": "#2a2f8f",
+      "stock": [
+        14,
+        1
+      ],
+      "source": "B07FP42FB5",
+      "photos": [
+        {
+          "file": "ultramarine-1",
+          "kind": "main",
+          "source": "24/24cef307.jpg"
+        },
+        {
+          "file": "ultramarine-2",
+          "kind": "scene",
+          "note": "lying open and packed, large size",
+          "source": "dd/dd9c5757.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks good scratched or not",
+      "text": "The weave pattern hides scuffs well. My cabin one has done a year of work trips.",
+      "name": "Farid M.",
+      "date": "2026-10-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Expander is useful",
+      "text": "One zip and there is room for a pair of boots. Remember to close it again before the gate.",
+      "name": "Lena H.",
+      "date": "2026-06-26"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Inside is tighter than out",
+      "text": "The wheels and handle take some room. Pack rolled and it is fine.",
+      "name": "Chidi U.",
+      "date": "2026-03-22"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "item": 201061,
+  "name": "Hand grip strengthener, pair",
+  "maker": "store",
+  "category": "strength",
+  "price": 11,
+  "added": "2025-11-10",
+  "summary": "Two green grip trainers with a dial that sets how hard they squeeze.",
+  "description": "Turn the dial at the side and the spring gets stiffer, so one tool serves a sore hand and a climber. The handles are rubber coated and the frame is plastic around a steel spring. There are two in the pack: keep one at the desk and one in a coat pocket.",
+  "highlights": [
+    "Two in the pack",
+    "Dial adjusts the resistance",
+    "Rubber grips"
+  ],
+  "size": {
+    "w": 11,
+    "d": 2,
+    "h": 15.5,
+    "kg": 0.14
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic",
+    "steel",
+    "rubber"
+  ],
+  "attributes": {
+    "weight": 0.14
+  },
+  "specs": {
+    "Pieces": "2",
+    "Resistance": "Adjustable",
+    "Spring": "Steel"
+  },
+  "keywords": [
+    "grip trainer",
+    "hand exerciser",
+    "forearm",
+    "finger strength",
+    "climbing",
+    "physio"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#8dbb2a",
+      "stock": 0,
+      "source": "B07L3X92BS",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "28/28607955.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "scene",
+          "note": "squeezed in one hand",
+          "source": "49/4903615a.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "detail",
+          "note": "the spring and dial",
+          "source": "0c/0cbddd7f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Desk habit",
+      "text": "I squeeze through long calls. My guitar chords are cleaner.",
+      "name": "Hiro N.",
+      "date": "2026-04-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Dial is stiff",
+      "text": "Hard to turn at first. Once set I leave it alone.",
+      "name": "Sara L.",
+      "date": "2026-07-26"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Wide for small hands",
+      "text": "My fingers barely reach on the far handle.",
+      "name": "Mina H.",
+      "date": "2026-10-11"
+    }
+  ]
+}

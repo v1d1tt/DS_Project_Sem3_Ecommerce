@@ -1,0 +1,102 @@
+{
+  "item": 131029,
+  "name": "Round casserole pot",
+  "maker": "Copperidge",
+  "category": "cookware",
+  "price": 62,
+  "added": "2026-08-19",
+  "summary": "A shallow-sided round casserole in enamelled cast iron, with a flat lid.",
+  "description": "The wide base gives room to brown meat in one go, and the low sides make it easy to see what is happening. It goes from hob to oven. The inside is dark, so stuck bits are harder to spot than on a pale enamel.",
+  "highlights": [
+    "Wide base for browning",
+    "Dark enamel inside hides staining",
+    "Flat lid with a black knob"
+  ],
+  "size": {
+    "w": 33.8,
+    "d": 26,
+    "h": 12.1,
+    "kg": 5.75
+  },
+  "photoWidth": 33.8,
+  "materials": [
+    "cast iron"
+  ],
+  "attributes": {
+    "capacity": 4.7
+  },
+  "specs": {
+    "Body": "Cast iron with enamel",
+    "Coating": "Enamel, not non-stick",
+    "Capacity": "{4.7L}"
+  },
+  "care": "Wash by hand and dry fully. Use pads to lift it, the handles get hot.",
+  "keywords": [
+    "dutch oven",
+    "cocotte",
+    "stew pot",
+    "braising pot",
+    "lidded pot",
+    "bread pot"
+  ],
+  "colours": [
+    {
+      "name": "Cranberry",
+      "family": "red",
+      "swatch": "#3f1618",
+      "stock": 19,
+      "source": "B07VGFS56H",
+      "photos": [
+        {
+          "file": "cranberry-1",
+          "kind": "main",
+          "source": "37/37370f08.jpg"
+        },
+        {
+          "file": "cranberry-2",
+          "kind": "angle",
+          "note": "with the lid set ajar",
+          "source": "4d/4d05f6a5.jpg"
+        },
+        {
+          "file": "cranberry-3",
+          "kind": "angle",
+          "note": "seen from above without the lid",
+          "source": "18/1813324a.jpg"
+        },
+        {
+          "file": "cranberry-4",
+          "kind": "scene",
+          "note": "full of stew on a gas hob",
+          "source": "f8/f83cc6bf.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bakes a good loaf",
+      "text": "Bought for stew, now used for bread. The crust is better than anything I managed on a tray.",
+      "name": "Mateo G.",
+      "date": "2026-04-23"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good for two or three",
+      "text": "Enough for a chilli with one portion left over. The knob gets hot, use a cloth.",
+      "name": "Priya S.",
+      "date": "2026-07-30"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Lovely colour, modest size",
+      "text": "The red is darker than I pictured, nearly brown at night. I like it anyway.",
+      "name": "Anders L.",
+      "date": "2026-10-14"
+    }
+  ]
+}

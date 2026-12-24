@@ -1,0 +1,92 @@
+{
+  "item": 194076,
+  "name": "Door hinges",
+  "maker": "Gripstone",
+  "category": "ladders-hardware",
+  "price": 38,
+  "added": "2026-08-19",
+  "summary": "A box of satin finish butt hinges with rounded corners, sold as eighteen.",
+  "description": "Enough for six interior doors at three hinges each. The corners are rounded to sit in a routed recess, so match that shape to the mortise on your frame. Screws are included. Hang the top hinge first and check the swing.",
+  "highlights": [
+    "Eighteen hinges with screws",
+    "Rounded corners",
+    "Steel with satin nickel finish"
+  ],
+  "size": {
+    "w": 8.9,
+    "d": 1.5,
+    "h": 8.9,
+    "kg": 1.6
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "steel"
+  ],
+  "specs": {
+    "Pack": "18 hinges",
+    "Size": "{8.9cm} by {8.9cm}",
+    "Corners": "Rounded",
+    "Finish": "Satin nickel"
+  },
+  "keywords": [
+    "butt hinge",
+    "interior door",
+    "replacement hinge",
+    "joinery",
+    "door hardware"
+  ],
+  "colours": [
+    {
+      "name": "Satin nickel",
+      "family": "grey",
+      "swatch": "#8c857a",
+      "stock": 32,
+      "source": "B07GF9P3FY",
+      "photos": [
+        {
+          "file": "satin-nickel-1",
+          "kind": "main",
+          "source": "d5/d57021cf.jpg"
+        },
+        {
+          "file": "satin-nickel-2",
+          "kind": "detail",
+          "note": "one hinge with its six screws",
+          "source": "79/798a2777.jpg"
+        },
+        {
+          "file": "satin-nickel-3",
+          "kind": "angle",
+          "note": "partly folded on its side",
+          "source": "ab/ab4cb009.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Matched old ones",
+      "text": "Dropped into the old recesses without any chiselling.",
+      "name": "Viktor K.",
+      "date": "2026-03-04"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Spares",
+      "text": "Screws are a bit short for my heavy door, so I used longer ones.",
+      "name": "Ama S.",
+      "date": "2026-06-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Smooth",
+      "text": "No squeak so far, and I have hung six doors.",
+      "name": "Rhys T.",
+      "date": "2026-10-26"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "item": 191023,
+  "name": "Adjustable wrench pair",
+  "maker": "Gripstone",
+  "category": "hand-tools",
+  "price": 19,
+  "added": "2026-03-26",
+  "summary": "A small and a medium adjustable wrench, so two nuts can be held at once.",
+  "description": "Plumbing joints often need one wrench to hold and one to turn. This pair covers that for taps, traps and bike nuts. Set each jaw snug on the flats before pulling, and keep the screws lightly oiled.",
+  "highlights": [
+    "Two sizes in one set",
+    "Screw sets each jaw",
+    "Drop-forged steel, dark finish"
+  ],
+  "size": {
+    "w": 20,
+    "d": 7,
+    "h": 2
+  },
+  "photoWidth": 20,
+  "sizeFrom": "photo",
+  "materials": [
+    "steel"
+  ],
+  "attributes": {
+    "pieces": 2
+  },
+  "specs": {
+    "Sizes": "{15cm} and {20cm}",
+    "Steel": "Drop-forged carbon steel",
+    "Finish": "Black phosphate"
+  },
+  "keywords": [
+    "wrench set",
+    "spanner set",
+    "shifting spanner",
+    "plumbing",
+    "bike repair"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#232321",
+      "stock": 21,
+      "source": "B07QPZ6T7C",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "26/2642ced4.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "the larger wrench on its own",
+          "source": "26/264e5bbf.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "close view of the jaw and screw",
+          "source": "41/41069092.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Two is right",
+      "text": "Changed a tap without borrowing anything from next door.",
+      "name": "Femi A.",
+      "date": "2026-04-05"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small one is small",
+      "text": "The little one is very little. Handy behind the washing machine, less so on anything big.",
+      "name": "Katrin M.",
+      "date": "2026-07-22"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Plain tools",
+      "text": "They do what wrenches do. No complaints after a season.",
+      "name": "Jonas E.",
+      "date": "2026-11-02"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "item": 155010,
+  "name": "Wood-blade ceiling fan with light",
+  "maker": "store",
+  "category": "ceiling-lights",
+  "price": 149,
+  "was": 179,
+  "added": "2026-04-24",
+  "summary": "A four-blade ceiling fan in aged bronze with a built-in LED light.",
+  "description": "Four beechwood-finished blades turn under a bronze steel housing with a disc of light in the middle. A remote sets three speeds and works the 18 W light. It spans {132cm} from tip to tip and drops about {23cm} below the ceiling mount. It is for indoor rooms, and professional fitting is advised.",
+  "highlights": [
+    "{132cm} across",
+    "Remote with three speeds",
+    "Built-in LED light"
+  ],
+  "size": {
+    "w": 132.1,
+    "d": 132.1,
+    "h": 22.7,
+    "kg": 7.57
+  },
+  "photoWidth": 128,
+  "materials": [
+    "wood",
+    "steel",
+    "glass"
+  ],
+  "specs": {
+    "Span": "{132cm}",
+    "Speeds": "3, by remote",
+    "Light": "18 W LED",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "ceiling fan",
+    "fan with light",
+    "remote ceiling fan",
+    "wood blades",
+    "bedroom fan"
+  ],
+  "colours": [
+    {
+      "name": "Aged bronze",
+      "family": "brown",
+      "swatch": "#4a3020",
+      "stock": 5,
+      "source": "B07HK6N3JM",
+      "model": "B07HK6N3JM",
+      "photos": [
+        {
+          "file": "aged-bronze-1",
+          "kind": "main",
+          "source": "f8/f8f03aab.jpg"
+        },
+        {
+          "file": "aged-bronze-2",
+          "kind": "scene",
+          "note": "fitted to a sloped ceiling above windows",
+          "source": "ff/ffca9228.jpg"
+        },
+        {
+          "file": "aged-bronze-3",
+          "kind": "detail",
+          "note": "the motor housing and lamp",
+          "source": "7b/7b41d0fe.jpg"
+        },
+        {
+          "file": "aged-bronze-4",
+          "kind": "angle",
+          "note": "seen with the lamp lit",
+          "source": "63/632b8046.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Quiet on low",
+      "text": "We sleep under it all summer. The light is warm enough.",
+      "name": "Elena V.",
+      "date": "2026-07-25"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Wide span",
+      "text": "It looked modest online and fills our small bedroom ceiling.",
+      "name": "Rohan G.",
+      "date": "2026-06-04"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Fitting took a pro",
+      "text": "Heavy to hold up and the instructions were thin. Works well now.",
+      "name": "Pat L.",
+      "date": "2026-04-11"
+    }
+  ]
+}

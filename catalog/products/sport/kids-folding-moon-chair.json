@@ -1,0 +1,116 @@
+{
+  "item": 204065,
+  "name": "Kids folding moon chair",
+  "maker": "store",
+  "category": "patio-camping",
+  "price": 25,
+  "added": "2026-07-21",
+  "summary": "A round padded chair for small children that folds flat.",
+  "description": "A soft dish of a seat on a steel frame, low enough for a child of three to five to climb into. The cover is soft, plush polyester. It folds nearly flat to go behind a wardrobe or into the car. It is made for indoor use, so bring it in from the lawn.",
+  "highlights": [
+    "Folds flat",
+    "Padded plush seat",
+    "For ages 3 to 5 with an adult near"
+  ],
+  "size": {
+    "w": 52,
+    "d": 46,
+    "h": 48,
+    "kg": 1.6
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "polyester",
+    "steel"
+  ],
+  "specs": {
+    "Ages": "3 to 5, with an adult",
+    "Load limit": "{40kg}",
+    "Use": "Indoors",
+    "Assembly": "None"
+  },
+  "keywords": [
+    "childrens chair",
+    "papasan",
+    "reading chair",
+    "toddler chair",
+    "saucer chair",
+    "play room"
+  ],
+  "colours": [
+    {
+      "name": "Candy pink",
+      "family": "pink",
+      "swatch": "#f46ca4",
+      "stock": 35,
+      "source": "B07XZL627D",
+      "model": "B07XZL627D",
+      "photos": [
+        {
+          "file": "candy-pink-1",
+          "kind": "main",
+          "source": "53/533fb9c8.jpg"
+        },
+        {
+          "file": "candy-pink-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "35/352a7230.jpg"
+        },
+        {
+          "file": "candy-pink-3",
+          "kind": "angle",
+          "note": "folded flat",
+          "source": "0c/0c02a848.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Bright blue",
+      "family": "blue",
+      "swatch": "#1f8fd6",
+      "stock": 9,
+      "source": "B07XZKQP1Y",
+      "model": "B07XZKQP1Y",
+      "photos": [
+        {
+          "file": "bright-blue-1",
+          "kind": "main",
+          "source": "25/25f1edfa.jpg"
+        },
+        {
+          "file": "bright-blue-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "cc/cc47588d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Her reading spot",
+      "text": "She drags it from room to room with a book.",
+      "name": "Zainab A.",
+      "date": "2026-05-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Soft but sheds a little",
+      "text": "A few fibres at first. The lock on the frame clicks firmly.",
+      "name": "Mika T.",
+      "date": "2026-08-05"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Outgrown quickly",
+      "text": "My son is five and only just fits in it now.",
+      "name": "Keisha M.",
+      "date": "2026-11-30"
+    }
+  ]
+}

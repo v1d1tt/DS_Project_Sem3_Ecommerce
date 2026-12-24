@@ -1,0 +1,150 @@
+{
+  "item": 142026,
+  "name": "Faux fur throw",
+  "maker": "Linden Fold",
+  "category": "pillows-throws",
+  "price": 39,
+  "added": "2026-02-06",
+  "summary": "A large throw with a fur-like face and a plain soft back.",
+  "description": "One side is a deep synthetic fur about {1.3cm} thick and the other is smooth velvety fabric, so you can choose which to have against your skin. At {160cm} by {221cm} it covers a person on a sofa completely or lies across the foot of a bed.",
+  "highlights": [
+    "Fur face, velvety back",
+    "No animal fur",
+    "{160cm} by {221cm}"
+  ],
+  "size": {
+    "w": 160,
+    "d": 221,
+    "h": 1.3
+  },
+  "photoWidth": 55,
+  "sizeFrom": "bullets",
+  "materials": [
+    "polyester"
+  ],
+  "specs": {
+    "Face and back": "100% polyester",
+    "Size": "{160cm} by {221cm}",
+    "Thickness": "About {1.3cm}"
+  },
+  "keywords": [
+    "fur blanket",
+    "fleece throw",
+    "sofa blanket",
+    "bed throw",
+    "cosy blanket",
+    "warm throw"
+  ],
+  "colours": [
+    {
+      "name": "Brown",
+      "family": "brown",
+      "swatch": "#7a4a2c",
+      "stock": 2,
+      "source": "B01N8Y72LX",
+      "photos": [
+        {
+          "file": "brown-1",
+          "kind": "main",
+          "source": "bf/bf81b744.jpg"
+        },
+        {
+          "file": "brown-2",
+          "kind": "scene",
+          "note": "draped over an armchair",
+          "source": "51/51d0468b.jpg"
+        },
+        {
+          "file": "brown-3",
+          "kind": "scene",
+          "note": "across the foot of a white bed",
+          "source": "13/13b9e3de.jpg"
+        },
+        {
+          "file": "brown-4",
+          "kind": "detail",
+          "note": "close view of the fur",
+          "source": "6d/6dc4f456.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Frost grey",
+      "family": "grey",
+      "swatch": "#6e6a66",
+      "stock": 6,
+      "source": "B01J2N7F8U",
+      "photos": [
+        {
+          "file": "frost-grey-1",
+          "kind": "main",
+          "source": "29/299c5490.jpg"
+        },
+        {
+          "file": "frost-grey-2",
+          "kind": "scene",
+          "note": "draped over an armchair",
+          "source": "1b/1b1542e1.jpg"
+        },
+        {
+          "file": "frost-grey-3",
+          "kind": "detail",
+          "note": "with a corner turned to show the back",
+          "source": "60/607f74f8.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ivory",
+      "family": "white",
+      "swatch": "#eee3d3",
+      "stock": 7,
+      "source": "B01J2N7C10",
+      "photos": [
+        {
+          "file": "ivory-1",
+          "kind": "main",
+          "source": "aa/aa3a0f3b.jpg"
+        },
+        {
+          "file": "ivory-2",
+          "kind": "scene",
+          "note": "draped over an armchair",
+          "source": "47/47f5161c.jpg"
+        },
+        {
+          "file": "ivory-3",
+          "kind": "detail",
+          "note": "close view of the fur",
+          "source": "cc/cc126044.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Film nights",
+      "text": "Big enough for two if you are friendly. The dog thinks it is his.",
+      "name": "Nadine G.",
+      "date": "2026-03-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavy to wash",
+      "text": "It fills the machine and takes long to dry. Otherwise very good.",
+      "name": "Ruben F.",
+      "date": "2026-08-08"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Warm",
+      "text": "I turned the heating down two degrees after this arrived.",
+      "name": "Oksana D.",
+      "date": "2026-12-08"
+    }
+  ]
+}

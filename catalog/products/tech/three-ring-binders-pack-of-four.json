@@ -1,0 +1,127 @@
+{
+  "item": 154039,
+  "name": "Three-ring binders, pack of four",
+  "maker": "store",
+  "category": "office",
+  "price": 18,
+  "added": "2025-12-30",
+  "summary": "Four three-ring binders with clear sleeves for your own cover sheets.",
+  "description": "Three rings hold up to 450 sheets of punched paper. A clear film over the front, back and spine takes a printed sheet, so each binder can be labelled without stickers. The covers are polypropylene and free of PVC. The holes are spaced for three-hole paper. The photos show one of the four binders, and the size is for one standing on a shelf.",
+  "highlights": [
+    "Pack of four in one colour",
+    "Holds up to 450 sheets",
+    "Clear cover and spine sleeves"
+  ],
+  "size": {
+    "w": 7.3,
+    "d": 29.2,
+    "h": 29.5,
+    "kg": 1.96
+  },
+  "photoWidth": 16.5,
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "specs": {
+    "Rings": "Three, round",
+    "Capacity": "450 sheets",
+    "Pack": "Four binders"
+  },
+  "keywords": [
+    "ring binder",
+    "3 ring binder",
+    "folders",
+    "office files",
+    "school binder",
+    "view binder"
+  ],
+  "colours": [
+    {
+      "name": "Lime green",
+      "family": "green",
+      "swatch": "#9ccc3c",
+      "stock": 2,
+      "source": "B07SQYV4J6",
+      "photos": [
+        {
+          "file": "lime-green-1",
+          "kind": "main",
+          "source": "c1/c1b2818b.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "lime-green-2",
+          "kind": "angle",
+          "note": "seen from the cover side",
+          "source": "17/172f9dde.jpg"
+        },
+        {
+          "file": "lime-green-3",
+          "kind": "detail",
+          "note": "the open rings close up",
+          "source": "99/99a22a1b.jpg"
+        },
+        {
+          "file": "lime-green-4",
+          "kind": "angle",
+          "note": "lying flat and closed",
+          "source": "84/84da7ab7.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#232327",
+      "stock": 1,
+      "source": "B07SPWT6G4",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "8a/8a1d51bf.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen from the cover side",
+          "source": "57/5779279f.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "the open rings close up",
+          "source": "1c/1cded894.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bright on the shelf",
+      "text": "The green ones are easy to grab. Rings close without a gap.",
+      "name": "Nina F.",
+      "date": "2026-03-14"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Chunky",
+      "text": "Two inch rings make a wide spine. Measure your shelf first.",
+      "name": "Ali H.",
+      "date": "2026-10-16"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Film is thin",
+      "text": "Sliding card into the front sleeve needs patience or it splits at the corner.",
+      "name": "Ewa J.",
+      "date": "2026-06-09"
+    }
+  ]
+}

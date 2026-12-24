@@ -1,0 +1,99 @@
+{
+  "item": 171074,
+  "name": "Sprint folding daypack",
+  "maker": "Trunkline",
+  "category": "backpacks",
+  "price": 24,
+  "added": "2025-05-05",
+  "summary": "A blue daypack that weighs little and folds into a small packet.",
+  "description": "Sprint carries {30L} and weighs very little, then folds down to go in a suitcase for the days you need a second bag. Elastic cord on the front holds a jacket or a pair of shoes outside. Air holes at the base let a damp towel breathe on the way home.",
+  "highlights": [
+    "Folds small when empty",
+    "Bungee cord for a jacket or shoes",
+    "Padded straps and back"
+  ],
+  "size": {
+    "w": 32,
+    "d": 14.5,
+    "h": 52,
+    "kg": 0.39
+  },
+  "materials": [
+    "polyester"
+  ],
+  "attributes": {
+    "capacity": 30
+  },
+  "specs": {
+    "Capacity": "{30L}",
+    "Pockets": "Front zip pocket with organiser",
+    "Fabric": "Polyester"
+  },
+  "keywords": [
+    "packable backpack",
+    "foldable bag",
+    "sports backpack",
+    "travel daypack",
+    "lightweight rucksack"
+  ],
+  "colours": [
+    {
+      "name": "Cobalt",
+      "family": "blue",
+      "swatch": "#2f4fa3",
+      "stock": 44,
+      "source": "B07TPYLKQ6",
+      "photos": [
+        {
+          "file": "cobalt-1",
+          "kind": "main",
+          "source": "e6/e6d72579.jpg"
+        },
+        {
+          "file": "cobalt-2",
+          "kind": "angle",
+          "note": "seen from the side with the straps",
+          "source": "ec/ec9c3420.jpg"
+        },
+        {
+          "file": "cobalt-3",
+          "kind": "detail",
+          "note": "folded away into a flat packet",
+          "source": "6f/6f766c24.jpg"
+        },
+        {
+          "file": "cobalt-4",
+          "kind": "detail",
+          "note": "seen from above with the lid unzipped",
+          "source": "71/71f6bcfc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lives in my suitcase",
+      "text": "It goes out folded and comes back as the bag for presents. No complaints after three trips.",
+      "name": "Tomasz K.",
+      "date": "2026-11-04"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "More room than I thought",
+      "text": "I expected a tiny emergency bag and got one that takes a full gym kit.",
+      "name": "Priya N.",
+      "date": "2026-08-16"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Cords catch",
+      "text": "The front cord is handy for wet shoes but it snagged on a fence once. I tuck the loose end in now.",
+      "name": "Ben F.",
+      "date": "2026-05-25"
+    }
+  ]
+}

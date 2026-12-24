@@ -1,0 +1,182 @@
+{
+  "item": 141028,
+  "name": "Sateen cotton sheet set",
+  "maker": "Linden Fold",
+  "category": "bedding",
+  "price": 74,
+  "was": 89,
+  "added": "2026-05-29",
+  "summary": "A smooth cotton sateen sheet set with a stitched hem on the flat sheet and cases.",
+  "description": "Sateen is woven so that most of the thread lies on the surface, which gives a soft sheen and a heavier drape than plain percale. This set is 400 thread count cotton. It creases less than crisp cotton but still shows folds from the packet until washed. The pillows in the photos are not included.",
+  "highlights": [
+    "400 thread count cotton",
+    "Sateen weave with a soft sheen",
+    "Stitched hem detail"
+  ],
+  "size": {
+    "w": 229,
+    "d": 259,
+    "h": 0.5
+  },
+  "photoWidth": 45,
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Pieces": "Flat sheet, fitted sheet, pillowcases",
+    "Fabric": "Cotton sateen",
+    "Thread count": "400"
+  },
+  "keywords": [
+    "bed sheets",
+    "cotton sheets",
+    "sateen",
+    "fitted sheet",
+    "bed linen",
+    "hotel style sheets"
+  ],
+  "sizes": [
+    {
+      "name": "Double",
+      "w": 229,
+      "d": 259,
+      "h": 0.5,
+      "price": 74
+    },
+    {
+      "name": "Single",
+      "w": 168,
+      "d": 244,
+      "h": 0.5,
+      "price": 56
+    },
+    {
+      "name": "King",
+      "w": 274,
+      "d": 259,
+      "h": 0.5,
+      "price": 89
+    }
+  ],
+  "colours": [
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#23376b",
+      "stock": [
+        17,
+        12,
+        8
+      ],
+      "source": "B07571RZ22",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "d3/d3e0c4c0.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "navy-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "de/de5cf9c2.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "angle",
+          "note": "seen from above on a made bed",
+          "source": "f3/f361b1d6.jpg"
+        },
+        {
+          "file": "navy-4",
+          "kind": "detail",
+          "note": "close view of the stitched hem",
+          "source": "c8/c894cb94.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mint",
+      "family": "green",
+      "swatch": "#9fe0c8",
+      "stock": [
+        12,
+        12,
+        13
+      ],
+      "source": "B01FT9NL8E",
+      "photos": [
+        {
+          "file": "mint-1",
+          "kind": "main",
+          "source": "17/176b79fb.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "mint-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "d7/d7c9aac9.jpg"
+        },
+        {
+          "file": "mint-3",
+          "kind": "detail",
+          "note": "close view of the stitched hem",
+          "source": "4a/4aaa8315.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cream",
+      "family": "beige",
+      "swatch": "#efe3cd",
+      "stock": [
+        13,
+        19,
+        9
+      ],
+      "source": "B00Q7OENI8",
+      "photos": [
+        {
+          "file": "cream-1",
+          "kind": "main",
+          "source": "a4/a437b88e.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "cream-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "f7/f72e2de6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cool and heavy",
+      "text": "They drape well and do not crackle. Navy has held after several washes.",
+      "name": "Noemi F.",
+      "date": "2026-05-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wash first",
+      "text": "Stiff out of the packet. Two washes and they are lovely.",
+      "name": "Arturo B.",
+      "date": "2026-07-11"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Shows lint",
+      "text": "The dark set collects every white fluff from the towels. Wash them apart.",
+      "name": "Ming W.",
+      "date": "2026-10-19"
+    }
+  ]
+}

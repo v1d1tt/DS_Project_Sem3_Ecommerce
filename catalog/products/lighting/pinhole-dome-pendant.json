@@ -1,0 +1,104 @@
+{
+  "item": 113076,
+  "name": "Pinhole dome pendant",
+  "maker": "Lumley",
+  "category": "ceiling-lights",
+  "price": 99,
+  "added": "2026-02-01",
+  "summary": "A perforated brass-finish dome over a white glass bowl.",
+  "description": "The outer shade is punched with rows of small holes that show as dots of light, and the white glass under it keeps the bulb out of sight. The cord can be set anywhere from short to very long, which helps over a table under a high ceiling.",
+  "highlights": [
+    "Perforated metal outer shade",
+    "White domed glass underneath",
+    "Cord adjusts, bulb included"
+  ],
+  "size": {
+    "w": 36.2,
+    "d": 36.2,
+    "h": 28.6,
+    "kg": 1.59
+  },
+  "materials": [
+    "glass",
+    "steel",
+    "aluminium"
+  ],
+  "attributes": {
+    "lights": 1
+  },
+  "specs": {
+    "Cord length": "{30.5cm} to {304.8cm}",
+    "Bulb": "Included",
+    "Wiring": "Electrician advised",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "brass pendant",
+    "perforated light",
+    "mid century pendant",
+    "dining table light",
+    "gold dome light",
+    "retro light"
+  ],
+  "colours": [
+    {
+      "name": "Satin brass",
+      "family": "gold",
+      "swatch": "#b8894f",
+      "stock": 2,
+      "source": "B07HKCRWJH",
+      "model": "B07HKCRWJH",
+      "photos": [
+        {
+          "file": "satin-brass-1",
+          "kind": "main",
+          "source": "8b/8b9167b3.jpg"
+        },
+        {
+          "file": "satin-brass-2",
+          "kind": "scene",
+          "note": "over a wooden table with teal chairs",
+          "source": "56/563abd38.jpg"
+        },
+        {
+          "file": "satin-brass-3",
+          "kind": "detail",
+          "note": "close view of the punched holes",
+          "source": "f7/f7e77c72.jpg"
+        },
+        {
+          "file": "satin-brass-4",
+          "kind": "angle",
+          "note": "seen with its cord and ceiling plate",
+          "source": "24/24c1e1bf.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No glare at the table",
+      "text": "The glass under the dome means you can look at the person opposite.",
+      "name": "Sienna B.",
+      "date": "2026-11-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavier than a paper shade",
+      "text": "Make sure the ceiling box is secure. Looks great once up.",
+      "name": "Lars O.",
+      "date": "2026-06-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Holes barely show by day",
+      "text": "In daylight it reads as a plain dome until evening.",
+      "name": "Chiamaka O.",
+      "date": "2026-03-25"
+    }
+  ]
+}

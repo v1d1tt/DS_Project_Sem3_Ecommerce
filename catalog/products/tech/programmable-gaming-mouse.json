@@ -1,0 +1,102 @@
+{
+  "item": 152017,
+  "name": "Programmable gaming mouse",
+  "maker": "Voltry",
+  "category": "computer",
+  "price": 29,
+  "added": "2025-07-13",
+  "summary": "A wired mouse with nine programmable buttons and added weights.",
+  "description": "Nine buttons can each be given a job, with a separate key to switch between three sets of them. A hatch underneath takes five small weights until the mouse drags the way you like. Sensitivity goes up to 12,000 DPI and the lights can be set to your own colour. The setup software runs on Windows.",
+  "highlights": [
+    "Nine programmable buttons",
+    "Five removable weights",
+    "Up to 12,000 DPI"
+  ],
+  "size": {
+    "w": 7.5,
+    "d": 12.8,
+    "h": 4.4,
+    "kg": 0.17
+  },
+  "photoWidth": 18,
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "attributes": {
+    "connection": "wired"
+  },
+  "specs": {
+    "Connection": "Wired",
+    "Buttons": "9 programmable",
+    "Weights": "Five included",
+    "Software": "Windows"
+  },
+  "keywords": [
+    "gaming mouse",
+    "wired mouse",
+    "rgb mouse",
+    "programmable mouse",
+    "pc gaming"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#17171a",
+      "stock": 25,
+      "source": "B07CM7N7TG",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "ea/eac0305d.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen from the front with the wheel",
+          "source": "2e/2e0f3972.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "underside open with the weights in their case",
+          "source": "ee/eeda44fe.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "detail",
+          "note": "the underside with the hatch closed",
+          "source": "b3/b3650daa.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Weights are a nice touch",
+      "text": "I put in three and it finally feels right. Cable is braided and has not frayed.",
+      "name": "Jonah W.",
+      "date": "2026-05-14"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "A full hand mouse",
+      "text": "Comfortable for me. My partner with small hands finds it wide.",
+      "name": "Elif D.",
+      "date": "2026-09-27"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Software is plain",
+      "text": "It does the job but the menus took some working out.",
+      "name": "Ruben H.",
+      "date": "2026-03-19"
+    }
+  ]
+}

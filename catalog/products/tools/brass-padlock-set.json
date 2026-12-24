@@ -1,0 +1,94 @@
+{
+  "item": 194043,
+  "name": "Brass padlock set",
+  "maker": "store",
+  "category": "ladders-hardware",
+  "price": 16,
+  "added": "2026-12-06",
+  "summary": "Four small brass padlocks with hardened shackles, sold as one pack.",
+  "description": "For lockers, sheds, toolboxes and garden gates where a small lock is enough. The body is brushed brass and the shackle is marked as hardened. Measure the hasp first, since the shackle is narrow.",
+  "highlights": [
+    "Four padlocks",
+    "Brass body",
+    "Hardened shackle"
+  ],
+  "size": {
+    "w": 4,
+    "d": 2.3,
+    "h": 7,
+    "kg": 0.43
+  },
+  "photoWidth": 12,
+  "sizeFrom": "photo",
+  "materials": [
+    "brass",
+    "steel"
+  ],
+  "specs": {
+    "Pack": "4 padlocks",
+    "Body width": "{4cm}",
+    "Shackle": "Hardened",
+    "Opens with": "Key"
+  },
+  "keywords": [
+    "locker lock",
+    "key lock",
+    "shed lock",
+    "gym padlock",
+    "toolbox lock"
+  ],
+  "colours": [
+    {
+      "name": "Brass",
+      "family": "gold",
+      "swatch": "#d8b56a",
+      "stock": 0,
+      "source": "B07T5ML231",
+      "photos": [
+        {
+          "file": "brass-1",
+          "kind": "main",
+          "source": "ec/ecc417dd.jpg"
+        },
+        {
+          "file": "brass-2",
+          "kind": "scene",
+          "note": "being unlocked on a grey locker door",
+          "source": "2b/2b516d71.jpg"
+        },
+        {
+          "file": "brass-3",
+          "kind": "detail",
+          "note": "one padlock with its keys",
+          "source": "e1/e145f530.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Gym sorted",
+      "text": "One on my locker, three in the drawer. Keys turn smoothly.",
+      "name": "Keisha J.",
+      "date": "2026-03-25"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small locks",
+      "text": "Smaller than the one they replaced. Fine on a toolbox.",
+      "name": "Lars O.",
+      "date": "2026-09-15"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Label the keys",
+      "text": "Each lock has its own key and they look alike. Tag them on day one.",
+      "name": "Deepa R.",
+      "date": "2026-12-09"
+    }
+  ]
+}

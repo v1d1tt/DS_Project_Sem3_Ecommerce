@@ -1,0 +1,163 @@
+{
+  "item": 104067,
+  "name": "Zest bar stools, pair",
+  "maker": "Larkwell",
+  "category": "stools-benches",
+  "price": 199,
+  "added": "2026-02-10",
+  "summary": "Two low-backed bar stools with stitched seats on thin metal frames.",
+  "description": "The short back stops you sliding off and stays below the counter edge when pushed in. A foot rail runs across the grey frame. The covering wipes clean, which matters where breakfast happens.",
+  "highlights": [
+    "Sold as a pair",
+    "Wipe-clean synthetic leather",
+    "Assembly takes 10 minutes or less"
+  ],
+  "size": {
+    "w": 49,
+    "d": 53.3,
+    "h": 96
+  },
+  "photoWidth": 130,
+  "measures": {
+    "Seat height": 73.7
+  },
+  "materials": [
+    "faux leather",
+    "hardwood",
+    "metal",
+    "foam"
+  ],
+  "attributes": {
+    "seat-height": 73.7
+  },
+  "specs": {
+    "In the box": "2 stools",
+    "Cover": "Synthetic leather",
+    "Legs": "Metal, grey finish",
+    "Assembly": "About 10 minutes"
+  },
+  "care": "Wipe with a soft damp cloth.",
+  "keywords": [
+    "bar stools",
+    "kitchen island stools",
+    "set of 2 stools",
+    "stools with back",
+    "red bar stools",
+    "breakfast stools"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#b4303c",
+      "stock": 12,
+      "source": "B075YQXRD4",
+      "model": "B075YQXRD4",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "3f/3facae68.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "at a wooden kitchen island",
+          "source": "98/98347feb.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "detail",
+          "note": "close view of the stitched seat",
+          "source": "63/63924f22.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "close view of the foot of the frame",
+          "source": "88/88d8221a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Autumn yellow",
+      "family": "yellow",
+      "swatch": "#d69b3f",
+      "stock": 3,
+      "source": "B075YP394B",
+      "model": "B075YP394B",
+      "photos": [
+        {
+          "file": "autumn-yellow-1",
+          "kind": "main",
+          "source": "14/14649cfb.jpg"
+        },
+        {
+          "file": "autumn-yellow-2",
+          "kind": "scene",
+          "note": "at a wooden kitchen island",
+          "source": "c3/c3050e5f.jpg"
+        },
+        {
+          "file": "autumn-yellow-3",
+          "kind": "detail",
+          "note": "close view of the seat",
+          "source": "f2/f2083b3e.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Aqua",
+      "family": "blue",
+      "swatch": "#1c7080",
+      "stock": 6,
+      "source": "B075YPTG2Q",
+      "model": "B075YPTG2Q",
+      "photos": [
+        {
+          "file": "aqua-1",
+          "kind": "main",
+          "source": "02/028f7559.jpg"
+        },
+        {
+          "file": "aqua-2",
+          "kind": "scene",
+          "note": "at a wooden kitchen island",
+          "source": "c2/c2bda52e.jpg"
+        },
+        {
+          "file": "aqua-3",
+          "kind": "detail",
+          "note": "close view of the stitched seat",
+          "source": "6e/6ec980f1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Spills come off",
+      "text": "Porridge, juice and paint have all wiped away. They feel steady on tiles.",
+      "name": "Hannah P.",
+      "date": "2026-06-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Quick to build",
+      "text": "Four bolts each. One foot needed a small felt pad to stop a rock.",
+      "name": "Santiago R.",
+      "date": "2026-09-05"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "High seat",
+      "text": "Measure from the floor to your counter. Ours is a bit low for these and knees touch.",
+      "name": "Leila A.",
+      "date": "2026-05-13"
+    }
+  ]
+}

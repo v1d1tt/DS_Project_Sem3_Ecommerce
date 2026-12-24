@@ -1,0 +1,107 @@
+{
+  "item": 182030,
+  "name": "Long pink pearl strand",
+  "maker": "Ines Marr",
+  "category": "necklaces-bracelets",
+  "price": 89,
+  "was": 110,
+  "added": "2026-07-04",
+  "summary": "An endless strand of pink freshwater pearls, long enough to double or triple.",
+  "description": "Small rice shaped cultured pearls are knotted one by one, so if the thread ever breaks only one comes loose. There is no clasp. Wear it long over a plain top, or loop it two or three times for a short layered row.",
+  "highlights": [
+    "Knotted between pearls",
+    "No clasp, pulls over the head",
+    "{127cm} of pearls"
+  ],
+  "size": {
+    "w": 17,
+    "d": 0.8,
+    "h": 63
+  },
+  "photoWidth": 10,
+  "sizeFrom": "photo",
+  "measures": {
+    "Length": 127
+  },
+  "materials": [
+    "stone"
+  ],
+  "attributes": {
+    "length": 127
+  },
+  "specs": {
+    "Pearls": "Freshwater cultured, rice shape",
+    "Pearl size": "{0.7cm} to {0.8cm}",
+    "Length": "{127cm}, endless"
+  },
+  "care": "Wipe with a soft cloth after wear. Put on after perfume.",
+  "keywords": [
+    "pearl necklace",
+    "freshwater pearls",
+    "long necklace",
+    "layering",
+    "rope necklace",
+    "pink pearls"
+  ],
+  "colours": [
+    {
+      "name": "Blush",
+      "family": "pink",
+      "swatch": "#e2c9c0",
+      "stock": 25,
+      "source": "B004FLJMWM",
+      "photos": [
+        {
+          "file": "blush-1",
+          "kind": "main",
+          "source": "e8/e82b0fe1.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "blush-2",
+          "kind": "angle",
+          "note": "a single loop seen close",
+          "source": "25/25647c35.jpg"
+        },
+        {
+          "file": "blush-3",
+          "kind": "scene",
+          "note": "shown on a grey outline for scale, looped",
+          "source": "d4/d477c3a1.jpg"
+        },
+        {
+          "file": "blush-4",
+          "kind": "scene",
+          "note": "shown on a grey outline for scale, worn long",
+          "source": "46/46c2a4ae.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Three ways",
+      "text": "Long with a jumper, tripled with a dress. I get a lot out of it.",
+      "name": "Rosalind P.",
+      "date": "2026-11-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Irregular, pleasantly",
+      "text": "The pearls are not all the same shape, as you expect with freshwater.",
+      "name": "Ayumi T.",
+      "date": "2026-04-21"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Soft colour",
+      "text": "A warm pale pink, not sugary at all, and it goes with grey.",
+      "name": "Chidi U.",
+      "date": "2026-08-16"
+    }
+  ]
+}

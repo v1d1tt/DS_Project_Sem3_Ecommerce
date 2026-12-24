@@ -1,0 +1,99 @@
+{
+  "item": 106013,
+  "name": "Ledger hairpin writing desk",
+  "maker": "Larkwell",
+  "category": "desks-dining-tables",
+  "price": 229,
+  "added": "2025-11-10",
+  "summary": "A walnut-look desk with a low shelf of three cubbies on hairpin legs.",
+  "description": "A raised back rail holds three small compartments for post and notebooks and stops pens rolling off. A shallow drawer sits under the top. It is a writing and laptop desk, too shallow for two large screens.",
+  "highlights": [
+    "Three compartments along the back",
+    "Shallow drawer",
+    "Assembly takes 15 to 30 minutes"
+  ],
+  "size": {
+    "w": 119.9,
+    "d": 56.4,
+    "h": 78.5,
+    "kg": 33
+  },
+  "materials": [
+    "mdf",
+    "metal",
+    "wood"
+  ],
+  "attributes": {
+    "seats": 1
+  },
+  "specs": {
+    "Top": "Engineered wood, walnut veneer",
+    "Legs": "Metal hairpin",
+    "Storage": "3 compartments, 1 drawer",
+    "Assembly": "15 to 30 minutes"
+  },
+  "care": "Wipe with a soft, dry cloth.",
+  "keywords": [
+    "desk",
+    "writing desk",
+    "laptop desk",
+    "study table",
+    "hairpin desk",
+    "home office desk"
+  ],
+  "colours": [
+    {
+      "name": "Walnut",
+      "family": "brown",
+      "swatch": "#6a4029",
+      "stock": 0,
+      "source": "B075Z6YS29",
+      "model": "B075Z6YS29",
+      "photos": [
+        {
+          "file": "walnut-1",
+          "kind": "main",
+          "source": "4b/4b71c0f0.jpg"
+        },
+        {
+          "file": "walnut-2",
+          "kind": "angle",
+          "note": "with the drawer open",
+          "source": "50/5071a6b3.jpg"
+        },
+        {
+          "file": "walnut-3",
+          "kind": "detail",
+          "note": "close view of the curved corner and cubbies",
+          "source": "a6/a6294aa8.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good for letters",
+      "text": "Stamps in one cubby, keys in the next. It does not take over the bedroom.",
+      "name": "Charlotte W.",
+      "date": "2026-06-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Steady enough",
+      "text": "Typing does not shake it. The legs flex a little if you lean hard on a corner.",
+      "name": "Vikram N.",
+      "date": "2026-09-16"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "One screen only",
+      "text": "My monitor and speakers left no room for paper. Fine with just a laptop.",
+      "name": "Jonas E.",
+      "date": "2026-04-09"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "item": 131052,
+  "name": "Tri-ply frying pan",
+  "maker": "Copperidge",
+  "category": "cookware",
+  "price": 34,
+  "added": "2025-11-30",
+  "summary": "A bare stainless steel frying pan with an aluminium core and a riveted handle.",
+  "description": "Three layers of metal spread the heat across the base and up the sides, so the edge of an omelette sets with the middle. There is no coating to wear off. Heat the pan before the oil, or eggs will stick.",
+  "highlights": [
+    "Aluminium core between two steel layers",
+    "No coating to scratch",
+    "Riveted stay-cool handle"
+  ],
+  "size": {
+    "w": 45.6,
+    "d": 27.2,
+    "h": 7.3
+  },
+  "photoWidth": 45.6,
+  "materials": [
+    "stainless steel",
+    "aluminium"
+  ],
+  "specs": {
+    "Diameter": "{26cm}",
+    "Surface": "Polished stainless steel",
+    "Hobs": "Induction and gas"
+  },
+  "care": "Soak before scrubbing. White marks lift with a splash of vinegar.",
+  "keywords": [
+    "skillet",
+    "fry pan",
+    "stainless pan",
+    "induction pan",
+    "omelette pan"
+  ],
+  "colours": [
+    {
+      "name": "Steel",
+      "family": "silver",
+      "swatch": "#c6c7c8",
+      "stock": 19,
+      "source": "B07MWGRHD3",
+      "photos": [
+        {
+          "file": "steel-1",
+          "kind": "main",
+          "source": "8b/8b919177.jpg"
+        },
+        {
+          "file": "steel-2",
+          "kind": "scene",
+          "note": "with vegetables on a pale counter",
+          "source": "2f/2f57aab6.jpg"
+        },
+        {
+          "file": "steel-3",
+          "kind": "detail",
+          "note": "close view of the handle rivets",
+          "source": "c4/c49e96d7.jpg"
+        },
+        {
+          "file": "steel-4",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "63/63d6233b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No more flaking",
+      "text": "I got tired of replacing coated pans. This one scrubs back to bright after anything.",
+      "name": "Liam O.",
+      "date": "2026-04-04"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Learning curve",
+      "text": "Stuck badly for a week until I let it heat longer. Now the fond makes a good sauce.",
+      "name": "Ana R.",
+      "date": "2026-06-22"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Cooking area is modest",
+      "text": "The sides slope, so the flat part is less than the stated width. Two fillets, not three.",
+      "name": "Jonas F.",
+      "date": "2026-11-05"
+    }
+  ]
+}

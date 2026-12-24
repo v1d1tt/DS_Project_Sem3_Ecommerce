@@ -1,0 +1,100 @@
+{
+  "item": 123026,
+  "name": "Square wooden wall clock",
+  "maker": "Merrow",
+  "category": "clocks",
+  "price": 139,
+  "added": "2026-03-17",
+  "summary": "A square clock with black iron numerals over a whitewashed wooden panel.",
+  "description": "The numerals stretch from an inner square to the frame like spokes, so the time is read by position more than by figure. The pale boards behind keep it from looking heavy. At {70.5cm} a side it wants a clear piece of wall to itself.",
+  "highlights": [
+    "Hardwood panel with iron details",
+    "Ready to hang",
+    "{70.5cm} square"
+  ],
+  "size": {
+    "w": 70.5,
+    "d": 5,
+    "h": 70.5,
+    "kg": 3.59
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "hardwood",
+    "iron"
+  ],
+  "specs": {
+    "Face": "Whitewashed wood",
+    "Numerals": "Iron",
+    "Power": "Battery"
+  },
+  "keywords": [
+    "square clock",
+    "art deco clock",
+    "large clock",
+    "rustic clock",
+    "white wall clock"
+  ],
+  "colours": [
+    {
+      "name": "Whitewash",
+      "family": "white",
+      "swatch": "#dcd6ca",
+      "stock": 0,
+      "source": "B07B8NSY3Z",
+      "model": "B07B8NSY3Z",
+      "photos": [
+        {
+          "file": "whitewash-1",
+          "kind": "main",
+          "source": "f6/f61b93c0.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "whitewash-2",
+          "kind": "scene",
+          "note": "above a wooden console table",
+          "source": "78/78c344a4.jpg"
+        },
+        {
+          "file": "whitewash-3",
+          "kind": "detail",
+          "note": "close view of the hands",
+          "source": "d2/d2bc9733.jpg"
+        },
+        {
+          "file": "whitewash-4",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "9d/9d42607f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Does the job of a picture",
+      "text": "It hangs where a print used to be. Time is easy to read once you stop looking for digits.",
+      "name": "Sven O.",
+      "date": "2026-06-25"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good wood",
+      "text": "The boards have real grain and the iron is not flimsy. Arrived well boxed.",
+      "name": "Carla E.",
+      "date": "2026-09-12"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Lost ten minutes",
+      "text": "The movement ran slow within a month. A new one from the hardware shop fixed it.",
+      "name": "Ravi P.",
+      "date": "2026-11-26"
+    }
+  ]
+}

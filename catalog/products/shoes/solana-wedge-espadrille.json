@@ -1,0 +1,109 @@
+{
+  "item": 164012,
+  "name": "Solana wedge espadrille",
+  "maker": "Harbour Lane",
+  "category": "sandals",
+  "price": 45,
+  "added": "2025-11-09",
+  "summary": "A yellow crossover sandal on a woven rope-look wedge with a buckled back strap.",
+  "description": "The wedge gives height without the wobble of a thin heel, and the rope wrap keeps it looking like summer. Two wide bands cross over the toes and a strap with a round buckle holds the back. Keep it off wet grass, which the woven sole soaks up.",
+  "highlights": [
+    "Woven wedge heel",
+    "Crossed front bands",
+    "Buckled back strap"
+  ],
+  "size": {
+    "w": 9,
+    "d": 25,
+    "h": 15
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Heel height": 9
+  },
+  "materials": [
+    "suede",
+    "jute",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Suede look",
+    "Heel": "Wedge",
+    "Fastening": "Back strap with buckle"
+  },
+  "care": "Brush off dust. Keep the woven sole dry.",
+  "keywords": [
+    "espadrilles",
+    "wedges",
+    "summer sandals",
+    "platform sandals",
+    "holiday shoes",
+    "slingbacks"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Mimosa",
+      "family": "yellow",
+      "swatch": "#f2d05c",
+      "stock": [
+        18,
+        18,
+        12,
+        17,
+        11,
+        15
+      ],
+      "source": "B07W7TX71T",
+      "photos": [
+        {
+          "file": "mimosa-1",
+          "kind": "main",
+          "source": "7f/7f222d31.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "mimosa-2",
+          "kind": "scene",
+          "note": "worn on bare feet",
+          "source": "55/55a2015a.jpg"
+        },
+        {
+          "file": "mimosa-3",
+          "kind": "detail",
+          "note": "the crossed bands up close",
+          "source": "19/19795180.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Holiday favourite",
+      "text": "I walked old town streets in these for a week. The height never bothered me.",
+      "name": "Elena R.",
+      "date": "2026-07-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Buckle is small",
+      "text": "Fiddly to fasten with long nails. Comfortable once on.",
+      "name": "Tina V.",
+      "date": "2026-05-23"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Toes reach the edge",
+      "text": "A longer foot will hang over a little at the front.",
+      "name": "Ruth O.",
+      "date": "2026-08-31"
+    }
+  ]
+}

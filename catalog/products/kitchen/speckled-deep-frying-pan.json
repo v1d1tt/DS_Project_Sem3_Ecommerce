@@ -1,0 +1,103 @@
+{
+  "item": 131060,
+  "name": "Speckled deep frying pan",
+  "maker": "store",
+  "category": "cookware",
+  "price": 27,
+  "added": "2025-12-13",
+  "summary": "Cast aluminium non-stick pan with a speckled coating and a wood-look handle.",
+  "description": "Deeper than a plain frying pan, it holds a stir-fry without scattering it over the hob. The base has a plate for induction. Keep metal tools out of it and the heat moderate, and the coating will last much longer.",
+  "highlights": [
+    "Five-layer non-stick coating",
+    "Induction plate on the base",
+    "Depth for stir-frying"
+  ],
+  "size": {
+    "w": 41.5,
+    "d": 24,
+    "h": 5.5
+  },
+  "photoWidth": 41.5,
+  "sizeFrom": "photo",
+  "materials": [
+    "aluminium"
+  ],
+  "attributes": {
+    "capacity": 2.0
+  },
+  "specs": {
+    "Diameter": "{24cm}",
+    "Capacity": "{2L}",
+    "Coating": "Non-stick, speckled",
+    "Handle": "Wood-look finish"
+  },
+  "care": "Wash with a soft sponge. Use wooden or silicone tools.",
+  "keywords": [
+    "nonstick pan",
+    "granite pan",
+    "skillet",
+    "stir fry pan",
+    "egg pan",
+    "saute pan"
+  ],
+  "colours": [
+    {
+      "name": "Speckled grey",
+      "family": "grey",
+      "swatch": "#4d4c4a",
+      "stock": 0,
+      "source": "B07P913RBX",
+      "photos": [
+        {
+          "file": "speckled-grey-1",
+          "kind": "main",
+          "source": "e3/e33bbadb.jpg"
+        },
+        {
+          "file": "speckled-grey-2",
+          "kind": "scene",
+          "note": "on a kitchen counter beside tomatoes",
+          "source": "5a/5af80010.jpg"
+        },
+        {
+          "file": "speckled-grey-3",
+          "kind": "detail",
+          "note": "close view of the handle",
+          "source": "4b/4b91c3cd.jpg"
+        },
+        {
+          "file": "speckled-grey-4",
+          "kind": "angle",
+          "note": "seen from underneath",
+          "source": "8a/8ae5ebc0.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Eggs slide",
+      "text": "Fried eggs move around with no oil at all. The handle stays cool.",
+      "name": "Mei C.",
+      "date": "2026-05-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light enough to toss",
+      "text": "I can flip pancakes one handed, which I cannot do with my iron pan.",
+      "name": "Oscar N.",
+      "date": "2026-08-03"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Base smaller than rim",
+      "text": "Fine for one person. The induction plate is narrow, so the sides heat slowly.",
+      "name": "Fatima Z.",
+      "date": "2026-10-18"
+    }
+  ]
+}

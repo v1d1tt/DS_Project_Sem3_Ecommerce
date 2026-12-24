@@ -1,0 +1,92 @@
+{
+  "item": 203059,
+  "name": "Steel football goal",
+  "maker": "Fieldrow",
+  "category": "garden-games",
+  "price": 49,
+  "added": "2026-09-14",
+  "summary": "A small garden goal with a steel frame and a net, {183cm} wide.",
+  "description": "Big enough to aim at and small enough for a short lawn. The steel tubes push together and the net ties on with touch straps, then the whole thing comes apart into a long bag. Weigh or peg the back bar before play so a hard shot does not walk it across the grass.",
+  "highlights": [
+    "Steel tube frame",
+    "Net included",
+    "Comes apart into a bag"
+  ],
+  "size": {
+    "w": 183,
+    "d": 91,
+    "h": 122,
+    "kg": 5.94
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "steel",
+    "polyester"
+  ],
+  "specs": {
+    "Frame": "Steel tube",
+    "Goal mouth": "{183cm} by {122cm}",
+    "Assembly": "Push together, no tools"
+  },
+  "keywords": [
+    "soccer goal",
+    "kids goal",
+    "garden goal",
+    "football net",
+    "training goal"
+  ],
+  "colours": [
+    {
+      "name": "Silver and white",
+      "family": "silver",
+      "swatch": "#a9aca6",
+      "stock": 34,
+      "source": "B0758627SX",
+      "photos": [
+        {
+          "file": "silver-and-white-1",
+          "kind": "main",
+          "source": "ea/eaa044bc.jpg"
+        },
+        {
+          "file": "silver-and-white-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "34/3499cebd.jpg"
+        },
+        {
+          "file": "silver-and-white-3",
+          "kind": "detail",
+          "note": "a corner of the frame and net",
+          "source": "0c/0cdbefc9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Survived the cousins",
+      "text": "A whole weekend of shots and only one strap needed retying.",
+      "name": "Imran Q.",
+      "date": "2026-07-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Peg it",
+      "text": "It moves without pegs. With two tent pegs it is steady.",
+      "name": "Megan D.",
+      "date": "2026-09-26"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small for teenagers",
+      "text": "Fine for under tens. Older ones find it a tight target.",
+      "name": "Ravi P.",
+      "date": "2026-11-23"
+    }
+  ]
+}

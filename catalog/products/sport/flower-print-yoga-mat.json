@@ -1,0 +1,90 @@
+{
+  "item": 202028,
+  "name": "Flower print yoga mat",
+  "maker": "store",
+  "category": "yoga-stretching",
+  "price": 17,
+  "added": "2025-08-11",
+  "summary": "A thin green mat with white blossoms printed across one end.",
+  "description": "The thinner sort, {0.6cm}, which keeps you close to the floor and steady in standing poses. The white flowers give your eye something to rest on. It is light enough to carry under one arm. Sensitive knees may want it doubled for kneeling work.",
+  "highlights": [
+    "Thin, steady underfoot",
+    "Printed flower design",
+    "Light to carry"
+  ],
+  "size": {
+    "w": 61,
+    "d": 188,
+    "h": 0.6
+  },
+  "photoWidth": 63,
+  "materials": [
+    "foam"
+  ],
+  "specs": {
+    "Thickness": "{0.6cm}",
+    "Print": "White blossom"
+  },
+  "keywords": [
+    "yoga mat",
+    "thin mat",
+    "exercise mat",
+    "floral mat",
+    "travel mat",
+    "pilates"
+  ],
+  "colours": [
+    {
+      "name": "Leaf green",
+      "family": "green",
+      "swatch": "#8fc578",
+      "stock": 8,
+      "source": "B07GJYB6NR",
+      "photos": [
+        {
+          "file": "leaf-green-1",
+          "kind": "main",
+          "source": "96/96df8171.jpg"
+        },
+        {
+          "file": "leaf-green-2",
+          "kind": "detail",
+          "note": "the rolled edge up close",
+          "source": "43/430c9756.jpg"
+        },
+        {
+          "file": "leaf-green-3",
+          "kind": "angle",
+          "note": "rolled, seen from the side",
+          "source": "60/60129dd6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Pretty and steady",
+      "text": "Standing poses are much easier than on my old squashy mat.",
+      "name": "Priya R.",
+      "date": "2026-05-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wipes clean",
+      "text": "A damp cloth is enough. The print has not rubbed off so far.",
+      "name": "Lars H.",
+      "date": "2026-09-29"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Thin for knees",
+      "text": "Fine for stretching, hard on kneeling. I fold the end over.",
+      "name": "Rosa D.",
+      "date": "2026-11-26"
+    }
+  ]
+}

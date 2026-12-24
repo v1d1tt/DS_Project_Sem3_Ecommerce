@@ -1,0 +1,98 @@
+{
+  "item": 213025,
+  "name": "Eight panel wire play pen",
+  "maker": "store",
+  "category": "crates-gates",
+  "price": 38,
+  "added": "2026-04-22",
+  "summary": "Eight linked wire panels that stand as a low pen, indoors or out.",
+  "description": "Unfold it, shape it and clip the ends: no tools. It can be an octagon, a long run or a barrier across a corner. At its low height it holds puppies and small dogs only. Ground pegs are included for grass.",
+  "highlights": [
+    "No tools to set up",
+    "Ground anchors and clips included",
+    "Folds flat"
+  ],
+  "size": {
+    "w": 122,
+    "d": 122,
+    "h": 61,
+    "kg": 7.25
+  },
+  "measures": {
+    "Panel width": 61
+  },
+  "materials": [
+    "iron",
+    "metal"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Panels": "8, each {61cm} square",
+    "Suits": "Dogs up to {40cm} tall",
+    "Finish": "Black, rust resistant"
+  },
+  "keywords": [
+    "puppy pen",
+    "exercise pen",
+    "dog fence",
+    "rabbit run",
+    "playpen",
+    "dog barrier"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#202022",
+      "stock": 40,
+      "source": "B0758FX7MT",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "9f/9f8b053e.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "opened out at one side",
+          "source": "4e/4e8f6bae.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "close view of the panels",
+          "source": "53/5327ee1a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good for the garden",
+      "text": "Pegged down on the lawn it holds two young pups.",
+      "name": "Beth A.",
+      "date": "2026-06-18"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Many shapes",
+      "text": "We run it across the kitchen doorway on baking days.",
+      "name": "Omar F.",
+      "date": "2026-11-07"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "They will climb",
+      "text": "Our terrier learned to go over the top in two days.",
+      "name": "Lise V.",
+      "date": "2026-08-23"
+    }
+  ]
+}

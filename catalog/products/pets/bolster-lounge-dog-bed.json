@@ -1,0 +1,101 @@
+{
+  "item": 211052,
+  "name": "Bolster lounge dog bed",
+  "maker": "store",
+  "category": "pet-beds",
+  "price": 29,
+  "added": "2026-06-10",
+  "summary": "A brown suede-feel bed with padded sides and a low front to step over.",
+  "description": "The back and sides give a dog something to lean against, and the front dips so short legs and stiff joints get in without a climb. The inside is a soft cream plush and the outside a brown microsuede. Wash it cold on a gentle cycle.",
+  "highlights": [
+    "Low front edge",
+    "Padded sides to lean on",
+    "Machine washable, cold"
+  ],
+  "size": {
+    "w": 80,
+    "d": 65,
+    "h": 22
+  },
+  "photoWidth": 84,
+  "sizeFrom": "bullets",
+  "materials": [
+    "polyester",
+    "microfibre"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Outside": "Polyester microsuede",
+    "Filling": "Polyester fibre",
+    "Care": "Cold gentle machine wash"
+  },
+  "keywords": [
+    "dog basket",
+    "medium dog bed",
+    "brown dog bed",
+    "bolster bed",
+    "cosy bed"
+  ],
+  "colours": [
+    {
+      "name": "Chocolate",
+      "family": "brown",
+      "swatch": "#3b1f17",
+      "stock": 9,
+      "source": "B083BBHVDG",
+      "photos": [
+        {
+          "file": "chocolate-1",
+          "kind": "main",
+          "source": "c8/c8d7cad7.jpg"
+        },
+        {
+          "file": "chocolate-2",
+          "kind": "scene",
+          "note": "with a dog lying in it",
+          "source": "b4/b4509e8e.jpg"
+        },
+        {
+          "file": "chocolate-3",
+          "kind": "angle",
+          "note": "seen empty at an angle",
+          "source": "1d/1df534aa.jpg"
+        },
+        {
+          "file": "chocolate-4",
+          "kind": "detail",
+          "note": "close view of the corner stitching",
+          "source": "e1/e16c7547.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Spitz approved",
+      "text": "Ours rests her chin on the front dip and watches the door.",
+      "name": "Haruto M.",
+      "date": "2026-05-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Pale lining shows mud",
+      "text": "Lovely until a wet walk left prints on the cream part. They washed out.",
+      "name": "Rhea D.",
+      "date": "2026-11-13"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "True to size",
+      "text": "Matches the measurements. Good for a cocker spaniel.",
+      "name": "Stelian V.",
+      "date": "2026-08-01"
+    }
+  ]
+}

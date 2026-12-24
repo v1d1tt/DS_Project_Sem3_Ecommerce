@@ -1,0 +1,94 @@
+{
+  "item": 126029,
+  "name": "Monstera leaf framed print",
+  "maker": "store",
+  "category": "wall-art",
+  "price": 39,
+  "added": "2025-06-02",
+  "summary": "A watercolour of a single split green leaf on white, in a wood look frame.",
+  "description": "One large leaf with plenty of white around it works alone or in a pair above a desk. The frame is polystyrene with a grey brown wood finish. It comes ready to hang, with all hardware in the box.",
+  "highlights": [
+    "Ready to hang",
+    "Print on paper",
+    "Wood look frame"
+  ],
+  "size": {
+    "w": 35.6,
+    "d": 3.2,
+    "h": 50.8,
+    "kg": 1.1
+  },
+  "materials": [
+    "paper",
+    "plastic"
+  ],
+  "specs": {
+    "Print": "On paper",
+    "Frame": "Polystyrene, wood finish",
+    "Fixings": "Included"
+  },
+  "keywords": [
+    "botanical print",
+    "leaf art",
+    "green art",
+    "tropical picture",
+    "framed print",
+    "kitchen art"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#4e8a2c",
+      "stock": 26,
+      "source": "B075YLG16K",
+      "model": "B075YLG16K",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "20/20ec77f5.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "green-2",
+          "kind": "scene",
+          "note": "on a white wall above a shelf of books",
+          "source": "83/83dd58ee.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "db/db56f4e9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Plant you cannot kill",
+      "text": "I have no luck with the real thing. This stays green.",
+      "name": "Gemma P.",
+      "date": "2026-03-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Nice pair",
+      "text": "Bought it with a second leaf picture and hung them level. Frames are plain and fine.",
+      "name": "Kwabena M.",
+      "date": "2026-06-17"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small on a big wall",
+      "text": "Looks lost over a sofa. It suits the narrow bit by the door.",
+      "name": "Iris L.",
+      "date": "2026-09-23"
+    }
+  ]
+}

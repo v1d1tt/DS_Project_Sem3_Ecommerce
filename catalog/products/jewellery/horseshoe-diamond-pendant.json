@@ -1,0 +1,105 @@
+{
+  "item": 182063,
+  "name": "Horseshoe diamond pendant",
+  "maker": "Ines Marr",
+  "category": "necklaces-bracelets",
+  "price": 540,
+  "added": "2025-02-24",
+  "summary": "A small platinum horseshoe set with diamonds that splits into a second pendant.",
+  "description": "Worn together, a short line of stones hangs inside the horseshoe. Taken apart, you can wear either piece alone, which gives three looks from one necklace. Platinum 900 with 0.3 carat of diamonds, on a chain with an adjuster.",
+  "highlights": [
+    "Three ways to wear it",
+    "0.3 carat of diamonds, platinum 900",
+    "Chain adjusts in length"
+  ],
+  "size": {
+    "w": 0.9,
+    "d": 0.4,
+    "h": 1.1
+  },
+  "photoWidth": 1.6,
+  "measures": {
+    "Chain length": 40
+  },
+  "materials": [
+    "metal",
+    "stone"
+  ],
+  "attributes": {
+    "length": 40
+  },
+  "specs": {
+    "Metal": "Platinum 900",
+    "Stones": "Diamonds, 0.3 carat",
+    "Chain": "{40cm}, {3cm} adjuster"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "horseshoe necklace",
+    "lucky charm",
+    "diamond pendant",
+    "convertible necklace",
+    "platinum"
+  ],
+  "colours": [
+    {
+      "name": "Platinum",
+      "family": "silver",
+      "swatch": "#d2d3d6",
+      "stock": 5,
+      "source": "B01GTG8P5A",
+      "photos": [
+        {
+          "file": "platinum-1",
+          "kind": "main",
+          "source": "34/340f48cc.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "platinum-2",
+          "kind": "detail",
+          "note": "the two parts laid side by side",
+          "source": "51/51b6c765.jpg"
+        },
+        {
+          "file": "platinum-3",
+          "kind": "scene",
+          "note": "resting on a white display neck",
+          "source": "9d/9da5fa4a.jpg"
+        },
+        {
+          "file": "platinum-4",
+          "kind": "scene",
+          "note": "shown on a grey outline for scale",
+          "source": "db/dbcde847.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Three necklaces in one box",
+      "text": "I wear the little line of stones alone most days.",
+      "name": "Hana Y.",
+      "date": "2026-07-16"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Very petite",
+      "text": "The pendant is about as wide as a pea. Lovely all the same.",
+      "name": "Federica G.",
+      "date": "2026-04-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Parts are small",
+      "text": "Change them over a table, not over a sink.",
+      "name": "Ruby E.",
+      "date": "2026-11-27"
+    }
+  ]
+}

@@ -1,14 +1,34 @@
 # Glossary
 
-- **Engine:** the Rust library in `engine/` that holds the whole store state and every data structure. It knows nothing about the browser.
-- **Bridge:** the `engine-wasm/` crate that exposes the engine to JavaScript with wasm-bindgen.
-- **Worker:** the Web Worker that loads the WASM bridge; the page talks to it with typed messages.
-- **Event:** one state change (add to cart, undo, checkout, view a book). Stored in the event log.
-- **Event log:** the list of events in IndexedDB. Replaying it rebuilds the store.
-- **Trace:** the list of steps one operation took inside a structure (node id + action). The X-ray draws it.
-- **X-ray:** the panel that shows the trace and the step count of the last operation.
-- **Reference:** a simple, obviously-correct version of a structure (often brute force) that property tests compare against.
-- **Express order:** an order the reader marked express; the desk serves it before standard orders.
-- **Desk:** the back-office page where orders are served from the heap.
-- **Simulated shopper:** a generated order placed by the simulator, marked as simulated everywhere.
-- **Lab:** the page that benchmarks each structure against its naive version.
+- **Asks page:** a page where the query of the address changes what shows; parts that depend on it have `data-asks`.
+- **Bridge:** the `engine-wasm/` crate, which lets the page call the engine.
+- **Card:** the short record of one product that lists show.
+- **Close-up:** one photo of a product over the whole window.
+- **Colour:** one colour in which a product is sold, with its own photos and stock; it is not the colour of a rod.
+- **Cut-out:** a main photo with the white ground removed.
+- **Desk:** what the store manager shows: orders to pack, orders on the way, low stock and sales.
+- **Engine:** the Rust library in `engine/` that holds the store: catalogue, search, cart, orders and desk.
+- **Event:** one change that the engine can apply, such as add to cart, undo or place an order.
+- **Facet:** one group of filter choices, with the count of products for each.
+- **Finished page:** the HTML file of one address, made at build time.
+- **Hangs:** a mark on a category of things for a wall, such as mirrors and clocks; they do not turn when the engine looks for what fits.
+- **Item number:** the six digits of a product: two for the department, one for the category, two running, one check digit.
+- **Line-up:** the products on the home page, on one floor line at one scale.
+- **Listing:** the answer to one search: the cards of one page, the count, the facets and the help.
+- **Main size:** the size of a product that lists show and filters use.
+- **Notice:** one sentence from the engine about something that changed or that the visitor cannot have.
+- **Plan:** a free space and the things that stand in it, on `/fit`; the address holds it.
+- **Reading:** a limit that the engine reads from the search text, such as 'under $60'.
+- **Rescue:** when a search finds nothing, the same search with one limit less.
+- **Rod:** a drawn bar whose colour says how long something is.
+- **Sample order:** one of the 14 made-up orders of the desk.
+- **Saved state:** the one text that holds everything about the visitor; the browser keeps it.
+- **Scale view:** a list that shows all its products at one scale.
+- **Scene:** a photo of a product in a room.
+- **Sign:** the product that stands for a department and gives it its rod colour.
+- **Size class:** one of ten classes by the longest side of a product, each with one rod colour.
+- **SKU:** the id of one thing to buy: item number, colour and, if there is one, size.
+- **Standing row:** things drawn next to each other on one floor at one scale.
+- **Takes over:** the scripts attach to a finished page; the store also takes over an engine that `early.js` started.
+- **Workbench:** the page `/workbench` in development; it shows each component in each state.
+- **Worker:** the Web Worker that runs the engine, next to the page.

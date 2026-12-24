@@ -1,0 +1,109 @@
+{
+  "item": 121038,
+  "name": "Swirl runner",
+  "maker": "Tilda Voss",
+  "category": "rugs",
+  "price": 99,
+  "added": "2025-08-25",
+  "summary": "A long narrow rug with uneven green swirls on a pale ground.",
+  "description": "The swirls are dyed in soft-edged bands, so no two stretches look quite alike down the length of a hall. At {76cm} wide it leaves floor showing on both sides of most corridors and galley kitchens. Medium pile; lay it on a pad.",
+  "highlights": [
+    "Fits halls and galley kitchens",
+    "Medium pile",
+    "Arrives rolled"
+  ],
+  "size": {
+    "w": 76.2,
+    "d": 243.8,
+    "h": 0.8,
+    "kg": 4.08
+  },
+  "materials": [
+    "wool",
+    "cotton"
+  ],
+  "attributes": {
+    "shape": "runner"
+  },
+  "specs": {
+    "Shape": "Runner",
+    "Pile": "Medium",
+    "Pad": "Sold separately"
+  },
+  "keywords": [
+    "hallway rug",
+    "hall runner",
+    "kitchen runner",
+    "long rug",
+    "green rug",
+    "corridor carpet"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#4c9a5b",
+      "stock": 28,
+      "source": "B07B4SF24F",
+      "model": "B07B4SF24F",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "03/034cccf2.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "green-2",
+          "kind": "scene",
+          "note": "along a white skirting board",
+          "source": "2a/2a4ddb35.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "detail",
+          "note": "close view of the swirls",
+          "source": "c1/c1f8600c.jpg"
+        },
+        {
+          "file": "green-4",
+          "kind": "detail",
+          "note": "with one end rolled back",
+          "source": "7d/7d692625.jpg"
+        },
+        {
+          "file": "green-5",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "10/10d54e23.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Hall looks wider",
+      "text": "The pale ground lifts a dark corridor. Two of them end to end cover ours with a small gap.",
+      "name": "Aiko T.",
+      "date": "2026-04-22"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sheds at first",
+      "text": "It shed pale fluff for the first fortnight and then stopped. The green is like new leaves.",
+      "name": "Sofia R.",
+      "date": "2026-07-30"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Short for my hall",
+      "text": "I should have measured. It ends well before the door, so read the length twice.",
+      "name": "Ben W.",
+      "date": "2026-09-14"
+    }
+  ]
+}

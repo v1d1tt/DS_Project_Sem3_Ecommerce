@@ -1,0 +1,99 @@
+{
+  "item": 111062,
+  "name": "Reedcage table lamp",
+  "maker": "Lumley",
+  "category": "table-lamps",
+  "price": 59,
+  "added": "2026-10-25",
+  "summary": "An open rattan base with copper-colour fittings under a white linen drum shade.",
+  "description": "The body is woven rattan wound around an open frame, so you see through it and it weighs very little. The cord runs out at the bottom in a pale colour. It suits a room with wood and plain walls, and it is light enough to move around with one hand.",
+  "highlights": [
+    "Real rattan body",
+    "White linen drum shade",
+    "LED bulb included"
+  ],
+  "size": {
+    "w": 27.9,
+    "d": 27.9,
+    "h": 55.9
+  },
+  "materials": [
+    "rattan",
+    "linen"
+  ],
+  "specs": {
+    "Bulb": "LED bulb included, up to 60 W equivalent",
+    "Shade": "White linen drum",
+    "Base": "Woven rattan"
+  },
+  "care": "Dust the weave with a soft brush. Keep dry.",
+  "keywords": [
+    "rattan lamp",
+    "wicker lamp",
+    "coastal lamp",
+    "bedside lamp",
+    "natural lamp",
+    "woven lamp"
+  ],
+  "colours": [
+    {
+      "name": "Natural",
+      "family": "beige",
+      "swatch": "#c99d5f",
+      "stock": 20,
+      "source": "B0825DWMTT",
+      "model": "B0825DWMTT",
+      "photos": [
+        {
+          "file": "natural-1",
+          "kind": "main",
+          "source": "02/02043ad9.jpg"
+        },
+        {
+          "file": "natural-2",
+          "kind": "scene",
+          "note": "on a side table beside a pale armchair",
+          "source": "bf/bf718cf0.jpg"
+        },
+        {
+          "file": "natural-3",
+          "kind": "detail",
+          "note": "close view of the woven base",
+          "source": "74/74eeeda3.jpg"
+        },
+        {
+          "file": "natural-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "82/82fea94a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Feels like summer",
+      "text": "I have one each side of the bed. The weave is even and the copper collar is a nice detail.",
+      "name": "Beatriz N.",
+      "date": "2026-05-11"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Very light",
+      "text": "A tug on the cord will pull it over. I taped the cord down behind the table.",
+      "name": "Arjun M.",
+      "date": "2026-08-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Weave has a few loose ends",
+      "text": "Snipped two with nail scissors. Looks good now.",
+      "name": "Hanne R.",
+      "date": "2026-10-09"
+    }
+  ]
+}

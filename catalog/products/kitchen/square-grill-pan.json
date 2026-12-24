@@ -1,0 +1,96 @@
+{
+  "item": 131037,
+  "name": "Square grill pan",
+  "maker": "Hearthmoor",
+  "category": "cookware",
+  "price": 39,
+  "added": "2025-06-09",
+  "summary": "Ribbed cast iron grill pan with a cream enamel surface and a long handle.",
+  "description": "The ridges lift food off the fat and leave stripes on vegetables, sandwiches and fish. Cast iron takes a few minutes to heat through, then stays hot when cold food goes in. The pale enamel will colour with use, which does not change how it cooks.",
+  "highlights": [
+    "Raised ridges keep food out of the fat",
+    "Red enamel outside, cream inside",
+    "Long handle with a hanging hole"
+  ],
+  "size": {
+    "w": 42.3,
+    "d": 26,
+    "h": 7.1,
+    "kg": 2.9
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "cast iron"
+  ],
+  "attributes": {
+    "capacity": 2.25
+  },
+  "specs": {
+    "Cooking face": "{26cm} square, ribbed",
+    "Capacity": "{2.3L}",
+    "Hobs": "All surfaces, induction included"
+  },
+  "care": "Soak in warm water and use a brush. Do not scrub the enamel with steel wool.",
+  "keywords": [
+    "griddle pan",
+    "searing pan",
+    "panini pan",
+    "ribbed skillet",
+    "steak pan"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#a3121a",
+      "stock": 13,
+      "source": "B07PC1QXZN",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "0c/0c0df157.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "with vegetable skewers on a dark table",
+          "source": "02/0230b2a0.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "detail",
+          "note": "close view of the handle and its hanging hole",
+          "source": "db/db7b301a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Proper stripes",
+      "text": "Courgette and halloumi come off with dark lines and no sticking once the pan is hot.",
+      "name": "Yasmin A.",
+      "date": "2026-06-08"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Cleaning the ridges",
+      "text": "It sears well but burnt marinade sits between the ridges and takes a long soak.",
+      "name": "Kofi B.",
+      "date": "2026-08-16"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Big for one burner",
+      "text": "Corners stay cooler on my small ring. On the large one it is even.",
+      "name": "Elena V.",
+      "date": "2026-10-29"
+    }
+  ]
+}

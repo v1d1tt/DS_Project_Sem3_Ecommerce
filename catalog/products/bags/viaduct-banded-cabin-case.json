@@ -1,0 +1,119 @@
+{
+  "item": 173039,
+  "name": "Viaduct banded cabin case",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 95,
+  "was": 115,
+  "added": "2026-01-24",
+  "summary": "A rounded cabin case with two faux leather bands and bronze wheels.",
+  "description": "Viaduct borrows the look of an old strapped trunk and puts it on four spinner wheels. The bands, handle grip and corner trim are faux leather or coloured to match it. Inside, the lining has zipped mesh pockets on one half. Handles on the top and side help when you lift it into an overhead locker.",
+  "highlights": [
+    "Top and side carry handles",
+    "Zipped mesh pockets inside",
+    "Bronze-coloured double wheels"
+  ],
+  "size": {
+    "w": 36.5,
+    "d": 26,
+    "h": 55,
+    "kg": 3.31
+  },
+  "materials": [
+    "plastic",
+    "faux leather"
+  ],
+  "specs": {
+    "Shell": "Hard plastic",
+    "Trim": "Faux leather",
+    "Wheels": "Four spinners",
+    "Size": "Cabin"
+  },
+  "keywords": [
+    "vintage suitcase",
+    "carry on",
+    "cabin luggage",
+    "retro trolley",
+    "hard case"
+  ],
+  "colours": [
+    {
+      "name": "Rust red",
+      "family": "red",
+      "swatch": "#b4483a",
+      "stock": 33,
+      "source": "B07FNJXDHG",
+      "photos": [
+        {
+          "file": "rust-red-1",
+          "kind": "main",
+          "source": "b4/b4363daf.jpg"
+        },
+        {
+          "file": "rust-red-2",
+          "kind": "scene",
+          "note": "lying open and packed on a checked cloth",
+          "source": "b8/b8fadbb7.jpg"
+        },
+        {
+          "file": "rust-red-3",
+          "kind": "angle",
+          "note": "lying on its side, showing the wheels",
+          "source": "5b/5b114c1e.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black and tan",
+      "family": "black",
+      "swatch": "#17181c",
+      "stock": 36,
+      "source": "B07FNJXDH3",
+      "photos": [
+        {
+          "file": "black-and-tan-1",
+          "kind": "main",
+          "source": "9c/9cf339c5.jpg"
+        },
+        {
+          "file": "black-and-tan-2",
+          "kind": "scene",
+          "note": "lying open and packed on a checked cloth",
+          "source": "3a/3a4cf849.jpg"
+        },
+        {
+          "file": "black-and-tan-3",
+          "kind": "angle",
+          "note": "lying on its side, showing the wheels",
+          "source": "72/721d41eb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Gets compliments",
+      "text": "It looks older and dearer than it is. The pockets inside keep chargers from roaming.",
+      "name": "Isabel Q.",
+      "date": "2026-11-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavier than plain cases",
+      "text": "The trim adds a little weight, so pack with care if your airline weighs cabin bags.",
+      "name": "Sven L.",
+      "date": "2026-08-05"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Wheel colour chips",
+      "text": "The bronze paint on one wheel chipped on cobbles. It still turns fine.",
+      "name": "Temi A.",
+      "date": "2026-04-19"
+    }
+  ]
+}

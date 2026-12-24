@@ -1,0 +1,94 @@
+{
+  "item": 214049,
+  "name": "Filtered pet water fountain",
+  "maker": "Burrow & Bone",
+  "category": "bowls-walks",
+  "price": 26,
+  "was": 32,
+  "added": "2026-01-15",
+  "summary": "A smoked black fountain that keeps drinking water moving through a filter.",
+  "description": "A small pump lifts water through a filter into the top dish, and many pets drink more from moving water. The clear lower body shows the level and has a mark for the minimum. It needs a socket nearby and regular cleaning.",
+  "highlights": [
+    "Built in filter",
+    "See-through tank with level mark",
+    "Mains cable"
+  ],
+  "size": {
+    "w": 20,
+    "d": 20,
+    "h": 15
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "plastic"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Filter": "Included",
+    "Level": "Minimum mark on the tank",
+    "Power": "Plug in cable"
+  },
+  "keywords": [
+    "cat fountain",
+    "water dispenser",
+    "drinking fountain",
+    "dog water bowl",
+    "filtered bowl"
+  ],
+  "colours": [
+    {
+      "name": "Smoke black",
+      "family": "black",
+      "swatch": "#1d1a19",
+      "stock": 12,
+      "source": "B07D5JR5VL",
+      "photos": [
+        {
+          "file": "smoke-black-1",
+          "kind": "main",
+          "source": "e2/e2f5c645.jpg"
+        },
+        {
+          "file": "smoke-black-2",
+          "kind": "scene",
+          "note": "on a wood floor with a dog drinking",
+          "source": "e2/e2ad2102.jpg"
+        },
+        {
+          "file": "smoke-black-3",
+          "kind": "detail",
+          "note": "close view of the filter in its tray",
+          "source": "b4/b40202f9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cat drinks more",
+      "text": "She used to beg at the tap. Now she sits by this.",
+      "name": "Romy K.",
+      "date": "2026-06-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Quiet hum",
+      "text": "You hear it in a silent room, not otherwise.",
+      "name": "Isak B.",
+      "date": "2026-11-10"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Clean it often",
+      "text": "Slime builds on the pump if you leave it a fortnight.",
+      "name": "Dalia M.",
+      "date": "2026-08-27"
+    }
+  ]
+}

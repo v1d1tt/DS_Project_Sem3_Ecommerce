@@ -1,0 +1,127 @@
+{
+  "item": 101055,
+  "name": "Marlo wingback sofa",
+  "maker": "Osterby",
+  "category": "sofas",
+  "price": 699,
+  "added": "2026-04-09",
+  "summary": "A light sofa with a buttoned winged back on pale splayed legs.",
+  "description": "The back rises into two small wings that give the ends somewhere to lean your head. Seat and arms are slim, and the pale legs are long, so the whole thing looks light in a small living room. The seat is on the low side.",
+  "highlights": [
+    "Solid hardwood frame",
+    "Foam cushions",
+    "Assembly takes about 15 minutes"
+  ],
+  "size": {
+    "w": 193,
+    "d": 88.9,
+    "h": 88.9,
+    "kg": 39.9
+  },
+  "sizeFrom": "bullets",
+  "measures": {
+    "Seat height": 43.2,
+    "Seat depth": 58.4,
+    "Arm height": 63.5,
+    "Leg height": 17.8
+  },
+  "materials": [
+    "polyester",
+    "hardwood",
+    "foam"
+  ],
+  "attributes": {
+    "seats": 3
+  },
+  "specs": {
+    "Cover": "Polyester weave",
+    "Frame": "Solid hardwood",
+    "Legs": "Tapered wood",
+    "Filling": "Foam"
+  },
+  "care": "Keep dry. Wipe with a soft dry cloth.",
+  "keywords": [
+    "couch",
+    "wingback couch",
+    "scandinavian sofa",
+    "small sofa",
+    "teal sofa",
+    "three seater"
+  ],
+  "colours": [
+    {
+      "name": "Teal",
+      "family": "blue",
+      "swatch": "#25606a",
+      "stock": 17,
+      "source": "B07QGSZ3CB",
+      "model": "B07QGSZ3CB",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "3a/3a53ae4b.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "0e/0e31f8f8.jpg"
+        },
+        {
+          "file": "teal-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "90/9059099d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Felt grey",
+      "family": "grey",
+      "swatch": "#c9c6c1",
+      "stock": 0,
+      "source": "B07QDL48NK",
+      "model": "B07QDL48NK",
+      "photos": [
+        {
+          "file": "felt-grey-1",
+          "kind": "main",
+          "source": "d5/d5f8ff39.jpg"
+        },
+        {
+          "file": "felt-grey-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "49/4962cf64.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "A sofa for sitting up",
+      "text": "Good for reading and for guests who stay an hour. The wings catch your head nicely.",
+      "name": "Noor F.",
+      "date": "2026-03-29"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Teal is lovely",
+      "text": "The colour matches the pictures and the legs went in straight. No wobble at all.",
+      "name": "Luca M.",
+      "date": "2026-08-07"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Low seat for tall legs",
+      "text": "My father finds it hard to get up from. For the children it is just right.",
+      "name": "Grace T.",
+      "date": "2026-11-19"
+    }
+  ]
+}

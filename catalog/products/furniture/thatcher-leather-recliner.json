@@ -1,0 +1,112 @@
+{
+  "item": 102079,
+  "name": "Thatcher leather recliner",
+  "maker": "Fennick",
+  "category": "armchairs",
+  "price": 1099,
+  "added": "2025-03-21",
+  "summary": "A rolled-arm recliner that tips back when you push against it.",
+  "description": "There is no lever and no cable: push back with your shoulders and the footrest comes up. Closed, it passes for an ordinary club chair with nailheads along the arms. Leave room behind it for the back to travel.",
+  "highlights": [
+    "Push-back reclining, no power needed",
+    "Top grain leather on a pine frame",
+    "No assembly"
+  ],
+  "size": {
+    "w": 91.4,
+    "d": 94,
+    "h": 99.1,
+    "kg": 46.7
+  },
+  "sizeFrom": "bullets",
+  "measures": {
+    "Seat height": 53.3,
+    "Seat depth": 58.4,
+    "Arm height": 64.1
+  },
+  "materials": [
+    "leather",
+    "wood",
+    "foam",
+    "metal"
+  ],
+  "attributes": {
+    "seat-height": 53.3
+  },
+  "specs": {
+    "Cover": "Top grain leather",
+    "Frame": "Pine",
+    "Mechanism": "Push back",
+    "Trim": "Nailheads, antique brass finish"
+  },
+  "care": "Wipe with a dry cloth.",
+  "keywords": [
+    "recliner",
+    "reclining chair",
+    "leather armchair",
+    "club chair",
+    "footrest chair",
+    "tv chair"
+  ],
+  "colours": [
+    {
+      "name": "Saddle brown",
+      "family": "brown",
+      "swatch": "#a55a35",
+      "stock": 16,
+      "source": "B07B4MGRBP",
+      "model": "B07B4MGRBP",
+      "photos": [
+        {
+          "file": "saddle-brown-1",
+          "kind": "main",
+          "source": "2b/2b0dd9f6.jpg"
+        },
+        {
+          "file": "saddle-brown-2",
+          "kind": "scene",
+          "note": "reclined beside a floor lamp and plants",
+          "source": "4a/4a841c37.jpg"
+        },
+        {
+          "file": "saddle-brown-3",
+          "kind": "angle",
+          "note": "with the footrest raised",
+          "source": "35/35aa6f12.jpg"
+        },
+        {
+          "file": "saddle-brown-4",
+          "kind": "detail",
+          "note": "close view of the arm and nailheads",
+          "source": "f1/f1f67a06.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Naps included",
+      "text": "My husband has claimed it. The push back action is easy once you find the spot.",
+      "name": "Lorraine D.",
+      "date": "2026-04-25"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Big and heavy",
+      "text": "It is a large piece and took two of us to move. Once placed, you will not want to shift it.",
+      "name": "Emeka N.",
+      "date": "2026-07-31"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Footrest needs legs to close",
+      "text": "You close it with your calves. Fine for most of us, awkward for my mother.",
+      "name": "Katarina P.",
+      "date": "2026-09-29"
+    }
+  ]
+}

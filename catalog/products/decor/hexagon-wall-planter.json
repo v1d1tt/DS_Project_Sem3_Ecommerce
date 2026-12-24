@@ -1,0 +1,113 @@
+{
+  "item": 124081,
+  "name": "Hexagon wall planter",
+  "maker": "store",
+  "category": "vases-planters",
+  "price": 24,
+  "added": "2025-02-12",
+  "summary": "A six sided earthenware pocket that hangs flat on the wall and holds a small plant.",
+  "description": "A hole in the back drops over a single screw. The pocket is shallow, so it suits air plants, small succulents or cuttings more than anything with a real root ball. Three in a cluster fill a blank patch better than one. Plants are not included.",
+  "highlights": [
+    "Hangs on one screw",
+    "Shallow pocket for small plants",
+    "Earthenware"
+  ],
+  "size": {
+    "w": 15.5,
+    "d": 5.8,
+    "h": 19.6,
+    "kg": 0.53
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "ceramic"
+  ],
+  "specs": {
+    "Material": "Earthenware",
+    "Inside": "{14.5cm} wide, {5.3cm} deep",
+    "Fixing": "Hole in the back"
+  },
+  "keywords": [
+    "wall vase",
+    "hanging planter",
+    "air plant holder",
+    "succulent holder",
+    "wall pocket"
+  ],
+  "colours": [
+    {
+      "name": "Aqua",
+      "family": "blue",
+      "swatch": "#a9d5ce",
+      "stock": 24,
+      "source": "B075HXLWS3",
+      "model": "B075HXLWS3",
+      "photos": [
+        {
+          "file": "aqua-1",
+          "kind": "main",
+          "source": "83/83cff263.jpg"
+        },
+        {
+          "file": "aqua-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "15/15e7935f.jpg"
+        },
+        {
+          "file": "aqua-3",
+          "kind": "angle",
+          "note": "lying tilted to show the pocket",
+          "source": "fc/fc36b704.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#8f8d89",
+      "stock": 30,
+      "source": "B075HXLWSB",
+      "model": "B075HXLWSB",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "ea/ea4421c0.jpg"
+        },
+        {
+          "file": "grey-2",
+          "kind": "scene",
+          "note": "on a wall above several floor planters",
+          "source": "cd/cd78ab59.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Pen holder",
+      "text": "I hung one by the desk and keep pencils and scissors in it.",
+      "name": "Nico T.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Small plants only",
+      "text": "A string of pearls just fits. Anything bigger falls forward.",
+      "name": "Grace W.",
+      "date": "2026-09-16"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Screw not included",
+      "text": "The hole wants a screw with a wide head. Mine slipped off a thin nail.",
+      "name": "Farid O.",
+      "date": "2026-11-07"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "item": 213058,
+  "name": "Travel kennel with window grilles",
+  "maker": "Burrow & Bone",
+  "category": "crates-gates",
+  "price": 44,
+  "added": "2026-11-15",
+  "summary": "A hard kennel with wire windows, a latched steel door and a small travel kit.",
+  "description": "Wire grilles run along the sides and back, so the animal can see out and air moves through. The door latches with one hand. In the kit are a pad, a bowl, labels and ties. Airlines set their own rules, so check yours before a flight.",
+  "highlights": [
+    "Wire window grilles all round",
+    "Pad, bowl, labels and ties",
+    "One handed door latch"
+  ],
+  "size": {
+    "w": 39.9,
+    "d": 59.9,
+    "h": 33,
+    "kg": 2.54
+  },
+  "photoWidth": 85,
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic",
+    "steel"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Holds": "Pets up to {11.3kg}",
+    "Door": "Steel wire",
+    "Kit": "Pad, bowl, 2 labels, 12 ties",
+    "Made in": "USA"
+  },
+  "keywords": [
+    "airline kennel",
+    "pet carrier",
+    "dog travel crate",
+    "cat carrier",
+    "hard crate"
+  ],
+  "colours": [
+    {
+      "name": "Stone",
+      "family": "beige",
+      "swatch": "#d8d2c6",
+      "stock": 5,
+      "source": "B07M7WH6MR",
+      "photos": [
+        {
+          "file": "stone-1",
+          "kind": "main",
+          "source": "05/052dba5a.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "stone-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "51/515aec04.jpg"
+        },
+        {
+          "file": "stone-3",
+          "kind": "angle",
+          "note": "with the door shut",
+          "source": "7f/7ff394fe.jpg"
+        },
+        {
+          "file": "stone-4",
+          "kind": "detail",
+          "note": "close view of the door latch",
+          "source": "40/40e9755b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sturdy shell",
+      "text": "No flexing when I carry it by the handle with the dog in.",
+      "name": "Tariq Z.",
+      "date": "2026-05-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bolts, not clips",
+      "text": "Assembly takes a few minutes and feels secure.",
+      "name": "Frida O.",
+      "date": "2026-09-16"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bowl is handy",
+      "text": "Hangs on the door and stays there on long drives.",
+      "name": "Luis E.",
+      "date": "2026-11-29"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "item": 172023,
+  "name": "Tulipa knot bag",
+  "maker": "Carraway",
+  "category": "handbags",
+  "price": 36,
+  "added": "2025-10-19",
+  "summary": "A soft faux leather pouch carried by two uneven straps.",
+  "description": "One strap of Tulipa is longer than the other, so you pass it through the short one and the top draws closed on itself. There is no frame and no hardware to speak of, only a zip pocket inside for keys. It sits on the wrist or in the hand and slumps flat in a drawer.",
+  "highlights": [
+    "Ties shut with its own straps",
+    "Zip pocket inside",
+    "Weighs very little"
+  ],
+  "size": {
+    "w": 26,
+    "d": 18,
+    "h": 34,
+    "kg": 0.19
+  },
+  "materials": [
+    "faux leather"
+  ],
+  "specs": {
+    "Outer": "Grained faux leather",
+    "Closure": "Threaded straps",
+    "Lining pocket": "One, zipped"
+  },
+  "keywords": [
+    "wrist bag",
+    "japanese knot bag",
+    "small tote",
+    "vegan bag",
+    "pouch",
+    "evening bag"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#d9271c",
+      "stock": 8,
+      "source": "B07QNZN23Z",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "8c/8c28fb30.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "red-2",
+          "kind": "angle",
+          "note": "seen from the other side",
+          "source": "13/13053024.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "angle",
+          "note": "with the two straps apart",
+          "source": "37/37fa6da0.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "close view of the pleated base",
+          "source": "50/500ea6fb.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Sand",
+      "family": "beige",
+      "swatch": "#c9a077",
+      "stock": 36,
+      "source": "B07QTF2B4V",
+      "photos": [
+        {
+          "file": "sand-1",
+          "kind": "main",
+          "source": "93/93c8a64b.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "sand-2",
+          "kind": "detail",
+          "note": "lying down to show the round base",
+          "source": "f1/f1cf3941.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Chalk",
+      "family": "white",
+      "swatch": "#e8e3da",
+      "stock": 43,
+      "source": "B07QNZP171",
+      "photos": [
+        {
+          "file": "chalk-1",
+          "kind": "main",
+          "source": "b0/b096af47.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "chalk-2",
+          "kind": "angle",
+          "note": "with the two straps apart",
+          "source": "ee/ee56ecbe.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Holds more than it looks",
+      "text": "Phone, purse, keys and a small umbrella. The knot stays closed on the bus.",
+      "name": "Meera D.",
+      "date": "2026-11-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Not for one handed days",
+      "text": "You need both hands to open it. I still use it most evenings because it is so light.",
+      "name": "Claire V.",
+      "date": "2026-09-04"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Too small for me",
+      "text": "I wanted a day bag and this is a pouch. It is made well, it just cannot take a water bottle and a book.",
+      "name": "Noor H.",
+      "date": "2026-06-21"
+    }
+  ]
+}

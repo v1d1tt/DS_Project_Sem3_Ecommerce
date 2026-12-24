@@ -1,0 +1,156 @@
+{
+  "item": 202010,
+  "name": "Thick exercise mat with strap",
+  "maker": "Fieldrow",
+  "category": "yoga-stretching",
+  "price": 22,
+  "added": "2025-10-24",
+  "summary": "A {1.3cm} foam mat that cushions knees, with a strap to carry it rolled.",
+  "description": "At {1.3cm} this is for floor work: planks, pilates, stretching on a hard floor. Standing balances are wobblier on it than on a thin mat. The surface is ridged for grip, the mat weighs about {1.1kg} and a carry strap holds the roll shut on the way to class.",
+  "highlights": [
+    "Thick foam for knees and spine",
+    "Ridged surface",
+    "Carry strap"
+  ],
+  "size": {
+    "w": 61,
+    "d": 188,
+    "h": 1.3,
+    "kg": 1.12
+  },
+  "photoWidth": 95,
+  "materials": [
+    "foam"
+  ],
+  "specs": {
+    "Thickness": "{1.3cm}",
+    "Surface": "Textured",
+    "Strap": "Included, not shown in the photos"
+  },
+  "keywords": [
+    "yoga mat",
+    "pilates mat",
+    "gym mat",
+    "fitness mat",
+    "stretching mat",
+    "thick mat"
+  ],
+  "colours": [
+    {
+      "name": "Raspberry",
+      "family": "pink",
+      "swatch": "#cc2f76",
+      "stock": 35,
+      "source": "B01LP0UX9G",
+      "model": "B01LP0UX9G",
+      "photos": [
+        {
+          "file": "raspberry-1",
+          "kind": "main",
+          "source": "78/78331cc9.jpg"
+        },
+        {
+          "file": "raspberry-2",
+          "kind": "angle",
+          "note": "partly rolled, seen from the end",
+          "source": "c9/c9e39ee1.jpg"
+        },
+        {
+          "file": "raspberry-3",
+          "kind": "angle",
+          "note": "rolled up and stood on end",
+          "source": "44/44b304c2.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cobalt",
+      "family": "blue",
+      "swatch": "#0a5ec2",
+      "stock": 25,
+      "source": "B01LP0V4JY",
+      "model": "B01LP0V4JY",
+      "photos": [
+        {
+          "file": "cobalt-1",
+          "kind": "main",
+          "source": "2c/2c53fc21.jpg"
+        },
+        {
+          "file": "cobalt-2",
+          "kind": "angle",
+          "note": "partly rolled, seen from the end",
+          "source": "3a/3a73527f.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Emerald",
+      "family": "green",
+      "swatch": "#078a5b",
+      "stock": 27,
+      "source": "B01LP0UQX4",
+      "model": "B01LP0UQX4",
+      "photos": [
+        {
+          "file": "emerald-1",
+          "kind": "main",
+          "source": "c2/c2378dda.jpg"
+        },
+        {
+          "file": "emerald-2",
+          "kind": "angle",
+          "note": "partly rolled, seen from the end",
+          "source": "e8/e8444aed.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Violet",
+      "family": "purple",
+      "swatch": "#80439a",
+      "stock": 2,
+      "source": "B01LP0VBDI",
+      "model": "B01LP0VBDI",
+      "photos": [
+        {
+          "file": "violet-1",
+          "kind": "main",
+          "source": "07/0794d08d.jpg"
+        },
+        {
+          "file": "violet-2",
+          "kind": "angle",
+          "note": "partly rolled, seen from the end",
+          "source": "53/534dec65.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Knees are happy",
+      "text": "I can kneel on tiles with no towel under. It rolls up easily.",
+      "name": "Lucía M.",
+      "date": "2026-04-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Keeps the curl",
+      "text": "The ends lift for the first week. Roll it the other way once.",
+      "name": "Vikram J.",
+      "date": "2026-07-05"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Bulky on the bus",
+      "text": "Comfortable but the roll is big to carry.",
+      "name": "Chloe D.",
+      "date": "2026-10-21"
+    }
+  ]
+}

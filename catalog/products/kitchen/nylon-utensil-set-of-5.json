@@ -1,0 +1,101 @@
+{
+  "item": 134056,
+  "name": "Nylon utensil set of 5",
+  "maker": "store",
+  "category": "cutlery-utensils",
+  "price": 15,
+  "added": "2025-07-23",
+  "summary": "Five cooking tools in dark grey with a green stripe and a hanging loop.",
+  "description": "A solid spoon, a slotted spoon, a turner, a pasta server and a skimmer. Nylon will not scratch a non-stick pan. Do not leave a head resting against hot metal, because nylon softens.",
+  "highlights": [
+    "Safe for non-stick pans",
+    "Soft grip handles",
+    "Each has a loop for a hook"
+  ],
+  "size": {
+    "w": 14,
+    "d": 34,
+    "h": 6.6,
+    "kg": 0.42
+  },
+  "photoWidth": 50,
+  "materials": [
+    "nylon"
+  ],
+  "attributes": {
+    "pieces": 5
+  },
+  "specs": {
+    "Pieces": "5",
+    "Head": "Nylon",
+    "Handle": "Soft grip"
+  },
+  "keywords": [
+    "kitchen utensils",
+    "spatula",
+    "slotted spoon",
+    "pasta spoon",
+    "cooking tools",
+    "turner"
+  ],
+  "colours": [
+    {
+      "name": "Grey and green",
+      "family": "grey",
+      "swatch": "#4a4d4f",
+      "stock": 25,
+      "source": "B07VXVYZQB",
+      "photos": [
+        {
+          "file": "grey-and-green-1",
+          "kind": "main",
+          "source": "6d/6d3bfa48.jpg"
+        },
+        {
+          "file": "grey-and-green-2",
+          "kind": "scene",
+          "note": "on a marble top with tomatoes and garlic",
+          "source": "a5/a5bcfc10.jpg"
+        },
+        {
+          "file": "grey-and-green-3",
+          "kind": "angle",
+          "note": "the five tools side by side",
+          "source": "6d/6d4af672.jpg"
+        },
+        {
+          "file": "grey-and-green-4",
+          "kind": "detail",
+          "note": "the wide slotted turner",
+          "source": "91/91663234.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "First flat",
+      "text": "Everything I needed for one drawer. The turner is nicely thin.",
+      "name": "Tess L.",
+      "date": "2026-03-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Comfortable",
+      "text": "Handles do not slip when greasy. Wish there were a ladle.",
+      "name": "Andre S.",
+      "date": "2026-07-21"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Long handles",
+      "text": "They stick out of my drawer diagonally. They live in a jar now.",
+      "name": "Yuki M.",
+      "date": "2026-10-12"
+    }
+  ]
+}

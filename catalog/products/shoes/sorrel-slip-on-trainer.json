@@ -1,0 +1,110 @@
+{
+  "item": 161067,
+  "name": "Sorrel slip-on trainer",
+  "maker": "Cobbe",
+  "category": "trainers",
+  "price": 26,
+  "added": "2026-07-13",
+  "summary": "A mint knit slip-on with a soft collar and a ridged white sole.",
+  "description": "One soft knit from toe to heel, with a tab at the back to pull it up. It suits short walks, studio floors and feet that swell by evening, because there is no lace or seam pressing across the top. The white sole is ridged along its edge and bends freely at the toe.",
+  "highlights": [
+    "No laces or buckles",
+    "Soft stretch knit",
+    "Pull tab at the heel"
+  ],
+  "size": {
+    "w": 9,
+    "d": 25,
+    "h": 10
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "cotton",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Cotton knit",
+    "Fastening": "Slip on",
+    "Toe": "Round"
+  },
+  "care": "Hand wash in cool water. Do not tumble dry.",
+  "keywords": [
+    "slip on sneaker",
+    "walking shoe",
+    "nurse shoe",
+    "sock shoe",
+    "comfort shoe",
+    "yoga shoe"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Mint",
+      "family": "green",
+      "swatch": "#9df0c4",
+      "stock": [
+        7,
+        9,
+        12,
+        2,
+        13,
+        15
+      ],
+      "source": "B0845BYLQV",
+      "photos": [
+        {
+          "file": "mint-1",
+          "kind": "main",
+          "source": "37/375259e2.jpg"
+        },
+        {
+          "file": "mint-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "9a/9a38f838.jpg"
+        },
+        {
+          "file": "mint-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "32/32f4c46e.jpg"
+        },
+        {
+          "file": "mint-4",
+          "kind": "detail",
+          "note": "close view of the knit and sole",
+          "source": "e7/e7e26dbb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Kind to sore feet",
+      "text": "I stand all shift and these do not press anywhere. The mint cheers up a grey uniform.",
+      "name": "Grace N.",
+      "date": "2026-06-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Light as socks",
+      "text": "Hardly any weight. Not much arch support, so I added my own insole.",
+      "name": "Elin J.",
+      "date": "2026-10-09"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Marks too fast",
+      "text": "The pale knit picked up denim dye in the first week and it has not washed out.",
+      "name": "Priya R.",
+      "date": "2026-03-28"
+    }
+  ]
+}

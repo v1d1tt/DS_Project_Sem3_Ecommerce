@@ -1,0 +1,130 @@
+{
+  "item": 122028,
+  "name": "Round mirror with shelf",
+  "maker": "Merrow",
+  "category": "mirrors",
+  "price": 64,
+  "added": "2026-06-13",
+  "summary": "A round mirror in a metal band, with a small glass shelf across the lower third.",
+  "description": "The shelf is deep enough for keys, a lipstick or a very small plant, and saves fitting a second thing by the front door. Below the shelf, a curved metal panel closes the foot of the circle. Both frame and skirt are painted by hand.",
+  "highlights": [
+    "Glass shelf built in",
+    "Hand painted metal frame",
+    "Fixings not included"
+  ],
+  "size": {
+    "w": 45.7,
+    "d": 13.3,
+    "h": 45.7,
+    "kg": 3.65
+  },
+  "materials": [
+    "metal",
+    "glass"
+  ],
+  "attributes": {
+    "shape": "round"
+  },
+  "specs": {
+    "Frame": "Metal, painted by hand",
+    "Shelf": "Glass",
+    "Fixings": "Not included",
+    "Depth at shelf": "{13.3cm}"
+  },
+  "keywords": [
+    "circle mirror",
+    "round mirror",
+    "entryway mirror",
+    "bathroom mirror",
+    "hall mirror",
+    "shelf mirror"
+  ],
+  "colours": [
+    {
+      "name": "Gold",
+      "family": "gold",
+      "swatch": "#c9a452",
+      "stock": 28,
+      "source": "B084HTZ2C6",
+      "model": "B084HTZ2C6",
+      "photos": [
+        {
+          "file": "gold-1",
+          "kind": "main",
+          "source": "fc/fcf7d3ce.jpg"
+        },
+        {
+          "file": "gold-2",
+          "kind": "scene",
+          "note": "above a wooden bench beside a rhombus mirror",
+          "source": "ee/ee779879.jpg"
+        },
+        {
+          "file": "gold-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "9a/9a9c869d.jpg"
+        },
+        {
+          "file": "gold-4",
+          "kind": "detail",
+          "note": "close view of the lower panel",
+          "source": "1f/1f040756.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#222222",
+      "stock": 14,
+      "source": "B084HTZ8PW",
+      "model": "B084HTZ8PW",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "68/6871ae1b.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "7a/7a631d51.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "close view of the glass shelf",
+          "source": "dd/ddd0089f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "smaller",
+      "title": "Small and useful",
+      "text": "It is a small mirror, so check the size. By the door it holds my keys and I see my collar.",
+      "name": "Diego F.",
+      "date": "2026-05-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Level it well",
+      "text": "The shelf shows at once if the mirror hangs crooked. Once level it looks very good.",
+      "name": "Hana K.",
+      "date": "2026-09-18"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Mark on the gold",
+      "text": "There was a dull patch in the paint near the bottom. It faces down so I kept it.",
+      "name": "Peter G.",
+      "date": "2026-11-03"
+    }
+  ]
+}

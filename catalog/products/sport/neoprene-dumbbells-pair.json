@@ -1,0 +1,97 @@
+{
+  "item": 201012,
+  "name": "Neoprene dumbbells, pair",
+  "maker": "Heftwell",
+  "category": "strength",
+  "price": 19,
+  "added": "2026-01-28",
+  "summary": "Two green hex dumbbells in a soft neoprene coat, {2.3kg} each.",
+  "description": "The coating stays grippy when your palms are damp and does not clang on a wood floor. Six flat sides on each head stop them rolling off a mat. The weight is printed on both ends. {2.3kg} suits arm raises and classes; it will soon feel light for squats.",
+  "highlights": [
+    "Two dumbbells of {2.3kg}",
+    "Neoprene coated grip",
+    "Flat sides do not roll"
+  ],
+  "size": {
+    "w": 17.9,
+    "d": 8.2,
+    "h": 7.4,
+    "kg": 4.54
+  },
+  "photoWidth": 24,
+  "materials": [
+    "neoprene",
+    "cast iron"
+  ],
+  "attributes": {
+    "weight": 2.3
+  },
+  "specs": {
+    "Pieces": "2",
+    "Weight each": "{2.3kg}",
+    "Head shape": "Hexagonal"
+  },
+  "keywords": [
+    "hand weights",
+    "dumbbell set",
+    "aerobic weights",
+    "home gym",
+    "toning weights",
+    "small dumbbells"
+  ],
+  "colours": [
+    {
+      "name": "Leaf green",
+      "family": "green",
+      "swatch": "#9bb01c",
+      "stock": 25,
+      "source": "B01LR5RO5U",
+      "model": "B01LR5RO5U",
+      "photos": [
+        {
+          "file": "leaf-green-1",
+          "kind": "main",
+          "source": "f1/f1665b75.jpg"
+        },
+        {
+          "file": "leaf-green-2",
+          "kind": "angle",
+          "note": "one resting across the other",
+          "source": "5a/5a4e35b3.jpg"
+        },
+        {
+          "file": "leaf-green-3",
+          "kind": "angle",
+          "note": "one dumbbell on its side",
+          "source": "71/711060c6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Right for class",
+      "text": "Same weight as the studio ones and nicer to hold.",
+      "name": "Ana P.",
+      "date": "2026-05-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Smell faded",
+      "text": "A rubbery smell for two days, then none. Grip is very good.",
+      "name": "Tom R.",
+      "date": "2026-08-07"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Outgrew them",
+      "text": "Too light for legs within a month. Fine for shoulders.",
+      "name": "Meera K.",
+      "date": "2026-10-19"
+    }
+  ]
+}

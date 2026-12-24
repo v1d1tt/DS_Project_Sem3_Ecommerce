@@ -1,0 +1,6 @@
+{
+  "json.schemas": [{ "fileMatch": ["catalog/products/*/*.json"], "url": "./catalog/schema/product.schema.json" }],
+  "rust-analyzer.cargo.features": ["types"],
+  "files.exclude": { "target": true, "dist": true },
+  "search.exclude": { "web/src/engine/pkg": true, "web/src/generated": true, "web/public/data": true, "engine/tests/data": true }
+}

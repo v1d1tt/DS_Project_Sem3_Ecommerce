@@ -1,0 +1,691 @@
+{
+  "attributes": {
+    "seats": {
+      "name": "Seats",
+      "kind": "number"
+    },
+    "seat-height": {
+      "name": "Seat height",
+      "kind": "cm"
+    },
+    "shape": {
+      "name": "Shape",
+      "kind": "choice"
+    },
+    "shelves": {
+      "name": "Shelves",
+      "kind": "number"
+    },
+    "bulb": {
+      "name": "Bulb",
+      "kind": "choice"
+    },
+    "lights": {
+      "name": "Number of lights",
+      "kind": "number"
+    },
+    "place": {
+      "name": "Place",
+      "kind": "choice"
+    },
+    "capacity": {
+      "name": "Capacity",
+      "kind": "litre"
+    },
+    "pieces": {
+      "name": "Pieces",
+      "kind": "number"
+    },
+    "connection": {
+      "name": "Connection",
+      "kind": "choice"
+    },
+    "length": {
+      "name": "Length",
+      "kind": "cm"
+    },
+    "for": {
+      "name": "For",
+      "kind": "choice"
+    },
+    "pack": {
+      "name": "Pack size",
+      "kind": "number"
+    },
+    "weight": {
+      "name": "Weight",
+      "kind": "kg"
+    }
+  },
+  "departments": [
+    {
+      "id": "furniture",
+      "name": "Furniture",
+      "short": "Furniture",
+      "line": "Sofas, chairs, tables, beds and shelves. Measure the door first, then the room.",
+      "sign": {
+        "item": 101014,
+        "colour": "denim"
+      },
+      "row": [
+        {"item": 105023, "colour": "sage"},
+        {"item": 102020, "colour": "peacock-blue"},
+        {"item": 101014, "colour": "denim"},
+        {"item": 103010, "colour": "natural"},
+        {"item": 104018, "colour": "emerald"}
+      ],
+      "categories": [
+        {
+          "id": "sofas",
+          "name": "Sofas",
+          "attributes": {
+            "seats": null
+          }
+        },
+        {
+          "id": "armchairs",
+          "name": "Armchairs",
+          "attributes": {
+            "seat-height": null
+          }
+        },
+        {
+          "id": "dining-chairs",
+          "name": "Dining chairs",
+          "attributes": {
+            "seat-height": null
+          }
+        },
+        {
+          "id": "stools-benches",
+          "name": "Stools and benches",
+          "attributes": {
+            "seat-height": null
+          }
+        },
+        {
+          "id": "coffee-side-tables",
+          "name": "Coffee and side tables",
+          "attributes": {
+            "shape": [
+              "round",
+              "square",
+              "rectangular",
+              "oval"
+            ]
+          }
+        },
+        {
+          "id": "desks-dining-tables",
+          "name": "Desks and dining tables",
+          "attributes": {
+            "seats": null
+          }
+        },
+        {
+          "id": "beds-headboards",
+          "name": "Beds and headboards",
+          "attributes": {}
+        },
+        {
+          "id": "storage-shelving",
+          "name": "Storage and shelving",
+          "attributes": {
+            "shelves": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "name": "Lighting",
+      "short": "Lighting",
+      "line": "Lamps and lights for tables, floors, ceilings and walls. Every height includes the shade.",
+      "sign": {
+        "item": 112011,
+        "colour": "black"
+      },
+      "row": [
+        {"item": 113043, "colour": "natural-beads", "hang": true},
+        {"item": 111021, "colour": "teal"},
+        {"item": 112029, "colour": "walnut-and-ivory"},
+        {"item": 113019, "colour": "green", "hang": true},
+        {"item": 112045, "colour": "black"},
+        {"item": 113027, "colour": "rose-gold", "hang": true},
+        {"item": 112052, "colour": "brushed-brass"},
+        {"item": 111039, "colour": "deep-red"},
+        {"item": 113035, "colour": "natural", "hang": true},
+        {"item": 111096, "colour": "copper"},
+        {"item": 112011, "colour": "black"}
+      ],
+      "categories": [
+        {
+          "id": "table-lamps",
+          "name": "Table lamps",
+          "attributes": {
+            "bulb": [
+              "E27",
+              "E14",
+              "LED built in"
+            ]
+          }
+        },
+        {
+          "id": "floor-lamps",
+          "name": "Floor lamps",
+          "attributes": {
+            "bulb": [
+              "E27",
+              "E14",
+              "LED built in"
+            ]
+          }
+        },
+        {
+          "id": "ceiling-lights",
+          "name": "Ceiling lights",
+          "attributes": {
+            "lights": null
+          }
+        },
+        {
+          "id": "wall-lights",
+          "name": "Wall lights",
+          "hangs": true,
+          "attributes": {
+            "place": [
+              "indoor",
+              "outdoor"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "decor",
+      "name": "Rugs and decor",
+      "short": "Rugs and decor",
+      "line": "Rugs, mirrors, clocks, planters and art. The size decides how a wall or a floor reads.",
+      "sign": {
+        "item": 122051,
+        "colour": "dark-wood"
+      },
+      "row": [
+        {"item": 125021, "colour": "spice"},
+        {"item": 122044, "colour": "light-stain"},
+        {"item": 124016, "colour": "terracotta"},
+        {"item": 122051, "colour": "dark-wood"},
+        {"item": 126011, "colour": "black-frame"},
+        {"item": 124024, "colour": "teal-green"},
+        {"item": 125054, "colour": "navy-floral"}
+      ],
+      "categories": [
+        {
+          "id": "rugs",
+          "name": "Rugs",
+          "attributes": {
+            "shape": [
+              "rectangular",
+              "round",
+              "runner"
+            ]
+          }
+        },
+        {
+          "id": "mirrors",
+          "name": "Mirrors",
+          "hangs": true,
+          "attributes": {
+            "shape": [
+              "round",
+              "rectangular",
+              "square",
+              "arched",
+              "other"
+            ]
+          }
+        },
+        {
+          "id": "clocks",
+          "name": "Clocks",
+          "hangs": true,
+          "attributes": {}
+        },
+        {
+          "id": "vases-planters",
+          "name": "Vases and planters",
+          "attributes": {}
+        },
+        {
+          "id": "cushions",
+          "name": "Cushions",
+          "attributes": {}
+        },
+        {
+          "id": "wall-art",
+          "name": "Wall art",
+          "hangs": true,
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen",
+      "short": "Kitchen",
+      "line": "Pans, plates, glasses, knives and small machines, with the volume you can pour in.",
+      "sign": {
+        "item": 135012,
+        "colour": "black"
+      },
+      "row": [
+        {"item": 133025, "colour": "copper"},
+        {"item": 135012, "colour": "black"}
+      ],
+      "categories": [
+        {
+          "id": "cookware",
+          "name": "Cookware",
+          "attributes": {
+            "capacity": null
+          }
+        },
+        {
+          "id": "dinnerware",
+          "name": "Dinnerware",
+          "attributes": {
+            "pieces": null
+          }
+        },
+        {
+          "id": "glasses-mugs",
+          "name": "Glasses and mugs",
+          "attributes": {
+            "capacity": null,
+            "pieces": null
+          }
+        },
+        {
+          "id": "cutlery-utensils",
+          "name": "Cutlery and utensils",
+          "attributes": {
+            "pieces": null
+          }
+        },
+        {
+          "id": "small-appliances",
+          "name": "Small appliances",
+          "attributes": {
+            "capacity": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "bed-bath",
+      "name": "Bed and bath",
+      "short": "Bed and bath",
+      "line": "Sheets, pillows, towels and fittings, with the mattress and rail sizes they suit.",
+      "sign": {
+        "item": 141051,
+        "colour": "navy-grid"
+      },
+      "row": [
+        {"item": 144030, "colour": "black"},
+        {"item": 143024, "colour": "teal"},
+        {"item": 141051, "colour": "gold-grid"},
+        {"item": 141069, "colour": "blue"},
+        {"item": 143016, "colour": "white"},
+        {"item": 144014, "colour": "aqua"}
+      ],
+      "categories": [
+        {
+          "id": "bedding",
+          "name": "Bedding",
+          "attributes": {}
+        },
+        {
+          "id": "pillows-throws",
+          "name": "Pillows and throws",
+          "attributes": {}
+        },
+        {
+          "id": "towels-mats",
+          "name": "Towels and mats",
+          "attributes": {}
+        },
+        {
+          "id": "bathroom",
+          "name": "Bathroom fittings",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "tech",
+      "name": "Tech and office",
+      "short": "Tech and office",
+      "line": "Speakers, keyboards, cables, fans and office tools for a desk that has limits.",
+      "sign": {
+        "item": 151050,
+        "colour": "walnut-and-black"
+      },
+      "row": [
+        {"item": 151043, "colour": "blue"},
+        {"item": 151050, "colour": "walnut-and-black"}
+      ],
+      "categories": [
+        {
+          "id": "audio",
+          "name": "Headphones and speakers",
+          "attributes": {
+            "connection": [
+              "wireless",
+              "wired"
+            ]
+          }
+        },
+        {
+          "id": "computer",
+          "name": "Computer accessories",
+          "attributes": {
+            "connection": [
+              "wireless",
+              "wired"
+            ]
+          }
+        },
+        {
+          "id": "power-cables",
+          "name": "Power and cables",
+          "attributes": {
+            "length": null
+          }
+        },
+        {
+          "id": "office",
+          "name": "Office",
+          "attributes": {}
+        },
+        {
+          "id": "fans-air",
+          "name": "Fans and air",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "shoes",
+      "name": "Shoes",
+      "short": "Shoes",
+      "line": "Trainers, boots, smart shoes and sandals for women, men and kids, in EU, UK and US sizes.",
+      "sign": {
+        "item": 163048,
+        "colour": "sunflower"
+      },
+      "row": [
+        {"item": 163048, "colour": "sunflower"},
+        {"item": 162057, "colour": "sky-blue"}
+      ],
+      "categories": [
+        {
+          "id": "trainers",
+          "name": "Trainers",
+          "attributes": {
+            "for": [
+              "women",
+              "men",
+              "kids"
+            ]
+          }
+        },
+        {
+          "id": "boots",
+          "name": "Boots",
+          "attributes": {
+            "for": [
+              "women",
+              "men",
+              "kids"
+            ]
+          }
+        },
+        {
+          "id": "smart-shoes",
+          "name": "Smart shoes",
+          "attributes": {
+            "for": [
+              "women",
+              "men",
+              "kids"
+            ]
+          }
+        },
+        {
+          "id": "sandals",
+          "name": "Sandals",
+          "attributes": {
+            "for": [
+              "women",
+              "men",
+              "kids"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bags",
+      "name": "Bags and luggage",
+      "short": "Bags",
+      "line": "Backpacks, handbags, suitcases and wallets. Check them against the seat in front of you.",
+      "sign": {
+        "item": 173021,
+        "colour": "forest-green"
+      },
+      "row": [
+        {"item": 172015, "colour": "poppy-red"},
+        {"item": 171025, "colour": "coral-and-violet"},
+        {"item": 173021, "colour": "forest-green"}
+      ],
+      "categories": [
+        {
+          "id": "backpacks",
+          "name": "Backpacks",
+          "attributes": {
+            "capacity": null
+          }
+        },
+        {
+          "id": "handbags",
+          "name": "Handbags",
+          "attributes": {}
+        },
+        {
+          "id": "suitcases",
+          "name": "Suitcases",
+          "attributes": {
+            "capacity": null
+          }
+        },
+        {
+          "id": "wallets-small",
+          "name": "Wallets and small cases",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "jewellery",
+      "name": "Jewellery",
+      "short": "Jewellery",
+      "line": "Earrings, necklaces, bracelets and rings, drawn next to a coin so the size is clear.",
+      "sign": {
+        "item": 183053,
+        "colour": "white-pearl"
+      },
+      "row": [
+        {"item": 183053, "colour": "white-pearl"}
+      ],
+      "categories": [
+        {
+          "id": "earrings",
+          "name": "Earrings",
+          "attributes": {}
+        },
+        {
+          "id": "necklaces-bracelets",
+          "name": "Necklaces and bracelets",
+          "attributes": {
+            "length": null
+          }
+        },
+        {
+          "id": "rings",
+          "name": "Rings",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "name": "Tools and hardware",
+      "short": "Tools",
+      "line": "Hand tools, sets, handles and ladders. Hole spacing and jaw size are on the page.",
+      "sign": {
+        "item": 194050,
+        "colour": "antique-brass"
+      },
+      "row": [
+        {"item": 194050, "colour": "antique-brass"}
+      ],
+      "categories": [
+        {
+          "id": "hand-tools",
+          "name": "Hand tools",
+          "attributes": {
+            "pieces": null
+          }
+        },
+        {
+          "id": "tool-sets",
+          "name": "Tool sets and storage",
+          "attributes": {
+            "pieces": null
+          }
+        },
+        {
+          "id": "handles-knobs",
+          "name": "Handles and knobs",
+          "attributes": {
+            "pack": null
+          }
+        },
+        {
+          "id": "ladders-hardware",
+          "name": "Ladders and hardware",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Sport and outdoors",
+      "short": "Sport",
+      "line": "Weights, mats, bands, games and garden seats, with the space each one needs in use.",
+      "sign": {
+        "item": 204057,
+        "colour": "chocolate"
+      },
+      "row": [
+        {"item": 201046, "colour": "black"},
+        {"item": 202044, "colour": "lilac-fleck"},
+        {"item": 204065, "colour": "candy-pink"},
+        {"item": 201053, "colour": "black"},
+        {"item": 204057, "colour": "chocolate"}
+      ],
+      "categories": [
+        {
+          "id": "strength",
+          "name": "Strength",
+          "attributes": {
+            "weight": null
+          }
+        },
+        {
+          "id": "yoga-stretching",
+          "name": "Yoga and stretching",
+          "attributes": {}
+        },
+        {
+          "id": "garden-games",
+          "name": "Garden and games",
+          "attributes": {}
+        },
+        {
+          "id": "patio-camping",
+          "name": "Patio and camping",
+          "attributes": {}
+        }
+      ]
+    },
+    {
+      "id": "pets",
+      "name": "Pets",
+      "short": "Pets",
+      "line": "Beds, scratchers, crates and bowls. Measure the animal, then pick the size.",
+      "sign": {
+        "item": 212050,
+        "colour": "burgundy-brown"
+      },
+      "row": [
+        {"item": 211052, "colour": "chocolate"},
+        {"item": 211037, "colour": "blush-pink"},
+        {"item": 212043, "colour": "caramel"},
+        {"item": 212050, "colour": "burgundy-brown"}
+      ],
+      "categories": [
+        {
+          "id": "pet-beds",
+          "name": "Pet beds",
+          "attributes": {
+            "for": [
+              "dogs",
+              "cats"
+            ]
+          }
+        },
+        {
+          "id": "cat-trees",
+          "name": "Cat trees and scratchers",
+          "attributes": {
+            "for": [
+              "dogs",
+              "cats"
+            ]
+          }
+        },
+        {
+          "id": "crates-gates",
+          "name": "Crates and pens",
+          "attributes": {
+            "for": [
+              "dogs",
+              "cats"
+            ]
+          }
+        },
+        {
+          "id": "bowls-walks",
+          "name": "Feeding and walks",
+          "attributes": {
+            "for": [
+              "dogs",
+              "cats"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

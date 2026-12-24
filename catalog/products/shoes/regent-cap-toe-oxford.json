@@ -1,0 +1,148 @@
+{
+  "item": 163055,
+  "name": "Regent cap-toe Oxford",
+  "maker": "Pacewell",
+  "category": "smart-shoes",
+  "price": 85,
+  "was": 99,
+  "added": "2025-02-17",
+  "summary": "A leather Oxford with a stitched cap toe, closed lacing and a low block heel.",
+  "description": "The Oxford is the most formal of the lace-ups: the eyelet tabs are sewn down, so the front closes into a neat V. A line of stitching marks the toe cap. It belongs with a suit. If you have a high instep, check the fit, since closed lacing cannot open far.",
+  "highlights": [
+    "Closed lacing",
+    "Stitched toe cap",
+    "Low block heel"
+  ],
+  "size": {
+    "w": 10,
+    "d": 30,
+    "h": 11
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "leather",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Leather",
+    "Fastening": "Laces",
+    "Toe": "Capped"
+  },
+  "care": "Condition and polish now and then. Let them rest a day between wears.",
+  "keywords": [
+    "formal shoes",
+    "dress shoes",
+    "oxfords",
+    "office shoes",
+    "wedding shoes",
+    "lace ups"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Tan",
+      "family": "brown",
+      "swatch": "#9a4d17",
+      "stock": [
+        6,
+        9,
+        13,
+        20,
+        2,
+        5,
+        10
+      ],
+      "source": "B07TJ1BMXG",
+      "photos": [
+        {
+          "file": "tan-1",
+          "kind": "main",
+          "source": "13/13a6865e.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "tan-2",
+          "kind": "scene",
+          "note": "worn with grey trousers",
+          "source": "4d/4dfbba66.jpg"
+        },
+        {
+          "file": "tan-3",
+          "kind": "detail",
+          "note": "toe cap and laces",
+          "source": "93/93dd17b6.jpg"
+        },
+        {
+          "file": "tan-4",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "e0/e03e8e03.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141417",
+      "stock": [
+        11,
+        14,
+        18,
+        10,
+        0,
+        16,
+        2
+      ],
+      "source": "B07TK4MW9G",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "71/713c3e04.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "worn with grey trousers",
+          "source": "95/95162faf.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "a9/a90a5c32.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Took a polish well",
+      "text": "The tan darkens nicely with cream. Wore them for a week of interviews.",
+      "name": "Kofi B.",
+      "date": "2026-09-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Firm but fair",
+      "text": "Stiff sole for the first few days. Now fine for a full day at the office.",
+      "name": "Stefan M.",
+      "date": "2026-06-16"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Too tight on top",
+      "text": "High instep and the laces would not close. Returned for the larger size.",
+      "name": "Juan P.",
+      "date": "2026-11-25"
+    }
+  ]
+}

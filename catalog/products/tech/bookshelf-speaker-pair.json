@@ -1,0 +1,104 @@
+{
+  "item": 151050,
+  "name": "Bookshelf speaker pair",
+  "maker": "Voltry",
+  "category": "audio",
+  "price": 119,
+  "was": 139,
+  "added": "2026-06-13",
+  "summary": "Two wood-sided speakers for a desk or shelf, wireless or by cable.",
+  "description": "One speaker holds the 40 W amplifier and drives the other, so there is no separate box to find room for. Play from a phone wirelessly or run a cable from a computer, television or console into the aux input. Cloth grilles lift off to show the drivers. The size listed is for one speaker.",
+  "highlights": [
+    "Active pair, no separate amplifier",
+    "Wireless and aux inputs",
+    "Removable cloth grilles"
+  ],
+  "size": {
+    "w": 16.6,
+    "d": 21.8,
+    "h": 27.5,
+    "kg": 6.73
+  },
+  "photoWidth": 35,
+  "materials": [
+    "wood",
+    "mdf",
+    "fabric"
+  ],
+  "attributes": {
+    "connection": "wireless"
+  },
+  "specs": {
+    "Connection": "Wireless and aux",
+    "Power": "40 W",
+    "Set": "Two speakers",
+    "Supply": "Mains"
+  },
+  "keywords": [
+    "bookshelf speakers",
+    "stereo speakers",
+    "desk speakers",
+    "powered speakers",
+    "tv speakers"
+  ],
+  "colours": [
+    {
+      "name": "Walnut and black",
+      "family": "brown",
+      "swatch": "#7b3f1e",
+      "stock": 9,
+      "source": "B07WBS8ML1",
+      "photos": [
+        {
+          "file": "walnut-and-black-1",
+          "kind": "main",
+          "source": "f1/f18e1a6d.jpg"
+        },
+        {
+          "file": "walnut-and-black-2",
+          "kind": "scene",
+          "note": "side by side on a shelf above books",
+          "source": "77/77f7c1b2.jpg"
+        },
+        {
+          "file": "walnut-and-black-3",
+          "kind": "detail",
+          "note": "one grille removed to show the drivers",
+          "source": "15/151fedfb.jpg"
+        },
+        {
+          "file": "walnut-and-black-4",
+          "kind": "angle",
+          "note": "one speaker seen from the front",
+          "source": "cf/cf611810.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Big step up from the screen",
+      "text": "Voices on the television are clear at last. Setup took five minutes.",
+      "name": "Vikram A.",
+      "date": "2026-11-22"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Deep shelf needed",
+      "text": "With the cables behind they stick out further than I expected.",
+      "name": "Ingrid S.",
+      "date": "2026-05-03"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "No remote",
+      "text": "They sound good but every volume change means reaching round the side.",
+      "name": "Paolo D.",
+      "date": "2026-08-28"
+    }
+  ]
+}

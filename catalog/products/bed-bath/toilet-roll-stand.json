@@ -1,0 +1,91 @@
+{
+  "item": 144048,
+  "name": "Toilet roll stand",
+  "maker": "store",
+  "category": "bathroom",
+  "price": 24,
+  "added": "2025-10-16",
+  "summary": "A freestanding pole that holds one roll on a beech dowel and three in reserve below.",
+  "description": "The dowel slides out to change the roll. Spares stack round the pole, so the next one is there when you need it. It stands in a footprint of about {19cm}, which fits beside most toilets without a single screw in the wall. Toilet rolls are not included.",
+  "highlights": [
+    "Stores three spare rolls",
+    "Beech wood dowel",
+    "No fixing needed"
+  ],
+  "size": {
+    "w": 19.1,
+    "d": 19.1,
+    "h": 61,
+    "kg": 1.02
+  },
+  "materials": [
+    "metal",
+    "wood"
+  ],
+  "specs": {
+    "Frame": "White metal",
+    "Dowel": "Beech",
+    "Capacity": "1 roll in use, 3 spare"
+  },
+  "keywords": [
+    "toilet paper holder",
+    "loo roll holder",
+    "roll storage",
+    "bathroom stand",
+    "freestanding holder"
+  ],
+  "colours": [
+    {
+      "name": "White and beech",
+      "family": "white",
+      "swatch": "#f1efeb",
+      "stock": 39,
+      "source": "B073Q5HHY8",
+      "photos": [
+        {
+          "file": "white-and-beech-1",
+          "kind": "main",
+          "source": "49/4998582a.jpg"
+        },
+        {
+          "file": "white-and-beech-2",
+          "kind": "scene",
+          "note": "loaded with rolls beside a plant",
+          "source": "14/144ec189.jpg"
+        },
+        {
+          "file": "white-and-beech-3",
+          "kind": "angle",
+          "note": "seen from the other side",
+          "source": "cf/cf70a987.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Tidy",
+      "text": "No more rolls on the cistern. It looks calm and takes no space.",
+      "name": "Sunniva O.",
+      "date": "2026-04-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Big rolls fit",
+      "text": "Even the thick ones go over the pole, but only just.",
+      "name": "Emeka U.",
+      "date": "2026-07-04"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Wobbles on the mat",
+      "text": "It needs a hard floor. On a bath mat it leans.",
+      "name": "Lise B.",
+      "date": "2026-10-29"
+    }
+  ]
+}

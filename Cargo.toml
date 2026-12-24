@@ -9,9 +9,23 @@ rust-version = "1.100"
 
 [workspace.dependencies]
 serde = { version = "1.0.230", features = ["derive"] }
-serde_json = "1.0.157"
+serde_json = { version = "1.0.157", features = ["raw_value"] }
 
 [profile.release]
-opt-level = 3
+# Small first: a browse takes well under a millisecond either way.
+opt-level = "s"
+strip = "debuginfo"
 lto = true
 codegen-units = 1
+
+# The tests play thousands of random days in the shop.
+[profile.test]
+opt-level = 1
+
+# For npm run dev: ready in a second or two, but larger.
+[profile.quick]
+inherits = "release"
+opt-level = 1
+lto = false
+codegen-units = 16
+incremental = true

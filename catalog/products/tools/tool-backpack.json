@@ -1,0 +1,99 @@
+{
+  "item": 192047,
+  "name": "Tool backpack",
+  "maker": "Gripstone",
+  "category": "tool-sets",
+  "price": 49,
+  "added": "2025-09-08",
+  "summary": "A black backpack with an orange lining, rows of inside pockets for tools and a slot for a laptop.",
+  "description": "Carries a working day of hand tools on both shoulders and leaves the hands free for a ladder. A removable divider holds tools upright, outside loops take clips and hooks, and reflective strips show up in headlights. Tools are not included.",
+  "highlights": [
+    "Inside and outside pockets",
+    "Removable tool divider",
+    "Padded shoulder straps"
+  ],
+  "size": {
+    "w": 31.8,
+    "d": 18.3,
+    "h": 46.5,
+    "kg": 1.59
+  },
+  "materials": [
+    "polyester"
+  ],
+  "attributes": {
+    "pieces": 1
+  },
+  "specs": {
+    "Pockets": "16 inside, 6 outside",
+    "Laptop sleeve": "Yes",
+    "Fabric": "Heavy polyester"
+  },
+  "keywords": [
+    "tool bag",
+    "electrician bag",
+    "work rucksack",
+    "site bag",
+    "organiser"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#17171a",
+      "stock": 18,
+      "source": "B079YRNSN4",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "35/35daa4eb.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "open on a workbench with a tool roll",
+          "source": "ad/ad5bdd23.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "open beside its removable divider",
+          "source": "eb/eba592dd.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "angle",
+          "note": "the back and shoulder straps",
+          "source": "d6/d6f6242f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No more two bags",
+      "text": "Laptop at the back, tools at the front. I stopped carrying a second bag.",
+      "name": "Marta G.",
+      "date": "2026-03-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stands up",
+      "text": "It stays upright when open, which I did not know I wanted.",
+      "name": "Kwame O.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Drill is a squeeze",
+      "text": "Hand tools fit fine. My drill and charger filled it.",
+      "name": "Nils H.",
+      "date": "2026-10-22"
+    }
+  ]
+}

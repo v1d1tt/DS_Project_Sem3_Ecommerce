@@ -1,0 +1,94 @@
+{
+  "item": 194019,
+  "name": "Five-step ladder",
+  "maker": "Brackett",
+  "category": "ladders-hardware",
+  "price": 72,
+  "was": 89,
+  "added": "2025-03-05",
+  "summary": "A light folding ladder with five treads, a tool-free top hoop and blue feet.",
+  "description": "Reaches ceiling lamps and high shelves. The hoop above the top step gives your knees and one hand something to rest against, and a strap stops the legs spreading too far. It folds flat to stand behind a door.",
+  "highlights": [
+    "Five treads with a top platform",
+    "Hoop to steady yourself",
+    "Folds flat for storage"
+  ],
+  "size": {
+    "w": 46.8,
+    "d": 99,
+    "h": 164.8,
+    "kg": 5.13
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "aluminium",
+    "plastic"
+  ],
+  "specs": {
+    "Steps": "5",
+    "Height open": "{165cm}",
+    "Weight": "{5.1kg}",
+    "Finish": "Silver with blue fittings"
+  },
+  "keywords": [
+    "step ladder",
+    "household ladder",
+    "folding ladder",
+    "decorating"
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "family": "silver",
+      "swatch": "#c9ccd1",
+      "stock": 32,
+      "source": "B07WSFZWBF",
+      "model": "B07WSFZWBF",
+      "photos": [
+        {
+          "file": "silver-1",
+          "kind": "main",
+          "source": "63/63d9817a.jpg"
+        },
+        {
+          "file": "silver-3",
+          "kind": "detail",
+          "note": "the ribbed top platform",
+          "source": "cc/ccc854b0.jpg"
+        },
+        {
+          "file": "silver-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "10/10f99d2b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Light to carry",
+      "text": "I take it upstairs in one hand. Treads feel flat and firm underfoot.",
+      "name": "Nora P.",
+      "date": "2026-03-12"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Tall indoors",
+      "text": "Higher than I expected. It only just clears the landing cupboard when folded.",
+      "name": "Sefa K.",
+      "date": "2026-07-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Painting done",
+      "text": "Did two rooms from it. A tray for the pot would have been nice.",
+      "name": "Bruno L.",
+      "date": "2026-10-11"
+    }
+  ]
+}

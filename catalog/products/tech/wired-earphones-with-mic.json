@@ -1,0 +1,129 @@
+{
+  "item": 151068,
+  "name": "Wired earphones with mic",
+  "maker": "store",
+  "category": "audio",
+  "price": 8,
+  "added": "2025-02-14",
+  "summary": "Coloured in-ear earphones with a microphone and one control button.",
+  "description": "The whole set matches: buds, tips, cable and plug. A button on the cable answers calls and pauses or skips tracks. The {118cm} cable ends in a standard round headphone plug, so a phone without that socket needs an adapter. Spare ear tips come in the packet. The size shown is one earbud.",
+  "highlights": [
+    "Microphone and button on the cable",
+    "Standard headphone plug",
+    "Spare ear tips included"
+  ],
+  "size": {
+    "w": 1.6,
+    "d": 1.4,
+    "h": 2.4,
+    "kg": 0.02
+  },
+  "photoWidth": 3.7,
+  "measures": {
+    "cable": 118
+  },
+  "materials": [
+    "plastic",
+    "rubber"
+  ],
+  "attributes": {
+    "connection": "wired"
+  },
+  "specs": {
+    "Connection": "Wired",
+    "Microphone": "Inline"
+  },
+  "keywords": [
+    "earphones",
+    "earbuds",
+    "in ear headphones",
+    "wired earphones",
+    "headphones with mic"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#6fc95a",
+      "stock": 14,
+      "source": "B075QMLS5J",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "8b/8b5173b4.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "detail",
+          "note": "full cable laid out with the spare tips",
+          "source": "01/01e3e634.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "angle",
+          "note": "buds and microphone together",
+          "source": "af/af42a06b.jpg"
+        },
+        {
+          "file": "green-4",
+          "kind": "detail",
+          "note": "the plug close up",
+          "source": "7a/7a2e541a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Coral red",
+      "family": "red",
+      "swatch": "#e8564c",
+      "stock": 4,
+      "source": "B07HH223KV",
+      "photos": [
+        {
+          "file": "coral-red-1",
+          "kind": "main",
+          "source": "86/8690e64e.jpg"
+        },
+        {
+          "file": "coral-red-2",
+          "kind": "angle",
+          "note": "buds and microphone together",
+          "source": "dd/dd2050a8.jpg"
+        },
+        {
+          "file": "coral-red-3",
+          "kind": "detail",
+          "note": "full cable laid out with the spare tips",
+          "source": "23/23f48f84.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Easy to find in a bag",
+      "text": "Bright enough to spot at once. Sound is fine for the money.",
+      "name": "Chidi O.",
+      "date": "2026-04-27"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good spare pair",
+      "text": "I keep them in my desk. Calls come through clearly.",
+      "name": "Marek P.",
+      "date": "2026-09-15"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "One side faded",
+      "text": "The left bud went quiet after two months of daily use.",
+      "name": "Alice Q.",
+      "date": "2026-11-30"
+    }
+  ]
+}

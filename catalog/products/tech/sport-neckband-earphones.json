@@ -1,0 +1,128 @@
+{
+  "item": 151076,
+  "name": "Sport neckband earphones",
+  "maker": "Voltry",
+  "category": "audio",
+  "price": 21,
+  "added": "2026-11-18",
+  "summary": "Wireless earbuds joined by a cord, with ear fins and a pouch.",
+  "description": "The two buds stay joined, so one that slips out hangs on your chest instead of rolling under a bench. Rubber fins hold them in while you move and a small remote handles calls, volume and tracks. The maker gives more than ten hours of battery and an IPX4 rating against sweat. A zip pouch holds the spares.",
+  "highlights": [
+    "Ear fins in several sizes",
+    "Three-button remote with microphone",
+    "IPX4 sweat rating"
+  ],
+  "size": {
+    "w": 2,
+    "d": 3.4,
+    "h": 61.5,
+    "kg": 0.02
+  },
+  "photoWidth": 29,
+  "materials": [
+    "plastic",
+    "rubber"
+  ],
+  "attributes": {
+    "connection": "wireless"
+  },
+  "specs": {
+    "Connection": "Wireless",
+    "Battery": "10 hours or more",
+    "Water rating": "IPX4",
+    "Charging": "Micro USB"
+  },
+  "keywords": [
+    "sport earphones",
+    "running earbuds",
+    "neckband",
+    "bluetooth earphones",
+    "gym headphones"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#e0242f",
+      "stock": 33,
+      "source": "B075QJDMR5",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "20/20b58411.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "detail",
+          "note": "with pouch, cable and spare tips",
+          "source": "40/404d2292.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "angle",
+          "note": "the two buds side by side",
+          "source": "c0/c01907a6.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "one bud and its ear fin",
+          "source": "9f/9f0dcaf0.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Lime",
+      "family": "green",
+      "swatch": "#b5d98c",
+      "stock": 19,
+      "source": "B08HLNCZKV",
+      "photos": [
+        {
+          "file": "lime-1",
+          "kind": "main",
+          "source": "1c/1c749da5.jpg"
+        },
+        {
+          "file": "lime-2",
+          "kind": "angle",
+          "note": "the two buds side by side",
+          "source": "2f/2fa8b63c.jpg"
+        },
+        {
+          "file": "lime-3",
+          "kind": "detail",
+          "note": "with pouch, cable and spare tips",
+          "source": "69/69f3cedf.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Stay in on runs",
+      "text": "I stopped pushing them back in. The fins do their job.",
+      "name": "Femi A.",
+      "date": "2026-06-06"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Battery lasts the week",
+      "text": "An hour a day and I charge on Sunday. The pouch is handy.",
+      "name": "Laura Z.",
+      "date": "2026-10-12"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Remote bounces",
+      "text": "The control block is heavy enough to tap my neck when running.",
+      "name": "Sam K.",
+      "date": "2026-03-08"
+    }
+  ]
+}

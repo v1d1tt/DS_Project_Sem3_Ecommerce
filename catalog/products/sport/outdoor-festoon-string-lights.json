@@ -1,0 +1,100 @@
+{
+  "item": 204040,
+  "name": "Outdoor festoon string lights",
+  "maker": "store",
+  "category": "patio-camping",
+  "price": 34,
+  "added": "2026-09-26",
+  "summary": "A green cable with 15 clear bulbs for a fence, pergola or porch.",
+  "description": "The bulbs hang below the cable on short sockets, with loops on top to take hooks or ties. There is about {91cm} of plain cable before the first bulb. Strings plug end to end if one is not enough. The bulbs are incandescent and give a warm yellow light.",
+  "highlights": [
+    "15 clear bulbs",
+    "Hanging loop on each socket",
+    "Strings join end to end"
+  ],
+  "size": {
+    "w": 1463,
+    "d": 5,
+    "h": 18,
+    "kg": 3.14
+  },
+  "photoWidth": 26,
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic",
+    "glass"
+  ],
+  "specs": {
+    "Length": "{1463cm}",
+    "Bulbs": "15, clear, incandescent",
+    "Lead": "{91cm} before the first bulb"
+  },
+  "keywords": [
+    "festoon lights",
+    "fairy lights",
+    "patio lights",
+    "garden lights",
+    "party lights",
+    "bistro lights"
+  ],
+  "colours": [
+    {
+      "name": "Green cable",
+      "family": "green",
+      "swatch": "#0f7a72",
+      "stock": 35,
+      "source": "B073WG69TY",
+      "photos": [
+        {
+          "file": "green-cable-1",
+          "kind": "main",
+          "source": "ae/aee6acbe.jpg"
+        },
+        {
+          "file": "green-cable-2",
+          "kind": "scene",
+          "note": "strung along a wooden fence at night",
+          "source": "42/4213bcab.jpg"
+        },
+        {
+          "file": "green-cable-3",
+          "kind": "detail",
+          "note": "one lit bulb against the fence",
+          "source": "35/35ad9ab7.jpg"
+        },
+        {
+          "file": "green-cable-4",
+          "kind": "angle",
+          "note": "the coiled cable and boxed bulbs",
+          "source": "e1/e158d07e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The yard looks lived in",
+      "text": "Warm light, not the cold sort. They have stayed up since spring.",
+      "name": "Emma T.",
+      "date": "2026-09-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "One needed a twist",
+      "text": "One arrived loose and worked after a twist. The rest were fine.",
+      "name": "Omar D.",
+      "date": "2026-06-04"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Measure the fence",
+      "text": "Long on paper, but the drops between posts eat it up.",
+      "name": "Tina V.",
+      "date": "2026-10-13"
+    }
+  ]
+}

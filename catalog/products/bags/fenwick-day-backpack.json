@@ -1,0 +1,119 @@
+{
+  "item": 171017,
+  "name": "Fenwick day backpack",
+  "maker": "Carraway",
+  "category": "backpacks",
+  "price": 22,
+  "added": "2026-04-19",
+  "summary": "A plain one-compartment backpack with a zipped front pocket.",
+  "description": "Fenwick is the bag most people mean when they say backpack: one large compartment, a zipped pocket in front and a bottle pocket at the side. It takes a tablet and a few notebooks. The back panel is black on every colour, so the part that rubs does not show dirt.",
+  "highlights": [
+    "Double zip on the main compartment",
+    "Side pocket for a water bottle",
+    "Loop at the top for a hook"
+  ],
+  "size": {
+    "w": 31,
+    "d": 15,
+    "h": 40,
+    "kg": 0.39
+  },
+  "materials": [
+    "polyester"
+  ],
+  "specs": {
+    "Closure": "Zip",
+    "Pockets": "One front zip pocket, side bottle pockets",
+    "Straps": "Padded and adjustable"
+  },
+  "care": "Spot clean with a damp cloth and mild soap.",
+  "keywords": [
+    "rucksack",
+    "daypack",
+    "school bag",
+    "simple backpack",
+    "college bag"
+  ],
+  "colours": [
+    {
+      "name": "Sky",
+      "family": "blue",
+      "swatch": "#a9dde0",
+      "stock": 18,
+      "source": "B013TGF9YS",
+      "photos": [
+        {
+          "file": "sky-1",
+          "kind": "main",
+          "source": "fe/fe51de3b.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "sky-2",
+          "kind": "scene",
+          "note": "worn on the back with a bottle in the side pocket",
+          "source": "39/3923ff25.jpg"
+        },
+        {
+          "file": "sky-3",
+          "kind": "detail",
+          "note": "lying open with a tablet and pads inside",
+          "source": "94/94532982.jpg"
+        },
+        {
+          "file": "sky-5",
+          "kind": "detail",
+          "note": "unzipped to show the grey lining",
+          "source": "b2/b2133565.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Royal blue",
+      "family": "blue",
+      "swatch": "#1553b0",
+      "stock": 30,
+      "source": "B013TGF75O",
+      "photos": [
+        {
+          "file": "royal-blue-1",
+          "kind": "main",
+          "source": "ff/ffb17a47.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "royal-blue-2",
+          "kind": "scene",
+          "note": "worn over a striped top",
+          "source": "e2/e25c78a5.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Enough for a school day",
+      "text": "Two exercise books, a lunch box and a jumper fit with the zip closed. My daughter picked the sky colour.",
+      "name": "Farah K.",
+      "date": "2026-09-12"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Smaller than my old one",
+      "text": "It is a true day bag. A ring binder goes in but only just. No padding for a laptop, so I use a sleeve.",
+      "name": "Jonas W.",
+      "date": "2026-07-03"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Pale colour marks fast",
+      "text": "I like the shape. After a month of bus floors the bottom of the light one needed a wash.",
+      "name": "Mei L.",
+      "date": "2026-05-21"
+    }
+  ]
+}

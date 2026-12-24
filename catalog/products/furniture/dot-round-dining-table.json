@@ -1,0 +1,103 @@
+{
+  "item": 106062,
+  "name": "Dot round dining table",
+  "maker": "store",
+  "category": "desks-dining-tables",
+  "price": 199,
+  "added": "2026-08-12",
+  "summary": "A small white round top on four splayed ash legs.",
+  "description": "Room for two plates with space to spare, or four cups of coffee and a cake. With no corners and slim legs it goes into a tight kitchen. It is light enough to move for the floor to be washed.",
+  "highlights": [
+    "Solid ash legs",
+    "White top, no corners",
+    "Assembly takes 15 minutes or less"
+  ],
+  "size": {
+    "w": 89.9,
+    "d": 89.9,
+    "h": 76.2,
+    "kg": 17.3
+  },
+  "materials": [
+    "mdf",
+    "hardwood"
+  ],
+  "attributes": {
+    "seats": 4
+  },
+  "specs": {
+    "Top": "White fibreboard",
+    "Legs": "Solid ash",
+    "Assembly": "15 minutes or less"
+  },
+  "care": "Wipe with a soft, damp cloth.",
+  "keywords": [
+    "round table",
+    "small dining table",
+    "kitchen table",
+    "bistro table",
+    "white table",
+    "breakfast table"
+  ],
+  "colours": [
+    {
+      "name": "White and ash",
+      "family": "white",
+      "swatch": "#eeedf0",
+      "stock": 4,
+      "source": "B0853Q3Z93",
+      "model": "B0853Q3Z93",
+      "photos": [
+        {
+          "file": "white-and-ash-1",
+          "kind": "main",
+          "source": "cd/cdc35f17.jpg"
+        },
+        {
+          "file": "white-and-ash-2",
+          "kind": "detail",
+          "note": "close view of where a leg meets the top",
+          "source": "19/19d6fe63.jpg"
+        },
+        {
+          "file": "white-and-ash-3",
+          "kind": "angle",
+          "note": "seen from a little above",
+          "source": "0e/0eb07bf8.jpg"
+        },
+        {
+          "file": "white-and-ash-4",
+          "kind": "detail",
+          "note": "close view of the legs and edge",
+          "source": "2f/2fb0aa2c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Right for two",
+      "text": "Breakfast, laptop, jigsaw. It does all of them in the corner by the window.",
+      "name": "Pilar R.",
+      "date": "2026-05-03"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wipes clean",
+      "text": "The white top shows nothing after a cloth. I would have liked a slightly bigger top.",
+      "name": "Toby N.",
+      "date": "2026-10-05"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Too small for four",
+      "text": "Four dinner plates and there is no room for the pan. Order it for two.",
+      "name": "Halima Y.",
+      "date": "2026-06-21"
+    }
+  ]
+}

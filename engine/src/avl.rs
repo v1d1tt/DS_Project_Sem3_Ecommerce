@@ -1,13 +1,12 @@
 //! An AVL tree with subtree sizes (an order-statistic tree).
 //!
-//! Keys are `(price_cents, book_index)` pairs, unique. Each node stores its
-//! height (to stay balanced) and its subtree size (to answer `rank` and
-//! `select` in O(log n)). Nodes live in an arena and link by index.
+//! Keys are `(value, product)` pairs, unique: a price or a length and the product
+//! that has it. Each node stores its height (to stay balanced) and its subtree
+//! size, so `rank` can say how many products are below a value in O(log n).
+//! That is how a price slider gets its bars without a walk over the store.
+//! Nodes live in an arena and link by index.
 
-use crate::trace::Tracer;
-use serde::Serialize;
-
-/// A key: `(price_cents, book_index)`.
+/// A key: `(value, product)`.
 pub type Key = (u32, u32);
 
 /// "No node" in the arena links.
@@ -28,36 +27,6 @@ pub struct OrderTree {
     nodes: Vec<Node>,
     free: Vec<u32>,
     root: u32,
-}
-
-/// One node as the X-ray sees it.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct NodeView {
-    /// Arena index; stable while the node lives.
-    pub id: u32,
-    /// The node's key.
-    pub key: Key,
-    /// Arena index of the left child.
-    pub left: Option<u32>,
-    /// Arena index of the right child.
-    pub right: Option<u32>,
-    /// Height of the subtree (a leaf is 1).
-    pub height: u8,
-    /// Number of keys in the subtree.
-    pub size: u32,
-}
-
-/// The whole tree as plain data, for drawing.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct TreeSnapshot {
-    /// Arena index of the root, if any.
-    pub root: Option<u32>,
-    /// Every live node, parents before children.
-    pub nodes: Vec<NodeView>,
-}
-
-fn opt(i: u32) -> Option<u32> {
-    (i != NIL).then_some(i)
 }
 
 impl Default for OrderTree {
@@ -96,11 +65,6 @@ impl OrderTree {
         if i == NIL { 0 } else { self.n(i).size }
     }
 
-    fn label(&self, i: u32) -> String {
-        let k = self.n(i).key;
-        format!("{}:{}", k.0, k.1)
-    }
-
     /// Number of keys.
     pub fn len(&self) -> usize {
         self.sz(self.root) as usize
@@ -116,109 +80,77 @@ impl OrderTree {
         self.h(self.root) as usize
     }
 
-    /// True when `key` is in the tree. No trace.
-    pub fn contains(&self, key: Key) -> bool {
-        let mut i = self.root;
-        while i != NIL {
-            let n = self.n(i);
-            if key == n.key {
-                return true;
-            }
-            i = if key < n.key { n.left } else { n.right };
-        }
-        false
-    }
-
-    /// Add a key; false if it was already there. Steps: "visit", "go-left",
-    /// "go-right", "insert", "rotate-left", "rotate-right" ("found" on a duplicate).
-    pub fn insert(&mut self, key: Key, tracer: &mut impl Tracer) -> bool {
+    /// Add a key; false if it was already there.
+    pub fn insert(&mut self, key: Key) -> bool {
         let mut added = false;
-        self.root = self.insert_at(self.root, key, tracer, &mut added);
+        self.root = self.insert_at(self.root, key, &mut added);
         added
     }
 
-    /// Remove a key; false if it was not there. Steps: "visit", "go-left",
-    /// "go-right", "found", "remove", "rotate-left", "rotate-right".
-    pub fn remove(&mut self, key: Key, tracer: &mut impl Tracer) -> bool {
+    /// Remove a key; false if it was not there.
+    pub fn remove(&mut self, key: Key) -> bool {
         let mut removed = false;
-        self.root = self.remove_at(self.root, key, tracer, &mut removed);
+        self.root = self.remove_at(self.root, key, &mut removed);
         removed
     }
 
-    /// How many keys are strictly less than `key`. Steps: "visit", "go-left",
-    /// "go-right", and "found" if the key is present.
-    pub fn rank(&self, key: Key, tracer: &mut impl Tracer) -> usize {
+    /// How many keys are strictly less than `key`.
+    pub fn rank(&self, key: Key) -> usize {
         let (mut i, mut count) = (self.root, 0);
         while i != NIL {
             let n = self.n(i);
-            tracer.step(i, "visit", || self.label(i));
             if key < n.key {
-                tracer.step(i, "go-left", || self.label(i));
                 i = n.left;
             } else if key > n.key {
                 count += self.sz(n.left) + 1;
-                tracer.step(i, "go-right", || self.label(i));
                 i = n.right;
             } else {
                 count += self.sz(n.left);
-                tracer.step(i, "found", || self.label(i));
                 break;
             }
         }
         count as usize
     }
 
-    /// The `k`-th smallest key, counting from 0. Steps: "visit", "go-left",
-    /// "go-right", "found".
-    pub fn select(&self, k: usize, tracer: &mut impl Tracer) -> Option<Key> {
+    /// The `k`-th smallest key, counting from 0.
+    pub fn select(&self, k: usize) -> Option<Key> {
         if k >= self.len() {
             return None;
         }
         let (mut i, mut k) = (self.root, k as u32);
         loop {
             let n = self.n(i);
-            tracer.step(i, "visit", || self.label(i));
             let left = self.sz(n.left);
             if k < left {
-                tracer.step(i, "go-left", || self.label(i));
                 i = n.left;
             } else if k == left {
-                tracer.step(i, "found", || self.label(i));
                 return Some(n.key);
             } else {
                 k -= left + 1;
-                tracer.step(i, "go-right", || self.label(i));
                 i = n.right;
             }
         }
     }
 
-    /// All keys from `lo` to `hi`, both included, in order. Only subtrees that
-    /// can hold such keys are visited. Steps: "visit", "go-left", "go-right",
-    /// "found" for each key returned.
-    pub fn range(&self, lo: Key, hi: Key, tracer: &mut impl Tracer) -> Vec<Key> {
-        let mut out = Vec::new();
-        self.range_at(self.root, lo, hi, &mut out, tracer);
-        out
+    /// Call `each` with every key from `lo` to `hi`, both included, in order.
+    /// Only subtrees that can hold such keys are visited.
+    pub fn range(&self, lo: Key, hi: Key, each: &mut impl FnMut(Key)) {
+        self.range_at(self.root, lo, hi, each);
     }
 
-    fn range_at<T: Tracer>(&self, i: u32, lo: Key, hi: Key, out: &mut Vec<Key>, t: &mut T) {
+    fn range_at(&self, i: u32, lo: Key, hi: Key, each: &mut impl FnMut(Key)) {
         if i == NIL {
             return;
         }
         let n = self.n(i);
-        t.step(i, "visit", || self.label(i));
-        if lo < n.key && n.left != NIL {
-            t.step(i, "go-left", || self.label(i));
-            self.range_at(n.left, lo, hi, out, t);
+        if lo < n.key {
+            self.range_at(n.left, lo, hi, each);
         }
         if lo <= n.key && n.key <= hi {
-            t.step(i, "found", || self.label(i));
-            out.push(n.key);
+            each(n.key);
         }
-        if n.key < hi && n.right != NIL {
-            t.step(i, "go-right", || self.label(i));
-            self.range_at(n.right, lo, hi, out, t);
+        if n.key < hi {
+            self.range_at(n.right, lo, hi, each);
         }
     }
 
@@ -235,32 +167,6 @@ impl OrderTree {
             cur = self.n(i).right;
             Some(self.n(i).key)
         })
-    }
-
-    /// The tree as plain data for the X-ray.
-    pub fn snapshot(&self) -> TreeSnapshot {
-        let mut nodes = Vec::with_capacity(self.len());
-        let mut stack = vec![self.root];
-        while let Some(i) = stack.pop() {
-            if i == NIL {
-                continue;
-            }
-            let n = self.n(i);
-            nodes.push(NodeView {
-                id: i,
-                key: n.key,
-                left: opt(n.left),
-                right: opt(n.right),
-                height: n.height,
-                size: n.size,
-            });
-            stack.push(n.right);
-            stack.push(n.left);
-        }
-        TreeSnapshot {
-            root: opt(self.root),
-            nodes,
-        }
     }
 
     fn alloc(&mut self, key: Key) -> u32 {
@@ -290,8 +196,7 @@ impl OrderTree {
         n.size = size;
     }
 
-    fn rotate_right<T: Tracer>(&mut self, y: u32, t: &mut T) -> u32 {
-        t.step(y, "rotate-right", || self.label(y));
+    fn rotate_right(&mut self, y: u32) -> u32 {
         let x = self.n(y).left;
         self.nm(y).left = self.n(x).right;
         self.nm(x).right = y;
@@ -300,8 +205,7 @@ impl OrderTree {
         x
     }
 
-    fn rotate_left<T: Tracer>(&mut self, x: u32, t: &mut T) -> u32 {
-        t.step(x, "rotate-left", || self.label(x));
+    fn rotate_left(&mut self, x: u32) -> u32 {
         let y = self.n(x).right;
         self.nm(x).right = self.n(y).left;
         self.nm(y).left = x;
@@ -311,94 +215,82 @@ impl OrderTree {
     }
 
     /// Fix the height, size and balance of `i`; return the new subtree root.
-    fn rebalance<T: Tracer>(&mut self, i: u32, t: &mut T) -> u32 {
+    fn rebalance(&mut self, i: u32) -> u32 {
         self.update(i);
         let (l, r) = (self.n(i).left, self.n(i).right);
         let balance = self.h(l) - self.h(r);
         if balance > 1 {
             if self.h(self.n(l).left) < self.h(self.n(l).right) {
-                let new_left = self.rotate_left(l, t);
+                let new_left = self.rotate_left(l);
                 self.nm(i).left = new_left;
             }
-            self.rotate_right(i, t)
+            self.rotate_right(i)
         } else if balance < -1 {
             if self.h(self.n(r).right) < self.h(self.n(r).left) {
-                let new_right = self.rotate_right(r, t);
+                let new_right = self.rotate_right(r);
                 self.nm(i).right = new_right;
             }
-            self.rotate_left(i, t)
+            self.rotate_left(i)
         } else {
             i
         }
     }
 
-    fn insert_at<T: Tracer>(&mut self, i: u32, key: Key, t: &mut T, added: &mut bool) -> u32 {
+    fn insert_at(&mut self, i: u32, key: Key, added: &mut bool) -> u32 {
         if i == NIL {
             let new = self.alloc(key);
-            t.step(new, "insert", || self.label(new));
             *added = true;
             return new;
         }
-        t.step(i, "visit", || self.label(i));
         let at = self.n(i).key;
         if key < at {
-            t.step(i, "go-left", || self.label(i));
-            let child = self.insert_at(self.n(i).left, key, t, added);
+            let child = self.insert_at(self.n(i).left, key, added);
             self.nm(i).left = child;
         } else if key > at {
-            t.step(i, "go-right", || self.label(i));
-            let child = self.insert_at(self.n(i).right, key, t, added);
+            let child = self.insert_at(self.n(i).right, key, added);
             self.nm(i).right = child;
         } else {
-            t.step(i, "found", || self.label(i));
             return i;
         }
-        self.rebalance(i, t)
+        self.rebalance(i)
     }
 
-    fn remove_at<T: Tracer>(&mut self, i: u32, key: Key, t: &mut T, removed: &mut bool) -> u32 {
+    fn remove_at(&mut self, i: u32, key: Key, removed: &mut bool) -> u32 {
         if i == NIL {
             return NIL;
         }
-        t.step(i, "visit", || self.label(i));
         let (at, left, right) = (self.n(i).key, self.n(i).left, self.n(i).right);
         if key < at {
-            t.step(i, "go-left", || self.label(i));
-            let child = self.remove_at(left, key, t, removed);
+            let child = self.remove_at(left, key, removed);
             self.nm(i).left = child;
         } else if key > at {
-            t.step(i, "go-right", || self.label(i));
-            let child = self.remove_at(right, key, t, removed);
+            let child = self.remove_at(right, key, removed);
             self.nm(i).right = child;
         } else {
-            t.step(i, "found", || self.label(i));
             *removed = true;
-            t.step(i, "remove", || self.label(i));
             self.free.push(i);
             if left == NIL || right == NIL {
                 return if left == NIL { right } else { left };
             }
             // Two children: the smallest node of the right side takes this place.
-            let (new_right, successor) = self.detach_min(right, t);
+            let (new_right, successor) = self.detach_min(right);
             self.nm(successor).left = left;
             self.nm(successor).right = new_right;
-            return self.rebalance(successor, t);
+            return self.rebalance(successor);
         }
-        self.rebalance(i, t)
+        self.rebalance(i)
     }
 
     /// Cut the smallest node out of the subtree at `i`.
     /// Returns the new subtree root and the cut node.
-    fn detach_min<T: Tracer>(&mut self, i: u32, t: &mut T) -> (u32, u32) {
-        t.step(i, "visit", || self.label(i));
+    fn detach_min(&mut self, i: u32) -> (u32, u32) {
         let left = self.n(i).left;
         if left == NIL {
             return (self.n(i).right, i);
         }
-        t.step(i, "go-left", || self.label(i));
-        let (new_left, min) = self.detach_min(left, t);
+        let (new_left, min) = self.detach_min(left);
         self.nm(i).left = new_left;
-        (self.rebalance(i, t), min)
+        (self.rebalance(i), min)
     }
 
     /// Check every AVL rule and arena rule; used by tests.
@@ -432,104 +324,50 @@ impl OrderTree {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::trace::{Count, Trace};
     use proptest::prelude::*;
     use std::collections::BTreeSet;
 
+    fn range(t: &OrderTree, lo: Key, hi: Key) -> Vec<Key> {
+        let mut out = Vec::new();
+        t.range(lo, hi, &mut |k| out.push(k));
+        out
+    }
+
     #[test]
     fn basic_operations() {
-        let mut c = Count::default();
         let mut t = OrderTree::new();
-        assert!(t.is_empty() && t.select(0, &mut c).is_none());
+        assert!(t.is_empty() && t.select(0).is_none());
         for p in [50, 20, 70, 10, 30, 60, 80] {
-            assert!(t.insert((p, 0), &mut c));
+            assert!(t.insert((p, 0)));
         }
-        assert!(!t.insert((50, 0), &mut c));
+        assert!(!t.insert((50, 0)));
         assert_eq!((t.len(), t.height()), (7, 3));
-        assert!(t.contains((30, 0)) && !t.contains((30, 1)));
-        assert_eq!(t.rank((60, 0), &mut c), 4);
-        assert_eq!(t.rank((65, 0), &mut c), 5);
-        assert_eq!(t.select(2, &mut c), Some((30, 0)));
+        assert_eq!(t.rank((60, 0)), 4);
+        assert_eq!(t.rank((65, 0)), 5);
+        assert_eq!(t.select(2), Some((30, 0)));
         assert_eq!(
-            t.range((25, 0), (70, 0), &mut c),
+            range(&t, (25, 0), (70, 0)),
             [(30, 0), (50, 0), (60, 0), (70, 0)]
         );
-        assert!(t.remove((50, 0), &mut c) && !t.remove((50, 0), &mut c));
+        assert!(t.remove((50, 0)) && !t.remove((50, 0)));
         assert_eq!(t.iter().count(), 6);
         t.assert_invariants();
     }
 
     #[test]
     fn ascending_inserts_stay_balanced_and_reuse_freed_slots() {
-        let mut c = Count::default();
         let mut t = OrderTree::new();
         for i in 0..1000 {
-            t.insert((i, 0), &mut c);
+            t.insert((i, 0));
         }
         assert!(t.height() <= 11);
         for i in 0..1000 {
-            t.remove((i, 0), &mut c);
+            t.remove((i, 0));
         }
         assert!(t.is_empty());
-        t.insert((1, 1), &mut c);
+        t.insert((1, 1));
         assert_eq!(t.nodes.len(), 1000);
         t.assert_invariants();
-    }
-
-    #[test]
-    fn snapshot_describes_the_tree() {
-        let mut c = Count::default();
-        let mut t = OrderTree::new();
-        for p in [2, 1, 3] {
-            t.insert((p, 0), &mut c);
-        }
-        let s = t.snapshot();
-        assert_eq!((s.root, s.nodes.len()), (Some(0), 3));
-        assert_eq!(
-            s.nodes[0],
-            NodeView {
-                id: 0,
-                key: (2, 0),
-                left: Some(1),
-                right: Some(2),
-                height: 2,
-                size: 3
-            }
-        );
-        assert!(serde_json::to_string(&s).unwrap().contains("\"root\":0"));
-    }
-
-    #[test]
-    fn trace_of_known_operations() {
-        let mut t = OrderTree::new();
-        let mut tr = Trace::new("avl", "insert");
-        for p in [1, 2, 3] {
-            t.insert((p, 0), &mut tr);
-        }
-        assert_eq!(
-            tr.actions(),
-            [
-                "insert",
-                "visit",
-                "go-right",
-                "insert",
-                "visit",
-                "go-right",
-                "visit",
-                "go-right",
-                "insert",
-                "rotate-left"
-            ]
-        );
-        let mut tr = Trace::new("avl", "rank");
-        assert_eq!(t.rank((3, 0), &mut tr), 2);
-        assert_eq!(tr.actions(), ["visit", "go-right", "visit", "found"]);
-        let mut tr = Trace::new("avl", "range");
-        t.range((2, 0), (9, 0), &mut tr);
-        assert_eq!(
-            tr.actions(),
-            ["visit", "found", "go-right", "visit", "found"]
-        );
     }
 
     #[derive(Debug, Clone)]
@@ -556,16 +394,15 @@ mod tests {
         ], 0..400)) {
             let mut tree = OrderTree::new();
             let mut model = BTreeSet::new();
-            let mut tr = Trace::new("avl", "op");
             for op in ops {
                 match op {
-                    Op::Insert(k) => prop_assert_eq!(tree.insert(k, &mut tr), model.insert(k)),
-                    Op::Remove(k) => prop_assert_eq!(tree.remove(k, &mut tr), model.remove(&k)),
-                    Op::Rank(k) => prop_assert_eq!(tree.rank(k, &mut tr), model.range(..k).count()),
-                    Op::Select(i) => prop_assert_eq!(tree.select(i, &mut tr), model.iter().nth(i).copied()),
+                    Op::Insert(k) => prop_assert_eq!(tree.insert(k), model.insert(k)),
+                    Op::Remove(k) => prop_assert_eq!(tree.remove(k), model.remove(&k)),
+                    Op::Rank(k) => prop_assert_eq!(tree.rank(k), model.range(..k).count()),
+                    Op::Select(i) => prop_assert_eq!(tree.select(i), model.iter().nth(i).copied()),
                     Op::Range(lo, hi) => {
                         let want: Vec<Key> = if lo <= hi { model.range(lo..=hi).copied().collect() } else { vec![] };
-                        prop_assert_eq!(tree.range(lo, hi, &mut tr), want);
+                        prop_assert_eq!(range(&tree, lo, hi), want);
                     }
                 }
                 prop_assert_eq!(tree.len(), model.len());

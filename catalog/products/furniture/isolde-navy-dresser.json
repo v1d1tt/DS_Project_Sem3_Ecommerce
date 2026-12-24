@@ -1,0 +1,108 @@
+{
+  "item": 108035,
+  "name": "Isolde navy dresser",
+  "maker": "Fennick",
+  "category": "storage-shelving",
+  "price": 529,
+  "added": "2026-01-12",
+  "summary": "A washed navy chest of three drawers with brass-colour ring pulls.",
+  "description": "Square corner posts, panelled fronts and tapered feet give it a traditional look. The top drawer is lined with felt for jewellery or cutlery. It is heavy, and building it takes two people.",
+  "highlights": [
+    "Three drawers",
+    "Felt-lined top drawer",
+    "Two people, 30 to 60 minutes"
+  ],
+  "size": {
+    "w": 106.7,
+    "d": 45.7,
+    "h": 99.3,
+    "kg": 49
+  },
+  "materials": [
+    "wood",
+    "metal",
+    "fabric"
+  ],
+  "specs": {
+    "Material": "Wood",
+    "Finish": "Washed navy",
+    "Hardware": "Gold-tone ring pulls",
+    "Assembly": "Two people, 30 to 60 minutes"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "dresser",
+    "chest of drawers",
+    "blue dresser",
+    "bedroom chest",
+    "traditional dresser",
+    "hall chest"
+  ],
+  "colours": [
+    {
+      "name": "Washed navy",
+      "family": "blue",
+      "swatch": "#262a37",
+      "stock": 15,
+      "source": "B07B4VXZZC",
+      "model": "B07B4VXZZC",
+      "photos": [
+        {
+          "file": "washed-navy-1",
+          "kind": "main",
+          "source": "69/69416ca0.jpg"
+        },
+        {
+          "file": "washed-navy-2",
+          "kind": "scene",
+          "note": "in a hallway with plants on top",
+          "source": "ba/ba87a8e5.jpg"
+        },
+        {
+          "file": "washed-navy-3",
+          "kind": "scene",
+          "note": "against a white plank wall",
+          "source": "e7/e7813771.jpg"
+        },
+        {
+          "file": "washed-navy-4",
+          "kind": "angle",
+          "note": "with the drawers open",
+          "source": "05/053b01f8.jpg"
+        },
+        {
+          "file": "washed-navy-5",
+          "kind": "detail",
+          "note": "close view of a corner and drawer front",
+          "source": "f3/f3a22769.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Holds a lot",
+      "text": "All of my knitwear and the spare bedding. The navy is soft, with the grain showing.",
+      "name": "Clemence P.",
+      "date": "2026-08-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sturdy drawers",
+      "text": "They glide well even when full. The rings clink if you bump it.",
+      "name": "Idris O.",
+      "date": "2026-03-26"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Long build",
+      "text": "The instructions showed one side mirrored. We worked it out after some words.",
+      "name": "Kirsten A.",
+      "date": "2026-11-17"
+    }
+  ]
+}

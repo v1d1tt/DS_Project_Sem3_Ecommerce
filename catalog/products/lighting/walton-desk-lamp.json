@@ -1,0 +1,115 @@
+{
+  "item": 111039,
+  "name": "Walton desk lamp",
+  "maker": "Lumley",
+  "category": "table-lamps",
+  "price": 74,
+  "added": "2026-05-14",
+  "summary": "A task lamp with an enamel dome shade, a curved arm and a USB port in the base.",
+  "description": "The dome hangs from a brass knuckle joint, so you can tip the light towards the page or away from the screen. The dark bronze stem and base are heavy enough that the lamp does not creep when you move the head. A USB port in the base charges a phone.",
+  "highlights": [
+    "Shade tilts on a brass joint",
+    "USB port in the base",
+    "9 W LED bulb included"
+  ],
+  "size": {
+    "w": 19.4,
+    "d": 25.4,
+    "h": 50.5,
+    "kg": 2.49
+  },
+  "materials": [
+    "metal"
+  ],
+  "specs": {
+    "Bulb": "9 W LED, included",
+    "Charging": "USB port in the base",
+    "Cord": "Black",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "desk lamp",
+    "task light",
+    "study lamp",
+    "office lamp",
+    "usb lamp",
+    "reading lamp",
+    "banker style"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#14503c",
+      "stock": 34,
+      "source": "B076VF4KRN",
+      "model": "B076VF4KRN",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "13/13af52a5.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "detail",
+          "note": "close view of the green shade and brass joint",
+          "source": "d6/d6343716.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "angle",
+          "note": "seen from the front, switched on",
+          "source": "6f/6fc328c0.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Deep red",
+      "family": "red",
+      "swatch": "#7c141a",
+      "stock": 16,
+      "source": "B076V9V7DM",
+      "model": "B076V9V7DM",
+      "photos": [
+        {
+          "file": "deep-red-1",
+          "kind": "main",
+          "source": "9a/9a969676.jpg"
+        },
+        {
+          "file": "deep-red-2",
+          "kind": "detail",
+          "note": "close view of the red shade",
+          "source": "3c/3c3dabaf.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lights the page, not the room",
+      "text": "I do accounts at night and this puts the light exactly on the ledger. The port is handy for my phone.",
+      "name": "Ngozi E.",
+      "date": "2026-03-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Looks older than it is",
+      "text": "Friends think it came from a library clearance. The switch is a small key and a bit fiddly with cold hands.",
+      "name": "Callum F.",
+      "date": "2026-12-01"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Port charges slowly",
+      "text": "Lamp is fine and sturdy. The USB port is only good for topping up overnight, so I still use my own charger.",
+      "name": "Mei L.",
+      "date": "2026-08-05"
+    }
+  ]
+}

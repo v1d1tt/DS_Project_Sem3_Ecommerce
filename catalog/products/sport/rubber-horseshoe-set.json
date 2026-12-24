@@ -1,0 +1,97 @@
+{
+  "item": 203042,
+  "name": "Rubber horseshoe set",
+  "maker": "store",
+  "category": "garden-games",
+  "price": 16,
+  "added": "2026-05-01",
+  "summary": "Soft horseshoes, weighted mats and stakes for a game on grass or paving.",
+  "description": "Four rubber horseshoes in blue and green, so no one loses a toe or a paving slab. On hard ground use the black mats with their yellow posts; on soft ground push the red stakes in instead. It wipes clean and weighs about half a kilo in all.",
+  "highlights": [
+    "Rubber, not iron",
+    "Mats for hard ground",
+    "Stakes for soft ground"
+  ],
+  "size": {
+    "w": 30.5,
+    "d": 30.5,
+    "h": 15.5,
+    "kg": 0.51
+  },
+  "materials": [
+    "rubber",
+    "plastic"
+  ],
+  "specs": {
+    "Pieces": "4 shoes, 2 mats with posts, 2 stakes",
+    "Size shown": "One mat with post"
+  },
+  "keywords": [
+    "horseshoes",
+    "quoits",
+    "throwing game",
+    "camping game",
+    "kids game",
+    "lawn game"
+  ],
+  "colours": [
+    {
+      "name": "Blue and green",
+      "family": "multi",
+      "swatch": "#1f55c4",
+      "stock": 42,
+      "source": "B0711KVWD7",
+      "photos": [
+        {
+          "file": "blue-and-green-1",
+          "kind": "main",
+          "source": "d9/d9b9a4c9.jpg"
+        },
+        {
+          "file": "blue-and-green-2",
+          "kind": "scene",
+          "note": "in play on an outdoor mat",
+          "source": "cd/cd41f165.jpg"
+        },
+        {
+          "file": "blue-and-green-3",
+          "kind": "scene",
+          "note": "stakes set out on grass",
+          "source": "62/626a670d.jpg"
+        },
+        {
+          "file": "blue-and-green-4",
+          "kind": "angle",
+          "note": "the shoes and stakes",
+          "source": "fd/fd5b282a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Safe on the patio",
+      "text": "The children play it without me wincing at every throw.",
+      "name": "Noor A.",
+      "date": "2026-06-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bounce a bit",
+      "text": "Rubber shoes hop off the post more than metal. That is part of it now.",
+      "name": "Diego S.",
+      "date": "2026-09-05"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Too light in wind",
+      "text": "The mats shifted on a gusty day and the game was abandoned.",
+      "name": "Ruth O.",
+      "date": "2026-11-15"
+    }
+  ]
+}

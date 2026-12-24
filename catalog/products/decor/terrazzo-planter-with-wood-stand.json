@@ -1,0 +1,128 @@
+{
+  "item": 124032,
+  "name": "Terrazzo planter with wood stand",
+  "maker": "Tilda Voss",
+  "category": "vases-planters",
+  "price": 52,
+  "was": 65,
+  "added": "2026-06-20",
+  "summary": "A round terrazzo cement pot flecked with stone chips, set in a crossed wooden stand.",
+  "description": "Chips of stone in tinted cement give a speckled surface that does not show water marks much. The pot has a drainage hole so you can plant straight into it, though you will want a tray under indoor plants. It needs no assembly. The price is for one pot. Plants are not included.",
+  "highlights": [
+    "Drainage hole for direct planting",
+    "Wooden stand, no assembly",
+    "Inside width {19.7cm}"
+  ],
+  "size": {
+    "w": 28.4,
+    "d": 28.4,
+    "h": 32,
+    "kg": 4.06
+  },
+  "photoWidth": 26,
+  "materials": [
+    "stone",
+    "wood"
+  ],
+  "specs": {
+    "Pot": "Terrazzo cement, {20cm} tall",
+    "Stand": "Wood",
+    "Care": "Hand wash with a damp cloth"
+  },
+  "keywords": [
+    "terrazzo pot",
+    "plant stand",
+    "raised planter",
+    "speckled pot",
+    "indoor planter"
+  ],
+  "colours": [
+    {
+      "name": "Pink",
+      "family": "pink",
+      "swatch": "#c99f8b",
+      "stock": 3,
+      "source": "B0831Q8SVY",
+      "model": "B0831Q8SVY",
+      "photos": [
+        {
+          "file": "pink-1",
+          "kind": "main",
+          "source": "c5/c5abba57.jpg"
+        },
+        {
+          "file": "pink-2",
+          "kind": "scene",
+          "note": "with larger sizes and small pots",
+          "source": "f7/f795e123.jpg"
+        },
+        {
+          "file": "pink-3",
+          "kind": "detail",
+          "note": "close view of the pot and legs",
+          "source": "c4/c40c28dd.jpg"
+        },
+        {
+          "file": "pink-4",
+          "kind": "detail",
+          "note": "close view of the stone chips",
+          "source": "aa/aa6825a6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Pale green",
+      "family": "green",
+      "swatch": "#c3c9bd",
+      "stock": 28,
+      "source": "B0831PV6X6",
+      "model": "B0831PV6X6",
+      "photos": [
+        {
+          "file": "pale-green-1",
+          "kind": "main",
+          "source": "89/89bacbb1.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "pale-green-2",
+          "kind": "scene",
+          "note": "with larger sizes and small pots",
+          "source": "d0/d0f71bab.jpg"
+        },
+        {
+          "file": "pale-green-3",
+          "kind": "detail",
+          "note": "close view of the pot and legs",
+          "source": "80/8067aea6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Heavy and steady",
+      "text": "The cat walked into it and it did not move. Lovely flecks in the pink.",
+      "name": "Lucy D.",
+      "date": "2026-03-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stand fits snugly",
+      "text": "No tools needed. I added felt pads under the feet to save the floor.",
+      "name": "Andrei V.",
+      "date": "2026-06-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Chipped rim",
+      "text": "A small chip on the rim out of the box. I turned it to the wall.",
+      "name": "Kemi A.",
+      "date": "2026-11-02"
+    }
+  ]
+}

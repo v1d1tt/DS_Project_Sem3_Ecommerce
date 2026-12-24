@@ -17,10 +17,14 @@
     "jsx": "preserve",
     "types": [
       "node"
-    ]
+    ],
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
   "include": [
     "e2e/**/*.ts",
+    "scripts/**/*.ts",
     "playwright.config.ts",
     "vite.config.ts"
   ]

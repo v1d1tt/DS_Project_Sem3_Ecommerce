@@ -1,0 +1,96 @@
+{
+  "item": 135038,
+  "name": "Countertop blender",
+  "maker": "Copperidge",
+  "category": "small-appliances",
+  "price": 69,
+  "was": 85,
+  "added": "2025-08-02",
+  "summary": "A tall jug blender with a speed dial and buttons for pulse, ice and smoothies.",
+  "description": "A strong motor and a tall plastic jug deal with frozen fruit and ice. The dial moves through speeds while the buttons run set patterns. The jug lifts off for washing and the feet grip the counter.",
+  "highlights": [
+    "Speed dial with three preset buttons",
+    "Plastic jug, lighter than glass",
+    "Suction feet hold it still"
+  ],
+  "size": {
+    "w": 17.9,
+    "d": 19.6,
+    "h": 43.8,
+    "kg": 1.78
+  },
+  "materials": [
+    "plastic",
+    "stainless steel"
+  ],
+  "attributes": {
+    "capacity": 1.4
+  },
+  "specs": {
+    "Jug": "{1.4L}, hard clear plastic",
+    "Power": "1200 W",
+    "Modes": "Blend, ice crush, pulse"
+  },
+  "care": "Keep the motor base out of water.",
+  "keywords": [
+    "smoothie maker",
+    "liquidiser",
+    "ice crusher",
+    "jug blender",
+    "soup blender"
+  ],
+  "colours": [
+    {
+      "name": "Black and steel",
+      "family": "black",
+      "swatch": "#232325",
+      "stock": 17,
+      "source": "B07ZJX7LPN",
+      "photos": [
+        {
+          "file": "black-and-steel-1",
+          "kind": "main",
+          "source": "bf/bfacf488.jpg"
+        },
+        {
+          "file": "black-and-steel-2",
+          "kind": "angle",
+          "note": "with the jug off the base",
+          "source": "3b/3b952381.jpg"
+        },
+        {
+          "file": "black-and-steel-3",
+          "kind": "angle",
+          "note": "the jug on its own",
+          "source": "a0/a06dcf5b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Frozen mango, no problem",
+      "text": "Thick smoothies without stopping to poke them. Loud, but over fast.",
+      "name": "Jade W.",
+      "date": "2026-03-25"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Tall",
+      "text": "It does not go under my cupboard with the jug on. I store the two apart.",
+      "name": "Anil P.",
+      "date": "2026-06-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Easy to rinse",
+      "text": "Warm water and a drop of soap, run it, done.",
+      "name": "Freya H.",
+      "date": "2026-09-30"
+    }
+  ]
+}

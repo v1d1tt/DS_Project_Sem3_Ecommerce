@@ -1,0 +1,147 @@
+{
+  "item": 101022,
+  "name": "Bramwell low-back sofa",
+  "maker": "Osterby",
+  "category": "sofas",
+  "price": 899,
+  "added": "2025-10-10",
+  "summary": "A long, low sofa with square track arms and slim bronze legs.",
+  "description": "Arms and back stop at the same low line, so Bramwell does not cut a room in half when it stands in the middle of it. The back and seat cushions come off and turn over. The bronze legs and boxed edges sit as easily with brick and black steel as with pale walls.",
+  "highlights": [
+    "Back and seat cushions turn over",
+    "Pine frame",
+    "Legs screw on in under 15 minutes"
+  ],
+  "size": {
+    "w": 221,
+    "d": 83.8,
+    "h": 81.3,
+    "kg": 56.3
+  },
+  "sizeFrom": "bullets",
+  "measures": {
+    "Seat height": 48.3,
+    "Seat depth": 58.4,
+    "Arm height": 63.5,
+    "Leg height": 13.3
+  },
+  "materials": [
+    "polyester",
+    "wood",
+    "steel",
+    "velvet"
+  ],
+  "attributes": {
+    "seats": 3
+  },
+  "specs": {
+    "Cover": "Polyester velvet or weave",
+    "Frame": "Pine",
+    "Legs": "Metal with a bronze finish",
+    "Assembly": "Screw in the legs",
+    "Cushions": "Removable and reversible"
+  },
+  "care": "Brush the cover and blot spills with a dry cloth.",
+  "keywords": [
+    "couch",
+    "three seater",
+    "low sofa",
+    "industrial sofa",
+    "velvet sofa",
+    "rust sofa"
+  ],
+  "colours": [
+    {
+      "name": "Rust",
+      "family": "red",
+      "swatch": "#7c2a18",
+      "stock": 6,
+      "source": "B07B4NW715",
+      "model": "B07B4NW715",
+      "photos": [
+        {
+          "file": "rust-1",
+          "kind": "main",
+          "source": "19/19206df6.jpg"
+        },
+        {
+          "file": "rust-2",
+          "kind": "scene",
+          "note": "against a dark panelled wall with a wooden table",
+          "source": "2f/2f9f1d1f.jpg"
+        },
+        {
+          "file": "rust-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "50/50a0aeef.jpg"
+        },
+        {
+          "file": "rust-4",
+          "kind": "detail",
+          "note": "close view of one arm and the seat edge",
+          "source": "de/debe04e6.jpg"
+        },
+        {
+          "file": "rust-5",
+          "kind": "detail",
+          "note": "close view of one bronze leg",
+          "source": "d0/d0479095.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ink blue",
+      "family": "blue",
+      "swatch": "#0d1f4a",
+      "stock": 9,
+      "source": "B07B4NW6ZQ",
+      "model": "B07B4NW6ZQ",
+      "photos": [
+        {
+          "file": "ink-blue-1",
+          "kind": "main",
+          "source": "99/99337112.jpg"
+        },
+        {
+          "file": "ink-blue-2",
+          "kind": "scene",
+          "note": "against a dark wall with a floor lamp",
+          "source": "8f/8f9004c8.jpg"
+        },
+        {
+          "file": "ink-blue-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "52/52f92f35.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Seats four at a push",
+      "text": "Long and low. The rust colour is warm in the evening and the cushions have not sagged after three months.",
+      "name": "Daniel O.",
+      "date": "2026-08-30"
+    },
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Longer than it looks",
+      "text": "Check your wall first. Ours fits with a few fingers to spare and now we have a sofa you can sleep on.",
+      "name": "Hana S.",
+      "date": "2026-06-14"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Lint magnet",
+      "text": "The velvet picks up every hair from our dog. A brush deals with it, but you will be using that brush often.",
+      "name": "Carlos V.",
+      "date": "2026-10-22"
+    }
+  ]
+}

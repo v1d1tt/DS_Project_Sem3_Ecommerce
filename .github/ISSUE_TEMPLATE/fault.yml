@@ -1,0 +1,34 @@
+name: A fault
+description: Something in the store does not work or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This is a public page. Do not write a real name, address or email address.
+  - type: input
+    id: address
+    attributes:
+      label: Address of the page
+      placeholder: https://yardstick-store.vercel.app/cart
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do
+      description: One step on each line.
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did you see, and what did you expect
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone
+    validations:
+      required: true

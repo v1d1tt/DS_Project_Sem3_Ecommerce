@@ -1,0 +1,93 @@
+{
+  "item": 153031,
+  "name": "Small USB-C charger, 36 W",
+  "maker": "Nodewell",
+  "category": "power-cables",
+  "price": 19,
+  "added": "2025-05-20",
+  "summary": "A compact black charger with two 18 W USB-C ports.",
+  "description": "Two USB-C ports, each fixed at 18 W, so a phone and a tablet charge at the same time without one taking power from the other. The plug folds into the back and a blue light shows where the sockets are in a dark room. It is {6.1cm} tall and weighs {0.11kg}. No cable comes in the box.",
+  "highlights": [
+    "Two ports of 18 W each",
+    "Folding US plug",
+    "Blue light when powered"
+  ],
+  "size": {
+    "w": 2.8,
+    "d": 5.5,
+    "h": 6.1,
+    "kg": 0.11
+  },
+  "photoWidth": 5.5,
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "specs": {
+    "Total": "36 W",
+    "Ports": "2 USB-C",
+    "Plug": "US, folding"
+  },
+  "keywords": [
+    "phone charger",
+    "usb c charger",
+    "small charger",
+    "tablet charger",
+    "dual usb c"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#2a2a2c",
+      "stock": 19,
+      "source": "B087MDHQMB",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "ef/ef1562c4.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "in a wall socket with two leads attached",
+          "source": "30/30c576ea.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "the port face seen head on",
+          "source": "12/1232c9fc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Goes everywhere",
+      "text": "It weighs nothing and both of us charge overnight from one socket.",
+      "name": "Rhea V.",
+      "date": "2026-11-09"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Easy to lose",
+      "text": "Very small. I wrapped tape round it so I stop leaving it in hotels.",
+      "name": "Joel A.",
+      "date": "2026-04-30"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Too slow for two tablets",
+      "text": "Fine for phones. Two tablets at once take most of the night.",
+      "name": "Dina S.",
+      "date": "2026-07-15"
+    }
+  ],
+  "sizeFrom": "photo"
+}

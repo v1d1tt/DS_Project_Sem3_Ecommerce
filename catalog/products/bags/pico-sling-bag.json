@@ -1,0 +1,103 @@
+{
+  "item": 171066,
+  "name": "Pico sling bag",
+  "maker": "Trunkline",
+  "category": "backpacks",
+  "price": 29,
+  "was": 35,
+  "added": "2025-06-28",
+  "summary": "A one-strap bag that swings round to the front.",
+  "description": "Pico is worn across one shoulder, so you can pull it round and open it without taking it off. There is a main compartment, two front pockets, slots for sunglasses and a phone, and a bottle holder. A built-in cable brings a charging port to the outside; the battery is your own and is not included.",
+  "highlights": [
+    "Wear across the chest or back",
+    "Cable to an outside charging port",
+    "Bottle holder at the side"
+  ],
+  "size": {
+    "w": 28,
+    "d": 14,
+    "h": 43,
+    "kg": 0.44
+  },
+  "materials": [
+    "polyester"
+  ],
+  "specs": {
+    "Strap": "One, adjustable",
+    "Lining": "Waterproof PU",
+    "Power bank": "Not included"
+  },
+  "keywords": [
+    "crossbody backpack",
+    "sling pack",
+    "chest bag",
+    "travel bag",
+    "one strap backpack"
+  ],
+  "colours": [
+    {
+      "name": "Rose marl",
+      "family": "pink",
+      "swatch": "#c5767c",
+      "stock": 38,
+      "source": "B07PGMRKRL",
+      "photos": [
+        {
+          "file": "rose-marl-1",
+          "kind": "main",
+          "source": "67/67ccaf0c.jpg"
+        },
+        {
+          "file": "rose-marl-2",
+          "kind": "scene",
+          "note": "worn across the back outdoors",
+          "source": "48/4879c912.jpg"
+        },
+        {
+          "file": "rose-marl-3",
+          "kind": "detail",
+          "note": "close view of the charging port",
+          "source": "dd/ddd9e89d.jpg"
+        },
+        {
+          "file": "rose-marl-4",
+          "kind": "detail",
+          "note": "seen from above with the zip open",
+          "source": "77/778125dd.jpg"
+        },
+        {
+          "file": "rose-marl-5",
+          "kind": "angle",
+          "note": "seen from the side with the strap",
+          "source": "7e/7e24b06c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Best thing for the market",
+      "text": "I can reach my purse without putting the bags down. It sits close and does not slide.",
+      "name": "Carmen A.",
+      "date": "2026-09-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Check your power bank size",
+      "text": "Mine is chunky and fills the front pocket. A thin one is better. The port itself works.",
+      "name": "Kwame B.",
+      "date": "2026-06-05"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "One shoulder gets tired",
+      "text": "Fine for an hour. With a full bottle for a whole day I wanted a second strap.",
+      "name": "Elin S.",
+      "date": "2026-04-02"
+    }
+  ]
+}

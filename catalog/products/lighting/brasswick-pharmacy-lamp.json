@@ -1,0 +1,100 @@
+{
+  "item": 111047,
+  "name": "Brasswick pharmacy lamp",
+  "maker": "Corvane",
+  "category": "table-lamps",
+  "price": 64,
+  "added": "2026-09-30",
+  "summary": "A small antique brass desk lamp with a domed hood on a jointed arm.",
+  "description": "Both the arm and the hood move, so the light can sit low over a keyboard or lift to read by. The flat rectangular base takes little room at the back of a desk. It is a small lamp, meant for close work rather than lighting a corner.",
+  "highlights": [
+    "Arm and hood both adjust",
+    "Antiqued brass finish",
+    "9 W LED bulb included"
+  ],
+  "size": {
+    "w": 16.5,
+    "d": 25.4,
+    "h": 35.6,
+    "kg": 2.27
+  },
+  "materials": [
+    "metal",
+    "brass"
+  ],
+  "specs": {
+    "Bulb": "9 W LED, included",
+    "Finish": "Antiqued brass",
+    "Cord": "Black",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "pharmacy lamp",
+    "brass desk lamp",
+    "task lamp",
+    "reading lamp",
+    "study light",
+    "small desk lamp"
+  ],
+  "colours": [
+    {
+      "name": "Antique brass",
+      "family": "gold",
+      "swatch": "#a8864f",
+      "stock": 9,
+      "source": "B075X2G512",
+      "model": "B075X2G512",
+      "photos": [
+        {
+          "file": "antique-brass-1",
+          "kind": "main",
+          "source": "6b/6bc60974.jpg"
+        },
+        {
+          "file": "antique-brass-2",
+          "kind": "scene",
+          "note": "on a stack of books beside a green sofa",
+          "source": "3b/3b747c0b.jpg"
+        },
+        {
+          "file": "antique-brass-3",
+          "kind": "scene",
+          "note": "on a wooden stump table beside a recliner",
+          "source": "19/19fe1f26.jpg"
+        },
+        {
+          "file": "antique-brass-4",
+          "kind": "detail",
+          "note": "close view of the flat base",
+          "source": "af/afc304f3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small, as described",
+      "text": "Check the height first. It is a desk companion, and a good one. The joints hold where I put them.",
+      "name": "Annika P.",
+      "date": "2026-06-03"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "For the piano",
+      "text": "I set it on top of the upright piano. The hood throws light on the music and nowhere else.",
+      "name": "Rafael C.",
+      "date": "2026-10-27"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Arm joint came loose",
+      "text": "It sagged after a month. A turn with a small wrench fixed it, but I should not have had to.",
+      "name": "Joanne T.",
+      "date": "2026-09-08"
+    }
+  ]
+}

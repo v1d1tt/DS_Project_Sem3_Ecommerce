@@ -1,0 +1,130 @@
+{
+  "item": 102020,
+  "name": "Ambrose spindle armchair",
+  "maker": "Larkwell",
+  "category": "armchairs",
+  "price": 449,
+  "added": "2025-12-29",
+  "summary": "A velvet armchair in a dark frame of turned bobbin spindles.",
+  "description": "Legs, arm supports and back posts are all turned into rows of small beads. The velvet cushions sit inside that frame, so the chair looks open from every side and can stand in the middle of a room. It arrives built.",
+  "highlights": [
+    "Turned wooden frame",
+    "No assembly",
+    "Foam cushions with padded arm rests"
+  ],
+  "size": {
+    "w": 67,
+    "d": 80,
+    "h": 85,
+    "kg": 17.8
+  },
+  "materials": [
+    "velvet",
+    "wood",
+    "foam",
+    "fabric"
+  ],
+  "specs": {
+    "Cover": "Velvet or woven fabric, by colour",
+    "Frame": "Wood, dark finish",
+    "Filling": "Foam",
+    "Assembly": "None"
+  },
+  "care": "Brush the velvet. Dust the frame with a dry cloth.",
+  "keywords": [
+    "accent chair",
+    "bobbin chair",
+    "spindle chair",
+    "occasional chair",
+    "traditional armchair",
+    "blue chair"
+  ],
+  "colours": [
+    {
+      "name": "Peacock blue",
+      "family": "blue",
+      "swatch": "#14496b",
+      "stock": 18,
+      "source": "B07DBFFG4Q",
+      "model": "B07DBFFG4Q",
+      "photos": [
+        {
+          "file": "peacock-blue-1",
+          "kind": "main",
+          "source": "bd/bd0fb5b0.jpg"
+        },
+        {
+          "file": "peacock-blue-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "28/28e1dd36.jpg"
+        },
+        {
+          "file": "peacock-blue-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "d2/d2c4d539.jpg"
+        },
+        {
+          "file": "peacock-blue-4",
+          "kind": "detail",
+          "note": "close view of one turned leg",
+          "source": "56/56565826.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Slate",
+      "family": "grey",
+      "swatch": "#6a645e",
+      "stock": 16,
+      "source": "B07DBDT68Y",
+      "model": "B07DBDT68Y",
+      "photos": [
+        {
+          "file": "slate-1",
+          "kind": "main",
+          "source": "64/64c8b5a0.jpg"
+        },
+        {
+          "file": "slate-2",
+          "kind": "scene",
+          "note": "beside a small dark side table with a lamp",
+          "source": "13/13f2783f.jpg"
+        },
+        {
+          "file": "slate-3",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "fd/fd053e27.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Carved look, sturdy chair",
+      "text": "I bought it for the frame and stayed for the seat. It does not creak and the blue is rich.",
+      "name": "Camille V.",
+      "date": "2026-07-15"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Narrower seat than I pictured",
+      "text": "The spindles take some width. It suits me, but my brother fills it completely.",
+      "name": "Arjun P.",
+      "date": "2026-03-22"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Dusting all those beads",
+      "text": "Handsome, and every little groove collects dust. A soft paintbrush is the answer I found.",
+      "name": "Helen W.",
+      "date": "2026-10-30"
+    }
+  ]
+}

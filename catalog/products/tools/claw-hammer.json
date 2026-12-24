@@ -1,0 +1,97 @@
+{
+  "item": 191015,
+  "name": "Claw hammer",
+  "maker": "Brackett",
+  "category": "hand-tools",
+  "price": 19.5,
+  "was": 24,
+  "added": "2025-12-11",
+  "summary": "A one-piece forged hammer with a checkered striking face and a padded handle.",
+  "description": "Head and shank are one forging, so there is no wedge to work loose. The face is checkered, which helps it stay on a nail head and also marks finished wood. The padded grip takes some of the sting out of each blow.",
+  "highlights": [
+    "Head and shank in one piece",
+    "Checkered face grips nail heads",
+    "Curved claw pulls and pries"
+  ],
+  "size": {
+    "w": 14,
+    "d": 36,
+    "h": 3.4,
+    "kg": 0.87
+  },
+  "photoWidth": 27,
+  "materials": [
+    "steel",
+    "rubber"
+  ],
+  "attributes": {
+    "pieces": 1
+  },
+  "specs": {
+    "Head weight": "{0.45kg}",
+    "Face": "Checkered",
+    "Claw": "Curved",
+    "Handle": "Padded grip"
+  },
+  "keywords": [
+    "nail hammer",
+    "framing hammer",
+    "joinery",
+    "diy",
+    "builder"
+  ],
+  "colours": [
+    {
+      "name": "Black and grey",
+      "family": "black",
+      "swatch": "#1b1b1d",
+      "stock": 41,
+      "source": "B07THY2QG1",
+      "photos": [
+        {
+          "file": "black-and-grey-1",
+          "kind": "main",
+          "source": "02/02fc5830.jpg"
+        },
+        {
+          "file": "black-and-grey-2",
+          "kind": "detail",
+          "note": "the padded grip and end cap",
+          "source": "af/afee344a.jpg"
+        },
+        {
+          "file": "black-and-grey-3",
+          "kind": "angle",
+          "note": "head up, seen from the face side",
+          "source": "76/7629425f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Solid swing",
+      "text": "Heavy in the right place. I sank a box of long nails without my wrist complaining.",
+      "name": "Kofi A.",
+      "date": "2026-03-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Mind the face",
+      "text": "Great for rough timber. The checks left dimples on my skirting, so I use a block there.",
+      "name": "Helen P.",
+      "date": "2026-06-02"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "More than I needed",
+      "text": "For hanging pictures this is a lot of hammer. It works, but my old small one stays in the drawer.",
+      "name": "Ines R.",
+      "date": "2026-09-19"
+    }
+  ]
+}

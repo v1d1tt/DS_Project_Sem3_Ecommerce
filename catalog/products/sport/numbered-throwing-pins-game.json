@@ -1,0 +1,98 @@
+{
+  "item": 203018,
+  "name": "Numbered throwing pins game",
+  "maker": "Fieldrow",
+  "category": "garden-games",
+  "price": 30,
+  "added": "2025-10-08",
+  "summary": "Twelve numbered wooden pins, a throwing stick and a crate to keep them in.",
+  "description": "Throw the stick and count what falls: one pin scores its number, several score how many there are. The pins are stood up again where they land, so the field spreads as you play. Two or more players, ages six and up. The crate has a rope handle.",
+  "highlights": [
+    "12 numbered pins and a thrower",
+    "Hardwood",
+    "Crate with rope handle"
+  ],
+  "size": {
+    "w": 30,
+    "d": 21,
+    "h": 17.5,
+    "kg": 3.05
+  },
+  "materials": [
+    "hardwood",
+    "wood"
+  ],
+  "specs": {
+    "Pieces": "12 pins, 1 thrower, crate",
+    "Players": "2 or more",
+    "Ages": "6 and up",
+    "Size shown": "The crate"
+  },
+  "keywords": [
+    "lawn game",
+    "skittles",
+    "outdoor game",
+    "picnic game",
+    "pin throwing game"
+  ],
+  "colours": [
+    {
+      "name": "Natural wood",
+      "family": "brown",
+      "swatch": "#d2ab7a",
+      "stock": 10,
+      "source": "B07TDMWBHM",
+      "photos": [
+        {
+          "file": "natural-wood-1",
+          "kind": "main",
+          "source": "11/11c9b430.jpg"
+        },
+        {
+          "file": "natural-wood-2",
+          "kind": "angle",
+          "note": "packed into the crate",
+          "source": "cd/cd9b2d63.jpg"
+        },
+        {
+          "file": "natural-wood-3",
+          "kind": "angle",
+          "note": "in the crate, seen from above",
+          "source": "77/7748d1a6.jpg"
+        },
+        {
+          "file": "natural-wood-4",
+          "kind": "detail",
+          "note": "the thrower beside four pins",
+          "source": "25/2542fadd.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Grandparents win",
+      "text": "Easy to learn and nobody has to run. We play until dark.",
+      "name": "Ingrid P.",
+      "date": "2026-06-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bring your own paper",
+      "text": "We use our own paper. The wood is smooth with no splinters.",
+      "name": "Ethan B.",
+      "date": "2026-08-22"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Heavy to carry",
+      "text": "Fine from car to lawn, a chore across a park.",
+      "name": "Yusuf K.",
+      "date": "2026-10-06"
+    }
+  ]
+}

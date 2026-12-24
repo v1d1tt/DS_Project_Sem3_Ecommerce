@@ -1,0 +1,102 @@
+{
+  "item": 173062,
+  "name": "Portage rolling duffel",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 74,
+  "added": "2025-05-13",
+  "summary": "A two-wheel duffel with compression straps and a pull handle.",
+  "description": "Portage is part suitcase and part holdall. The back panel is firm, with two wheels and a pull-up handle, and the front is soft with zipped pockets and a grab strap. Buckled straps on each side pull the load tight. It copes better than four small wheels on rough pavements, since you tip it and drag.",
+  "highlights": [
+    "Two wheels for rough ground",
+    "Side compression straps",
+    "Front pockets and grab handle"
+  ],
+  "size": {
+    "w": 35,
+    "d": 28,
+    "h": 55
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "polyester"
+  ],
+  "specs": {
+    "Wheels": "Two, fixed",
+    "Handle": "Pull-up",
+    "Opening": "Zip, opens wide"
+  },
+  "keywords": [
+    "wheeled duffel",
+    "holdall on wheels",
+    "travel bag",
+    "sports luggage",
+    "rolling bag"
+  ],
+  "colours": [
+    {
+      "name": "Faded red",
+      "family": "red",
+      "swatch": "#c4535a",
+      "stock": 22,
+      "source": "B07N9D7PZ2",
+      "photos": [
+        {
+          "file": "faded-red-1",
+          "kind": "main",
+          "source": "56/56be21bc.jpg"
+        },
+        {
+          "file": "faded-red-2",
+          "kind": "scene",
+          "note": "lying open on a bed, packed",
+          "source": "87/879798e1.jpg"
+        },
+        {
+          "file": "faded-red-3",
+          "kind": "angle",
+          "note": "seen from behind with the handle raised",
+          "source": "38/38d0ab89.jpg"
+        },
+        {
+          "file": "faded-red-4",
+          "kind": "angle",
+          "note": "lying flat, showing wheels and straps",
+          "source": "cb/cbd5fbf8.jpg"
+        },
+        {
+          "file": "faded-red-5",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "ca/ca59c86f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good on gravel",
+      "text": "I dragged it across a campsite without trouble. The straps stop everything sliding to the bottom.",
+      "name": "Liam G.",
+      "date": "2026-08-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stands, mostly",
+      "text": "It stands upright when evenly packed and leans when the front is stuffed.",
+      "name": "Nisha P.",
+      "date": "2026-06-09"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Smaller than my hard case",
+      "text": "Fine for a long weekend. A week with boots was a squeeze.",
+      "name": "Arturo B.",
+      "date": "2026-04-04"
+    }
+  ]
+}

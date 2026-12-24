@@ -1,0 +1,117 @@
+{
+  "item": 113050,
+  "name": "Halfmoon flush light",
+  "maker": "store",
+  "category": "ceiling-lights",
+  "price": 45,
+  "added": "2026-08-15",
+  "summary": "A wide metal half dome that sits close to the ceiling, with brass details.",
+  "description": "The shade points everything downward, which gives a strong pool of light in a hall or over a worktop and leaves the ceiling dim. It stands only a little way off the ceiling, so doors and heads clear it. Fit your own screw bulb.",
+  "highlights": [
+    "Low profile flush mount",
+    "Metal shade with brass collar",
+    "Takes one E26 bulb, not included"
+  ],
+  "size": {
+    "w": 35.6,
+    "d": 35.6,
+    "h": 17.8,
+    "kg": 0.68
+  },
+  "photoWidth": 35.6,
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "lights": 1
+  },
+  "specs": {
+    "Bulb": "1 x E26, up to 60 W, not included",
+    "Wiring": "Hardwired, electrician needed",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "flush mount light",
+    "hallway light",
+    "dome ceiling light",
+    "low ceiling light",
+    "black ceiling light",
+    "landing light"
+  ],
+  "colours": [
+    {
+      "name": "Black and brass",
+      "family": "black",
+      "swatch": "#18181a",
+      "stock": 0,
+      "source": "B082DPXR2Z",
+      "model": "B082DPXR2Z",
+      "photos": [
+        {
+          "file": "black-and-brass-1",
+          "kind": "main",
+          "source": "58/58d38f41.jpg"
+        },
+        {
+          "file": "black-and-brass-2",
+          "kind": "scene",
+          "note": "fitted above a blue panelled wall",
+          "source": "52/52129e0f.jpg"
+        },
+        {
+          "file": "black-and-brass-3",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "8f/8f033a59.jpg"
+        }
+      ]
+    },
+    {
+      "name": "White and brass",
+      "family": "white",
+      "swatch": "#e9ebee",
+      "stock": 18,
+      "source": "B082DPC6Z1",
+      "model": "B082DPC6Z1",
+      "photos": [
+        {
+          "file": "white-and-brass-1",
+          "kind": "main",
+          "source": "00/0059a204.jpg"
+        },
+        {
+          "file": "white-and-brass-2",
+          "kind": "scene",
+          "note": "fitted above a blue panelled wall",
+          "source": "ae/aea0858f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Right for a low hall",
+      "text": "I am tall and I no longer hit my head on anything.",
+      "name": "Dmitri K.",
+      "date": "2026-08-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Downlight only",
+      "text": "Bright underneath, dark above. Good for the landing, less so for a bedroom.",
+      "name": "Aisha Y.",
+      "date": "2026-10-03"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Bulb shows",
+      "text": "Looking up you see the bare bulb, so pick a frosted one.",
+      "name": "Ruth M.",
+      "date": "2026-05-15"
+    }
+  ]
+}

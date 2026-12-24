@@ -1,0 +1,102 @@
+{
+  "item": 212043,
+  "name": "Carpet perch cat tree",
+  "maker": "store",
+  "category": "cat-trees",
+  "price": 42,
+  "added": "2026-11-20",
+  "summary": "A two-level carpeted tree with four jute posts and a round top bed.",
+  "description": "A compact tree for a room corner: a square base, a wedge-shaped middle shelf and a rimmed round bed at the top. The posts are wrapped in jute for scratching. Screws, instructions and tools come with it.",
+  "highlights": [
+    "Rimmed top bed",
+    "Four jute wrapped posts",
+    "Tools included"
+  ],
+  "size": {
+    "w": 40,
+    "d": 40,
+    "h": 80,
+    "kg": 7.48
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "mdf",
+    "jute",
+    "polyester"
+  ],
+  "attributes": {
+    "for": "cats"
+  },
+  "specs": {
+    "Cover": "Polyester carpet",
+    "Posts": "Jute",
+    "Assembly": "Screw together, tools included"
+  },
+  "keywords": [
+    "small cat tree",
+    "cat tower",
+    "kitten tree",
+    "cat perch",
+    "scratching tree"
+  ],
+  "colours": [
+    {
+      "name": "Caramel",
+      "family": "beige",
+      "swatch": "#b08f66",
+      "stock": 31,
+      "source": "B017WXWZ6Y",
+      "photos": [
+        {
+          "file": "caramel-1",
+          "kind": "main",
+          "source": "4d/4d3cf1e7.jpg"
+        },
+        {
+          "file": "caramel-2",
+          "kind": "scene",
+          "note": "with a cat in the top bed",
+          "source": "d7/d7307923.jpg"
+        },
+        {
+          "file": "caramel-3",
+          "kind": "detail",
+          "note": "close view of the top bed",
+          "source": "a9/a9d3b30b.jpg"
+        },
+        {
+          "file": "caramel-4",
+          "kind": "detail",
+          "note": "close view of the base and posts",
+          "source": "75/75f06405.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Right size for a flat",
+      "text": "Fits between the radiator and the bookcase.",
+      "name": "Hollie B.",
+      "date": "2026-08-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Old cat manages",
+      "text": "The steps are low enough for ours at fourteen.",
+      "name": "Ramon D.",
+      "date": "2026-05-07"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Top bed is small",
+      "text": "A big cat hangs over the rim. Still sleeps there.",
+      "name": "Sunita K.",
+      "date": "2026-09-29"
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "item": 173021,
+  "name": "Quadra geometric suitcase",
+  "maker": "Trunkline",
+  "category": "suitcases",
+  "price": 65,
+  "was": 79,
+  "added": "2025-05-27",
+  "summary": "A glossy hard case stamped with nested diamonds.",
+  "description": "Quadra is the one to choose if every case on the carousel looks the same to you. The moulded diamonds catch the light and hide small marks better than a flat shell. It has a telescoping handle, a recessed lock and four spinner wheels. The cabin size holds {40L} and the large one {111L}.",
+  "highlights": [
+    "Moulded diamond pattern",
+    "Recessed combination lock",
+    "Cabin, medium and large sizes"
+  ],
+  "size": {
+    "w": 38,
+    "d": 25.5,
+    "h": 55,
+    "kg": 3.47
+  },
+  "photoWidth": 38,
+  "sizeFrom": "bullets",
+  "materials": [
+    "plastic",
+    "polyester"
+  ],
+  "attributes": {
+    "capacity": 40
+  },
+  "specs": {
+    "Shell": "Hard plastic, moulded",
+    "Lock": "TSA combination",
+    "Capacity": "{40L}, {71L} or {111L}",
+    "Wheels": "Four spinners"
+  },
+  "keywords": [
+    "hard case",
+    "pink suitcase",
+    "cabin bag",
+    "spinner luggage",
+    "trolley case",
+    "holiday suitcase"
+  ],
+  "sizes": [
+    {
+      "name": "Cabin",
+      "w": 38,
+      "d": 25.5,
+      "h": 55,
+      "price": 65,
+      "kg": 3.47
+    },
+    {
+      "name": "Medium",
+      "w": 46,
+      "d": 28,
+      "h": 69,
+      "kg": 5.3,
+      "price": 85
+    },
+    {
+      "name": "Large",
+      "w": 53.5,
+      "d": 32,
+      "h": 79.5,
+      "price": 105,
+      "kg": 5.9
+    }
+  ],
+  "colours": [
+    {
+      "name": "Candy pink",
+      "family": "pink",
+      "swatch": "#f47aa8",
+      "stock": [
+        12,
+        7,
+        6
+      ],
+      "source": "B07GNW7ZZK",
+      "photos": [
+        {
+          "file": "candy-pink-1",
+          "kind": "main",
+          "source": "fc/fc078036.jpg"
+        },
+        {
+          "file": "candy-pink-2",
+          "kind": "scene",
+          "note": "lying open on a bed, packed with shirts",
+          "source": "0b/0b024c76.jpg"
+        },
+        {
+          "file": "candy-pink-3",
+          "kind": "angle",
+          "note": "lying on its side, showing wheels and lock",
+          "source": "48/485becf1.jpg"
+        },
+        {
+          "file": "candy-pink-4",
+          "kind": "detail",
+          "note": "close view of the raised handle",
+          "source": "57/57429af9.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Forest green",
+      "family": "green",
+      "swatch": "#14472f",
+      "stock": [
+        1,
+        6,
+        2
+      ],
+      "source": "B07GNWMK3F",
+      "photos": [
+        {
+          "file": "forest-green-1",
+          "kind": "main",
+          "source": "e3/e3812f7a.jpg"
+        },
+        {
+          "file": "forest-green-2",
+          "kind": "scene",
+          "note": "lying open on a bed, packed with shirts",
+          "source": "05/0571861d.jpg"
+        },
+        {
+          "file": "forest-green-3",
+          "kind": "angle",
+          "note": "lying on its side",
+          "source": "83/83539211.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Burnt orange",
+      "family": "orange",
+      "swatch": "#c9481f",
+      "stock": [
+        0,
+        20,
+        17
+      ],
+      "source": "B07GSLDLQ1",
+      "photos": [
+        {
+          "file": "burnt-orange-1",
+          "kind": "main",
+          "source": "10/100ec195.jpg"
+        },
+        {
+          "file": "burnt-orange-2",
+          "kind": "scene",
+          "note": "lying open on a bed, cabin size",
+          "source": "95/959c8c8b.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cream",
+      "family": "white",
+      "swatch": "#f2efe6",
+      "stock": [
+        20,
+        16,
+        9
+      ],
+      "source": "B07GNVY936",
+      "photos": [
+        {
+          "file": "cream-1",
+          "kind": "main",
+          "source": "26/2640b331.jpg"
+        },
+        {
+          "file": "cream-2",
+          "kind": "scene",
+          "note": "lying open on a bed, cabin size",
+          "source": "28/28f7baf2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bright and easy to push",
+      "text": "The pink is properly pink. It rolls with one finger across airport floors.",
+      "name": "Bianca R.",
+      "date": "2026-09-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Gloss picks up lines",
+      "text": "After two trips there are fine scratches you see only close up. The shell has not dented.",
+      "name": "Yusuf E.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Large is very large",
+      "text": "I filled the big one and then could not lift it onto the scale. Medium would have done.",
+      "name": "Anneke V.",
+      "date": "2026-05-30"
+    }
+  ]
+}

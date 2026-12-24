@@ -1,0 +1,104 @@
+{
+  "item": 113027,
+  "name": "Kettlebrim pendant",
+  "maker": "store",
+  "category": "ceiling-lights",
+  "price": 59,
+  "added": "2026-10-03",
+  "summary": "A warm rose gold metal dome on a black cord.",
+  "description": "A plain spun shade with a narrow neck, open underneath so the light falls straight onto a counter or table. The metal is polished and picks up whatever is around it. It is a small accent light rather than the only light in a kitchen.",
+  "highlights": [
+    "Rose gold metal dome",
+    "Hardwired",
+    "Open underside for direct light"
+  ],
+  "size": {
+    "w": 30.5,
+    "d": 30.5,
+    "h": 76.2,
+    "kg": 1.04
+  },
+  "photoWidth": 30.5,
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "lights": 1
+  },
+  "specs": {
+    "Shade": "Metal, rose gold finish",
+    "Wiring": "Hardwired, electrician advised",
+    "Use": "Indoors"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "copper pendant",
+    "rose gold light",
+    "kitchen pendant",
+    "breakfast bar light",
+    "dome pendant",
+    "hanging light"
+  ],
+  "colours": [
+    {
+      "name": "Rose gold",
+      "family": "orange",
+      "swatch": "#cf8b66",
+      "stock": 13,
+      "source": "B07374M9ZW",
+      "model": "B07374M9ZW",
+      "photos": [
+        {
+          "file": "rose-gold-1",
+          "kind": "main",
+          "source": "fa/fa3eacdd.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "rose-gold-2",
+          "kind": "scene",
+          "note": "over a dining table with brown chairs",
+          "source": "30/30a32b58.jpg"
+        },
+        {
+          "file": "rose-gold-3",
+          "kind": "scene",
+          "note": "hanging beside a grey sofa",
+          "source": "81/818efb27.jpg"
+        },
+        {
+          "file": "rose-gold-4",
+          "kind": "detail",
+          "note": "close view of the shade and neck",
+          "source": "a7/a7b6f7e0.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Three in a row",
+      "text": "I hung three over the counter and it looks planned.",
+      "name": "Camila S.",
+      "date": "2026-05-27"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Mirror finish",
+      "text": "Every splash shows. A dry cloth takes it off.",
+      "name": "Erik L.",
+      "date": "2026-08-11"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Short drop, good for us",
+      "text": "Our ceiling is low and it clears my head by a fair margin.",
+      "name": "Tamsin G.",
+      "date": "2026-12-10"
+    }
+  ]
+}

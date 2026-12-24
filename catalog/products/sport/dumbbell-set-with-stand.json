@@ -1,0 +1,99 @@
+{
+  "item": 201020,
+  "name": "Dumbbell set with stand",
+  "maker": "Heftwell",
+  "category": "strength",
+  "price": 36,
+  "was": 44,
+  "added": "2025-09-23",
+  "summary": "Three pairs of coloured dumbbells on a small stand that keeps them off the floor.",
+  "description": "Pink pair {0.9kg} each, purple {1.4kg}, green {2.3kg}, so you can go up a step mid session without buying again. The stand holds all six in a stack that fits under a side table. It clips together in a minute. Carry it by the dumbbells, not the stand.",
+  "highlights": [
+    "Three weights, six dumbbells",
+    "Stand included",
+    "Colour shows the weight"
+  ],
+  "size": {
+    "w": 26.7,
+    "d": 17.9,
+    "h": 27,
+    "kg": 9.07
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "neoprene",
+    "cast iron",
+    "plastic"
+  ],
+  "attributes": {
+    "weight": 9.07
+  },
+  "specs": {
+    "Pieces": "6 dumbbells and a stand",
+    "Weights": "{0.9kg}, {1.4kg}, {2.3kg} in pairs",
+    "Assembly": "Stand only"
+  },
+  "keywords": [
+    "hand weights",
+    "weight set",
+    "dumbbell rack",
+    "starter weights",
+    "home gym",
+    "pilates weights"
+  ],
+  "colours": [
+    {
+      "name": "Pink, purple and green",
+      "family": "multi",
+      "swatch": "#d6398f",
+      "stock": 35,
+      "source": "B0727Q5F94",
+      "model": "B0727Q5F94",
+      "photos": [
+        {
+          "file": "pink-purple-and-green-1",
+          "kind": "main",
+          "source": "c6/c697645b.jpg"
+        },
+        {
+          "file": "pink-purple-and-green-2",
+          "kind": "angle",
+          "note": "all six dumbbells laid in a row",
+          "source": "c3/c3df5dc4.jpg"
+        },
+        {
+          "file": "pink-purple-and-green-3",
+          "kind": "detail",
+          "note": "one of the green dumbbells",
+          "source": "01/01c97a88.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Tidy and bright",
+      "text": "They live by the television now and I actually use them.",
+      "name": "Fatima H.",
+      "date": "2026-06-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stand is light",
+      "text": "The stand is plain plastic but does its job if you load heavy at the bottom.",
+      "name": "Jonas L.",
+      "date": "2026-09-15"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Smaller than pictured",
+      "text": "Check the sizes. Compact, which suits my flat, but the grips are short for big hands.",
+      "name": "Kwame A.",
+      "date": "2026-11-02"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "item": 192013,
+  "name": "Socket set in a case",
+  "maker": "Brackett",
+  "category": "tool-sets",
+  "price": 94,
+  "was": 119,
+  "added": "2025-09-14",
+  "summary": "A large socket and wrench set with metric and imperial sizes in one moulded case.",
+  "description": "Sockets, two ratchets, combination wrenches, hex keys and screwdriver bits, each with its own slot so a gap shows what is still under the car. It is heavy to carry and suits a shelf in the garage more than a kitchen drawer.",
+  "highlights": [
+    "Metric and imperial sizes",
+    "Ratchets reverse with a switch",
+    "Every piece has its own slot"
+  ],
+  "size": {
+    "w": 33,
+    "d": 46,
+    "h": 9.1,
+    "kg": 5.95
+  },
+  "materials": [
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 145
+  },
+  "specs": {
+    "Pieces": "145",
+    "Steel": "Chrome vanadium",
+    "Finish": "Polished chrome",
+    "Sizes": "Metric and SAE"
+  },
+  "keywords": [
+    "ratchet set",
+    "mechanic tools",
+    "car repair",
+    "wrench set",
+    "hex keys"
+  ],
+  "colours": [
+    {
+      "name": "Black case",
+      "family": "black",
+      "swatch": "#141414",
+      "stock": 44,
+      "source": "B074MH432L",
+      "photos": [
+        {
+          "file": "black-case-1",
+          "kind": "main",
+          "source": "bb/bbadbadf.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "black-case-2",
+          "kind": "angle",
+          "note": "with every piece laid out",
+          "source": "c0/c0d33b3b.jpg"
+        },
+        {
+          "file": "black-case-3",
+          "kind": "detail",
+          "note": "the two ratchet handles",
+          "source": "1f/1fed11db.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "All there",
+      "text": "Did a brake job and a bed frame the same weekend without missing a size.",
+      "name": "Diego R.",
+      "date": "2026-03-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Weighs a lot",
+      "text": "Good steel. The case latches feel less solid than what is inside.",
+      "name": "Ewa K.",
+      "date": "2026-06-27"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Bigger than I pictured",
+      "text": "It takes half a shelf. For a flat with one bike it was too much set.",
+      "name": "Tunde B.",
+      "date": "2026-10-30"
+    }
+  ]
+}

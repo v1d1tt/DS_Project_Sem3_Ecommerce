@@ -1,0 +1,99 @@
+{
+  "item": 202036,
+  "name": "Yoga towel",
+  "maker": "store",
+  "category": "yoga-stretching",
+  "price": 15,
+  "added": "2025-08-04",
+  "summary": "A long grey towel with green stitching that lies over a yoga mat.",
+  "description": "For hot classes and sweaty hands: spread it over the mat and it soaks up what would make you slide. It is a polyester and nylon blend, goes in the washing machine and dries fast. At {183cm} long it covers most mats from end to end.",
+  "highlights": [
+    "Covers a full mat",
+    "Machine washable",
+    "Polyester and nylon blend"
+  ],
+  "size": {
+    "w": 61,
+    "d": 183,
+    "h": 0.3,
+    "kg": 0.39
+  },
+  "photoWidth": 75,
+  "materials": [
+    "microfibre",
+    "polyester",
+    "nylon"
+  ],
+  "specs": {
+    "Blend": "80% polyester, the rest nylon",
+    "Wash": "Machine washable"
+  },
+  "care": "Machine wash cool without softener.",
+  "keywords": [
+    "hot yoga towel",
+    "mat towel",
+    "sweat towel",
+    "gym towel",
+    "non slip towel"
+  ],
+  "colours": [
+    {
+      "name": "Slate with green edge",
+      "family": "grey",
+      "swatch": "#56515c",
+      "stock": 7,
+      "source": "B073JGLQN8",
+      "photos": [
+        {
+          "file": "slate-with-green-edge-1",
+          "kind": "main",
+          "source": "01/01c3a56a.jpg"
+        },
+        {
+          "file": "slate-with-green-edge-2",
+          "kind": "detail",
+          "note": "one corner turned over",
+          "source": "fb/fbad8a52.jpg"
+        },
+        {
+          "file": "slate-with-green-edge-3",
+          "kind": "detail",
+          "note": "the green stitched edge",
+          "source": "54/54fa3d51.jpg"
+        },
+        {
+          "file": "slate-with-green-edge-4",
+          "kind": "angle",
+          "note": "folded into a square",
+          "source": "a1/a104a4d6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stops the slipping",
+      "text": "Grips better once slightly damp. I flick water on it before class.",
+      "name": "Sofia E.",
+      "date": "2026-06-08"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Also a beach towel",
+      "text": "Long, packs small and dries in an hour on a balcony.",
+      "name": "Carlos E.",
+      "date": "2026-08-20"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Bunches up",
+      "text": "It moves about on a smooth mat during lunges.",
+      "name": "Katrin F.",
+      "date": "2026-10-02"
+    }
+  ]
+}

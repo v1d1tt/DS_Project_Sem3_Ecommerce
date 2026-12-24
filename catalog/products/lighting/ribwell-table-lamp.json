@@ -1,0 +1,142 @@
+{
+  "item": 111013,
+  "name": "Ribwell table lamp",
+  "maker": "Lumley",
+  "category": "table-lamps",
+  "price": 49,
+  "added": "2026-07-19",
+  "summary": "A ribbed ceramic base under a white linen drum shade, with dark bronze fittings.",
+  "description": "The base is glazed over fine upright ribs, so the colour runs darker in the grooves and lighter on the ridges. A warm white LED bulb comes in the box. The shade is as wide as the lamp gets, so measure the side table by the shade.",
+  "highlights": [
+    "Glazed ribbed ceramic base",
+    "Linen drum shade, bronze fittings",
+    "LED bulb included"
+  ],
+  "size": {
+    "w": 33,
+    "d": 33,
+    "h": 57.1,
+    "kg": 0.82
+  },
+  "materials": [
+    "ceramic",
+    "linen"
+  ],
+  "specs": {
+    "Bulb": "LED bulb included, up to 60 W equivalent",
+    "Shade": "White linen drum",
+    "Assembly": "About 15 minutes"
+  },
+  "care": "Dust with a dry cloth.",
+  "keywords": [
+    "bedside lamp",
+    "ceramic lamp",
+    "side table lamp",
+    "bedroom lamp",
+    "terracotta lamp",
+    "living room lamp"
+  ],
+  "colours": [
+    {
+      "name": "Pink sand",
+      "family": "orange",
+      "swatch": "#d98a63",
+      "stock": 25,
+      "source": "B0824DY51D",
+      "model": "B0824DY51D",
+      "photos": [
+        {
+          "file": "pink-sand-1",
+          "kind": "main",
+          "source": "b6/b635bbe0.jpg"
+        },
+        {
+          "file": "pink-sand-2",
+          "kind": "scene",
+          "note": "on a dark side table beside a sofa",
+          "source": "6a/6a8dba35.jpg"
+        },
+        {
+          "file": "pink-sand-3",
+          "kind": "detail",
+          "note": "close view of the ribbed glazed base",
+          "source": "4b/4b10a978.jpg"
+        },
+        {
+          "file": "pink-sand-4",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "14/14d1d36b.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ink blue",
+      "family": "blue",
+      "swatch": "#141c33",
+      "stock": 32,
+      "source": "B0824FB4VG",
+      "model": "B0824FB4VG",
+      "photos": [
+        {
+          "file": "ink-blue-1",
+          "kind": "main",
+          "source": "82/8206cd14.jpg"
+        },
+        {
+          "file": "ink-blue-2",
+          "kind": "scene",
+          "note": "on a dark side table beside a sofa",
+          "source": "a5/a564693e.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ivory",
+      "family": "beige",
+      "swatch": "#e6e0d0",
+      "stock": 29,
+      "source": "B0824F245V",
+      "model": "B0824F245V",
+      "photos": [
+        {
+          "file": "ivory-1",
+          "kind": "main",
+          "source": "d1/d150b37e.jpg"
+        },
+        {
+          "file": "ivory-2",
+          "kind": "scene",
+          "note": "on a dark side table with white tulips",
+          "source": "63/63ce6db2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The pink is a soft terracotta",
+      "text": "Darker than I expected from the word pink and I like it more. It sits on a narrow dresser and the light through the shade is warm.",
+      "name": "Marta K.",
+      "date": "2026-09-12"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Shade is wider than the table",
+      "text": "My bedside table is small and the shade hangs over the edge a bit. Lamp itself is good.",
+      "name": "Devon A.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Shade arrived slightly dented",
+      "text": "The seam faces the wall now and nobody can tell. The base has no marks and the bulb worked first time.",
+      "name": "Haruka S.",
+      "date": "2026-11-02"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "item": 191080,
+  "name": "Bench plane",
+  "maker": "Brackett",
+  "category": "hand-tools",
+  "price": 36,
+  "added": "2026-09-15",
+  "summary": "A cast iron smoothing plane with two handles and a screw-fed blade.",
+  "description": "For easing a sticking door or taking saw marks off a board. Set the blade so that it barely shows under the sole, then push with the grain. The iron body has enough weight to carry itself through the cut. Hone the blade before first use.",
+  "highlights": [
+    "Cast iron body",
+    "Screw wheel sets the cut",
+    "Front knob and rear handle"
+  ],
+  "size": {
+    "w": 6.3,
+    "d": 24.9,
+    "h": 12.2,
+    "kg": 1.21
+  },
+  "photoWidth": 25,
+  "measures": {
+    "Blade width": 5
+  },
+  "materials": [
+    "cast iron",
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 1
+  },
+  "specs": {
+    "Size": "No. 4",
+    "Blade width": "{5cm}",
+    "Length": "{25cm}"
+  },
+  "keywords": [
+    "hand plane",
+    "smoothing plane",
+    "woodworking",
+    "carpentry",
+    "door trimming"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141414",
+      "stock": 15,
+      "source": "B07V3QLZ5Y",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "2c/2cf9f957.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "black-2",
+          "kind": "detail",
+          "note": "the flat sole and blade slot",
+          "source": "c5/c58acc6a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Door closes",
+      "text": "Three passes on the top edge and the bathroom door shuts again.",
+      "name": "Meera D.",
+      "date": "2026-03-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sharpen it",
+      "text": "Cuts well after half an hour on a stone. Out of the box it chattered.",
+      "name": "Sam O.",
+      "date": "2026-07-30"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Sole not flat",
+      "text": "Mine had a slight hollow near the toe and needed lapping.",
+      "name": "Franco P.",
+      "date": "2026-10-04"
+    }
+  ]
+}

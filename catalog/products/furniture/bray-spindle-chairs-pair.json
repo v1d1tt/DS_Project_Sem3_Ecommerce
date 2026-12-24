@@ -1,0 +1,105 @@
+{
+  "item": 103069,
+  "name": "Bray spindle chairs, pair",
+  "maker": "store",
+  "category": "dining-chairs",
+  "price": 189,
+  "added": "2025-04-08",
+  "summary": "Two white spindle-back chairs with splayed legs and a shaped seat.",
+  "description": "A farmhouse kitchen chair: a flat top rail, turned spindles and a wide seat scooped to sit in. The legs splay outwards and are braced underneath. The price covers two chairs.",
+  "highlights": [
+    "Sold as a pair",
+    "Painted white",
+    "Braced splayed legs"
+  ],
+  "size": {
+    "w": 48.3,
+    "d": 57.1,
+    "h": 78.7
+  },
+  "photoWidth": 103,
+  "sizeFrom": "photo",
+  "materials": [
+    "wood"
+  ],
+  "specs": {
+    "In the box": "2 chairs",
+    "Finish": "White paint",
+    "Seat": "Shaped wood"
+  },
+  "keywords": [
+    "windsor chairs",
+    "kitchen chairs",
+    "white dining chairs",
+    "set of 2 chairs",
+    "farmhouse chair",
+    "wooden chairs"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#eeecea",
+      "stock": 0,
+      "source": "B084T7ML94",
+      "model": "B084T7ML94",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "d7/d7759a40.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "round a wooden table by a window",
+          "source": "b2/b2176e46.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "96/96a66694.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "bf/bf8e89fc.jpg"
+        },
+        {
+          "file": "white-5",
+          "kind": "detail",
+          "note": "close view of one leg",
+          "source": "9b/9bc52376.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Plain and useful",
+      "text": "They wipe clean and go with our pine table. A small chip appeared after a year of school bags.",
+      "name": "Ewa T.",
+      "date": "2026-06-11"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "More comfortable than they look",
+      "text": "The dip in the seat does the work. We did not add cushions.",
+      "name": "George A.",
+      "date": "2026-08-15"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Neat size",
+      "text": "Good for a narrow kitchen. Tall guests find the back a bit low.",
+      "name": "Sana I.",
+      "date": "2026-04-21"
+    }
+  ]
+}

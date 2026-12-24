@@ -1,0 +1,102 @@
+{
+  "item": 201079,
+  "name": "Doorway pull-up bar",
+  "maker": "Fieldrow",
+  "category": "strength",
+  "price": 29,
+  "added": "2025-06-28",
+  "summary": "A lever-mounted bar for pull-ups that hangs on a door frame without screws.",
+  "description": "It hooks over the top of the frame and braces on the other side with your own weight, so there is nothing to drill. Lift it down and it works on the floor for push-ups and dips. It fits frames {61cm} to {81cm} wide with a solid trim above; measure yours first.",
+  "highlights": [
+    "No drilling",
+    "Several padded grips",
+    "Also used on the floor"
+  ],
+  "size": {
+    "w": 97,
+    "d": 45,
+    "h": 20
+  },
+  "photoWidth": 97,
+  "sizeFrom": "photo",
+  "measures": {
+    "Widest frame": 81
+  },
+  "materials": [
+    "steel",
+    "foam"
+  ],
+  "specs": {
+    "Fits frames": "{61cm} to {81cm} wide",
+    "Mounting": "Leverage, no screws",
+    "Assembly": "Bolts together"
+  },
+  "keywords": [
+    "chin up bar",
+    "door gym",
+    "pull up",
+    "push up bar",
+    "dip bar",
+    "home workout"
+  ],
+  "colours": [
+    {
+      "name": "Black and silver",
+      "family": "black",
+      "swatch": "#26262a",
+      "stock": 9,
+      "source": "B00R3N0782",
+      "photos": [
+        {
+          "file": "black-and-silver-1",
+          "kind": "main",
+          "source": "fe/fe54eb13.jpg"
+        },
+        {
+          "file": "black-and-silver-3",
+          "kind": "detail",
+          "note": "a padded side grip",
+          "source": "25/25a292eb.jpg"
+        },
+        {
+          "file": "black-and-silver-4",
+          "kind": "angle",
+          "note": "seen from below",
+          "source": "0f/0f5d318b.jpg"
+        },
+        {
+          "file": "black-and-silver-5",
+          "kind": "detail",
+          "note": "the parts before assembly",
+          "source": "67/67a689d9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fits the hall door",
+      "text": "Up in ten minutes and it lifts off when guests come.",
+      "name": "Marco T.",
+      "date": "2026-05-03"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Protect your trim",
+      "text": "I put a strip of cloth under the bracket to stop marks on the paint.",
+      "name": "Elin J.",
+      "date": "2026-08-17"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "My frame was too thin",
+      "text": "The trim on my door is shallow and it would not sit safely. Check before buying.",
+      "name": "Owen H.",
+      "date": "2026-11-09"
+    }
+  ]
+}

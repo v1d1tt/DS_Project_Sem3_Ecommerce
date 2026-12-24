@@ -1,0 +1,91 @@
+{
+  "item": 171041,
+  "name": "Harlow rolltop backpack",
+  "maker": "Carraway",
+  "category": "backpacks",
+  "price": 54,
+  "added": "2025-08-26",
+  "summary": "A blue rolltop with tan faux leather corners and a laptop pocket.",
+  "description": "The top folds over and clips, so Harlow can stand short or take a bulky jumper. A metal zip closes the bag under the roll, and a phone pocket is hidden against the back. The lining has a sleeve for a laptop up to {40cm}. The tan panels take the wear at the base.",
+  "highlights": [
+    "Roll top with a clip buckle",
+    "Sleeve for laptops up to {40cm}",
+    "Hidden phone pocket"
+  ],
+  "size": {
+    "w": 29,
+    "d": 11,
+    "h": 43,
+    "kg": 0.55
+  },
+  "materials": [
+    "polyester",
+    "faux leather"
+  ],
+  "specs": {
+    "Closure": "Metal zip under a roll top",
+    "Outer": "Water-repellent polyester",
+    "Laptop": "Up to {40cm}"
+  },
+  "keywords": [
+    "rolltop bag",
+    "laptop backpack",
+    "commuter bag",
+    "anti theft backpack",
+    "work rucksack"
+  ],
+  "colours": [
+    {
+      "name": "Denim blue",
+      "family": "blue",
+      "swatch": "#3f5f8c",
+      "stock": 36,
+      "source": "B07PZ8TRR3",
+      "photos": [
+        {
+          "file": "denim-blue-1",
+          "kind": "main",
+          "source": "88/884161d1.jpg"
+        },
+        {
+          "file": "denim-blue-2",
+          "kind": "angle",
+          "note": "seen from behind with the straps",
+          "source": "da/da677dae.jpg"
+        },
+        {
+          "file": "denim-blue-3",
+          "kind": "detail",
+          "note": "seen from above with the roll opened",
+          "source": "f5/f5ad19ea.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My train bag now",
+      "text": "Laptop, charger and lunch, and the roll still closes. It looks tidy enough for the office.",
+      "name": "Arjun V.",
+      "date": "2026-11-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Slim in a good way",
+      "text": "It does not stick out in a crowd. The clip takes a second longer than a zip, which is the price of the shape.",
+      "name": "Hanna B.",
+      "date": "2026-08-27"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Too flat for my gym kit",
+      "text": "Bought it for work and the gym. Trainers make it bulge and the roll will not fold. Kept it for work only.",
+      "name": "Luis G.",
+      "date": "2026-05-09"
+    }
+  ]
+}

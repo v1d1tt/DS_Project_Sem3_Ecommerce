@@ -1,0 +1,102 @@
+{
+  "item": 114058,
+  "name": "Gooseneck barn sconce",
+  "maker": "Lumley",
+  "category": "wall-lights",
+  "price": 62,
+  "added": "2025-10-16",
+  "summary": "A matt black dome on a long curved arm, rated for wet walls.",
+  "description": "The arm carries the shade well out from the wall and above the light it gives, the way shop signs and garage doors are lit. It is wet rated, so rain is no problem. The bulb is not included; it takes a standard screw type up to 60 W.",
+  "highlights": [
+    "Curved gooseneck arm",
+    "Wet rated, indoors or out",
+    "Takes one E26 bulb, not included"
+  ],
+  "size": {
+    "w": 25.4,
+    "d": 46.7,
+    "h": 29.5,
+    "kg": 1.2
+  },
+  "photoWidth": 45,
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "place": "outdoor"
+  },
+  "specs": {
+    "Bulb": "1 x E26, up to 60 W, not included",
+    "Rating": "Wet locations",
+    "Wiring": "Electrician needed"
+  },
+  "keywords": [
+    "barn light",
+    "gooseneck lamp",
+    "outdoor sconce",
+    "garage light",
+    "sign light",
+    "farmhouse wall light"
+  ],
+  "colours": [
+    {
+      "name": "Matt black",
+      "family": "black",
+      "swatch": "#1a1b1d",
+      "stock": 4,
+      "source": "B082JHRRLW",
+      "model": "B082JHRRLW",
+      "photos": [
+        {
+          "file": "matt-black-1",
+          "kind": "main",
+          "source": "df/df1797fa.jpg"
+        },
+        {
+          "file": "matt-black-2",
+          "kind": "scene",
+          "note": "on a striped wall beside a window",
+          "source": "1d/1df4b214.jpg"
+        },
+        {
+          "file": "matt-black-3",
+          "kind": "angle",
+          "note": "switched on",
+          "source": "db/db3c76f6.jpg"
+        },
+        {
+          "file": "matt-black-4",
+          "kind": "detail",
+          "note": "close view of the curved arm and wall plate",
+          "source": "bf/bf3993cb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Over the garage",
+      "text": "Sits far enough out to light the whole door.",
+      "name": "Bruno M.",
+      "date": "2026-08-24"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Very light metal",
+      "text": "Feels thin in the hand, fine on the wall. Has been through two storms.",
+      "name": "Kirsten A.",
+      "date": "2026-12-14"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Reaches further than I thought",
+      "text": "The arm sticks out by a lot. Not for a narrow passage.",
+      "name": "Emre D.",
+      "date": "2026-06-21"
+    }
+  ]
+}

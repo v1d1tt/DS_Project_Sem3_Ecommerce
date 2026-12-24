@@ -1,0 +1,98 @@
+{
+  "item": 155036,
+  "name": "Portable air cooler",
+  "maker": "Voltry",
+  "category": "fans-air",
+  "price": 119,
+  "added": "2026-07-06",
+  "summary": "A wheeled water cooler that works as a fan and humidifier.",
+  "description": "It draws air through a wet pad to take the edge off a dry, hot room. It is an evaporative cooler and not an air conditioner, so it needs no hose and works best with a window open. There are three speeds, a timer up to seven hours, a remote and a tank that lifts out. It has a UK plug.",
+  "highlights": [
+    "Three speeds and 7-hour timer",
+    "Remote control",
+    "Removable water tank on wheels"
+  ],
+  "size": {
+    "w": 35,
+    "d": 39,
+    "h": 70.5,
+    "kg": 8.76
+  },
+  "materials": [
+    "plastic"
+  ],
+  "specs": {
+    "Power": "60 W",
+    "Speeds": "3",
+    "Timer": "Up to 7 hours",
+    "Plug": "UK"
+  },
+  "keywords": [
+    "air cooler",
+    "evaporative cooler",
+    "portable cooler",
+    "humidifier",
+    "summer fan"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#ececea",
+      "stock": 23,
+      "source": "B07T2C9BTT",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "8d/8ddff122.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "standing beside a low shelf unit",
+          "source": "e7/e7553480.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "seen from the back with the filter",
+          "source": "7a/7af3e59e.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "detail",
+          "note": "the control panel",
+          "source": "75/75b4d605.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Takes the edge off",
+      "text": "Pleasant if you sit near it. Ice packs in the tank help.",
+      "name": "Iris H.",
+      "date": "2026-07-09"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Not an air con",
+      "text": "The room does not get much colder, and it feels damp with the window shut.",
+      "name": "Mark D.",
+      "date": "2026-08-19"
+    },
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Sturdy thing",
+      "text": "Bigger than I pictured and rolls easily between rooms.",
+      "name": "Farah S.",
+      "date": "2026-06-27"
+    }
+  ]
+}

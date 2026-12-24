@@ -1,0 +1,111 @@
+{
+  "item": 162016,
+  "name": "Rexford dinosaur boot",
+  "maker": "Cobbe",
+  "category": "boots",
+  "price": 44,
+  "added": "2026-01-28",
+  "summary": "A children's green boot with a row of suede spikes and a fleecy lining.",
+  "description": "Triangles of suede stand up the back like a dinosaur's spine, which settles most arguments about putting boots on. The foot is smooth leather mix and the shaft is suede, lined to the top. A zip on the inner side opens it up, and the rubber sole has deep blocks.",
+  "highlights": [
+    "Inside zip",
+    "Lined shaft",
+    "Chunky rubber sole"
+  ],
+  "size": {
+    "w": 8,
+    "d": 21,
+    "h": 17
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Shaft height": 13
+  },
+  "materials": [
+    "leather",
+    "suede",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "kids"
+  },
+  "specs": {
+    "Upper": "Leather mix",
+    "Lining": "Lined shaft",
+    "Fastening": "Inside zip",
+    "Sole": "Rubber"
+  },
+  "care": "Wipe the leather and brush the suede. Dry away from heat.",
+  "keywords": [
+    "kids boots",
+    "dinosaur shoes",
+    "winter boots",
+    "toddler boots",
+    "ankle boots",
+    "zip boots"
+  ],
+  "scale": "eu-kids",
+  "colours": [
+    {
+      "name": "Forest green",
+      "family": "green",
+      "swatch": "#1f4429",
+      "stock": [
+        14,
+        1,
+        12,
+        11,
+        9,
+        6,
+        2
+      ],
+      "source": "B072236GY3",
+      "photos": [
+        {
+          "file": "forest-green-1",
+          "kind": "main",
+          "source": "72/72de013b.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "forest-green-2",
+          "kind": "detail",
+          "note": "showing the tread of the sole",
+          "source": "38/38e54d0c.jpg"
+        },
+        {
+          "file": "forest-green-3",
+          "kind": "detail",
+          "note": "the toe and fleece trim from above",
+          "source": "11/11e2fcdc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Wears them to bed",
+      "text": "Almost. He roars at puddles in them. The zip is easy for me and hard for him, which is fine.",
+      "name": "Beth A.",
+      "date": "2026-03-09"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Sizes run close",
+      "text": "Nice and warm but snug with thick socks. Go up if you are between.",
+      "name": "Lars H.",
+      "date": "2026-10-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Spikes survived",
+      "text": "After a term of school the spikes are all still on. The toes are scuffed.",
+      "name": "Nadia S.",
+      "date": "2026-11-29"
+    }
+  ]
+}

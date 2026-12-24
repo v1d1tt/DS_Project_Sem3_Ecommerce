@@ -1,0 +1,136 @@
+{
+  "item": 104034,
+  "name": "Fizz velvet stools, pair",
+  "maker": "store",
+  "category": "stools-benches",
+  "price": 139,
+  "added": "2025-08-24",
+  "summary": "Two round velvet stools on crossed black wire legs.",
+  "description": "Each stool is a buttoned velvet cushion on a flared frame of thin metal. They are at the height of a dining chair, slide under a table and move easily to wherever an extra seat is needed. The price is for two.",
+  "highlights": [
+    "Sold as a pair",
+    "Velvet cushion with a centre button",
+    "No assembly"
+  ],
+  "size": {
+    "w": 46,
+    "d": 46,
+    "h": 48
+  },
+  "photoWidth": 102,
+  "measures": {
+    "Seat height": 48
+  },
+  "materials": [
+    "velvet",
+    "hardwood",
+    "metal"
+  ],
+  "attributes": {
+    "seat-height": 48
+  },
+  "specs": {
+    "In the box": "2 stools",
+    "Cover": "Velvet",
+    "Legs": "Black metal",
+    "Assembly": "None"
+  },
+  "care": "Brush the velvet gently.",
+  "keywords": [
+    "velvet stools",
+    "round stools",
+    "set of 2 stools",
+    "dressing table stool",
+    "extra seating",
+    "green stools"
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#4a7240",
+      "stock": 7,
+      "source": "B07B8JBR7N",
+      "model": "B07B8JBR7N",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "e5/e5e72cd6.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "scene",
+          "note": "under a wall shelf used as a bar",
+          "source": "16/165e9004.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "detail",
+          "note": "close view of the buttoned seat",
+          "source": "4f/4f73c5c5.jpg"
+        },
+        {
+          "file": "green-4",
+          "kind": "detail",
+          "note": "close view of the crossed legs",
+          "source": "9b/9be5cd02.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Mustard",
+      "family": "yellow",
+      "swatch": "#b9822a",
+      "stock": 8,
+      "source": "B07B8445B5",
+      "model": "B07B8445B5",
+      "photos": [
+        {
+          "file": "mustard-1",
+          "kind": "main",
+          "source": "0c/0cfdcf0a.jpg"
+        },
+        {
+          "file": "mustard-2",
+          "kind": "scene",
+          "note": "in front of a slim wooden desk with plants",
+          "source": "ee/ee3ae6aa.jpg"
+        },
+        {
+          "file": "mustard-3",
+          "kind": "detail",
+          "note": "close view of the seat edge",
+          "source": "77/770fb2bd.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cheerful",
+      "text": "They brighten a grey kitchen. Solid to sit on and nothing to put together.",
+      "name": "Bianca T.",
+      "date": "2026-05-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Under the table",
+      "text": "They push right under our kitchen table and come out when friends stay. Lower than a bar stool, so measure if you have a counter.",
+      "name": "Kenji M.",
+      "date": "2026-08-09"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "No back",
+      "text": "Fine for a quick meal. After an hour you want something to lean on.",
+      "name": "Olga S.",
+      "date": "2026-06-18"
+    }
+  ],
+  "sizeFrom": "photo"
+}

@@ -1,0 +1,124 @@
+{
+  "item": 112037,
+  "name": "Threeshelf floor lamp",
+  "maker": "store",
+  "category": "floor-lamps",
+  "price": 74,
+  "added": "2025-04-02",
+  "summary": "A narrow floor lamp with three shelves under a square white shade.",
+  "description": "It is a side table and a lamp in one narrow footprint. The shelves are faux wood with brass-finish corners and suit a small plant or a few paperbacks. Each shelf takes only about {0.45kg}, so keep heavy things off. A pull chain works the light. The plants and vases in the photos are not included.",
+  "highlights": [
+    "Three open shelves",
+    "Square linen shade, pull chain",
+    "LED bulb included"
+  ],
+  "size": {
+    "w": 25.4,
+    "d": 25.4,
+    "h": 159.4,
+    "kg": 6.29
+  },
+  "photoWidth": 25.4,
+  "sizeFrom": "bullets",
+  "materials": [
+    "metal",
+    "linen",
+    "wood"
+  ],
+  "specs": {
+    "Shelves": "3, faux wood, light items only",
+    "Shelf load": "Up to {0.45kg} each",
+    "Bulb": "LED bulb included, 60 W equivalent",
+    "Assembly": "About 15 minutes"
+  },
+  "keywords": [
+    "shelf lamp",
+    "lamp with shelves",
+    "etagere lamp",
+    "corner lamp",
+    "small space lamp",
+    "storage lamp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f1f0ec",
+      "stock": 30,
+      "source": "B07ML7PPZC",
+      "model": "B07ML7PPZC",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "42/42235536.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "beside a grey settee with plants on the shelves",
+          "source": "4b/4b26b6d5.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "detail",
+          "note": "close view of the shade edge and pull chain",
+          "source": "66/660e674c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1e1a19",
+      "stock": 0,
+      "source": "B07MBFDWY5",
+      "model": "B07MBFDWY5",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "a8/a8ace80f.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "beside a grey settee with vases on the shelves",
+          "source": "5f/5f9a61ba.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "close view of the brass corner and pull chain",
+          "source": "c4/c445744a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good in a tiny room",
+      "text": "There is no space for a table beside my bed, so my glasses and book live on the middle shelf.",
+      "name": "Rosa L.",
+      "date": "2026-07-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Shelves are delicate",
+      "text": "Do not put a full watering can on it. For small things it is fine.",
+      "name": "Ben C.",
+      "date": "2026-11-11"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Easy build",
+      "text": "Ten minutes with no tools I did not already have.",
+      "name": "Saanvi P.",
+      "date": "2026-05-03"
+    }
+  ]
+}

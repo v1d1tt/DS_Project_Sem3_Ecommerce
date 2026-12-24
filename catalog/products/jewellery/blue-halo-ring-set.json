@@ -1,0 +1,100 @@
+{
+  "item": 183012,
+  "name": "Blue halo ring set",
+  "maker": "Small Orbit",
+  "category": "rings",
+  "price": 46,
+  "added": "2025-03-28",
+  "summary": "A square deep blue stone in a halo, with a matching band.",
+  "description": "Two rings that sit flush: one holds a square blue cubic zirconia framed by small clear ones, with small blue stones on the shoulders, the other is a plain line of stones. Wear both or the band alone. The settings stand fairly tall, so gloves can snag.",
+  "highlights": [
+    "Two rings, worn together or apart",
+    "Cubic zirconia stones",
+    "Plated sterling silver"
+  ],
+  "size": {
+    "w": 2.1,
+    "d": 0.7,
+    "h": 2.4
+  },
+  "photoWidth": 2.3,
+  "sizeFrom": "photo",
+  "materials": [
+    "silver",
+    "crystal"
+  ],
+  "specs": {
+    "Metal": "Plated sterling silver",
+    "Stones": "Cubic zirconia",
+    "Pieces": "2 rings"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "blue ring",
+    "halo ring",
+    "ring set",
+    "cocktail ring",
+    "engagement style",
+    "stacking band"
+  ],
+  "colours": [
+    {
+      "name": "Silver and deep blue",
+      "family": "blue",
+      "swatch": "#14236a",
+      "stock": 2,
+      "source": "B0753L8XZC",
+      "photos": [
+        {
+          "file": "silver-and-deep-blue-1",
+          "kind": "main",
+          "source": "62/626a65e9.jpg"
+        },
+        {
+          "file": "silver-and-deep-blue-2",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "01/018923ad.jpg"
+        },
+        {
+          "file": "silver-and-deep-blue-3",
+          "kind": "detail",
+          "note": "the two rings laid apart",
+          "source": "35/35ba7758.jpg"
+        },
+        {
+          "file": "silver-and-deep-blue-4",
+          "kind": "scene",
+          "note": "shown on a grey hand outline for scale",
+          "source": "ab/ab66c3de.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Properly blue",
+      "text": "Dark ink blue indoors and much brighter out in the sun.",
+      "name": "Mariana D.",
+      "date": "2026-08-03"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Order your size carefully",
+      "text": "The two bands together feel tighter than one. I should have gone up.",
+      "name": "Kim O.",
+      "date": "2026-05-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Catches on knitwear",
+      "text": "The corners of the halo grab wool now and then.",
+      "name": "Alice V.",
+      "date": "2026-11-14"
+    }
+  ]
+}

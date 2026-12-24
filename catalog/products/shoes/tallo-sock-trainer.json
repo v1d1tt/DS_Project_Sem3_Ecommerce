@@ -1,0 +1,174 @@
+{
+  "item": 161034,
+  "name": "Tallo sock trainer",
+  "maker": "Pacewell",
+  "category": "trainers",
+  "price": 29,
+  "added": "2026-02-26",
+  "summary": "A pull-on knit trainer with a ribbed ankle and a light, notched sole.",
+  "description": "Tallo is one piece of knit on a pale foam-light sole, so there is nothing to tie and little to rub. The ribbed cuff holds the ankle and the holes over the toes let air in. It weighs about {0.35kg}, which makes it an easy second pair to pack.",
+  "highlights": [
+    "Pull on, no laces",
+    "Ventilated mesh knit",
+    "Easy to pack for travel"
+  ],
+  "size": {
+    "w": 10,
+    "d": 29,
+    "h": 11,
+    "kg": 0.35
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "mesh",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Mesh knit",
+    "Fastening": "Slip on",
+    "Toe": "Round"
+  },
+  "care": "Brush off grit. Hand wash in cool water and air dry.",
+  "keywords": [
+    "slip on sneaker",
+    "sock shoe",
+    "walking shoe",
+    "travel shoe",
+    "running shoe",
+    "knit sneaker"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Olive",
+      "family": "green",
+      "swatch": "#4b5320",
+      "stock": [
+        5,
+        16,
+        1,
+        0,
+        5,
+        12,
+        16
+      ],
+      "source": "B08CKTRBBH",
+      "photos": [
+        {
+          "file": "olive-1",
+          "kind": "main",
+          "source": "f5/f5192990.jpg"
+        },
+        {
+          "file": "olive-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "60/606e3327.jpg"
+        },
+        {
+          "file": "olive-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "bb/bba37caa.jpg"
+        },
+        {
+          "file": "olive-4",
+          "kind": "detail",
+          "note": "close view of the ribbed cuff",
+          "source": "19/19187e96.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Steel blue",
+      "family": "blue",
+      "swatch": "#4f7093",
+      "stock": [
+        10,
+        16,
+        15,
+        20,
+        10,
+        0,
+        16
+      ],
+      "source": "B08CKVPSGY",
+      "photos": [
+        {
+          "file": "steel-blue-1",
+          "kind": "main",
+          "source": "38/384a4860.jpg"
+        },
+        {
+          "file": "steel-blue-2",
+          "kind": "scene",
+          "note": "worn with blue jeans on a paved street",
+          "source": "26/2618686b.jpg"
+        },
+        {
+          "file": "steel-blue-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "7a/7a24ec28.jpg"
+        }
+      ]
+    },
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#eeeeea",
+      "stock": [
+        10,
+        13,
+        14,
+        11,
+        3,
+        11,
+        3
+      ],
+      "source": "B08CKS6LH5",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "c5/c52294ee.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "7b/7b6acf1c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Airport shoe",
+      "text": "Off and on at security without bending much. Light enough that I forget them in the bag.",
+      "name": "Kwame A.",
+      "date": "2026-06-08"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Comfortable, shows dust",
+      "text": "The olive hides dirt better than I feared, the white sole does not. Very comfortable all day.",
+      "name": "Piotr W.",
+      "date": "2026-09-27"
+    },
+    {
+      "stars": 2,
+      "fit": "larger",
+      "title": "Stretched after a month",
+      "text": "The knit loosened and my foot moves about on slopes. Fine for the house now.",
+      "name": "Daniel F.",
+      "date": "2026-11-18"
+    }
+  ]
+}

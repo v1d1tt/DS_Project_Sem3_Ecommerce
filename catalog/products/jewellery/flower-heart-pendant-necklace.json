@@ -1,0 +1,115 @@
+{
+  "item": 182014,
+  "name": "Flower heart pendant necklace",
+  "maker": "Small Orbit",
+  "category": "necklaces-bracelets",
+  "price": 42,
+  "added": "2025-08-25",
+  "summary": "A resin heart full of tiny pressed flowers on a fine chain.",
+  "description": "Real blooms are laid flat in clear resin and framed in sterling silver. The blue one has a gold plated frame and chain, the purple one is left silver. Each is made by hand, so the pattern of petals is particular to yours.",
+  "highlights": [
+    "Real pressed flowers in resin",
+    "Sterling silver, one plated gold",
+    "Spring ring clasp"
+  ],
+  "size": {
+    "w": 2,
+    "d": 0.5,
+    "h": 2.8
+  },
+  "photoWidth": 2,
+  "sizeFrom": "photo",
+  "materials": [
+    "resin",
+    "silver",
+    "gold plated"
+  ],
+  "specs": {
+    "Metal": "Sterling silver; blue one is gold plated",
+    "Clasp": "Spring ring",
+    "Made in": "Mexico"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "heart necklace",
+    "forget me not",
+    "dried flower pendant",
+    "gift for her",
+    "resin pendant",
+    "keepsake"
+  ],
+  "colours": [
+    {
+      "name": "Forget-me-not blue",
+      "family": "blue",
+      "swatch": "#5b7fd0",
+      "stock": 22,
+      "source": "B07ZD3T1XH",
+      "photos": [
+        {
+          "file": "forget-me-not-blue-1",
+          "kind": "main",
+          "source": "3b/3b1f8235.jpg"
+        },
+        {
+          "file": "forget-me-not-blue-2",
+          "kind": "angle",
+          "note": "pendant seen from the side",
+          "source": "20/2013ac37.jpg"
+        },
+        {
+          "file": "forget-me-not-blue-3",
+          "kind": "detail",
+          "note": "close view of the clasp",
+          "source": "ee/ee041c22.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Violet",
+      "family": "purple",
+      "swatch": "#8473b8",
+      "stock": 0,
+      "source": "B07ZD3YQ7C",
+      "photos": [
+        {
+          "file": "violet-1",
+          "kind": "main",
+          "source": "f6/f684e5b3.jpg"
+        },
+        {
+          "file": "violet-2",
+          "kind": "angle",
+          "note": "pendant seen from the side",
+          "source": "0a/0abf2eb2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Gave it to my gran",
+      "text": "She grew forget-me-nots for years. She has not taken it off.",
+      "name": "Harriet B.",
+      "date": "2026-05-17"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heart is chunky",
+      "text": "Thicker than a metal charm, about like a coin stack. Very pretty.",
+      "name": "Lucia F.",
+      "date": "2026-09-09"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Chain tangles",
+      "text": "The fine chain knots if left loose in a bag.",
+      "name": "Deniz Y.",
+      "date": "2026-07-26"
+    }
+  ]
+}

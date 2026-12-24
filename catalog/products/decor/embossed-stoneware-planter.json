@@ -1,0 +1,134 @@
+{
+  "item": 124040,
+  "name": "Embossed stoneware planter",
+  "maker": "Merrow",
+  "category": "vases-planters",
+  "price": 28,
+  "added": "2026-04-15",
+  "summary": "A glazed pot covered in raised round flower shapes that the colour pools around.",
+  "description": "The glaze is thinner on the raised parts, so the pattern stands out in a paler shade. It takes a plant in a pot of up to about {19cm} across. There is a drainage hole in the base, so set a saucer under it on wood. The price is for one pot. Plants are not included.",
+  "highlights": [
+    "Raised pattern under glaze",
+    "Has a drainage hole",
+    "Inside width {19cm}"
+  ],
+  "size": {
+    "w": 20.8,
+    "d": 20.8,
+    "h": 19.1,
+    "kg": 2.48
+  },
+  "materials": [
+    "stoneware",
+    "ceramic"
+  ],
+  "specs": {
+    "Material": "Ceramic stoneware",
+    "Drainage": "Hole in the base",
+    "Care": "Hand wash"
+  },
+  "keywords": [
+    "flower pot",
+    "embossed pot",
+    "herb pot",
+    "cachepot",
+    "patterned planter"
+  ],
+  "colours": [
+    {
+      "name": "Sage",
+      "family": "green",
+      "swatch": "#aebfb0",
+      "stock": 35,
+      "source": "B083YFQPNQ",
+      "model": "B083YFQPNQ",
+      "photos": [
+        {
+          "file": "sage-1",
+          "kind": "main",
+          "source": "2e/2e07efda.jpg"
+        },
+        {
+          "file": "sage-2",
+          "kind": "scene",
+          "note": "on a tall side table with a fern",
+          "source": "75/7590b946.jpg"
+        },
+        {
+          "file": "sage-3",
+          "kind": "detail",
+          "note": "close view of the raised flowers",
+          "source": "64/6456199c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Coral",
+      "family": "orange",
+      "swatch": "#c4704a",
+      "stock": 43,
+      "source": "B083YFPZ7X",
+      "model": "B083YFPZ7X",
+      "photos": [
+        {
+          "file": "coral-1",
+          "kind": "main",
+          "source": "a7/a76b984a.jpg"
+        },
+        {
+          "file": "coral-2",
+          "kind": "scene",
+          "note": "on a tall side table with a fern",
+          "source": "0c/0c7abe18.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#1f3c8f",
+      "stock": 22,
+      "source": "B083YFL9JB",
+      "model": "B083YFL9JB",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "90/90175aa6.jpg"
+        },
+        {
+          "file": "blue-2",
+          "kind": "scene",
+          "note": "on a tall side table with a fern",
+          "source": "a1/a1fa3fd3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Rich blue",
+      "text": "The fans on the blue one catch the light well. Basil is happy in it on the sill.",
+      "name": "Ola N.",
+      "date": "2026-05-21"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bought both",
+      "text": "Coral in the kitchen, blue in the bathroom. Good weight and no rough edges underneath.",
+      "name": "Ian M.",
+      "date": "2026-08-09"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Too tight",
+      "text": "My plant was in a pot the same width and would not go in. Check the inside measure.",
+      "name": "Zeynep K.",
+      "date": "2026-10-28"
+    }
+  ]
+}

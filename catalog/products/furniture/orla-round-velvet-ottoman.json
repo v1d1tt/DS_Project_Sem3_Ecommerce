@@ -1,0 +1,137 @@
+{
+  "item": 104059,
+  "name": "Orla round velvet ottoman",
+  "maker": "Osterby",
+  "category": "stools-benches",
+  "price": 279,
+  "was": 329,
+  "added": "2026-02-06",
+  "summary": "A large buttoned velvet drum for feet, trays or spare guests.",
+  "description": "Set it in front of a sofa as a soft coffee table and add a tray for cups. The top and sides are tufted all round and it stands on short feet, so it looks the same from every seat.",
+  "highlights": [
+    "Buttoned on top and sides",
+    "Wood frame",
+    "No assembly"
+  ],
+  "size": {
+    "w": 99.8,
+    "d": 99.8,
+    "h": 39.9,
+    "kg": 11.3
+  },
+  "photoWidth": 99.8,
+  "measures": {
+    "Seat height": 39.9
+  },
+  "materials": [
+    "velvet",
+    "wood",
+    "foam"
+  ],
+  "attributes": {
+    "seat-height": 39.9
+  },
+  "specs": {
+    "Cover": "Velvet",
+    "Frame": "Wood",
+    "Shape": "Round",
+    "Assembly": "None"
+  },
+  "care": "Brush with a soft brush.",
+  "keywords": [
+    "pouffe",
+    "large ottoman",
+    "round footstool",
+    "velvet ottoman",
+    "soft coffee table",
+    "tufted ottoman"
+  ],
+  "colours": [
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#12355a",
+      "stock": 18,
+      "source": "B07B4FZXL1",
+      "model": "B07B4FZXL1",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "ee/ee8c5332.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "96/96c070c5.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "detail",
+          "note": "close view of the tufted side",
+          "source": "0f/0ff96aab.jpg"
+        },
+        {
+          "file": "navy-4",
+          "kind": "detail",
+          "note": "close view of one short foot",
+          "source": "25/25c13480.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Evergreen",
+      "family": "green",
+      "swatch": "#1b5038",
+      "stock": 9,
+      "source": "B07B4G5SY7",
+      "model": "B07B4G5SY7",
+      "photos": [
+        {
+          "file": "evergreen-1",
+          "kind": "main",
+          "source": "ce/ce4121f1.jpg"
+        },
+        {
+          "file": "evergreen-2",
+          "kind": "angle",
+          "note": "seen from above",
+          "source": "11/1144fabe.jpg"
+        },
+        {
+          "file": "evergreen-3",
+          "kind": "detail",
+          "note": "close view of the tufted side",
+          "source": "6d/6d46c6c3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Centre of the room",
+      "text": "The children lie on it, I put my feet on it, guests sit on it. Worth the floor space.",
+      "name": "Adaeze U.",
+      "date": "2026-03-09"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Really large",
+      "text": "Measure it out with tape first. It is wider than our two seater is deep.",
+      "name": "Nils F.",
+      "date": "2026-07-06"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Lint roller needed",
+      "text": "Soft and solid. The velvet shows crumbs, so the roller lives beside it now.",
+      "name": "Carmen J.",
+      "date": "2026-11-16"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "item": 201038,
+  "name": "Rubber hex dumbbell",
+  "maker": "Heftwell",
+  "category": "strength",
+  "price": 48,
+  "added": "2026-11-30",
+  "summary": "A single {16kg} dumbbell with rubber heads and a knurled chrome handle.",
+  "description": "Sold one at a time, so order two for presses. The heads are cast iron inside a rubber shell, which spares the floor and quietens the set down. The handle swells in the middle and is cross-cut for grip. The flat faces let it stand still between rows.",
+  "highlights": [
+    "Sold singly",
+    "Rubber over cast iron",
+    "Curved, knurled handle"
+  ],
+  "size": {
+    "w": 35,
+    "d": 15.7,
+    "h": 12.7,
+    "kg": 15.9
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "rubber",
+    "cast iron",
+    "steel"
+  ],
+  "attributes": {
+    "weight": 15.9
+  },
+  "specs": {
+    "Pieces": "1",
+    "Weight": "{16kg}",
+    "Handle": "Chrome, textured"
+  },
+  "keywords": [
+    "heavy dumbbell",
+    "gym weight",
+    "hex weight",
+    "strength training",
+    "free weight"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1d1d1f",
+      "stock": 23,
+      "source": "B074DZHYS6",
+      "model": "B074DZHYS6",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "46/46f50147.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "61/618891ce.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "the flat face of one head",
+          "source": "e9/e929941a.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "angle",
+          "note": "stood on one end",
+          "source": "8a/8a6461ff.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Solid",
+      "text": "No rattle between head and handle. It feels like the ones at the gym.",
+      "name": "Piotr W.",
+      "date": "2026-04-21"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good for goblet squats",
+      "text": "Bought one for squats and rows. The handle does not tear my hands.",
+      "name": "Ngozi I.",
+      "date": "2026-07-13"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Rubber smell",
+      "text": "Strong for a week in a small room. I left it on the balcony.",
+      "name": "Daniel F.",
+      "date": "2026-10-28"
+    }
+  ]
+}

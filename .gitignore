@@ -2,7 +2,6 @@
 /node_modules/
 /dist/
 /.tools/
-/web/src/wasm/pkg/
 /test-results/
 /playwright-report/
 /.vercel/
@@ -12,3 +11,7 @@
 .DS_Store
 /.local/
 /.claude/
+/.cache/
+/catalog/originals/
+/web/src/generated/
+/web/public/data/

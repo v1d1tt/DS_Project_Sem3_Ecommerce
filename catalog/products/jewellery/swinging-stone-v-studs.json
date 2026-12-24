@@ -1,0 +1,101 @@
+{
+  "item": 181057,
+  "name": "Swinging stone V studs",
+  "maker": "Ines Marr",
+  "category": "earrings",
+  "price": 680,
+  "added": "2025-06-30",
+  "summary": "A pointed platinum frame with one diamond that trembles inside it.",
+  "description": "The stone is hung between the two arms of the V and keeps moving while you do, so it flashes more than a fixed stone would. The frame is platinum 900. The two diamonds are 0.25 carat each, graded J for colour and I1 for clarity.",
+  "highlights": [
+    "Stone is set to move",
+    "Platinum 900 frame",
+    "Two 0.25 carat diamonds"
+  ],
+  "size": {
+    "w": 0.9,
+    "d": 1.1,
+    "h": 1.6
+  },
+  "photoWidth": 1.85,
+  "sizeFrom": "photo",
+  "materials": [
+    "metal",
+    "stone"
+  ],
+  "specs": {
+    "Metal": "Platinum 900",
+    "Stones": "2 x 0.25 carat, round brilliant",
+    "Grade": "J colour, I1 clarity",
+    "Made in": "Japan"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "diamond studs",
+    "moving stone earrings",
+    "platinum studs",
+    "v earrings",
+    "modern",
+    "anniversary"
+  ],
+  "colours": [
+    {
+      "name": "Platinum",
+      "family": "silver",
+      "swatch": "#8f9094",
+      "stock": 12,
+      "source": "B07ND1V67T",
+      "photos": [
+        {
+          "file": "platinum-1",
+          "kind": "main",
+          "source": "92/92c050b0.jpg"
+        },
+        {
+          "file": "platinum-2",
+          "kind": "scene",
+          "note": "worn, seen close at the ear",
+          "source": "1d/1dcff4f7.jpg"
+        },
+        {
+          "file": "platinum-3",
+          "kind": "angle",
+          "note": "lying on its side",
+          "source": "c9/c9c31507.jpg"
+        },
+        {
+          "file": "platinum-4",
+          "kind": "detail",
+          "note": "very close view of the stone",
+          "source": "e1/e10d5ba2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The stone never stops",
+      "text": "Catches the office lights all day. Three people have asked.",
+      "name": "Yuna K.",
+      "date": "2026-07-05"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Sharp point",
+      "text": "The tip of the frame is pointed, mind it when pulling off a jumper.",
+      "name": "Marianne D.",
+      "date": "2026-10-11"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Stone is small",
+      "text": "The frame does most of the showing. Fine by me, but know that.",
+      "name": "Olga S.",
+      "date": "2026-05-20"
+    }
+  ]
+}

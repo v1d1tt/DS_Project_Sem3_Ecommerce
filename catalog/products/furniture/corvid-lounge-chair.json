@@ -1,0 +1,103 @@
+{
+  "item": 102087,
+  "name": "Corvid lounge chair",
+  "maker": "Larkwell",
+  "category": "armchairs",
+  "price": 499,
+  "added": "2026-10-11",
+  "summary": "A wide leather shell on a thin black steel frame.",
+  "description": "The seat is low, broad and angled back, with a pleat down the middle of the back. The frame under it is bare black rod, which suits a room with brick, concrete or dark wood. It arrives ready to sit in.",
+  "highlights": [
+    "Leather over a hardwood frame",
+    "Black steel legs",
+    "No assembly"
+  ],
+  "size": {
+    "w": 95,
+    "d": 83.1,
+    "h": 94,
+    "kg": 27.9
+  },
+  "measures": {
+    "Seat height": 42.9
+  },
+  "materials": [
+    "leather",
+    "hardwood",
+    "steel",
+    "foam"
+  ],
+  "attributes": {
+    "seat-height": 42.9
+  },
+  "specs": {
+    "Cover": "Leather",
+    "Frame": "Hardwood and steel",
+    "Legs": "Black metal",
+    "Assembly": "None"
+  },
+  "care": "Vacuum or wipe with a soft dry cloth.",
+  "keywords": [
+    "lounge chair",
+    "industrial chair",
+    "leather accent chair",
+    "black armchair",
+    "metal frame chair",
+    "sling style chair"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141414",
+      "stock": 14,
+      "source": "B075X4N3J5",
+      "model": "B075X4N3J5",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "92/92b7daa5.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "detail",
+          "note": "close view of the leather arm",
+          "source": "af/af154b24.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "close view of the steel frame",
+          "source": "e1/e16bead4.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks like a design shop",
+      "text": "Friends ask about it. It is comfortable for a long record side and a half.",
+      "name": "Theo R.",
+      "date": "2026-08-12"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Wide",
+      "text": "The wings of the seat are generous. I sit with one leg tucked under me and there is room.",
+      "name": "Alicia G.",
+      "date": "2026-06-01"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Marks on the floor",
+      "text": "The thin feet pressed dents into our soft pine boards. Felt pads solved it.",
+      "name": "Hiro S.",
+      "date": "2026-11-02"
+    }
+  ]
+}

@@ -1,87 +1,174 @@
-# State machines in the app
+# State machines
 
-A state machine is any value that moves through named states, such as "loading, then ready or failed". Many of them were spread over several refs and flags. This page lists every one we found, where it lives and what this pass changed.
+This page lists each part of the store that has states: what the states are, what leads from one to the next, what the visitor sees, and the file.
 
-Rule used: a machine becomes one explicit type (a union with named states) when the old flags allowed a wrong combination or hid a real bug. Simple ones that were already clear stay as they are.
+## An order
 
-## Table
-
-| # | Machine | Where | States | Transitions | Change and reason |
-|---|---|---|---|---|---|
-| 1 | Engine worker health | `web/src/engine/client.ts`, `createClient`, type `Health` | `up`, `down` | `up` to `down` when the worker fires `onerror`. `down` is final. | **Changed.** Before, a broken worker made every call wait for its 10 s timeout, and "Try again" waited again. Now all waiting calls fail at once and later calls fail at once, with "Reload the page". A new worker is not started, because it would not hold the replayed session. |
-| 2 | One engine request | `client.ts`, `call` and the `pending` map | pending, resolved, rejected, timed out | Reply or timeout, whichever comes first. A late reply finds no waiter and is dropped. | Not changed: already correct and tested. |
-| 3 | Event log saving | `web/src/shop/eventlog.ts`, `createEventLog`, type `LogStatus` | `saving`, `write_failed`, `blocked` | See the diagram below. | **Changed.** Before, a failed read set "memory only" but later writes still ran, so one click could overwrite the saved log with a single event. Now a log that could not be read is never written. Before, one failed write showed the "not saved" note for good; now the next good write clears it. |
-| 4 | Save note in the footer | `web/src/App.vue`, `saveStatus` from `session.ts` | none, blocked note, write failed note | Follows `LogStatus`. | **Changed.** One boolean (`memoryOnly`) became the status itself, with a different sentence for "blocked" and for "last change not saved". |
-| 5 | Session start | `web/src/shop/session.ts`, `startSession`, `started` | not started or failed (`null`), starting or started (a promise) | A failed replay sets `started` back to `null`, so the next caller tries again, and sets `startError`; the header then offers "Reset saved session" (delete the log, reload). | **Changed** (in `dispatch`). Before, `dispatch` threw when the start failed. On a book page that left "Readers also bought" on "Looking at past orders" for good and logged an unhandled error. Now `dispatch` never throws: it sets `error` and returns `false`. Later (issue 21): a replay that keeps failing is no longer a dead end, because of the reset; the cart and desk pages then show no failure of their own, so there is one notice. |
-| 6 | Refused event message | `session.ts`, `error` | empty, a message | Set by a refused or failed `dispatch`, cleared by the next accepted one. | Not changed. It is shared by every page (see "Left for later"). |
-| 7 | Catalog load | `web/src/shop/catalog.ts`, `loadCatalog`, `loading` and `books` | not loaded, loading, loaded, failed | A failure clears `loading`, so the next caller retries. | Not changed: small and clear. |
-| 8 | Shelf page | `web/src/pages/ShelfPage.vue`, type `Shelf`, and `latest` for stale replies | `loading`, `ready` (holds the result), `failed` (holds the error) | `loading` to `ready` or `failed`. Any later browse that answers moves to `ready`; any that fails moves to `failed`. Replies to older requests are dropped. | **Changed.** Before, `start()` set "ready" after `run()` had already set "failed", so a failed first browse showed "No book matches" instead of the error and "Try again". Before, after a failed search, a later good search kept the failure on screen. The result now lives inside `ready`, so "ready with no result" cannot happen (this also removes a flash of "No book matches" on the first paint). |
-| 9 | Search completion | `web/src/shop/SearchBox.vue`, `rest` | no completion, completion shown | Computed from the query and the last answer; nothing is stored. | Not changed: no state to keep in step. |
-| 10 | Book page | `web/src/pages/BookPage.vue`, `phase`, `alsoPhase`, `latest`, `added` | page: loading, ready, failed. Also bought: loading, ready, failed. "Added": on for 1.6 s. | The view event runs first, then the also-bought lookup; a reply for a book the reader has left is dropped. | Not changed in the page; the stuck "loading" is fixed in `dispatch` (row 5). |
-| 11 | Cart page load | `web/src/pages/CartPage.vue`, `phase` | loading, ready, failed | Retry with "Try again". | Not changed. |
-| 12 | Checkout | `CartPage.vue`, type `Checkout` | `idle`, `placing`, `placed` (holds the order number) | See the diagram below. | **Changed.** Before, a double click on "Place demo order" sent two checkouts: the first placed the order, the second was refused with "your cart is empty", so the page showed the confirmation and an error together. Now `placing` ignores more submits and the button is disabled. |
-| 13 | Undo and redo buttons | `CartPage.vue`, from `view.can_undo` and `view.can_redo` | enabled, disabled | Owned by the engine (`engine/src/history.rs`). | Not changed: the page only reads the engine's state. |
-| 14 | Desk actions | `web/src/pages/DeskPage.vue`, `phase`, `countError` | page: loading, ready, failed. Count field: valid or a message (`parseCount` in `web/src/shop/desk.ts`). | Serve, put back and simulate go through `dispatch`. | Not changed. No "in flight" state is needed: the worker answers in order, and the engine treats "serve" with nothing waiting and "put back" with nothing served as no-ops, so a fast double click cannot do harm. |
-| 15 | Order queue | `engine/src/orders.rs` and `engine/src/heap.rs` | waiting, served | serve, put back, checkout, simulate | Not changed: property tests already compare it with a reference. |
-| 16 | Bestsellers strip | `web/src/shop/BestsellersStrip.vue`, `phase` | loading, ready, failed | Retry with "Try again". | Not changed. |
-| 17 | Lab races | `web/src/pages/LabPage.vue`, type `Cell` per structure and size, `runningAll` | not run, `running`, `done`, `failed` | Run, Run all, Try again. A running cell ignores another Run. | Not changed: already a union. |
-| 18 | X-ray last run | `web/src/xray/xray.ts`, `lastRun` | nothing yet, a run | `record()` replaces it. | Not changed. |
-| 19 | X-ray sheet on phones | `App.vue`, `sheetOpen` | open, closed | The X-ray button toggles it; Close closes it. | Not changed: one boolean is the right model. |
-| 20 | Quantity field | `web/src/shop/QtyStepper.vue`, `draft` and the model value | valid, out of range (hint shown), not a number | A valid number commits at once; the rest is pulled into 1 to 99 when the field is left. | Not changed. |
-
-## Diagrams
-
-### Event log saving (`LogStatus`, `web/src/shop/eventlog.ts`)
+The table of steps is in `engine/src/orders.rs`. A test checks every pair of steps.
 
 ```mermaid
 stateDiagram-v2
-  [*] --> saving
-  saving --> blocked: load fails
-  blocked --> saving: load works
-  saving --> write_failed: write fails
-  write_failed --> saving: next write works
-  note right of blocked: nothing is written, the shop runs in memory
+  state "return asked" as asked
+  [*] --> placed
+  placed --> packed
+  placed --> cancelled
+  packed --> sent
+  packed --> cancelled
+  sent --> arriving
+  arriving --> delivered
+  delivered --> asked: in the first 60 days
+  asked --> returned
+  asked --> delivered: 'Cancel the return'
 ```
 
-### Checkout (`Checkout`, `web/src/pages/CartPage.vue`)
+| Step | Button that leads there | The visitor sees |
+| --- | --- | --- |
+| placed | 'Place demo order' on the checkout | 'Order placed' and a thank-you page |
+| packed | 'Pack it': order page, store manager | 'Packed' |
+| sent | 'Ship it': order page, store manager | 'On its way' |
+| arriving | 'Load the van': order page, store manager | 'Out for delivery' |
+| delivered | 'Mark as delivered': order page, store manager. After a return is asked: 'Cancel the return' on the order page | 'Delivered on' and the date |
+| cancelled | 'Cancel order': order page, store manager, after a question | 'Cancelled. Nothing was charged' |
+| return asked | 'Return items': order page only, after a question | 'Return started' |
+| returned | 'Refund it': order page, store manager | 'Returned. Your refund is on its way' |
+
+- The engine checks only the table. It does not know who asks. The order page offers the steps of the store too, under 'Demo: move this order to the next step'.
+- A cancelled or returned order puts its units back in the stock.
+- The number of days for a return is in `catalog/store.json`.
+- A step on a made-up order of the manager saves a copy of it. Made-up orders never show in the orders of the visitor.
+
+## A line of the cart
+
+Files: `engine/src/checkout.rs`, `engine/src/basket.rs`, `web/src/cart/CartLine.vue`.
+
+| State | How it gets there | The visitor sees |
+| --- | --- | --- |
+| In the cart | 'Add to cart', 'Move to cart', 'Buy again' | Quantity, price, 'Save for later', 'Remove' |
+| Few left | Stock is 4 or less | 'Only N left' |
+| Lowered | The stock, or the limit of 20 for one line, is less than the number asked for | The smaller number and a notice |
+| Sold out | Stock is 0 | 'Now sold out. Save it for later or remove it.' The line takes no part in the sums |
+| For later | 'Save for later' | 'Move to cart', or 'Sold out' with the button off |
+| Removed | 'Remove', 'Empty cart' | A message with 'Undo' |
+| Dropped | The product or colour is not in the catalogue any more | A notice on the cart page |
+
+Stock changes with an order, a cancelled or returned order, and the store manager. The cart keeps the number that the visitor asked for. When stock comes back, the line shows it again.
+
+## A page
+
+Files: `web/src/main.ts`, `web/src/shop/page.ts`, `web/public/early.js`, `web/src/App.vue`, `scripts/site/build.ts`.
+
+| State | How it starts | The visitor sees |
+| --- | --- | --- |
+| Finished page | The host sends the HTML file of the address | The whole page, before any script |
+| Taken over | The scripts load and take the HTML and its data block | The same page. Buttons work |
+| Asks page | The address has a query and the route has `asks` | The parts that depend on the query stay hidden until they are right, at most 8 seconds |
+| Shell | An address `/orders/:number` | The frame, then the order |
+| Waiting | The next page takes more than 0.12 seconds | A bar of ten colours at the top |
+| Failed, later page | The data of the next page does not come | A message. The old page stays |
+| Failed, first page | The script of the page or the data of an asks page does not come. On a page with the visitor's own things: the engine does not start | 'This page didn't load', one sentence why, and the button 'Try again' |
+| Newer version | A script of the next page is gone | The browser opens the address again |
+| Not found | No such product, department or address | 'We can't find this page' |
+
+## The engine
+
+Files: `web/src/shop/store.ts`, `web/src/engine/client.ts`, `web/src/engine/worker.ts`, `engine/src/save.rs`.
 
 ```mermaid
 stateDiagram-v2
-  [*] --> idle
-  idle --> placing: submit
-  placed --> placing: submit again
-  placing --> placing: more submits are ignored
-  placing --> placed: engine accepts
-  placing --> idle: engine refuses (error shows)
+  [*] --> starting: a page needs it, or the browser has time
+  starting --> ready: catalogue and saved state are read
+  starting --> failed: a file does not load
+  ready --> down: the worker breaks
+  failed --> starting: the next page or button that needs it
+  failed --> [*]: reload
+  down --> [*]: reload
 ```
 
-### Shelf (`Shelf`, `web/src/pages/ShelfPage.vue`)
+| State | The visitor sees |
+| --- | --- |
+| Starting | Cart, saved items and orders are not there yet |
+| Ready | The store works |
+| Failed to start | 'The store didn't load completely. Check your connection and try again.' Cart, checkout, orders, saved items, compare, account and store manager show it in place of the page, other pages as a message |
+| Down | 'Something went wrong. Reload the page to continue. Your cart is saved.' |
+| Saved state refused | The store starts fresh and says: 'We could not read what was saved on this device, so the store starts fresh.' |
+| A part of the saved state refused | The rest is there, and the store says: 'We could not read a part of what was saved on this device. The rest is here.' |
+| Deleted in another tab | The store in this tab is empty too |
+| Storage refused | No message. The store works until the tab closes, and writes nothing over what it cannot read |
+
+One call of the engine waits, then gets an answer, a refusal with one sentence, or after 15 seconds 'That took too long. Try again.' A late answer is dropped.
+
+## The search panel
+
+File: `web/src/parts/SearchField.vue`.
+
+| State | What leads there | The visitor sees |
+| --- | --- | --- |
+| Closed | Escape, focus leaves, a choice, less than two letters | The field only |
+| Open | Two letters or more, and there are suggestions | Searches, categories and products |
+| Corrected | The engine repaired a word | 'Showing results for' above the list |
+| One chosen | Arrow keys or the pointer | The line is marked. Enter opens it |
+
+An answer for older text is dropped. When the engine fails, the panel shows nothing and says nothing.
+
+## The 3D view
+
+Files: `web/src/product/ModelView.vue`, `web/src/pages/ProductPage.vue`.
 
 ```mermaid
 stateDiagram-v2
-  [*] --> loading
-  loading --> ready: browse answers
-  loading --> failed: catalog or browse fails
-  ready --> ready: newer browse answers
-  ready --> failed: newer browse fails
-  failed --> ready: a later browse answers
+  [*] --> loading: the visitor presses 3D
+  loading --> ready: the model is there
+  loading --> failed: the viewer or the file does not load
   failed --> loading: Try again
 ```
 
-## Tests for the bugs fixed
+| State | The visitor sees |
+| --- | --- |
+| Loading | The photo and a bar of progress |
+| Ready | The model with measuring rods |
+| Failed | 'The 3D view didn't load.' and 'Try again' |
 
-| Bug | Test |
-|---|---|
-| A broken worker made every call wait 10 s | `web/src/engine/client.test.ts`, "fails every waiting call at once when the worker breaks" |
-| A log that could not be read was written over | `web/src/shop/eventlog.test.ts` and `web/src/shop/session.test.ts`, "never writes over a log it could not read" |
-| The "not saved" note never went away | `eventlog.test.ts`, "a failed write is reported, the next write still happens and clears it"; `session.test.ts`, "the not-saved note goes away when a later write works" |
-| `dispatch` threw when the session start failed | `session.test.ts`, "dispatch reports a failed start instead of throwing" |
-| A failed first browse showed "No book matches" | `web/src/pages/ShelfPage.test.ts`, "shows a failed first browse as a failure with Try again" |
-| A failed search stayed on screen after a good one | `ShelfPage.test.ts`, "comes back to the books when a later search answers" |
-| A double click placed one order and showed an error | `e2e/desk.spec.ts`, "a double click on Place demo order places one order and shows no error" |
-| A replay that kept failing left no way out (issue 21) | `web/src/shop/session.test.ts`, "a failed replay is shown with a reset, and the reset forgets the saved log"; `e2e/eventlog.spec.ts`, "a log the engine refuses offers Reset saved session, which starts fresh" |
+A colour without a model has no '3D' button. A change to such a colour goes back to the photo.
 
-## Left for later
+## A photo in the large view
 
-- `error` in `session.ts` is shared by every page, so a refusal on one page can still show on the next page until an event is accepted. Refusals are rare now (the UI guards them), so this pass did not change it. A fix would clear it on each route change.
-- When the worker is `down`, the fix is a page reload. Starting a new worker would need the session to replay again, which is a bigger change.
+Files: `web/src/pages/ProductPage.vue`, `web/src/product/Stage.vue`, `web/src/product/LifeSize.vue`.
+
+| State | What leads there | The visitor sees |
+| --- | --- | --- |
+| Photo | The start, 'Photo', a small picture | One photo. The main photo has rods or a scale bar |
+| Next to | 'Next to…' | The product beside a thing of known size |
+| 3D | '3D' | See above |
+| Real size, measuring | 'Real size' on a screen that is not measured | A bank card outline, a slider, 'It matches' |
+| Real size | 'It matches', or a screen measured before | The product at its true size |
+
+A change of colour or size shows the first photo again. 'Real size' is there only for products up to 45 cm. A photo that does not load has no state of its own: the browser shows its alternative text.
+
+## The checkout form
+
+Files: `web/src/pages/CheckoutPage.vue`, `web/src/cart/AddressFields.vue`.
+
+| State | What leads there | The visitor sees |
+| --- | --- | --- |
+| Waiting | The engine is not ready | The form with an empty summary. The button is off |
+| Empty | No line can be bought | 'Your cart is empty' |
+| Less than asked | A thing in the cart is sold out, or there are fewer than asked for | One sentence for each such thing, under the list |
+| Filling | The start | The fields. A wrong field says so after the visitor leaves it |
+| Stopped | 'Place demo order' with a wrong field | All problems, with the focus on the first one |
+| Busy | All fields are right | 'One moment'. The button is off |
+| Refused | The engine says no | One sentence by the sum. Then filling again |
+| Placed | The engine accepts | The order page with 'Thank you' |
+
+## The review form
+
+File: `web/src/product/Reviews.vue`.
+
+| State | What leads there | The visitor sees |
+| --- | --- | --- |
+| Closed | The start | 'Write a review' |
+| Open | The button | Stars, size, title, text and name |
+| Stopped | No stars, or no text | 'Choose a star rating.' or 'Write one or two sentences.' |
+| Refused | The engine says no | A message. The form stays open |
+| Posted | The engine accepts | The review of the visitor first, with 'Delete my review' |
+
+'Delete my review' leads back to closed. A visitor has at most one review for each product.

@@ -1,0 +1,164 @@
+{
+  "item": 102061,
+  "name": "Pim swivel armchair",
+  "maker": "Larkwell",
+  "category": "armchairs",
+  "price": 329,
+  "added": "2025-10-02",
+  "summary": "A low, round swivel chair with no legs and no assembly.",
+  "description": "Pim turns all the way round on a flat base, so one chair can face the television and then the table. The back and arms are a single curved shell over foam. It sits low and takes little floor.",
+  "highlights": [
+    "Swivels on a flat base",
+    "Solid wood frame",
+    "Arrives assembled"
+  ],
+  "size": {
+    "w": 79,
+    "d": 75,
+    "h": 72,
+    "kg": 25
+  },
+  "measures": {
+    "Seat height": 43,
+    "Seat depth": 58,
+    "Arm height": 64
+  },
+  "materials": [
+    "velvet",
+    "polyester",
+    "wood",
+    "foam"
+  ],
+  "attributes": {
+    "seat-height": 43
+  },
+  "specs": {
+    "Cover": "Velvet or woven fabric, by colour",
+    "Frame": "Solid wood with a swivel base",
+    "Filling": "Foam",
+    "Assembly": "None"
+  },
+  "keywords": [
+    "swivel chair",
+    "barrel chair",
+    "round armchair",
+    "accent chair",
+    "nursery chair",
+    "mustard chair"
+  ],
+  "colours": [
+    {
+      "name": "Forest",
+      "family": "green",
+      "swatch": "#343a14",
+      "stock": 16,
+      "source": "B0854SM298",
+      "model": "B0854SM298",
+      "photos": [
+        {
+          "file": "forest-1",
+          "kind": "main",
+          "source": "0c/0c730c79.jpg"
+        },
+        {
+          "file": "forest-2",
+          "kind": "scene",
+          "note": "beside a two tier side table with a lamp",
+          "source": "3a/3a1e714d.jpg"
+        },
+        {
+          "file": "forest-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "0a/0a51a637.jpg"
+        },
+        {
+          "file": "forest-4",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "da/da18ab87.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Maize",
+      "family": "yellow",
+      "swatch": "#c89733",
+      "stock": 6,
+      "source": "B0854SBWPQ",
+      "model": "B0854SBWPQ",
+      "photos": [
+        {
+          "file": "maize-1",
+          "kind": "main",
+          "source": "9c/9cdf309d.jpg"
+        },
+        {
+          "file": "maize-2",
+          "kind": "scene",
+          "note": "beside a two tier side table",
+          "source": "c4/c4158fd9.jpg"
+        },
+        {
+          "file": "maize-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "cb/cb7aa7b6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ink",
+      "family": "blue",
+      "swatch": "#0e2250",
+      "stock": 18,
+      "source": "B0854SBC3F",
+      "model": "B0854SBC3F",
+      "photos": [
+        {
+          "file": "ink-1",
+          "kind": "main",
+          "source": "39/39bfa310.jpg"
+        },
+        {
+          "file": "ink-2",
+          "kind": "scene",
+          "note": "beside a two tier side table",
+          "source": "74/740e9928.jpg"
+        },
+        {
+          "file": "ink-3",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "d0/d0f96ebc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Children spin in it",
+      "text": "It was meant for me. It is a ride now. It has stood up to that so far.",
+      "name": "Nadia H.",
+      "date": "2026-06-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Smooth and quiet",
+      "text": "The turn is silent. I would like a footstool in the same velvet.",
+      "name": "Diego F.",
+      "date": "2026-09-07"
+    },
+    {
+      "stars": 2,
+      "fit": "smaller",
+      "title": "Too low for me",
+      "text": "The seat is close to the floor and getting out takes a push. Lovely colour, wrong chair for my hips.",
+      "name": "Margaret B.",
+      "date": "2026-10-16"
+    }
+  ]
+}

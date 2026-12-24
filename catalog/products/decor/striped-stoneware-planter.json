@@ -1,0 +1,125 @@
+{
+  "item": 124057,
+  "name": "Striped stoneware planter",
+  "maker": "store",
+  "category": "vases-planters",
+  "price": 30,
+  "added": "2025-12-12",
+  "summary": "A speckled white pot with hand painted bands of colour above a dark base.",
+  "description": "The rings are painted by hand and blur slightly into one another. It has no drainage hole, so it is for artificial plants or as a cover for a nursery pot. Straight sides and a rounded foot make lifting a plant out easy. Plants are not included.",
+  "highlights": [
+    "Hand painted bands",
+    "No drainage hole",
+    "Indoor use or as a pot cover"
+  ],
+  "size": {
+    "w": 20,
+    "d": 20,
+    "h": 21.5,
+    "kg": 2.27
+  },
+  "materials": [
+    "stoneware"
+  ],
+  "specs": {
+    "Material": "Stoneware",
+    "Inside": "{20cm} deep",
+    "Drainage": "No hole"
+  },
+  "keywords": [
+    "plant pot",
+    "cachepot",
+    "indoor planter",
+    "colourful pot",
+    "succulent pot",
+    "pot cover"
+  ],
+  "colours": [
+    {
+      "name": "Yellow and green",
+      "family": "yellow",
+      "swatch": "#e6c22e",
+      "stock": 32,
+      "source": "B07JM8R7VW",
+      "model": "B07JM8R7VW",
+      "photos": [
+        {
+          "file": "yellow-and-green-1",
+          "kind": "main",
+          "source": "5e/5e062b16.jpg"
+        },
+        {
+          "file": "yellow-and-green-2",
+          "kind": "scene",
+          "note": "on a wooden shelf with an aloe",
+          "source": "ab/ab0383e5.jpg"
+        },
+        {
+          "file": "yellow-and-green-3",
+          "kind": "detail",
+          "note": "close view of the painted bands",
+          "source": "eb/ebbd37a1.jpg"
+        },
+        {
+          "file": "yellow-and-green-4",
+          "kind": "detail",
+          "note": "close view of the lower half",
+          "source": "b4/b4bd520d.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Teal",
+      "family": "green",
+      "swatch": "#2f7d78",
+      "stock": 11,
+      "source": "B07JM6HFVP",
+      "model": "B07JM6HFVP",
+      "photos": [
+        {
+          "file": "teal-1",
+          "kind": "main",
+          "source": "c8/c8db8a9b.jpg"
+        },
+        {
+          "file": "teal-2",
+          "kind": "scene",
+          "note": "beside a black bench with cushions",
+          "source": "ee/eecfdb0b.jpg"
+        },
+        {
+          "file": "teal-3",
+          "kind": "detail",
+          "note": "close view of the painted bands",
+          "source": "97/97667a9f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sunny",
+      "text": "The yellow band lifts a grey corner of the office. Speckles are subtle.",
+      "name": "Rita C.",
+      "date": "2026-04-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Use as a cover",
+      "text": "Holds my nursery pot with a finger of room. Condensation collects, so I check it.",
+      "name": "Paul H.",
+      "date": "2026-07-17"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Paint uneven",
+      "text": "One ring is thicker on one side. It is hand painted, I suppose, but I noticed.",
+      "name": "Deepa V.",
+      "date": "2026-12-01"
+    }
+  ]
+}

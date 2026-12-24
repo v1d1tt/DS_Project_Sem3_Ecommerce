@@ -1,0 +1,106 @@
+{
+  "item": 133025,
+  "name": "Hammered copper jug set",
+  "maker": "Hearthmoor",
+  "category": "glasses-mugs",
+  "price": 48,
+  "added": "2026-05-23",
+  "summary": "A lidded copper jug and two tumblers with a hammered surface.",
+  "description": "For water at a table or beside a bed. The lid keeps dust out overnight. Bare copper darkens and marks with handling, which some people like and others polish off with lemon and salt.",
+  "highlights": [
+    "One lidded jug and two tumblers",
+    "Hand-hammered look surface",
+    "Copper will darken with use"
+  ],
+  "size": {
+    "w": 12,
+    "d": 9.5,
+    "h": 21.6
+  },
+  "photoWidth": 21.5,
+  "sizeFrom": "photo",
+  "measures": {
+    "Tumbler across": 7.7,
+    "Tumbler height": 10.2
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "capacity": 1.5,
+    "pieces": 3
+  },
+  "specs": {
+    "Jug": "{1.5L}, {22cm} tall",
+    "Tumbler": "{10cm} tall",
+    "Metal": "Copper"
+  },
+  "care": "Wash by hand and dry at once. Keep sour drinks out of it.",
+  "keywords": [
+    "copper pitcher",
+    "water jug",
+    "copper tumblers",
+    "carafe set",
+    "bedside water set"
+  ],
+  "colours": [
+    {
+      "name": "Copper",
+      "family": "orange",
+      "swatch": "#c47a55",
+      "stock": 37,
+      "source": "B07H2RF4SF",
+      "photos": [
+        {
+          "file": "copper-1",
+          "kind": "main",
+          "source": "c1/c1285034.jpg"
+        },
+        {
+          "file": "copper-2",
+          "kind": "scene",
+          "note": "on a wooden board against a dark wall",
+          "source": "f4/f4b68064.jpg"
+        },
+        {
+          "file": "copper-3",
+          "kind": "detail",
+          "note": "close view of the handle and hammering",
+          "source": "26/26606b6e.jpg"
+        },
+        {
+          "file": "copper-4",
+          "kind": "angle",
+          "note": "the jug with its lid taken off",
+          "source": "99/99af5515.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks warm on the table",
+      "text": "The colour is lovely under lamp light and the jug pours without dribbling.",
+      "name": "Devika R.",
+      "date": "2026-03-22"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Needs polishing",
+      "text": "Spots showed within a week. Lemon and salt brought it back in two minutes.",
+      "name": "Paul H.",
+      "date": "2026-06-05"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Tumblers narrow",
+      "text": "The jug is large but the two glasses are tall and narrow. I cannot get my hand in to wash them.",
+      "name": "Simone A.",
+      "date": "2026-09-17"
+    }
+  ]
+}

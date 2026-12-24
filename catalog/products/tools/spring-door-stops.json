@@ -1,0 +1,97 @@
+{
+  "item": 194068,
+  "name": "Spring door stops",
+  "maker": "store",
+  "category": "ladders-hardware",
+  "price": 13,
+  "added": "2025-08-03",
+  "summary": "White sprung stops that screw into the skirting and bend if kicked. Sold as twelve.",
+  "description": "Keeps a door handle from denting the wall. The coil gives way sideways, so it survives vacuum cleaners and feet, and the soft cap leaves no mark on the door. Fix it low, near the handle edge.",
+  "highlights": [
+    "Sprung coil bends and returns",
+    "Soft white cap",
+    "Screws into the skirting"
+  ],
+  "size": {
+    "w": 2.4,
+    "d": 8,
+    "h": 2.4
+  },
+  "photoWidth": 8,
+  "materials": [
+    "steel",
+    "rubber"
+  ],
+  "specs": {
+    "Pack": "12 stops",
+    "Length": "{8cm}",
+    "Finish": "White"
+  },
+  "keywords": [
+    "door stopper",
+    "skirting stop",
+    "wall protector",
+    "baseboard",
+    "door bumper"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f4f4f2",
+      "stock": 35,
+      "source": "B07PJV5MVG",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "e0/e02734a2.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "fitted to a white skirting board",
+          "source": "cf/cfd30e1e.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "detail",
+          "note": "the coil beside its screw base",
+          "source": "20/208e3ad0.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "angle",
+          "note": "standing on its base",
+          "source": "38/38a55138.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "No more dents",
+      "text": "Fitted them all through the flat in an hour.",
+      "name": "Sofia E.",
+      "date": "2026-05-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Springy",
+      "text": "The dog finds the noise fascinating. Does the job.",
+      "name": "Callum F.",
+      "date": "2026-09-30"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Thread is soft",
+      "text": "In hard skirting I had to drill first or the screw would not bite.",
+      "name": "Noor H.",
+      "date": "2026-12-02"
+    }
+  ]
+}

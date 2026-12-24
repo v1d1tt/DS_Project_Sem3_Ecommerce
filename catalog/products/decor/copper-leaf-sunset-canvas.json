@@ -1,0 +1,100 @@
+{
+  "item": 126045,
+  "name": "Copper leaf sunset canvas",
+  "maker": "Merrow",
+  "category": "wall-art",
+  "price": 119,
+  "was": 149,
+  "added": "2026-03-30",
+  "summary": "A large square canvas of streaks in red, rust and turquoise with patches of metal leaf.",
+  "description": "The bands run across like a shoreline at dusk. Metal leaf sits on top of the print and changes as you move past it. It is unframed and needs two sturdy hooks on a wall with room for {89cm} of picture.",
+  "highlights": [
+    "Metal leaf accents",
+    "Hand painted details",
+    "Unframed, hooks not included"
+  ],
+  "size": {
+    "w": 89,
+    "d": 3.8,
+    "h": 89
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "canvas",
+    "wood"
+  ],
+  "specs": {
+    "Surface": "Printed canvas with hand painted details",
+    "Frame": "Not included",
+    "Depth": "{3.8cm}"
+  },
+  "keywords": [
+    "large canvas",
+    "abstract art",
+    "orange wall art",
+    "living room art",
+    "gold accent"
+  ],
+  "colours": [
+    {
+      "name": "Red and gold",
+      "family": "red",
+      "swatch": "#c9492a",
+      "stock": 6,
+      "source": "B07HSM4J4Y",
+      "model": "B07HSM4J4Y",
+      "photos": [
+        {
+          "file": "red-and-gold-1",
+          "kind": "main",
+          "source": "e5/e5e5925a.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "red-and-gold-2",
+          "kind": "scene",
+          "note": "on a white wall behind a grey chair",
+          "source": "6a/6a12493f.jpg"
+        },
+        {
+          "file": "red-and-gold-3",
+          "kind": "scene",
+          "note": "beside a brown corner sofa",
+          "source": "63/63407c30.jpg"
+        },
+        {
+          "file": "red-and-gold-4",
+          "kind": "angle",
+          "note": "seen at a slant with the leaf catching light",
+          "source": "a3/a310d7ef.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "larger",
+      "title": "Takes over the wall",
+      "text": "In the best way. The orange ties in our cushions.",
+      "name": "Janet O.",
+      "date": "2026-04-20"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Leaf flaking",
+      "text": "A few flecks of the metal came off in the box. Glued them back, but still.",
+      "name": "Emil R.",
+      "date": "2026-08-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Changes with light",
+      "text": "Dull in the morning, glowing at five o'clock. I like that.",
+      "name": "Priya S.",
+      "date": "2026-10-08"
+    }
+  ]
+}

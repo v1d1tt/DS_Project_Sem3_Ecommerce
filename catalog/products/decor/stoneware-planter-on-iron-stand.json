@@ -1,0 +1,147 @@
+{
+  "item": 124016,
+  "name": "Stoneware planter on iron stand",
+  "maker": "Tilda Voss",
+  "category": "vases-planters",
+  "price": 44,
+  "added": "2025-02-24",
+  "summary": "A two-tone stoneware pot that rests in a three legged iron stand.",
+  "description": "The top half is glazed one colour and the speckled base another, and the stand lifts the pot clear of the floor. Pot and stand come apart, so either works alone. There is no drainage hole: keep the plant in its nursery pot and lift it out to water. The price is for one pot with its stand. Plants are not included.",
+  "highlights": [
+    "Pot lifts off the stand",
+    "No drainage hole",
+    "Speckled two-tone glaze"
+  ],
+  "size": {
+    "w": 26.4,
+    "d": 26.4,
+    "h": 35.6,
+    "kg": 3.63
+  },
+  "materials": [
+    "stoneware",
+    "iron"
+  ],
+  "specs": {
+    "Pot": "Stoneware, {21cm} tall",
+    "Stand": "Iron",
+    "Drainage": "No hole"
+  },
+  "keywords": [
+    "plant pot",
+    "plant stand",
+    "indoor planter",
+    "mid century pot",
+    "raised planter",
+    "ceramic pot"
+  ],
+  "colours": [
+    {
+      "name": "Terracotta",
+      "family": "red",
+      "swatch": "#a2432f",
+      "stock": 29,
+      "source": "B07BZB3HN7",
+      "model": "B07BZB3HN7",
+      "photos": [
+        {
+          "file": "terracotta-1",
+          "kind": "main",
+          "source": "37/373ec88f.jpg"
+        },
+        {
+          "file": "terracotta-2",
+          "kind": "scene",
+          "note": "with two other sizes on a grey floor",
+          "source": "b4/b4c11058.jpg"
+        },
+        {
+          "file": "terracotta-3",
+          "kind": "detail",
+          "note": "close view of the glaze and one leg",
+          "source": "b0/b01f60a3.jpg"
+        },
+        {
+          "file": "terracotta-4",
+          "kind": "detail",
+          "note": "close view where the two glazes meet",
+          "source": "09/09353b3c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dark brown",
+      "family": "brown",
+      "swatch": "#3f2618",
+      "stock": 0,
+      "source": "B07CBP6GYJ",
+      "model": "B07CBP6GYJ",
+      "photos": [
+        {
+          "file": "dark-brown-1",
+          "kind": "main",
+          "source": "24/24778e11.jpg"
+        },
+        {
+          "file": "dark-brown-2",
+          "kind": "scene",
+          "note": "with two other sizes on a grey floor",
+          "source": "a2/a2864703.jpg"
+        },
+        {
+          "file": "dark-brown-3",
+          "kind": "detail",
+          "note": "close view of the glaze and one leg",
+          "source": "31/316b9055.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cream",
+      "family": "white",
+      "swatch": "#e8e2d3",
+      "stock": 33,
+      "source": "B07CF7B5S2",
+      "model": "B07CF7B5S2",
+      "photos": [
+        {
+          "file": "cream-1",
+          "kind": "main",
+          "source": "07/0700017f.jpg"
+        },
+        {
+          "file": "cream-2",
+          "kind": "scene",
+          "note": "with two other sizes on a grey floor",
+          "source": "c5/c59857f2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Snake plant approves",
+      "text": "The red is deep and the speckles show up close. The stand does not wobble.",
+      "name": "Noor A.",
+      "date": "2026-05-02"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Smaller than pictured",
+      "text": "I had the big one in mind. This takes a small plant only, which I now have.",
+      "name": "Victor M.",
+      "date": "2026-08-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Water carefully",
+      "text": "Without a hole I drowned one fern. With an inner pot there is no problem.",
+      "name": "Ewa T.",
+      "date": "2026-10-11"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "item": 152025,
+  "name": "Mechanical keyboard with wrist rest",
+  "maker": "Voltry",
+  "category": "computer",
+  "price": 59,
+  "was": 79,
+  "added": "2025-03-15",
+  "summary": "A full-size wired mechanical keyboard with coloured backlighting.",
+  "description": "Full size with the number pad, a column of extra keys down the left and a textured rest for your wrists. The keys are mechanical, each lit from below in colours you can set, and they can be programmed for games or work. It is a UK layout, so check the Enter and shift keys suit you. It takes up {56cm} of desk.",
+  "highlights": [
+    "Mechanical keys with coloured backlight",
+    "Wrist rest along the front",
+    "UK layout with number pad"
+  ],
+  "size": {
+    "w": 56,
+    "d": 25.8,
+    "h": 4.8
+  },
+  "materials": [
+    "plastic",
+    "metal"
+  ],
+  "attributes": {
+    "connection": "wired"
+  },
+  "specs": {
+    "Connection": "Wired USB",
+    "Layout": "UK QWERTY",
+    "Lighting": "RGB",
+    "Width": "{56cm}"
+  },
+  "keywords": [
+    "mechanical keyboard",
+    "gaming keyboard",
+    "rgb keyboard",
+    "full size",
+    "uk layout",
+    "wired"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1b1b1e",
+      "stock": 31,
+      "source": "B07D8X6CK8",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "dd/dd5960fa.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "angle",
+          "note": "lit up, seen from the front",
+          "source": "a7/a73ebc13.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "scene",
+          "note": "glowing on a dark desk below a screen",
+          "source": "85/859a46c1.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "detail",
+          "note": "the number pad and status lights",
+          "source": "f5/f587cc77.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Solid and loud",
+      "text": "It does not move on the desk. My flatmate can hear every key.",
+      "name": "Kasia M.",
+      "date": "2026-10-19"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Very wide",
+      "text": "With the number pad and extra keys the mouse ends up far to the right.",
+      "name": "Arjun B.",
+      "date": "2026-07-07"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Wrong layout for me",
+      "text": "I did not read that it is UK. Good keyboard, my mistake, still annoying.",
+      "name": "Cody T.",
+      "date": "2026-04-02"
+    }
+  ]
+}

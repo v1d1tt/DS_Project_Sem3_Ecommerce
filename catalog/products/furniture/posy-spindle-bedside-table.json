@@ -1,0 +1,104 @@
+{
+  "item": 105064,
+  "name": "Posy spindle bedside table",
+  "maker": "store",
+  "category": "coffee-side-tables",
+  "price": 99,
+  "added": "2026-09-30",
+  "summary": "A small white table with turned legs, one drawer and a low shelf.",
+  "description": "The drawer keeps glasses and tablets out of sight and the shelf takes a few books. The turned legs soften a plain room. It is small, so it suits a narrow gap beside a bed.",
+  "highlights": [
+    "One drawer and an open shelf",
+    "Turned legs",
+    "Assembly takes 15 to 30 minutes"
+  ],
+  "size": {
+    "w": 46,
+    "d": 38.1,
+    "h": 65,
+    "kg": 8.8
+  },
+  "materials": [
+    "mdf",
+    "wood"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Material": "Birch and fibreboard",
+    "Storage": "1 drawer, 1 shelf",
+    "Assembly": "15 to 30 minutes"
+  },
+  "care": "Dust with a soft, damp cloth, along the grain.",
+  "keywords": [
+    "bedside table",
+    "nightstand",
+    "end table",
+    "white side table",
+    "table with drawer",
+    "cottage table"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#e8e6e2",
+      "stock": 1,
+      "source": "B07QGFZ28Y",
+      "model": "B07QGFZ28Y",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "e1/e153247c.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "beside a tufted armchair under a staircase",
+          "source": "ca/ca8c12fb.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "with the drawer open",
+          "source": "6d/6d6b45cd.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "3d/3df10764.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Right by the cot",
+      "text": "Narrow, and it holds the monitor and a bottle. The drawer front is neat.",
+      "name": "Meera J.",
+      "date": "2026-06-16"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Tidy little piece",
+      "text": "Went together without trouble. The white is a warm white, which I prefer.",
+      "name": "Stefan P.",
+      "date": "2026-08-11"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Shallow drawer",
+      "text": "A paperback fits, a hardback does not. Fine for small things only.",
+      "name": "Ruby F.",
+      "date": "2026-03-31"
+    }
+  ],
+  "sizeFrom": "photo"
+}

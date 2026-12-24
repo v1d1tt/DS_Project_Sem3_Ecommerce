@@ -1,0 +1,103 @@
+{
+  "item": 134023,
+  "name": "Knife block with 18 pieces",
+  "maker": "Copperidge",
+  "category": "cutlery-utensils",
+  "price": 64,
+  "was": 79,
+  "added": "2026-11-26",
+  "summary": "A wooden block holding a chef knife, santoku, smaller knives, steak knives, shears and a steel.",
+  "description": "Everything for preparing and eating a meal stands in one block beside the hob. Each knife has its own slot, so edges do not knock together in a drawer. The block is deep, so check the space under your wall cupboards.",
+  "highlights": [
+    "Black handles with three steel pins",
+    "Includes shears and a honing steel",
+    "Each blade has its own slot"
+  ],
+  "size": {
+    "w": 22,
+    "d": 13,
+    "h": 37
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "wood",
+    "stainless steel"
+  ],
+  "attributes": {
+    "pieces": 18
+  },
+  "specs": {
+    "Block": "Light wood",
+    "Handles": "Black with three steel pins",
+    "Extras": "Shears and honing steel"
+  },
+  "care": "Wash knives by hand and dry before returning them to the block.",
+  "keywords": [
+    "knife set",
+    "chef knife",
+    "steak knives",
+    "kitchen knives",
+    "santoku"
+  ],
+  "colours": [
+    {
+      "name": "Black and natural",
+      "family": "black",
+      "swatch": "#1d1c1b",
+      "stock": 17,
+      "source": "B00YRM39ZK",
+      "photos": [
+        {
+          "file": "black-and-natural-1",
+          "kind": "main",
+          "source": "ba/ba6671aa.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "black-and-natural-2",
+          "kind": "scene",
+          "note": "on a board among peppers and garlic",
+          "source": "6d/6d921280.jpg"
+        },
+        {
+          "file": "black-and-natural-3",
+          "kind": "scene",
+          "note": "on a counter with tomatoes",
+          "source": "f6/f6eaf3e7.jpg"
+        },
+        {
+          "file": "black-and-natural-4",
+          "kind": "angle",
+          "note": "the empty block showing its slots",
+          "source": "48/48a3a289.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Sharp out of the box",
+      "text": "The chef knife went through onions cleanly. The steel gets used on Sundays.",
+      "name": "Martin E.",
+      "date": "2026-04-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Big block",
+      "text": "Holds a lot, takes a lot of counter. The small knives are the ones we reach for.",
+      "name": "Shreya N.",
+      "date": "2026-07-16"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Too tall for my spot",
+      "text": "With the knives in it does not slide under the cupboard. It now lives by the window.",
+      "name": "Colin P.",
+      "date": "2026-10-03"
+    }
+  ]
+}

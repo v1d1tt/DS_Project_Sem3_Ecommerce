@@ -1,0 +1,104 @@
+{
+  "item": 122044,
+  "name": "Arched window mirror",
+  "maker": "Tilda Voss",
+  "category": "mirrors",
+  "price": 129,
+  "was": 159,
+  "added": "2025-09-10",
+  "summary": "An arched mirror divided into panes, built to look like an old pair of shutters.",
+  "description": "A pale fir frame with glazing bars and a dark bolt down the middle gives the look of a window where there is none. The doors are for show and do not open. It works over a mantel or a sideboard on a wall that gets no daylight.",
+  "highlights": [
+    "Solid fir frame",
+    "Fixed panes, doors do not open",
+    "Hardware not included"
+  ],
+  "size": {
+    "w": 61,
+    "d": 3.2,
+    "h": 91.4,
+    "kg": 8.84
+  },
+  "materials": [
+    "wood",
+    "glass",
+    "iron"
+  ],
+  "attributes": {
+    "shape": "arched"
+  },
+  "specs": {
+    "Frame": "Solid fir, light stain",
+    "Shape": "Arched, divided into panes",
+    "Fixings": "Not included"
+  },
+  "keywords": [
+    "window mirror",
+    "farmhouse mirror",
+    "mantel mirror",
+    "arch mirror",
+    "rustic mirror",
+    "paned mirror"
+  ],
+  "colours": [
+    {
+      "name": "Light stain",
+      "family": "beige",
+      "swatch": "#cdb394",
+      "stock": 35,
+      "source": "B084KDB8BQ",
+      "model": "B084KDB8BQ",
+      "photos": [
+        {
+          "file": "light-stain-1",
+          "kind": "main",
+          "source": "c6/c64f66b9.jpg"
+        },
+        {
+          "file": "light-stain-2",
+          "kind": "scene",
+          "note": "above a pale sideboard",
+          "source": "4d/4d3d8bec.jpg"
+        },
+        {
+          "file": "light-stain-3",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "59/5998bbb7.jpg"
+        },
+        {
+          "file": "light-stain-4",
+          "kind": "detail",
+          "note": "close view of the lower panes and bolt",
+          "source": "a9/a9c6fd84.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Fools visitors",
+      "text": "Two people have asked what is behind the window. The wood has a nice dry finish.",
+      "name": "Ruth A.",
+      "date": "2026-04-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bring your own screws",
+      "text": "Nothing to hang it with in the box. With two good anchors it sits flat.",
+      "name": "Mateo C.",
+      "date": "2026-08-24"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "On the floor instead",
+      "text": "I leant it on the dresser and never hung it. The arch softens all the square furniture.",
+      "name": "Yuki M.",
+      "date": "2026-12-05"
+    }
+  ]
+}

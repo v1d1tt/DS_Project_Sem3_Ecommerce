@@ -1,0 +1,97 @@
+{
+  "item": 155044,
+  "name": "Oscillating table fan",
+  "maker": "store",
+  "category": "fans-air",
+  "price": 25,
+  "added": "2025-12-22",
+  "summary": "A white desk fan with push buttons for three speeds.",
+  "description": "A plain fan for a table or a chest of drawers. The piano-style buttons pick one of three speeds, the head swings from side to side or locks still, and it tilts up and down. The blades are {40cm} across, so it is a large desk fan: it stands {58cm} high. It goes together without tools.",
+  "highlights": [
+    "{40cm} blades",
+    "Three speeds by push button",
+    "Oscillates and tilts"
+  ],
+  "size": {
+    "w": 43,
+    "d": 28,
+    "h": 58,
+    "kg": 2.49
+  },
+  "materials": [
+    "plastic",
+    "steel"
+  ],
+  "specs": {
+    "Blade size": "{40cm}",
+    "Speeds": "3",
+    "Assembly": "No tools"
+  },
+  "keywords": [
+    "table fan",
+    "desk fan",
+    "oscillating fan",
+    "white fan",
+    "small room fan"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#f3f3f1",
+      "stock": 44,
+      "source": "B07YF2DM16",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "10/104dcc91.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "on a wooden table in a living room",
+          "source": "da/da40c4b4.jpg"
+        },
+        {
+          "file": "white-3",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "6c/6cd1a562.jpg"
+        },
+        {
+          "file": "white-4",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "28/28fdfc12.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Does the job",
+      "text": "Strong breeze on two. It stays put on the sideboard.",
+      "name": "Gwen P.",
+      "date": "2026-06-16"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Large for a desk",
+      "text": "It takes a fair bit of my desk, so I moved it to a shelf.",
+      "name": "Ivan T.",
+      "date": "2026-07-22"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Rattles on high",
+      "text": "The top speed is loud enough that I keep it on two.",
+      "name": "Meera B.",
+      "date": "2026-08-26"
+    }
+  ]
+}

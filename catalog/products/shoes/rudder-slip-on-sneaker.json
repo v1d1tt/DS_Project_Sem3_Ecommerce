@@ -1,0 +1,113 @@
+{
+  "item": 161059,
+  "name": "Rudder slip-on sneaker",
+  "maker": "Harbour Lane",
+  "category": "trainers",
+  "price": 45,
+  "was": 55,
+  "added": "2026-05-30",
+  "summary": "A bright red knit sneaker with a striped elastic band over the instep.",
+  "description": "The striped band does the work of laces and is the first thing anyone sees. Small holes in the knit over the toes let heat out, and a black loop at the back helps get it on over a thick heel. The sole is a plain cream slab that goes with chinos as well as shorts.",
+  "highlights": [
+    "Striped elastic band, no laces",
+    "Pull loop at the heel",
+    "Perforated knit toe"
+  ],
+  "size": {
+    "w": 10,
+    "d": 28,
+    "h": 11
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "fabric",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "men"
+  },
+  "specs": {
+    "Upper": "Textile knit",
+    "Fastening": "Slip on",
+    "Width": "Regular",
+    "Toe": "Round"
+  },
+  "care": "Spot clean with a damp cloth and mild soap.",
+  "keywords": [
+    "red sneaker",
+    "slip on",
+    "casual shoe",
+    "sock sneaker",
+    "weekend shoe",
+    "knit shoe"
+  ],
+  "scale": "eu-men",
+  "colours": [
+    {
+      "name": "Signal red",
+      "family": "red",
+      "swatch": "#d3201c",
+      "stock": [
+        15,
+        19,
+        6,
+        0,
+        5,
+        20,
+        4
+      ],
+      "source": "B07VTCXV6D",
+      "photos": [
+        {
+          "file": "signal-red-1",
+          "kind": "main",
+          "source": "fa/fa812174.jpg"
+        },
+        {
+          "file": "signal-red-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "03/03ddc39f.jpg"
+        },
+        {
+          "file": "signal-red-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "c5/c58d6bc9.jpg"
+        },
+        {
+          "file": "signal-red-4",
+          "kind": "detail",
+          "note": "close view of the striped band and heel loop",
+          "source": "67/678784a8.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "People ask about them",
+      "text": "The stripe gets comments. Comfortable enough for a whole market day.",
+      "name": "Marco T.",
+      "date": "2026-07-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Very red",
+      "text": "Redder than I thought and I have come round to it. The cream sole cleans easily.",
+      "name": "Sam O.",
+      "date": "2026-09-05"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Tight to get on",
+      "text": "The loop helps but I still need a shoehorn. Once on it is fine.",
+      "name": "Hiro N.",
+      "date": "2026-04-12"
+    }
+  ]
+}

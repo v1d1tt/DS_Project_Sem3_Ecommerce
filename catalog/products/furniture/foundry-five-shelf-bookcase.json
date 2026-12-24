@@ -1,0 +1,110 @@
+{
+  "item": 108043,
+  "name": "Foundry five-shelf bookcase",
+  "maker": "Fennick",
+  "category": "storage-shelving",
+  "price": 449,
+  "added": "2025-04-15",
+  "summary": "A tall open bookcase of lipped wooden shelves in a black metal frame.",
+  "description": "Each shelf has a raised edge that stops things sliding off the back. Open on all sides, it can stand against a wall or divide a room. It is tall and weighs a good deal, so pick the spot first.",
+  "highlights": [
+    "Five wooden shelves with raised edges",
+    "Black metal frame",
+    "Assembly takes under 15 minutes"
+  ],
+  "size": {
+    "w": 139.7,
+    "d": 38.1,
+    "h": 182.9,
+    "kg": 67.6
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "wood",
+    "metal"
+  ],
+  "attributes": {
+    "shelves": 5
+  },
+  "specs": {
+    "Shelves": "5, lipped",
+    "Material": "70% wood, 30% metal",
+    "Assembly": "Under 15 minutes"
+  },
+  "care": "Dust with a dry cloth.",
+  "keywords": [
+    "bookshelf",
+    "bookcase",
+    "industrial shelving",
+    "shelf unit",
+    "room divider",
+    "display shelves"
+  ],
+  "colours": [
+    {
+      "name": "Natural wood and black",
+      "family": "brown",
+      "swatch": "#b5722a",
+      "stock": 5,
+      "source": "B07HSLTLGP",
+      "model": "B07HSLTLGP",
+      "photos": [
+        {
+          "file": "natural-wood-and-black-1",
+          "kind": "main",
+          "source": "68/68a8c2d4.jpg"
+        },
+        {
+          "file": "natural-wood-and-black-2",
+          "kind": "scene",
+          "note": "filled with books beside a grey sofa",
+          "source": "5e/5eae4f63.jpg"
+        },
+        {
+          "file": "natural-wood-and-black-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "e6/e60d8553.jpg"
+        },
+        {
+          "file": "natural-wood-and-black-4",
+          "kind": "detail",
+          "note": "close view of one lipped shelf",
+          "source": "af/af4f65e3.jpg"
+        },
+        {
+          "file": "natural-wood-and-black-5",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "e8/e8b4b517.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Takes the art books",
+      "text": "The big heavy ones sit flat without the shelves bowing. It looks well filled or half empty.",
+      "name": "Matteo G.",
+      "date": "2026-04-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Fix it to the wall",
+      "text": "We added our own strap because of the toddler. Quick to put together.",
+      "name": "Saoirse B.",
+      "date": "2026-09-08"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Huge",
+      "text": "The listing height is true and it looms in a small room. Great in the study, where it ended up.",
+      "name": "Kunal T.",
+      "date": "2026-06-26"
+    }
+  ]
+}

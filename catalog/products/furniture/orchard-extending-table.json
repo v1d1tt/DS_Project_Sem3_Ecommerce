@@ -1,0 +1,107 @@
+{
+  "item": 106054,
+  "name": "Orchard extending table",
+  "maker": "Osterby",
+  "category": "desks-dining-tables",
+  "price": 799,
+  "added": "2026-09-24",
+  "summary": "A fir wood top on a white trestle base, with a spare leaf.",
+  "description": "The plank top is left in its natural colour, with the grain and knots showing, over a painted frame. An extra leaf drops into the middle for a crowd. The size given is without it.",
+  "highlights": [
+    "Extra leaf included",
+    "Partly reclaimed fir wood",
+    "Assembly in 30 minutes or less"
+  ],
+  "size": {
+    "w": 153.9,
+    "d": 90.2,
+    "h": 78,
+    "kg": 40.2
+  },
+  "sizeFrom": "bullets",
+  "measures": {
+    "Length extended": 214.1
+  },
+  "materials": [
+    "wood"
+  ],
+  "attributes": {
+    "seats": 6
+  },
+  "specs": {
+    "Material": "Wood, 60% reclaimed fir",
+    "Base": "Painted white",
+    "Extension": "1 leaf, supplied",
+    "Assembly": "30 minutes or less"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "dining table",
+    "extendable table",
+    "farmhouse table",
+    "trestle table",
+    "kitchen table",
+    "seats eight"
+  ],
+  "colours": [
+    {
+      "name": "White and natural",
+      "family": "white",
+      "swatch": "#e9e6df",
+      "stock": 6,
+      "source": "B07B82PXCM",
+      "model": "B07B82PXCM",
+      "photos": [
+        {
+          "file": "white-and-natural-1",
+          "kind": "main",
+          "source": "3f/3fb4816b.jpg"
+        },
+        {
+          "file": "white-and-natural-2",
+          "kind": "scene",
+          "note": "under a beaded chandelier with two chairs",
+          "source": "8c/8c38ed82.jpg"
+        },
+        {
+          "file": "white-and-natural-3",
+          "kind": "detail",
+          "note": "close view of the leaf opening",
+          "source": "7a/7aa69798.jpg"
+        },
+        {
+          "file": "white-and-natural-4",
+          "kind": "angle",
+          "note": "seen from the long side",
+          "source": "eb/eb45a8a3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Christmas sorted",
+      "text": "With the leaf in we sat eight. The rest of the year it is our homework table.",
+      "name": "Bronwen L.",
+      "date": "2026-03-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Knots and marks",
+      "text": "The top has character, some might say dents. We like it and new marks vanish into it.",
+      "name": "Ahmed F.",
+      "date": "2026-08-31"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Big for the kitchen",
+      "text": "It fills our kitchen when extended. Leave space to pull chairs out.",
+      "name": "Greta P.",
+      "date": "2026-11-14"
+    }
+  ]
+}

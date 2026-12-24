@@ -1,0 +1,101 @@
+{
+  "item": 204032,
+  "name": "Pop-up garden canopy",
+  "maker": "Fieldrow",
+  "category": "patio-camping",
+  "price": 109,
+  "added": "2026-04-16",
+  "summary": "A red slant-leg canopy with a wheeled bag, pegs and guy ropes.",
+  "description": "The frame pulls open like a concertina and two people have it standing in a few minutes. The legs slant outward, so the floor area is wider than the roof. Peg it and tie the ropes every time: an unanchored canopy will lift in a gust. It rolls away in its wheeled bag.",
+  "highlights": [
+    "Silver-lined fabric roof",
+    "Wheeled carry bag",
+    "8 pegs and 4 guy ropes"
+  ],
+  "size": {
+    "w": 350,
+    "d": 350,
+    "h": 286,
+    "kg": 15.47
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "polyester",
+    "steel"
+  ],
+  "specs": {
+    "Roof": "{274cm} square",
+    "Footprint": "{350cm} square",
+    "Frame": "Steel",
+    "Anchoring": "Pegs and ropes included"
+  },
+  "keywords": [
+    "gazebo",
+    "pop up tent",
+    "party shelter",
+    "market stall",
+    "sun shade",
+    "event canopy"
+  ],
+  "colours": [
+    {
+      "name": "Red",
+      "family": "red",
+      "swatch": "#d63a35",
+      "stock": 40,
+      "source": "B07YM1CZMS",
+      "model": "B07YM1CZMS",
+      "photos": [
+        {
+          "file": "red-1",
+          "kind": "main",
+          "source": "9c/9c6052b7.jpg"
+        },
+        {
+          "file": "red-2",
+          "kind": "scene",
+          "note": "over a picnic table on a brick patio",
+          "source": "9b/9bdb3d46.jpg"
+        },
+        {
+          "file": "red-3",
+          "kind": "angle",
+          "note": "folded beside its bag",
+          "source": "fe/fe09bcc1.jpg"
+        },
+        {
+          "file": "red-4",
+          "kind": "detail",
+          "note": "frame, roof, bag and pegs",
+          "source": "ba/baffabf0.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Birthday saved",
+      "text": "Shade for the food table and up before the guests arrived.",
+      "name": "Chidi O.",
+      "date": "2026-07-11"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Two people job",
+      "text": "Possible alone but awkward. The wheeled bag is welcome.",
+      "name": "Valentina C.",
+      "date": "2026-08-28"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Wider than the roof",
+      "text": "The legs need more ground than I expected. Measure the patio.",
+      "name": "Nikhil G.",
+      "date": "2026-05-20"
+    }
+  ]
+}

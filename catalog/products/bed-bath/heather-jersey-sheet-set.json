@@ -1,0 +1,209 @@
+{
+  "item": 141010,
+  "name": "Heather jersey sheet set",
+  "maker": "Softmere",
+  "category": "bedding",
+  "price": 42,
+  "added": "2025-05-11",
+  "summary": "A flat sheet, fitted sheet and two pillowcases in flecked cotton jersey.",
+  "description": "Jersey is the knit used for soft shirts, so these stretch a little and feel warm as soon as you get in. The yarn is dyed before knitting, which gives the flecked look and hides creases. Good for people who never iron. It washes by machine. The pillows in the photos are not included.",
+  "highlights": [
+    "Set of four pieces",
+    "Knitted cotton with some stretch",
+    "Machine washable"
+  ],
+  "size": {
+    "w": 259,
+    "d": 229,
+    "h": 0.5
+  },
+  "photoWidth": 45,
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Pieces": "Flat sheet, fitted sheet, 2 pillowcases",
+    "Fabric": "Cotton jersey",
+    "Care": "Machine wash"
+  },
+  "keywords": [
+    "bed sheets",
+    "jersey sheets",
+    "fitted sheet",
+    "t shirt sheets",
+    "bed linen",
+    "soft sheets"
+  ],
+  "sizes": [
+    {
+      "name": "Double",
+      "w": 259,
+      "d": 229,
+      "h": 0.5,
+      "price": 42
+    },
+    {
+      "name": "Single",
+      "w": 168,
+      "d": 244,
+      "h": 0.5,
+      "price": 32
+    },
+    {
+      "name": "King",
+      "w": 274,
+      "d": 259,
+      "h": 0.5,
+      "price": 52
+    }
+  ],
+  "colours": [
+    {
+      "name": "Sky blue",
+      "family": "blue",
+      "swatch": "#8fb4d6",
+      "stock": [
+        6,
+        5,
+        7
+      ],
+      "source": "B01BX9ZCEA",
+      "photos": [
+        {
+          "file": "sky-blue-1",
+          "kind": "main",
+          "source": "e7/e7731e37.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "sky-blue-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "fa/fad8965b.jpg"
+        },
+        {
+          "file": "sky-blue-3",
+          "kind": "angle",
+          "note": "seen from above on a made bed",
+          "source": "5f/5f6fd954.jpg"
+        },
+        {
+          "file": "sky-blue-4",
+          "kind": "detail",
+          "note": "close view of the flecked knit",
+          "source": "ed/ed9f7a0f.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dark grey",
+      "family": "grey",
+      "swatch": "#4b4d55",
+      "stock": [
+        15,
+        5,
+        15
+      ],
+      "source": "B01BTBRDE4",
+      "photos": [
+        {
+          "file": "dark-grey-1",
+          "kind": "main",
+          "source": "db/dbacd495.jpg"
+        },
+        {
+          "file": "dark-grey-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "bb/bb3104e3.jpg"
+        },
+        {
+          "file": "dark-grey-3",
+          "kind": "detail",
+          "note": "close view of the flecked knit",
+          "source": "cf/cf146a95.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Oatmeal",
+      "family": "beige",
+      "swatch": "#cfc9bc",
+      "stock": [
+        4,
+        16,
+        18
+      ],
+      "source": "B01BTBS6LS",
+      "photos": [
+        {
+          "file": "oatmeal-1",
+          "kind": "main",
+          "source": "7c/7cf794eb.jpg"
+        },
+        {
+          "file": "oatmeal-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "67/670959e4.jpg"
+        },
+        {
+          "file": "oatmeal-3",
+          "kind": "detail",
+          "note": "close view of the flecked knit",
+          "source": "94/94eff8b5.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Light grey",
+      "family": "grey",
+      "swatch": "#a9aaad",
+      "stock": [
+        0,
+        20,
+        11
+      ],
+      "source": "B01BTBRWZE",
+      "photos": [
+        {
+          "file": "light-grey-1",
+          "kind": "main",
+          "source": "35/35e167c8.jpg"
+        },
+        {
+          "file": "light-grey-2",
+          "kind": "scene",
+          "note": "on a bed with two pillows",
+          "source": "ed/ed9829f1.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Like an old shirt",
+      "text": "Soft from the first night. I bought a second set in another colour within a month.",
+      "name": "Hollie D.",
+      "date": "2026-04-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Pilling a little",
+      "text": "Very comfortable. Some small bobbles after ten washes where my heels go.",
+      "name": "Samir K.",
+      "date": "2026-08-23"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Loose fitted sheet",
+      "text": "The stretch makes it saggy on a thin mattress. I tuck the corners under.",
+      "name": "Berit L.",
+      "date": "2026-11-04"
+    }
+  ]
+}

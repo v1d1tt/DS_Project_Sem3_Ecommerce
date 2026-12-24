@@ -1,0 +1,166 @@
+{
+  "item": 162057,
+  "name": "Celeste sock boot",
+  "maker": "Harbour Lane",
+  "category": "boots",
+  "price": 69,
+  "was": 85,
+  "added": "2026-10-25",
+  "summary": "A pointed stretch boot on a thin heel that fits the leg like a sock.",
+  "description": "The stretch fabric has no zip and follows the ankle closely up to mid calf, so it sits smoothly under a slim skirt or cropped trousers. The toe is long and pointed and the heel is narrow. Think about where you will be walking: cobbles and grates catch it.",
+  "highlights": [
+    "Stretch upper, no zip",
+    "Pointed toe",
+    "Slim heel"
+  ],
+  "size": {
+    "w": 8,
+    "d": 26,
+    "h": 27
+  },
+  "photoWidth": 20,
+  "sizeFrom": "photo",
+  "measures": {
+    "Heel height": 9,
+    "Shaft height": 19
+  },
+  "materials": [
+    "fabric",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Stretch textile",
+    "Fastening": "Pull on",
+    "Toe": "Pointed",
+    "Heel": "Slim"
+  },
+  "care": "Dab marks with a damp cloth. Do not rub the fabric.",
+  "keywords": [
+    "heeled boots",
+    "ankle boots",
+    "pointed boots",
+    "party shoes",
+    "stiletto boot",
+    "womens boots"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Sky blue",
+      "family": "blue",
+      "swatch": "#5fa4d6",
+      "stock": [
+        0,
+        3,
+        11,
+        16,
+        19,
+        19
+      ],
+      "source": "B07889HKC4",
+      "photos": [
+        {
+          "file": "sky-blue-1",
+          "kind": "main",
+          "source": "8b/8bcd2fbd.jpg"
+        },
+        {
+          "file": "sky-blue-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "27/278a867e.jpg"
+        },
+        {
+          "file": "sky-blue-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "7d/7d9c2653.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Petal",
+      "family": "pink",
+      "swatch": "#d8ab9c",
+      "stock": [
+        1,
+        9,
+        14,
+        14,
+        20,
+        10
+      ],
+      "source": "B078982H97",
+      "photos": [
+        {
+          "file": "petal-1",
+          "kind": "main",
+          "source": "08/083d132a.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "petal-2",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "f7/f7122c5f.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Moss velvet",
+      "family": "green",
+      "swatch": "#2c3a12",
+      "stock": [
+        0,
+        0,
+        11,
+        8,
+        14,
+        12
+      ],
+      "source": "B076RLNJ51",
+      "photos": [
+        {
+          "file": "moss-velvet-1",
+          "kind": "main",
+          "source": "4b/4b301caf.jpg"
+        },
+        {
+          "file": "moss-velvet-2",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "cf/cf8a472c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Wore the blue to a wedding",
+      "text": "Stood out in every photo and lasted until the dancing started.",
+      "name": "Camille R.",
+      "date": "2026-06-13"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Toes are tight",
+      "text": "The point squeezes a broad foot. The leg part is very comfortable.",
+      "name": "Ngozi I.",
+      "date": "2026-08-24"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Fabric snags",
+      "text": "A ring caught the side while pulling it on and left a pulled thread.",
+      "name": "Laura S.",
+      "date": "2026-04-17"
+    }
+  ]
+}

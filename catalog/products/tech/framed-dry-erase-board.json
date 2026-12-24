@@ -1,0 +1,94 @@
+{
+  "item": 154021,
+  "name": "Framed dry erase board",
+  "maker": "store",
+  "category": "office",
+  "price": 36,
+  "added": "2025-11-12",
+  "summary": "A glass writing board in a dark gold wooden frame.",
+  "description": "A memo board that does not look like it came from an office cupboard. You write on glass with a dry erase marker and wipe it clean, and the wooden frame has a gold foil finish. It hangs on the wall with the hardware in the box. It works for a week's meals in a kitchen or reminders by a front door.",
+  "highlights": [
+    "Glass writing face",
+    "Wood frame with gold foil",
+    "Hanging hardware included"
+  ],
+  "size": {
+    "w": 55.9,
+    "d": 3.2,
+    "h": 45.7
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "glass",
+    "wood"
+  ],
+  "specs": {
+    "Face": "Dry erase glass",
+    "Frame": "Wood, gold foil",
+    "Mount": "Wall hung"
+  },
+  "keywords": [
+    "whiteboard",
+    "memo board",
+    "dry erase",
+    "framed board",
+    "message board",
+    "planning board"
+  ],
+  "colours": [
+    {
+      "name": "Dark gold",
+      "family": "gold",
+      "swatch": "#9a7330",
+      "stock": 20,
+      "source": "B075YLXYY7",
+      "model": "B075YLXYY7",
+      "photos": [
+        {
+          "file": "dark-gold-1",
+          "kind": "main",
+          "source": "86/86cd1770.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "dark-gold-2",
+          "kind": "scene",
+          "note": "hung above a desk with coloured lettering",
+          "source": "82/827883cb.jpg"
+        },
+        {
+          "file": "dark-gold-3",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "a7/a7fafd2c.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks like a picture",
+      "text": "Guests notice the frame before they see it is a whiteboard.",
+      "name": "Simone G.",
+      "date": "2026-09-19"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wipes well",
+      "text": "Glass leaves no ghost marks. It is not magnetic as far as I can tell.",
+      "name": "Victor N.",
+      "date": "2026-03-28"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Less writing room",
+      "text": "The frame takes a fair share of the size. Fine for short lists.",
+      "name": "Priya D.",
+      "date": "2026-07-30"
+    }
+  ]
+}

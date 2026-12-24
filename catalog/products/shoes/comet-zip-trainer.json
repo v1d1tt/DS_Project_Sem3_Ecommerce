@@ -1,0 +1,111 @@
+{
+  "item": 161075,
+  "name": "Comet zip trainer",
+  "maker": "Cobbe",
+  "category": "trainers",
+  "price": 34,
+  "added": "2025-05-05",
+  "summary": "A glittery pink children's trainer with laces and a side zip.",
+  "description": "Tie the laces once to set the fit, then use the zip every day after that. The upper has a fine sparkle and the tongue tab and heel patch have a rainbow shine. The white sole has a grip pattern underneath.",
+  "highlights": [
+    "Side zip, so laces stay tied",
+    "Rainbow tongue and heel",
+    "Non-slip sole"
+  ],
+  "size": {
+    "w": 7,
+    "d": 20,
+    "h": 9
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "synthetic",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "kids"
+  },
+  "specs": {
+    "Fastening": "Zip and laces",
+    "Finish": "Glossy glitter",
+    "Sole": "Non-slip"
+  },
+  "care": "Wipe with a soft damp cloth.",
+  "keywords": [
+    "girls trainers",
+    "kids sneakers",
+    "glitter shoes",
+    "zip shoes",
+    "school trainers",
+    "pink shoes"
+  ],
+  "scale": "eu-kids",
+  "colours": [
+    {
+      "name": "Rose glitter",
+      "family": "pink",
+      "swatch": "#d3aec0",
+      "stock": [
+        8,
+        18,
+        16,
+        15,
+        0,
+        12,
+        17
+      ],
+      "source": "B01N4Q7G99",
+      "photos": [
+        {
+          "file": "rose-glitter-1",
+          "kind": "main",
+          "source": "b4/b4b992b5.jpg"
+        },
+        {
+          "file": "rose-glitter-2",
+          "kind": "angle",
+          "note": "seen from the other side",
+          "source": "ff/ff71b791.jpg"
+        },
+        {
+          "file": "rose-glitter-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "ac/ac4b2d53.jpg"
+        },
+        {
+          "file": "rose-glitter-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "43/435b4fb2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "She can do it alone",
+      "text": "The zip means no more waiting by the door. She picks these every time.",
+      "name": "Chloe D.",
+      "date": "2026-09-02"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Check the length",
+      "text": "Came up a little short on our daughter, who has long toes. One size up was right.",
+      "name": "Yusuf K.",
+      "date": "2026-05-16"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Toe scuffs",
+      "text": "The sparkle wears off the toes if your child scoots with their feet. Ours does.",
+      "name": "Marta G.",
+      "date": "2026-11-07"
+    }
+  ]
+}

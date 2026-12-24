@@ -1,58 +1,108 @@
-/* Tokens: "card catalogue and spec sheet" (docs/adr/0004). OKLCH so equal
-   lightness looks equal; grays are tinted toward the ink hue. */
-:root {
-  --paper: oklch(96.8% 0.006 120);
-  --paper-2: oklch(93.5% 0.008 120);
-  --card: oklch(99% 0.004 120);
-  --ink: oklch(21% 0.012 260);
-  --ink-2: oklch(42% 0.012 260);
-  /* 5.0:1 on paper, 5.4:1 on card (WCAG AA for small text). */
-  --ink-3: oklch(52% 0.012 260);
-  --rule: oklch(86% 0.01 250);
-  --signal: oklch(52% 0.22 268);
-  --signal-soft: oklch(92% 0.05 268);
-  --danger: oklch(52% 0.19 28);
-  --ok: oklch(52% 0.13 155);
-
-  --serif: "Source Serif 4 Variable", "Iowan Old Style", Georgia, serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
-  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-
-  --r-1: 4px;
-  --r-2: 8px;
-  --gap: 16px;
-  --shadow: 0 1px 0 oklch(80% 0.01 250 / 0.6), 0 2px 6px oklch(30% 0.02 260 / 0.06), 0 8px 24px oklch(30% 0.02 260 / 0.05);
-
-  color-scheme: light;
-  font-family: var(--ui);
-  color: var(--ink);
-  background: var(--paper);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; }
-body { min-height: 100dvh; line-height: 1.5; font-size: 16px; }
-h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+* { margin: 0; }
+html {
+  font: 400 100%/1.5 var(--font);
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  scrollbar-color: var(--line-2) transparent;
+  scroll-padding-top: 1.5rem;
+}
+body { min-height: 100dvh; display: flex; flex-direction: column; overflow-x: clip; }
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+button:disabled { cursor: not-allowed; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent); }
+a:hover { text-decoration-thickness: 2px; text-decoration-color: currentcolor; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 { line-height: 1.12; font-weight: 750; text-wrap: balance; }
+h1 { font-size: var(--t-7); letter-spacing: -0.015em; }
+h2 { font-size: var(--t-6); letter-spacing: -0.01em; }
+h3 { font-size: var(--t-4); line-height: 1.25; }
 p { text-wrap: pretty; }
-button, input, select { font: inherit; color: inherit; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; border-radius: var(--r-1); }
-.num { font-variant-numeric: tabular-nums; }
-/* Hover for every page's .btn: plain buttons darken the paper, primary ones lighten the ink.
-   Only where a pointer can hover, so a tap on a phone does not leave a button grey. */
-@media (hover: hover) {
-  .btn:hover:not(:disabled):not(.primary) { background: var(--paper-2); }
-  .btn.primary:hover:not(:disabled):not(.done) { background: var(--ink-2); border-color: var(--ink-2); }
+table { border-collapse: collapse; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+summary { cursor: pointer; }
+::selection { background: var(--rod-5); color: var(--ink); }
+:root { caret-color: var(--rod-2); accent-color: var(--ink); }
+
+/* Two rings, so that focus shows on a light ground and on a rod. */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px #fff, 0 0 0 7px #fff; border-radius: var(--r); }
+[tabindex="-1"]:focus-visible { outline: 0; box-shadow: none; }
+
+/* Not v-show: it writes a style into the finished pages, and the security rules block that. */
+[hidden] { display: none !important; }
+.wrap { width: 100%; max-width: calc(var(--max) + 2 * var(--side)); margin-inline: auto; padding-inline: var(--side); }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+.soft { color: var(--soft); }
+.small { font-size: var(--t-2); }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: var(--side); top: 0; z-index: 50; padding: 0.75rem 1rem; background: var(--rod-5); font-weight: 700; transform: translateY(-120%); }
+.skip:focus { transform: none; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.625rem 1.25rem; border-radius: var(--r);
+  font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center;
+  background: var(--ink); color: #fff; border: 2px solid var(--ink);
+  transition: background var(--quick), color var(--quick), border-color var(--quick), transform var(--quick);
 }
-.mono { font-family: var(--mono); }
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+.btn:hover { background: var(--ink-2); border-color: var(--ink-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { background: var(--ground-2); border-color: var(--line); color: var(--soft); transform: none; }
+.btn.line { background: transparent; color: var(--ink); }
+.btn.line:hover { background: var(--ink); color: #fff; }
+.btn.slim { min-height: var(--tap); padding: 0.375rem 0.875rem; font-size: var(--t-2); }
+.btn.wide { width: 100%; }
+.on-dark .btn { background: #fff; color: var(--ink); border-color: #fff; }
+.on-dark .btn:hover { background: transparent; color: #fff; }
+.on-dark .btn.line { background: transparent; color: #fff; }
+.on-dark .btn.line:hover { background: #fff; color: var(--ink); }
+
+.link { font-weight: 650; text-decoration-line: underline; min-height: 1.5rem; }
+button.link { padding: 0.125rem 0; }
+button.link:hover { text-decoration-thickness: 2px; }
+
+.field { display: grid; gap: 0.375rem; }
+.field > label, .label { font-weight: 650; font-size: var(--t-2); }
+.input {
+  width: 100%; min-height: 3rem; padding: 0.5rem 0.75rem; border-radius: var(--r);
+  border: 2px solid var(--line-2); background: #fff; transition: border-color var(--quick);
 }
+.input:hover { border-color: var(--soft); }
+.input:focus-visible { border-color: var(--ink); outline-offset: 0; }
+.input::placeholder { color: var(--soft); opacity: 1; }
+.input[aria-invalid="true"] { border-color: var(--bad); }
+select.input { appearance: none; padding-right: 2.25rem; background: #fff url("../art/down.svg") no-repeat right 0.75rem center / 1rem; }
+.hint { font-size: var(--t-2); color: var(--soft); }
+.wrong { font-size: var(--t-2); color: var(--bad); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {
-  /* Delays too: a staggered diagram must show at once, not after a wait. */
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+  *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; animation-delay: 0ms !important; scroll-behavior: auto !important; }
+}
+::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+/* Some pages have a bar at the lower edge. It must not cover messages or the thing that has the focus. */
+html:has([data-foot]) { --foot: 4.5rem; scroll-padding-bottom: 6rem; }
+@media print { .no-print { display: none !important; } }
+
+/* High contrast: the system gives the colours. Drawings must take them by hand, rods keep their own colour,
+   and what is chosen looks like selected text. */
+@media (forced-colors: active) {
+  svg, svg[class*="rod-"], svg [class*="rod-"] { --ink: CanvasText; --on: CanvasText; --soft: CanvasText; --line: GrayText; --line-2: GrayText; }
+  .size .bar { forced-color-adjust: none; }
+  :is(.colours, .sizes, .shoes) label, .kinds button, .thumbs button { border: 1px solid; }
+  :is(a, button, label).on, .units .on, [aria-pressed="true"] { forced-color-adjust: none; background: Highlight !important; color: HighlightText !important; }
+}
+
+/* A finger needs 44 px. The drawing stays as it is; only the part that takes the tap grows. */
+@media (pointer: coarse) {
+  summary { min-height: var(--tap); }
+  .link, .tap, .crumbs a { position: relative; }
+  .link::after, .tap::after, .crumbs a::after { content: ""; position: absolute; inset: -0.625rem -0.375rem; }
 }

@@ -1,0 +1,103 @@
+{
+  "item": 213017,
+  "name": "Two-door wire dog crate",
+  "maker": "Burrow & Bone",
+  "category": "crates-gates",
+  "price": 59,
+  "was": 72,
+  "added": "2025-07-19",
+  "summary": "A folding black wire crate with front and side doors and a removable tray.",
+  "description": "Two doors mean it can sit either way round in a room or car and still open. Each has two slide bolts. A divider lets you shrink the space for a puppy and the tray lifts out to clean. It folds flat with a handle. Bedding in photos is extra.",
+  "highlights": [
+    "Front and side doors",
+    "Divider and tray included",
+    "Folds flat"
+  ],
+  "size": {
+    "w": 91.4,
+    "d": 58.4,
+    "h": 63.5,
+    "kg": 9.77
+  },
+  "photoWidth": 120,
+  "sizeFrom": "bullets",
+  "materials": [
+    "metal",
+    "plastic"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Doors": "2, double slide bolts",
+    "Tray": "Removable composite pan",
+    "Divider": "Included"
+  },
+  "keywords": [
+    "dog cage",
+    "puppy crate",
+    "folding crate",
+    "wire kennel",
+    "training crate"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1c1c1e",
+      "stock": 9,
+      "source": "B00QAVNWSK",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "6c/6c5ca597.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "with a dog lying inside",
+          "source": "6f/6fd154b7.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "with the tray pulled out",
+          "source": "8c/8cbbf0f7.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "detail",
+          "note": "folded flat with its handle",
+          "source": "9e/9ed95122.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Folds in seconds",
+      "text": "We take it to my parents at weekends. One hand on the handle.",
+      "name": "Josie M.",
+      "date": "2026-05-16"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Rattly tray",
+      "text": "A towel under it stopped the noise at night.",
+      "name": "Henrik S.",
+      "date": "2026-09-13"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Measure your dog standing",
+      "text": "Ours is a tall lurcher and his ears touch the top.",
+      "name": "Aoife C.",
+      "date": "2026-07-24"
+    }
+  ]
+}

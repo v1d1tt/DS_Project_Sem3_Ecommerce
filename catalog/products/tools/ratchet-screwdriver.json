@@ -1,0 +1,95 @@
+{
+  "item": 191031,
+  "name": "Ratchet screwdriver",
+  "maker": "store",
+  "category": "hand-tools",
+  "price": 18,
+  "added": "2025-03-26",
+  "summary": "A ratchet driver that keeps its own bits and small sockets inside the handle.",
+  "description": "The handle opens to show the bits and sockets, so nothing rattles loose in a drawer. The collar sets it to drive, undo or stay locked, and the end of the handle spins free in your palm while you keep pressure on the screw.",
+  "highlights": [
+    "Bits and sockets store in the handle",
+    "Ratchets both ways or locks",
+    "Magnetic tip holds the screw"
+  ],
+  "size": {
+    "w": 3.3,
+    "d": 16.8,
+    "h": 3.3,
+    "kg": 0.24
+  },
+  "photoWidth": 16,
+  "materials": [
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 15
+  },
+  "specs": {
+    "Parts": "Driver, 8 bits, 5 sockets, adapter",
+    "Sockets": "{0.6cm} to {1cm}",
+    "Settings": "Forward, reverse, locked"
+  },
+  "keywords": [
+    "multi bit screwdriver",
+    "socket driver",
+    "magnetic driver",
+    "flat pack assembly",
+    "bit set"
+  ],
+  "colours": [
+    {
+      "name": "Black and red",
+      "family": "black",
+      "swatch": "#1a1a1a",
+      "stock": 36,
+      "source": "B07V843VFN",
+      "photos": [
+        {
+          "file": "black-and-red-1",
+          "kind": "main",
+          "source": "d1/d19d1984.jpg"
+        },
+        {
+          "file": "black-and-red-2",
+          "kind": "angle",
+          "note": "open to show the row of bits",
+          "source": "ed/ed781cdf.jpg"
+        },
+        {
+          "file": "black-and-red-3",
+          "kind": "detail",
+          "note": "a flat bit held in the tip",
+          "source": "3a/3a026b0e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lives in the kitchen",
+      "text": "Battery covers, cupboard hinges, the lot. I have not hunted for a bit since.",
+      "name": "Sunita V.",
+      "date": "2026-03-28"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stiff lid",
+      "text": "The bit tray takes a firm thumbnail to open. Ratchet is smooth.",
+      "name": "Marek W.",
+      "date": "2026-08-09"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Short shaft",
+      "text": "Fine in the open. It would not reach a screw at the bottom of a deep hole in my bed frame.",
+      "name": "Lucia B.",
+      "date": "2026-10-15"
+    }
+  ]
+}

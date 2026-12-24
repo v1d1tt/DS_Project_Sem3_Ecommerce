@@ -1,0 +1,162 @@
+{
+  "item": 103036,
+  "name": "Juno open-back chairs, pair",
+  "maker": "store",
+  "category": "dining-chairs",
+  "price": 229,
+  "added": "2025-10-29",
+  "summary": "Two upholstered chairs with a cut-out back and thin black legs.",
+  "description": "The opening in the back gives you a handle for pulling the chair out and keeps the look light round a small table. Each base goes on with four screws. The price is for two chairs.",
+  "highlights": [
+    "Sold as a pair",
+    "Hardwood shell, black metal legs",
+    "Four screws per chair"
+  ],
+  "size": {
+    "w": 47.8,
+    "d": 57.9,
+    "h": 86.1
+  },
+  "photoWidth": 118,
+  "measures": {
+    "Seat height": 47.5
+  },
+  "materials": [
+    "polyester",
+    "hardwood",
+    "metal"
+  ],
+  "attributes": {
+    "seat-height": 47.5
+  },
+  "specs": {
+    "In the box": "2 chairs",
+    "Cover": "Polyester weave",
+    "Legs": "Black metal",
+    "Assembly": "About 15 minutes"
+  },
+  "care": "Vacuum and spot clean with a damp cloth.",
+  "keywords": [
+    "dining chairs",
+    "set of 2 chairs",
+    "kitchen chairs",
+    "red chairs",
+    "open back chair",
+    "desk chair"
+  ],
+  "colours": [
+    {
+      "name": "Cherry red",
+      "family": "red",
+      "swatch": "#8c1f30",
+      "stock": 15,
+      "source": "B075YMJ254",
+      "model": "B075YMJ254",
+      "photos": [
+        {
+          "file": "cherry-red-1",
+          "kind": "main",
+          "source": "82/825982fa.jpg"
+        },
+        {
+          "file": "cherry-red-2",
+          "kind": "scene",
+          "note": "at a wooden table with a carved sideboard behind",
+          "source": "d5/d54bad62.jpg"
+        },
+        {
+          "file": "cherry-red-3",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "71/71747d19.jpg"
+        },
+        {
+          "file": "cherry-red-4",
+          "kind": "detail",
+          "note": "close view of the seat cover",
+          "source": "15/15dd7399.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Olive",
+      "family": "green",
+      "swatch": "#6f6a38",
+      "stock": 6,
+      "source": "B075YMJ25F",
+      "model": "B075YMJ25F",
+      "photos": [
+        {
+          "file": "olive-1",
+          "kind": "main",
+          "source": "d2/d2419e99.jpg"
+        },
+        {
+          "file": "olive-2",
+          "kind": "scene",
+          "note": "at a wooden table with a carved sideboard behind",
+          "source": "83/8301943b.jpg"
+        },
+        {
+          "file": "olive-3",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "83/834e09ca.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Navy",
+      "family": "blue",
+      "swatch": "#232b45",
+      "stock": 4,
+      "source": "B075YP32LQ",
+      "model": "B075YP32LQ",
+      "photos": [
+        {
+          "file": "navy-1",
+          "kind": "main",
+          "source": "2b/2beb6042.jpg"
+        },
+        {
+          "file": "navy-2",
+          "kind": "scene",
+          "note": "at a wooden table with a carved sideboard behind",
+          "source": "57/57c44923.jpg"
+        },
+        {
+          "file": "navy-3",
+          "kind": "detail",
+          "note": "close view of the seat cover",
+          "source": "4a/4abff9be.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Red against white",
+      "text": "We have a white kitchen and these are the only colour in it. Easy to put together.",
+      "name": "Simone L.",
+      "date": "2026-04-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good desk chair too",
+      "text": "One went to the table and one to my desk. Fine for an hour or two of work.",
+      "name": "Pavel H.",
+      "date": "2026-08-28"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Narrow seat",
+      "text": "They look right in our flat. My larger guests choose the bench.",
+      "name": "Chiara F.",
+      "date": "2026-06-23"
+    }
+  ]
+}

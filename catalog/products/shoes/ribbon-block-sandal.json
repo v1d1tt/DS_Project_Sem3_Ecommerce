@@ -1,0 +1,143 @@
+{
+  "item": 164020,
+  "name": "Ribbon block sandal",
+  "maker": "Harbour Lane",
+  "category": "sandals",
+  "price": 72,
+  "was": 89,
+  "added": "2026-07-31",
+  "summary": "A block-heel sandal with three small bows and an ankle tie.",
+  "description": "Three narrow straps, each finished with a bow, and a fourth tie round the ankle that you knot yourself. The square block heel is low enough to stand in all evening. The suede surface comes in a strong sea green or a quiet taupe that disappears into the outfit.",
+  "highlights": [
+    "Ties at the ankle",
+    "Low block heel",
+    "Three bow straps"
+  ],
+  "size": {
+    "w": 8,
+    "d": 25,
+    "h": 13
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Heel height": 5
+  },
+  "materials": [
+    "suede",
+    "leather"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Suede",
+    "Heel": "Block",
+    "Fastening": "Ankle tie"
+  },
+  "care": "Brush the suede. Avoid rain.",
+  "keywords": [
+    "heeled sandals",
+    "bow sandals",
+    "party sandals",
+    "wedding shoes",
+    "strappy sandals",
+    "low heels"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Sea green",
+      "family": "green",
+      "swatch": "#17b3a0",
+      "stock": [
+        17,
+        1,
+        7,
+        15,
+        17,
+        0
+      ],
+      "source": "B0788CBZHL",
+      "photos": [
+        {
+          "file": "sea-green-1",
+          "kind": "main",
+          "source": "34/34c2edae.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "sea-green-2",
+          "kind": "angle",
+          "note": "seen from the other side",
+          "source": "e5/e5c43293.jpg"
+        },
+        {
+          "file": "sea-green-3",
+          "kind": "detail",
+          "note": "block heel seen from behind",
+          "source": "8a/8a31112a.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dove",
+      "family": "beige",
+      "swatch": "#b59a76",
+      "stock": [
+        10,
+        13,
+        18,
+        14,
+        10,
+        2
+      ],
+      "source": "B0788C71CQ",
+      "photos": [
+        {
+          "file": "dove-1",
+          "kind": "main",
+          "source": "9e/9e5547ab.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "dove-2",
+          "kind": "angle",
+          "note": "seen from the other side",
+          "source": "51/51c325b3.jpg"
+        },
+        {
+          "file": "dove-3",
+          "kind": "detail",
+          "note": "block heel seen from behind",
+          "source": "ff/ffc5da45.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Danced in them",
+      "text": "The low heel is the reason. Bows stayed tied all night.",
+      "name": "Paola G.",
+      "date": "2026-09-13"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Tying takes a minute",
+      "text": "Pretty and stable. Not the pair to put on in a hurry.",
+      "name": "Sara L.",
+      "date": "2026-06-05"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Straps dig in",
+      "text": "The front strap marked my little toe on a hot day.",
+      "name": "Divya N.",
+      "date": "2026-08-02"
+    }
+  ]
+}

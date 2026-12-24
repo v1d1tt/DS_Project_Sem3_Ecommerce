@@ -1,0 +1,25 @@
+name: A wrong product fact
+description: A size, weight, material, colour or photo of a product is wrong
+body:
+  - type: markdown
+    attributes:
+      value: Names, prices, stock and reviews are made up for this demo store. Sizes, weights, materials and photos should fit the thing in the photo.
+  - type: input
+    id: address
+    attributes:
+      label: Address of the product page
+      placeholder: https://yardstick-store.vercel.app/p/acorn-wall-sconce
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What is right, and how do you know
+    validations:
+      required: true

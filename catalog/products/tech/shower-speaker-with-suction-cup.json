@@ -1,0 +1,128 @@
+{
+  "item": 151035,
+  "name": "Shower speaker with suction cup",
+  "maker": "Voltry",
+  "category": "audio",
+  "price": 19,
+  "added": "2025-11-03",
+  "summary": "A small round wireless speaker that sticks to tiles or clips to a strap.",
+  "description": "Large raised buttons for power, volume and play can be found with wet fingers. It comes with a suction cup for smooth tiles and a clip for a bag strap, and there is a built-in microphone for calls. The maker calls it water resistant for splashes and humidity, so keep it out of the bath itself.",
+  "highlights": [
+    "Suction cup and clip included",
+    "Built-in microphone",
+    "Splash resistant"
+  ],
+  "size": {
+    "w": 9,
+    "d": 4.1,
+    "h": 10.1,
+    "kg": 0.2
+  },
+  "materials": [
+    "plastic",
+    "rubber"
+  ],
+  "attributes": {
+    "connection": "wireless"
+  },
+  "specs": {
+    "Connection": "Wireless",
+    "Driver": "5 W mono",
+    "Battery": "Up to 4 hours",
+    "Charging": "Micro USB"
+  },
+  "keywords": [
+    "shower speaker",
+    "bathroom speaker",
+    "bluetooth speaker",
+    "small speaker",
+    "suction speaker"
+  ],
+  "colours": [
+    {
+      "name": "Sky blue",
+      "family": "blue",
+      "swatch": "#86c0ea",
+      "stock": 15,
+      "source": "B07RT6B1GN",
+      "photos": [
+        {
+          "file": "sky-blue-1",
+          "kind": "main",
+          "source": "ef/ef279290.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "sky-blue-2",
+          "kind": "scene",
+          "note": "stuck to a tiled wall beside a shower head",
+          "source": "ce/ce025a6e.jpg"
+        },
+        {
+          "file": "sky-blue-3",
+          "kind": "detail",
+          "note": "with cable, clip and suction cup",
+          "source": "70/70ba44ed.jpg"
+        },
+        {
+          "file": "sky-blue-4",
+          "kind": "detail",
+          "note": "the clip through the top loop",
+          "source": "13/13951a70.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#2b2b2e",
+      "stock": 32,
+      "source": "B07RS44LV9",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "90/90fb9ea0.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "stuck to a tiled wall beside a shower head",
+          "source": "ae/aefb5c32.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "detail",
+          "note": "with cable, clip and suction cup",
+          "source": "b3/b3ebba6f.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Stays on the tile",
+      "text": "Held for weeks on a glazed tile. It slid down the textured one.",
+      "name": "Owen M.",
+      "date": "2026-09-21"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Small sound",
+      "text": "Fine for a podcast. Music over running water gets thin.",
+      "name": "Keiko T.",
+      "date": "2026-03-30"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Good little thing",
+      "text": "Buttons are easy to hit with soap on your hands. The blue is a soft one.",
+      "name": "Bea L.",
+      "date": "2026-12-03"
+    }
+  ]
+}

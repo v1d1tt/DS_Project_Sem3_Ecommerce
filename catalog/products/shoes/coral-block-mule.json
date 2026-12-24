@@ -1,0 +1,108 @@
+{
+  "item": 164038,
+  "name": "Coral block mule",
+  "maker": "Cobbe",
+  "category": "sandals",
+  "price": 39,
+  "added": "2025-03-23",
+  "summary": "A backless orange sandal with one wide band and a chunky low heel.",
+  "description": "Step in and go. A single broad band holds the front of the foot and there is nothing at the back, so it works best for short outings and level ground. The colour does a lot with white, denim and black. The square heel is steady for its height.",
+  "highlights": [
+    "One wide band",
+    "Open back",
+    "Block heel"
+  ],
+  "size": {
+    "w": 8,
+    "d": 25,
+    "h": 10
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Heel height": 5
+  },
+  "materials": [
+    "synthetic",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Suede look",
+    "Heel": "Block",
+    "Fit": "Wide"
+  },
+  "care": "Brush gently. Dab marks with a dry cloth.",
+  "keywords": [
+    "mules",
+    "slide sandals",
+    "wide fit sandals",
+    "orange shoes",
+    "low heel sandals",
+    "slip on"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Coral orange",
+      "family": "orange",
+      "swatch": "#e2420f",
+      "stock": [
+        18,
+        17,
+        4,
+        20,
+        9,
+        10
+      ],
+      "source": "B07PDZW3SN",
+      "photos": [
+        {
+          "file": "coral-orange-1",
+          "kind": "main",
+          "source": "1c/1cd102d7.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "coral-orange-2",
+          "kind": "scene",
+          "note": "worn with pale straight jeans",
+          "source": "47/47a860cc.jpg"
+        },
+        {
+          "file": "coral-orange-3",
+          "kind": "angle",
+          "note": "as a pair, seen from behind",
+          "source": "6a/6ab80c7d.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Wide feet, happy",
+      "text": "The band does not cut in. First mules that fit me properly.",
+      "name": "Bisi A.",
+      "date": "2026-06-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Bright",
+      "text": "Very orange and very good with jeans. Clack on tile floors.",
+      "name": "Jess Q.",
+      "date": "2026-07-28"
+    },
+    {
+      "stars": 2,
+      "fit": "larger",
+      "title": "Kept slipping off",
+      "text": "My heel slid sideways on the stairs. Backless shoes are not for me.",
+      "name": "Irena S.",
+      "date": "2026-04-19"
+    }
+  ]
+}

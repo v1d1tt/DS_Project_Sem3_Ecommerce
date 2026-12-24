@@ -1,445 +1,338 @@
-//! The order desk: waiting orders in a binary min-heap, served orders on a stack.
-//!
-//! The heap key is `(0 for express or 1 for standard, sequence number)`, so an
-//! express order always leaves first and orders of the same kind leave oldest
-//! first. Serving an order pushes it on the served stack; putting it back pops
-//! the stack and pushes the order into the heap with its original key.
-//!
-//! A sorted list is kept beside the heap only to count what the naive way
-//! would cost (insert in order, take from the front).
+//! Orders: the table of steps, the promise and the checks before an order.
 
-use serde::Serialize;
+use crate::catalog::{MAX_PRICE, MOST_PER_LINE};
+use crate::types::{Address, Cart, Line, Order, Step, StepTime};
 
-use crate::heap::MinHeap;
-use crate::history::Stack;
-use crate::trace::{Count, Tracer};
+/// The number of the first order of a visitor. The made-up orders of the desk are
+/// below it.
+pub const FIRST_NUMBER: u32 = 10_482;
+/// Numbers have five digits.
+pub const LAST_NUMBER: u32 = 99_999;
 
-/// Most orders waiting in the queue at once.
-pub const MAX_WAITING: usize = 500;
-/// Most simulated shoppers in one `simulate` event.
-pub const MAX_SIMULATE: u32 = 20;
-/// Most orders kept on the served stack. Past it the oldest served order
-/// leaves the stack for good and can no longer be put back.
-pub const MAX_SERVED: usize = 100;
+/// No order costs this much: twenty of everything at the highest price is less. A
+/// page cannot hold whole numbers from 2^53 on.
+const MOST_TOTAL: u64 = 100_000_000_000_000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Source {
-    Visitor,
-    Simulated,
+/// Milliseconds of a day.
+pub const DAY: i64 = 86_400_000;
+/// Times outside 2000 to 2100 are a mistake.
+const TIMES: std::ops::Range<i64> = 946_684_800_000..4_102_444_800_000;
+
+/// The table: where an order can go from here.
+pub fn next_steps(from: Step) -> &'static [Step] {
+    match from {
+        Step::Placed => &[Step::Packed, Step::Cancelled],
+        Step::Packed => &[Step::Sent, Step::Cancelled],
+        Step::Sent => &[Step::Arriving],
+        Step::Arriving => &[Step::Delivered],
+        Step::Delivered => &[Step::ReturnAsked],
+        Step::ReturnAsked => &[Step::Returned, Step::Delivered],
+        Step::Cancelled | Step::Returned => &[],
+    }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
-pub struct OrderLine {
-    pub book: u32,
-    pub qty: u32,
+fn step_name(step: Step) -> &'static str {
+    match step {
+        Step::Placed => "placed",
+        Step::Packed => "packed",
+        Step::Sent => "sent",
+        Step::Arriving => "arriving",
+        Step::Delivered => "delivered",
+        Step::Cancelled => "cancelled",
+        Step::ReturnAsked => "return asked",
+        Step::Returned => "returned",
+    }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Order {
-    /// Global, increasing, starts at 1.
-    pub seq: u32,
-    pub lines: Vec<OrderLine>,
-    pub total_cents: u32,
-    pub express: bool,
-    pub source: Source,
-    /// The number in "Simulated shopper N"; 0 for the visitor.
-    pub shopper: u32,
+/// Is this a time that a page can mean?
+pub fn check_time(at: i64) -> Result<i64, String> {
+    if TIMES.contains(&at) {
+        Ok(at)
+    } else {
+        Err("The clock of this device looks wrong. Set the date and try again.".into())
+    }
+}
+
+/// Pull a time into the possible years.
+pub fn sane_time(at: i64) -> i64 {
+    at.clamp(TIMES.start, TIMES.end - 1)
+}
+
+/// The day that is `days` working days after `at`, as the start of that day in
+/// UTC. Saturday and Sunday do not count.
+pub fn working_day(at: i64, days: u32) -> i64 {
+    let mut day = at.div_euclid(DAY);
+    // No delivery takes a year.
+    let mut left = days.min(365);
+    while left > 0 {
+        day += 1;
+        left -= u32::from(is_workday(day));
+    }
+    day * DAY
+}
+
+/// 1 January 1970, day 0, was a Thursday.
+fn is_workday(day: i64) -> bool {
+    (day + 3).rem_euclid(7) < 5
+}
+
+/// Is this an email address, roughly: one @ and a dot after it?
+fn is_email(text: &str) -> bool {
+    let Some((name, host)) = text.split_once('@') else {
+        return false;
+    };
+    let dot = host.rfind('.').is_some_and(|i| i > 0 && i + 1 < host.len());
+    !name.is_empty() && dot && !host.contains('@') && !text.contains(char::is_whitespace)
+}
+
+/// Refuse a text that is much longer than what it is for.
+pub fn check_length(what: &str, text: &str, most: usize) -> Result<(), String> {
+    match text.trim().chars().count() {
+        n if n > most => Err(format!(
+            "{what} is too long. Use {most} characters or fewer."
+        )),
+        _ => Ok(()),
+    }
+}
+
+/// Can we send something to this person? One sentence for each missing thing.
+pub fn check_address(address: &Address, email: &str) -> Result<(), String> {
+    let needed = [
+        (&address.name, "Enter your full name."),
+        (&address.line1, "Enter your street and house number."),
+        (&address.city, "Enter your city."),
+        (&address.postcode, "Enter your postcode."),
+        (&address.country, "Choose your country."),
+    ];
+    for (value, sentence) in needed {
+        if value.trim().is_empty() {
+            return Err(sentence.into());
+        }
+    }
+    if email.trim().is_empty() {
+        return Err("Enter your email address.".into());
+    }
+    if !is_email(email.trim()) {
+        return Err("Enter a complete email address, for example kim@example.com.".into());
+    }
+    let short = [
+        ("Your name", &address.name),
+        ("Your street", &address.line1),
+        ("The second line of your address", &address.line2),
+        ("Your city", &address.city),
+        ("Your region", &address.region),
+        ("Your postcode", &address.postcode),
+        ("Your country", &address.country),
+    ];
+    for (what, text) in short {
+        check_length(what, text, 100)?;
+    }
+    check_length("Your email address", email, 254)
+}
+
+/// "Y-10482" to 10482.
+pub fn number_of(text: &str) -> Option<u32> {
+    let digits = text.strip_prefix("Y-")?;
+    let fine = digits.len() == 5 && digits.bytes().all(|b| b.is_ascii_digit());
+    digits.parse().ok().filter(|_| fine)
 }
 
 impl Order {
-    /// Who placed it, as the desk shows it.
-    pub fn label(&self) -> String {
-        match self.source {
-            Source::Visitor => "You".to_string(),
-            Source::Simulated => format!("Simulated shopper {}", self.shopper),
+    /// A new order for what can be sold in a cart. None when there is no way to
+    /// deliver it.
+    pub(crate) fn new(number: u32, at: i64, cart: Cart) -> Option<Self> {
+        let delivery = cart.delivery.into_iter().find(|d| d.on)?;
+        Some(Self {
+            number: format!("Y-{number}"),
+            at,
+            step: Step::Placed,
+            steps: vec![StepTime {
+                step: Step::Placed,
+                at,
+            }],
+            next: Vec::new(),
+            lines: cart.lines.into_iter().filter(|l| l.qty > 0).collect(),
+            list_total: cart.list_total,
+            subtotal: cart.subtotal,
+            // A code that did nothing does not belong on the bill.
+            promo: cart.promo.filter(|_| cart.promo_problem.is_none()),
+            delivery_price: cart.delivery_price,
+            total: cart.total,
+            promise: delivery.days.map(|days| working_day(at, days)),
+            delivery,
+            email: String::new(),
+            address: Address::default(),
+            note: String::new(),
+            can_cancel: false,
+            can_return: false,
+            return_until: None,
+            sample: false,
+        })
+    }
+
+    /// Could this order have been made here? A saved text can hold anything, and
+    /// the sums of the desk trust the numbers of an order.
+    pub(crate) fn is_sound(&self) -> bool {
+        let number = number_of(&self.number);
+        let known = number.is_some_and(|n| (n < FIRST_NUMBER) == self.sample);
+        let begins = self.steps.first().is_some_and(|s| s.step == Step::Placed);
+        let follows = self
+            .steps
+            .windows(2)
+            .all(|w| next_steps(w[0].step).contains(&w[1].step) && w[0].at <= w[1].at);
+        let mut times = self.steps.iter().map(|s| s.at).chain(self.promise);
+        let lines = self.lines.iter().all(|l| {
+            (1..=MOST_PER_LINE).contains(&l.qty)
+                && l.price <= MAX_PRICE
+                && l.total == u64::from(l.price) * u64::from(l.qty)
+        });
+        let subtotal: u64 = self.lines.iter().map(|l| l.total).sum();
+        let list = |l: &Line| u64::from(l.was.unwrap_or(l.price)) * u64::from(l.qty);
+        let list_total: u64 = self.lines.iter().map(list).sum();
+        let off = self.promo.as_ref().map_or(0, |p| p.amount);
+        known
+            && begins
+            && follows
+            && TIMES.contains(&self.at)
+            && times.all(|t| TIMES.contains(&t))
+            && !self.lines.is_empty()
+            && lines
+            && self.subtotal == subtotal
+            && self.list_total == list_total
+            && list_total.max(subtotal) < MOST_TOTAL
+            && off <= subtotal
+            && self.total == subtotal - off + u64::from(self.delivery_price)
+    }
+
+    /// The step it is at.
+    pub(crate) fn last(&self) -> Step {
+        self.steps.last().map_or(Step::Placed, |s| s.step)
+    }
+
+    /// The last moment for a return.
+    fn returns_until(&self, returns_days: u32) -> Option<i64> {
+        let delivered = self.steps.iter().find(|s| s.step == Step::Delivered)?;
+        Some(delivered.at + i64::from(returns_days) * DAY)
+    }
+
+    /// Fill in what follows from the steps and the time.
+    pub(crate) fn refresh(&mut self, now: i64, returns_days: u32) {
+        self.step = self.last();
+        self.return_until = self.returns_until(returns_days);
+        let late = self.return_until.is_some_and(|end| now > end);
+        self.next = next_steps(self.step).to_vec();
+        self.next.retain(|s| *s != Step::ReturnAsked || !late);
+        self.can_cancel = self.next.contains(&Step::Cancelled);
+        self.can_return = self.next.contains(&Step::ReturnAsked);
+    }
+
+    /// Take a step, if the table allows it.
+    pub(crate) fn go(&mut self, to: Step, at: i64, returns_days: u32) -> Result<(), String> {
+        let from = self.last();
+        if !next_steps(from).contains(&to) {
+            return Err(format!(
+                "This order is \u{201c}{}\u{201d}. It cannot become \u{201c}{}\u{201d}.",
+                step_name(from),
+                step_name(to)
+            ));
         }
-    }
-}
-
-/// An order before it has a number.
-#[derive(Debug, Clone)]
-pub struct Draft {
-    pub lines: Vec<OrderLine>,
-    pub total_cents: u32,
-    pub express: bool,
-    pub source: Source,
-}
-
-type Key = (u8, u32);
-
-fn key(order: &Order) -> Key {
-    (if order.express { 0 } else { 1 }, order.seq)
-}
-
-/// A sorted `Vec` that counts the work of keeping it sorted: the naive queue.
-#[derive(Debug, Clone, Default)]
-struct SortedList {
-    items: Vec<Key>,
-}
-
-impl SortedList {
-    /// Scan from the front for the place, then shift everything after it.
-    fn insert(&mut self, k: Key, count: &mut Count) {
-        let mut pos = self.items.len();
-        for (i, item) in self.items.iter().enumerate() {
-            count.step(i as u32, "compare", String::new);
-            if *item > k {
-                pos = i;
-                break;
-            }
+        let end = self.returns_until(returns_days);
+        if to == Step::ReturnAsked && end.is_some_and(|end| at > end) {
+            return Err(format!(
+                "You can return an order within {returns_days} days of delivery."
+            ));
         }
-        for i in pos..self.items.len() {
-            count.step(i as u32, "shift", String::new);
-        }
-        self.items.insert(pos, k);
+        // A clock that was set back does not turn the story around.
+        let at = self.steps.last().map_or(at, |s| s.at.max(at));
+        self.steps.push(StepTime { step: to, at });
+        self.refresh(at, returns_days);
+        Ok(())
     }
 
-    /// Take the front and shift the rest down one place.
-    fn pop_front(&mut self, count: &mut Count) -> Option<Key> {
-        if self.items.is_empty() {
-            return None;
-        }
-        count.step(0, "take", String::new);
-        for i in 1..self.items.len() {
-            count.step(i as u32, "shift", String::new);
-        }
-        Some(self.items.remove(0))
-    }
-}
-
-/// Every order ever placed (never deleted), the waiting heap and the served stack.
-#[derive(Debug, Clone, Default)]
-pub struct OrderQueue {
-    /// `orders[seq - 1]` is the order with that number.
-    orders: Vec<Order>,
-    heap: MinHeap<Key>,
-    served: Stack<u32>,
-    naive: SortedList,
-    naive_count: Count,
-    simulated: u32,
-}
-
-impl OrderQueue {
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    /// Number of orders waiting.
-    pub fn waiting_len(&self) -> usize {
-        self.heap.len()
-    }
-
-    /// The number the next order will get.
-    pub fn next_seq(&self) -> u32 {
-        self.orders.len() as u32 + 1
-    }
-
-    /// Room for `count` more waiting orders?
-    pub fn check_room(&self, count: usize) -> Result<(), String> {
-        if self.heap.len() + count > MAX_WAITING {
-            Err(format!(
-                "the desk holds at most {MAX_WAITING} waiting orders; serve some first"
-            ))
-        } else {
-            Ok(())
-        }
-    }
-
-    /// Add an order to the heap. Steps are the heap's: "place", "compare", "swap".
-    pub fn place(&mut self, draft: Draft, tracer: &mut impl Tracer) -> Result<u32, String> {
-        self.check_room(1)?;
-        let shopper = if draft.source == Source::Simulated {
-            self.simulated += 1;
-            self.simulated
-        } else {
-            0
-        };
-        let order = Order {
-            seq: self.next_seq(),
-            lines: draft.lines,
-            total_cents: draft.total_cents,
-            express: draft.express,
-            source: draft.source,
-            shopper,
-        };
-        let seq = order.seq;
-        let k = key(&order);
-        self.orders.push(order);
-        self.heap.push(k, tracer);
-        self.naive.insert(k, &mut self.naive_count);
-        Ok(seq)
-    }
-
-    /// Take the next order off the heap and put it on the served stack.
-    /// Steps: the heap's, then "stack-push", then "stack-forget" if the stack
-    /// went past [`MAX_SERVED`].
-    pub fn serve(&mut self, tracer: &mut impl Tracer) -> Option<u32> {
-        let (_, seq) = self.heap.pop(tracer)?;
-        self.naive.pop_front(&mut self.naive_count);
-        let slot = self.served.len();
-        self.served.push(seq);
-        tracer.step(slot as u32, "stack-push", || format!("served #{slot}"));
-        if self.served.len() > MAX_SERVED {
-            self.served.drop_bottom();
-            tracer.step(0, "stack-forget", || format!("keeps {MAX_SERVED}"));
-        }
-        Some(seq)
-    }
-
-    /// Number of orders on the served stack.
-    pub fn served_len(&self) -> usize {
-        self.served.len()
-    }
-
-    /// Pop the last served order and push it back into the heap with its original key.
-    /// Steps: "stack-pop", then the heap's.
-    /// `Ok(None)` when nothing was served; an error when the heap is full.
-    pub fn put_back(&mut self, tracer: &mut impl Tracer) -> Result<Option<u32>, String> {
-        if self.served.is_empty() {
-            return Ok(None);
-        }
-        self.check_room(1)?;
-        let Some(seq) = self.served.pop() else {
-            return Ok(None);
-        };
-        let slot = self.served.len();
-        tracer.step(slot as u32, "stack-pop", || format!("served #{slot}"));
-        let k = key(&self.orders[seq as usize - 1]);
-        self.heap.push(k, tracer);
-        self.naive.insert(k, &mut self.naive_count);
-        Ok(Some(seq))
-    }
-
-    pub fn order(&self, seq: u32) -> Option<&Order> {
-        self.orders.get(seq.checked_sub(1)? as usize)
-    }
-
-    /// Every order ever placed, oldest first.
-    pub fn all(&self) -> &[Order] {
-        &self.orders
-    }
-
-    /// Waiting order numbers in the order they will be served.
-    pub fn waiting(&self) -> Vec<u32> {
-        self.heap
-            .clone()
-            .into_sorted_vec()
-            .into_iter()
-            .map(|(_, seq)| seq)
-            .collect()
-    }
-
-    /// Waiting order numbers in heap (array) order, for the diagram.
-    pub fn heap_slots(&self) -> Vec<u32> {
-        self.heap.as_slice().iter().map(|&(_, seq)| seq).collect()
-    }
-
-    /// Served order numbers, newest first.
-    pub fn served(&self) -> Vec<u32> {
-        self.served.iter().copied().collect()
-    }
-
-    /// Steps the naive sorted list has needed so far (a running total).
-    pub fn naive_total(&self) -> u64 {
-        self.naive_count.0
+    /// Did the things leave the store for good?
+    pub(crate) fn is_sold(&self) -> bool {
+        !matches!(self.last(), Step::Cancelled | Step::Returned)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::trace::Trace;
     use proptest::prelude::*;
-    use std::cmp::Reverse;
-    use std::collections::BinaryHeap;
 
-    fn draft(express: bool) -> Draft {
-        Draft {
-            lines: vec![OrderLine { book: 0, qty: 1 }],
-            total_cents: 100,
-            express,
-            source: Source::Visitor,
+    const STEPS: [Step; 8] = [
+        Step::Placed,
+        Step::Packed,
+        Step::Sent,
+        Step::Arriving,
+        Step::Delivered,
+        Step::Cancelled,
+        Step::ReturnAsked,
+        Step::Returned,
+    ];
+
+    #[test]
+    fn the_table_allows_exactly_these_pairs() {
+        use Step::*;
+        let allowed = [
+            (Placed, Packed),
+            (Placed, Cancelled),
+            (Packed, Sent),
+            (Packed, Cancelled),
+            (Sent, Arriving),
+            (Arriving, Delivered),
+            (Delivered, ReturnAsked),
+            (ReturnAsked, Returned),
+            (ReturnAsked, Delivered),
+        ];
+        for from in STEPS {
+            for to in STEPS {
+                let want = allowed.contains(&(from, to));
+                assert_eq!(next_steps(from).contains(&to), want, "{from:?} to {to:?}");
+            }
         }
     }
 
-    fn place(q: &mut OrderQueue, express: bool) -> u32 {
-        q.place(draft(express), &mut Count::default()).unwrap()
-    }
-
     #[test]
-    fn express_first_then_oldest_first() {
-        let mut q = OrderQueue::new();
-        let a = place(&mut q, false);
-        let b = place(&mut q, false);
-        let c = place(&mut q, true);
-        let d = place(&mut q, false);
-        let e = place(&mut q, true);
-        assert_eq!(q.waiting(), [c, e, a, b, d]);
-        let mut served = Vec::new();
-        while let Some(s) = q.serve(&mut Count::default()) {
-            served.push(s);
+    fn checks_email() {
+        for good in ["a@b.co", "first.last+tag@mail.example.com"] {
+            assert!(is_email(good), "{good}");
         }
-        assert_eq!(served, [c, e, a, b, d]);
-        assert_eq!(q.served(), [d, b, a, e, c]);
-    }
-
-    #[test]
-    fn put_back_keeps_the_original_key() {
-        let mut q = OrderQueue::new();
-        let c = &mut Count::default();
-        let a = place(&mut q, false);
-        let b = place(&mut q, false);
-        assert_eq!(q.serve(c), Some(a));
-        let e = place(&mut q, true);
-        assert_eq!(q.serve(c), Some(e));
-        assert_eq!(q.serve(c), Some(b));
-        // Served stack, newest first: b, e, a.
-        assert_eq!(q.put_back(c), Ok(Some(b)));
-        assert_eq!(q.put_back(c), Ok(Some(e)));
-        assert_eq!(q.waiting(), [e, b]);
-        assert_eq!(q.put_back(c), Ok(Some(a)));
-        assert_eq!(q.waiting(), [e, a, b]);
-        assert_eq!(q.put_back(c), Ok(None));
-    }
-
-    #[test]
-    fn empty_queue_serves_nothing_and_traces_nothing() {
-        let mut q = OrderQueue::new();
-        let mut t = Trace::new("heap", "serve");
-        assert_eq!(q.serve(&mut t), None);
-        assert_eq!(q.put_back(&mut t), Ok(None));
-        assert!(t.is_empty());
-    }
-
-    #[test]
-    fn serve_and_put_back_trace_both_structures() {
-        let mut q = OrderQueue::new();
-        place(&mut q, false);
-        let mut t = Trace::new("heap", "serve");
-        q.serve(&mut t);
-        assert_eq!(t.actions(), ["take-root", "stack-push"]);
-        let mut t = Trace::new("heap", "put back");
-        q.put_back(&mut t).unwrap();
-        assert_eq!(t.actions(), ["stack-pop", "place"]);
-    }
-
-    #[test]
-    fn the_queue_is_capped() {
-        let mut q = OrderQueue::new();
-        for _ in 0..MAX_WAITING {
-            place(&mut q, false);
+        for bad in [
+            "", "a", "a@b", "@b.co", "a@.co", "a@b.", "a@@b.co", "a@b@c.co", "a b@c.co",
+        ] {
+            assert!(!is_email(bad), "{bad}");
         }
-        assert!(q.place(draft(true), &mut Count::default()).is_err());
-        assert!(q.check_room(1).is_err());
-        assert_eq!(q.waiting_len(), MAX_WAITING);
-        // Serving makes room; putting it back into a full queue is refused.
-        let first = q.serve(&mut Count::default()).unwrap();
-        place(&mut q, false);
-        assert!(q.put_back(&mut Count::default()).is_err());
-        assert_eq!(q.served(), [first]);
-        assert_eq!(q.waiting_len(), MAX_WAITING);
     }
 
     #[test]
-    fn the_served_stack_keeps_the_newest_100() {
-        let mut q = OrderQueue::new();
-        for _ in 0..150 {
-            place(&mut q, false);
+    fn reads_numbers() {
+        assert_eq!(number_of("Y-10482"), Some(10_482));
+        for bad in [
+            "", "Y-", "Y-1048", "Y-104822", "Y-+1048", "X-10482", "y-10482",
+        ] {
+            assert_eq!(number_of(bad), None, "{bad}");
         }
-        for _ in 0..150 {
-            q.serve(&mut Count::default());
-        }
-        let served = q.served();
-        assert_eq!(served.len(), MAX_SERVED);
-        assert_eq!((served[0], served[MAX_SERVED - 1]), (150, 51));
-        for _ in 0..MAX_SERVED {
-            assert!(q.put_back(&mut Count::default()).unwrap().is_some());
-        }
-        assert_eq!(q.put_back(&mut Count::default()), Ok(None));
-        assert_eq!(q.waiting_len(), MAX_SERVED);
     }
 
     #[test]
-    fn the_naive_list_costs_more_than_the_heap() {
-        let mut q = OrderQueue::new();
-        let mut heap_steps = Count::default();
-        for i in 0..200u32 {
-            // Newest express first is the worst case for a list kept in order.
-            q.place(draft(i % 3 == 0), &mut heap_steps).unwrap();
-        }
-        assert!(
-            q.naive_total() > heap_steps.0,
-            "{} vs {}",
-            q.naive_total(),
-            heap_steps.0
-        );
-    }
-
-    /// One step of the property test.
-    #[derive(Debug, Clone)]
-    enum Op {
-        Place(bool),
-        Serve,
-        PutBack,
+    fn a_weekend_does_not_count() {
+        // 1 January 2027 is a Friday.
+        let friday = 1_798_761_600_000;
+        let days = |from: i64, n| (working_day(friday + from * DAY + 5, n) - friday) / DAY;
+        assert_eq!([days(0, 0), days(0, 1), days(0, 5)], [0, 3, 7]);
+        assert_eq!([days(1, 1), days(2, 1), days(3, 1)], [3, 3, 4]);
+        assert_eq!([days(-1, 2), days(1, 5), days(0, 10)], [3, 7, 14]);
     }
 
     proptest! {
+        /// The reference counts the working days in between.
         #[test]
-        fn matches_std_binary_heap_with_a_served_stack(
-            ops in prop::collection::vec(
-                prop_oneof![
-                    4 => any::<bool>().prop_map(Op::Place),
-                    3 => Just(Op::Serve),
-                    2 => Just(Op::PutBack),
-                ],
-                0..300,
-            )
-        ) {
-            let mut q = OrderQueue::new();
-            let mut reference: BinaryHeap<Reverse<(u8, u32)>> = BinaryHeap::new();
-            let mut stack: Vec<(u8, u32)> = Vec::new();
-            let mut next = 1u32;
-            for op in ops {
-                match op {
-                    Op::Place(express) => {
-                        let k = (if express { 0 } else { 1 }, next);
-                        let got = q.place(draft(express), &mut Count::default());
-                        if reference.len() >= MAX_WAITING {
-                            prop_assert!(got.is_err());
-                        } else {
-                            prop_assert_eq!(got, Ok(next));
-                            reference.push(Reverse(k));
-                            next += 1;
-                        }
-                    }
-                    Op::Serve => {
-                        let want = reference.pop().map(|r| r.0);
-                        if let Some(k) = want {
-                            stack.push(k);
-                            if stack.len() > MAX_SERVED {
-                                stack.remove(0);
-                            }
-                        }
-                        prop_assert_eq!(q.serve(&mut Count::default()), want.map(|k| k.1));
-                    }
-                    Op::PutBack => {
-                        // The queue has room in these runs; the cap is covered by its own test.
-                        let want = stack.pop();
-                        if let Some(k) = want {
-                            reference.push(Reverse(k));
-                        }
-                        prop_assert_eq!(q.put_back(&mut Count::default()), Ok(want.map(|k| k.1)));
-                    }
-                }
-                prop_assert_eq!(q.waiting_len(), reference.len());
-                prop_assert_eq!(q.served(), stack.iter().rev().map(|k| k.1).collect::<Vec<_>>());
-                let sorted: Vec<u32> = reference.clone().into_sorted_vec().into_iter().rev().map(|r| r.0.1).collect();
-                prop_assert_eq!(q.waiting(), sorted);
-                // The naive list holds the same keys in the same order.
-                let naive: Vec<u32> = q.naive.items.iter().map(|k| k.1).collect();
-                prop_assert_eq!(naive, q.waiting());
-            }
+        fn a_promise_is_a_workday_that_many_workdays_later(at in TIMES, days in 1u32..60) {
+            let (first, last) = (at.div_euclid(DAY), working_day(at, days) / DAY);
+            prop_assert!(is_workday(last));
+            let between = (first + 1..=last).filter(|d| is_workday(*d)).count();
+            prop_assert_eq!(between, days as usize);
         }
     }
 }

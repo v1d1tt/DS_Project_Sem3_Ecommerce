@@ -1,0 +1,109 @@
+{
+  "item": 108019,
+  "name": "Hexa mango bar cabinet",
+  "maker": "Osterby",
+  "category": "storage-shelving",
+  "price": 399,
+  "added": "2026-04-05",
+  "summary": "A two door mango wood cabinet with a honeycomb relief on the front.",
+  "description": "The doors are covered in small raised hexagons that catch light differently all day. Inside, one side holds wine bottles and the other has shelves for glasses. It stands on splayed legs and also serves as a hall cabinet.",
+  "highlights": [
+    "Bottle storage and glass shelves",
+    "Mango wood",
+    "Assembly takes 15 minutes or less"
+  ],
+  "size": {
+    "w": 76.9,
+    "d": 46.9,
+    "h": 88.9,
+    "kg": 37.5
+  },
+  "sizeFrom": "bullets",
+  "materials": [
+    "wood",
+    "hardwood",
+    "metal"
+  ],
+  "specs": {
+    "Material": "Mango wood",
+    "Finish": "Honey grey",
+    "Inside": "Bottle storage and shelves",
+    "Assembly": "15 minutes or less"
+  },
+  "care": "Clean with a soft damp cloth and dry. Keep away from heaters.",
+  "keywords": [
+    "cabinet",
+    "drinks cabinet",
+    "bar cupboard",
+    "sideboard",
+    "wine storage",
+    "mid century cabinet"
+  ],
+  "colours": [
+    {
+      "name": "Honey mango",
+      "family": "brown",
+      "swatch": "#a5612f",
+      "stock": 10,
+      "source": "B07HSGCNGT",
+      "model": "B07HSGCNGT",
+      "photos": [
+        {
+          "file": "honey-mango-1",
+          "kind": "main",
+          "source": "c3/c363df8c.jpg"
+        },
+        {
+          "file": "honey-mango-2",
+          "kind": "scene",
+          "note": "against a white brick wall with bottles on top",
+          "source": "7f/7f8602ef.jpg"
+        },
+        {
+          "file": "honey-mango-3",
+          "kind": "angle",
+          "note": "with one door open",
+          "source": "55/553cfd7e.jpg"
+        },
+        {
+          "file": "honey-mango-4",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "bc/bc8d8c38.jpg"
+        },
+        {
+          "file": "honey-mango-5",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "67/67cbe8fd.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The doors get comments",
+      "text": "People touch them. It hides the bottles and the good glasses in one go.",
+      "name": "Serge L.",
+      "date": "2026-06-07"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Doors needed adjusting",
+      "text": "One sat a little low. A turn of the hinge screw fixed it.",
+      "name": "Adwoa K.",
+      "date": "2026-09-19"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Deeper than a shelf unit",
+      "text": "It sticks out into our hallway more than I expected. Fine in the dining room.",
+      "name": "Bettina R.",
+      "date": "2026-04-28"
+    }
+  ]
+}

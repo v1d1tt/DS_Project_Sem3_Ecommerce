@@ -1,0 +1,112 @@
+{
+  "item": 144030,
+  "name": "Two arm hand towel stand",
+  "maker": "Linden Fold",
+  "category": "bathroom",
+  "price": 19,
+  "added": "2025-03-20",
+  "summary": "A counter stand with two bars for hand towels and a tray base for rings and soap.",
+  "description": "For bathrooms where drilling is not allowed. The upper and lower bars hold one hand towel each, with balls on the ends to stop them sliding off. The ceramic base catches rings while you wash. Towels are not included.",
+  "highlights": [
+    "Holds two hand towels",
+    "Base doubles as a jewellery dish",
+    "No drilling"
+  ],
+  "size": {
+    "w": 27.9,
+    "d": 12.1,
+    "h": 33.7,
+    "kg": 0.73
+  },
+  "materials": [
+    "metal",
+    "ceramic"
+  ],
+  "specs": {
+    "Bars": "Metal",
+    "Base": "Ceramic tray",
+    "Mounting": "Freestanding"
+  },
+  "keywords": [
+    "towel rail",
+    "towel holder",
+    "jewellery stand",
+    "countertop rack",
+    "guest towel stand",
+    "vanity tray"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1f1b19",
+      "stock": 21,
+      "source": "B073Q5HG7G",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "e1/e1f33b07.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "holding white towels on a counter",
+          "source": "73/730b8440.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "seen at a slant",
+          "source": "b5/b581f026.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Bronze and white",
+      "family": "brown",
+      "swatch": "#4a362a",
+      "stock": 10,
+      "source": "B073Q5VFP6",
+      "photos": [
+        {
+          "file": "bronze-and-white-1",
+          "kind": "main",
+          "source": "7a/7ac6f143.jpg"
+        },
+        {
+          "file": "bronze-and-white-2",
+          "kind": "angle",
+          "note": "holding two white towels",
+          "source": "ae/aeb8abb7.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Necklace stand",
+      "text": "I never put towels on it. It holds my necklaces very well.",
+      "name": "Celine A.",
+      "date": "2026-05-20"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small towels only",
+      "text": "Guest towels fit. A full hand towel nearly touches the counter.",
+      "name": "Matti S.",
+      "date": "2026-09-15"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Light base",
+      "text": "It tips if you pull the towel down hard. Pull sideways.",
+      "name": "Nora E.",
+      "date": "2026-11-02"
+    }
+  ]
+}

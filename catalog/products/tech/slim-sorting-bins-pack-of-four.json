@@ -1,0 +1,133 @@
+{
+  "item": 154062,
+  "name": "Slim sorting bins, pack of four",
+  "maker": "store",
+  "category": "office",
+  "price": 89,
+  "added": "2026-09-19",
+  "summary": "Four tall narrow bins with side handles that hold the bag in place.",
+  "description": "For sorting recycling along a wall or between desks. Each bin is narrow enough to stand in a row and holds {87L}. A bag ties into loops at the handles so it does not slide in, air channels stop a full bag sticking, and a groove at the base gives your foot something to hold while you lift. The four bins in a pack are one colour, and each photo shows one of them. No lids are included.",
+  "highlights": [
+    "Pack of four, {87L} each",
+    "Bag loops built into the handles",
+    "Air channels for easy lifting"
+  ],
+  "size": {
+    "w": 27.9,
+    "d": 50.8,
+    "h": 76.2,
+    "kg": 12.5
+  },
+  "photoWidth": 48,
+  "materials": [
+    "plastic"
+  ],
+  "specs": {
+    "Capacity": "{87L} each",
+    "Pack": "Four bins",
+    "Lid": "Not included"
+  },
+  "keywords": [
+    "recycling bin",
+    "slim trash can",
+    "sorting bin",
+    "office bin",
+    "large bin",
+    "waste basket"
+  ],
+  "colours": [
+    {
+      "name": "Blue",
+      "family": "blue",
+      "swatch": "#28408c",
+      "stock": 43,
+      "source": "B07FQHD4F5",
+      "photos": [
+        {
+          "file": "blue-1",
+          "kind": "main",
+          "source": "ee/ee64622b.jpg"
+        },
+        {
+          "file": "blue-2",
+          "kind": "angle",
+          "note": "the broad side",
+          "source": "06/0696a8f5.jpg"
+        },
+        {
+          "file": "blue-3",
+          "kind": "angle",
+          "note": "the narrow end",
+          "source": "f0/f088e749.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#0d6e55",
+      "stock": 29,
+      "source": "B07FQLJQ85",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "88/881d70cf.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "angle",
+          "note": "the broad side",
+          "source": "1c/1cfbdde3.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "family": "grey",
+      "swatch": "#55534d",
+      "stock": 34,
+      "source": "B07FQHDFTR",
+      "photos": [
+        {
+          "file": "grey-1",
+          "kind": "main",
+          "source": "05/05249acb.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "grey-2",
+          "kind": "angle",
+          "note": "the broad side",
+          "source": "d1/d1605b0e.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Recycling sorted",
+      "text": "We took two packs, one colour for paper and one for cans. People finally use the right one.",
+      "name": "Grace T.",
+      "date": "2026-03-05"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Big things",
+      "text": "Each is as tall as the desk. Great capacity for a narrow footprint.",
+      "name": "Sven O.",
+      "date": "2026-07-18"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Arrived nested",
+      "text": "Two were stuck inside each other and took real force to separate.",
+      "name": "Lina Q.",
+      "date": "2026-11-20"
+    }
+  ]
+}

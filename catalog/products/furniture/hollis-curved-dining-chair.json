@@ -1,0 +1,129 @@
+{
+  "item": 103028,
+  "name": "Hollis curved dining chair",
+  "maker": "Larkwell",
+  "category": "dining-chairs",
+  "price": 169,
+  "added": "2026-11-14",
+  "summary": "A padded dining chair with a wide curved back that doubles as arm rests.",
+  "description": "The back wraps round and drops into low arms, so you can lean sideways through a long meal. It is wider than a plain side chair. Measure the gap between your table legs before ordering four.",
+  "highlights": [
+    "Padded seat and back",
+    "Hardwood legs, warm brown finish",
+    "Only the legs to attach"
+  ],
+  "size": {
+    "w": 58.4,
+    "d": 63.5,
+    "h": 81.3,
+    "kg": 7
+  },
+  "materials": [
+    "polyester",
+    "hardwood",
+    "foam"
+  ],
+  "specs": {
+    "Cover": "Polyester weave",
+    "Legs": "Hardwood, warm brown finish",
+    "Seat support": "Elastic suspension",
+    "Assembly": "Legs only"
+  },
+  "care": "Wipe with a soft dry cloth.",
+  "keywords": [
+    "dining chair",
+    "upholstered chair",
+    "curved back chair",
+    "kitchen chair",
+    "mid century chair",
+    "yellow chair"
+  ],
+  "colours": [
+    {
+      "name": "Canary",
+      "family": "yellow",
+      "swatch": "#c29526",
+      "stock": 10,
+      "source": "B075YQ8QWK",
+      "model": "B075YQ8QWK",
+      "photos": [
+        {
+          "file": "canary-1",
+          "kind": "main",
+          "source": "31/318a472e.jpg"
+        },
+        {
+          "file": "canary-2",
+          "kind": "scene",
+          "note": "at a wooden table with black legs",
+          "source": "2e/2e03951a.jpg"
+        },
+        {
+          "file": "canary-3",
+          "kind": "detail",
+          "note": "close view of the arm and seat",
+          "source": "04/04ed7595.jpg"
+        },
+        {
+          "file": "canary-4",
+          "kind": "scene",
+          "note": "two of them along a long table",
+          "source": "c6/c63f0c66.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ash grey",
+      "family": "grey",
+      "swatch": "#6e6c66",
+      "stock": 0,
+      "source": "B075YMN1KY",
+      "model": "B075YMN1KY",
+      "photos": [
+        {
+          "file": "ash-grey-1",
+          "kind": "main",
+          "source": "f4/f4d382b7.jpg"
+        },
+        {
+          "file": "ash-grey-2",
+          "kind": "scene",
+          "note": "at a wooden table with black legs",
+          "source": "51/514b2b9e.jpg"
+        },
+        {
+          "file": "ash-grey-3",
+          "kind": "detail",
+          "note": "close view of the curved back",
+          "source": "c5/c521b5fc.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Dinner runs long now",
+      "text": "People stay at the table. The padding has not flattened yet and the yellow cheers up a dull room.",
+      "name": "Marta Z.",
+      "date": "2026-05-16"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Three, not four",
+      "text": "They are broad. Our table takes two a side only if nobody has wide elbows.",
+      "name": "Kwame B.",
+      "date": "2026-09-21"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "One leg was tight",
+      "text": "The fourth leg would not screw fully home at first. I cleaned the thread and then it did.",
+      "name": "Julia E.",
+      "date": "2026-11-08"
+    }
+  ]
+}

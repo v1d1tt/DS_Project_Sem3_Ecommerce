@@ -1,0 +1,96 @@
+{
+  "item": 143032,
+  "name": "Jacquard flower towels, pair",
+  "maker": "Softmere",
+  "category": "towels-mats",
+  "price": 34,
+  "added": "2026-01-20",
+  "summary": "Two blue grey cotton bath towels with a raised flower pattern woven in.",
+  "description": "The pattern is made on the loom from high and low loops, not printed, so it cannot wear off. The back is smoother than the front. They look good folded on an open shelf where plain towels would just be a stack. The smaller towel in the room photo is not included.",
+  "highlights": [
+    "Pattern woven, not printed",
+    "Two bath towels",
+    "Raised loops on the face"
+  ],
+  "size": {
+    "w": 70,
+    "d": 137,
+    "h": 1
+  },
+  "photoWidth": 38,
+  "materials": [
+    "cotton"
+  ],
+  "specs": {
+    "Pack": "2 bath towels",
+    "Weave": "Jacquard",
+    "Fibre": "Cotton"
+  },
+  "keywords": [
+    "patterned towel",
+    "bath towel",
+    "floral towel",
+    "guest towel",
+    "decorative towels"
+  ],
+  "colours": [
+    {
+      "name": "Blue grey",
+      "family": "blue",
+      "swatch": "#8b9ea8",
+      "stock": 5,
+      "source": "B07CTNFWT4",
+      "photos": [
+        {
+          "file": "blue-grey-1",
+          "kind": "main",
+          "source": "54/544c03a2.jpg"
+        },
+        {
+          "file": "blue-grey-2",
+          "kind": "scene",
+          "note": "hanging over the side of a bath",
+          "source": "89/89583b07.jpg"
+        },
+        {
+          "file": "blue-grey-3",
+          "kind": "detail",
+          "note": "close view of the raised flowers",
+          "source": "9c/9cf8c5d9.jpg"
+        },
+        {
+          "file": "blue-grey-4",
+          "kind": "detail",
+          "note": "with a corner turned to show the back",
+          "source": "7e/7ee226a5.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Pretty and useful",
+      "text": "The raised parts dry you better than I expected.",
+      "name": "Delia N.",
+      "date": "2026-06-13"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Softer side",
+      "text": "I use the back on my face. The front is a bit textured.",
+      "name": "Mustafa E.",
+      "date": "2026-07-16"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Caught a thread",
+      "text": "My ring pulled one loop on the first day. Snipped it off.",
+      "name": "Robin A.",
+      "date": "2026-10-01"
+    }
+  ]
+}

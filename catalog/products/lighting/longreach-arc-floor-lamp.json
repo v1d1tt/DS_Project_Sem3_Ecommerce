@@ -1,0 +1,101 @@
+{
+  "item": 112011,
+  "name": "Longreach arc floor lamp",
+  "maker": "Lumley",
+  "category": "floor-lamps",
+  "price": 139,
+  "was": 169,
+  "added": "2026-04-26",
+  "summary": "A black arc lamp that hangs a linen drum shade out over a sofa.",
+  "description": "The arm swings in or out from the upright, so the shade can sit over the middle of a seat while the base stays behind it. It reaches a long way sideways and needs that room. Two people make assembly much easier.",
+  "highlights": [
+    "Arm adjusts inward and outward",
+    "Linen drum shade",
+    "Flat rectangular base"
+  ],
+  "size": {
+    "w": 142.2,
+    "d": 25.4,
+    "h": 193,
+    "kg": 8.5
+  },
+  "materials": [
+    "metal",
+    "linen"
+  ],
+  "specs": {
+    "Bulb": "LED bulb included",
+    "Base": "Black metal",
+    "Assembly": "15 to 30 minutes, two people",
+    "Use": "Indoors"
+  },
+  "keywords": [
+    "arc lamp",
+    "overhang floor lamp",
+    "sofa lamp",
+    "reading lamp",
+    "black floor lamp",
+    "standing lamp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#1b1a1a",
+      "stock": 17,
+      "source": "B073755HVS",
+      "model": "B073755HVS",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "2e/2ef6ada1.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "reaching over a sage two seat sofa",
+          "source": "fb/fb4a12b1.jpg"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "2a/2a2b490d.jpg"
+        },
+        {
+          "file": "black-4",
+          "kind": "detail",
+          "note": "close view of the diffuser under the shade",
+          "source": "4f/4fc98d82.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Ceiling light without the ceiling",
+      "text": "We rent and cannot wire anything. This hangs over the coffee table and does the job.",
+      "name": "Nadia B.",
+      "date": "2026-04-05"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Wider than I pictured",
+      "text": "It takes a corner and then some. Check the span before you order.",
+      "name": "George K.",
+      "date": "2026-09-17"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Sways a little",
+      "text": "Walk past fast and the shade bobs. Not dangerous, just noticeable on a wooden floor.",
+      "name": "Aiko T.",
+      "date": "2026-12-07"
+    }
+  ]
+}

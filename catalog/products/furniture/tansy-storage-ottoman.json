@@ -1,0 +1,135 @@
+{
+  "item": 104018,
+  "name": "Tansy storage ottoman",
+  "maker": "Fennick",
+  "category": "stools-benches",
+  "price": 129,
+  "added": "2025-08-29",
+  "summary": "A small lidded ottoman with waisted sides and rows of brass nailheads.",
+  "description": "The lid lifts off to leave a box for throws, slippers or toys. Closed, it is a footstool or a spare seat by the door. The sides curve in at the middle and are edged with nailheads.",
+  "highlights": [
+    "Lid lifts off for storage",
+    "Strong wood frame",
+    "No assembly"
+  ],
+  "size": {
+    "w": 48.3,
+    "d": 43.2,
+    "h": 48.3,
+    "kg": 10
+  },
+  "measures": {
+    "Seat height": 48.3
+  },
+  "materials": [
+    "polyester",
+    "wood",
+    "metal"
+  ],
+  "attributes": {
+    "seat-height": 48.3
+  },
+  "specs": {
+    "Cover": "Polyester fabric",
+    "Frame": "Wood",
+    "Trim": "Brass nailheads",
+    "Assembly": "None"
+  },
+  "care": "Vacuum gently.",
+  "keywords": [
+    "storage stool",
+    "footstool",
+    "pouffe with storage",
+    "toy box seat",
+    "hallway seat",
+    "green ottoman"
+  ],
+  "colours": [
+    {
+      "name": "Emerald",
+      "family": "green",
+      "swatch": "#1f4a1c",
+      "stock": 10,
+      "source": "B073G7BV63",
+      "model": "B073G7BV63",
+      "photos": [
+        {
+          "file": "emerald-1",
+          "kind": "main",
+          "source": "1e/1ed410d6.jpg"
+        },
+        {
+          "file": "emerald-2",
+          "kind": "scene",
+          "note": "on a rug with a throw and an open book",
+          "source": "0d/0d6aa2a0.jpg"
+        },
+        {
+          "file": "emerald-3",
+          "kind": "angle",
+          "note": "with the lid lifted off",
+          "source": "2f/2f594c73.jpg"
+        },
+        {
+          "file": "emerald-4",
+          "kind": "detail",
+          "note": "close view of the nailhead edge",
+          "source": "c5/c5e52501.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Merlot",
+      "family": "red",
+      "swatch": "#7e2a20",
+      "stock": 13,
+      "source": "B073G856G3",
+      "model": "B073G856G3",
+      "photos": [
+        {
+          "file": "merlot-1",
+          "kind": "main",
+          "source": "70/70ffc6e8.jpg"
+        },
+        {
+          "file": "merlot-2",
+          "kind": "detail",
+          "note": "close view of the nailhead edge",
+          "source": "27/2759ec72.jpg"
+        },
+        {
+          "file": "merlot-3",
+          "kind": "angle",
+          "note": "with the lid lifted off",
+          "source": "59/59b0a313.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Hides the clutter",
+      "text": "Game controllers and cables go inside and the room looks tidy. The green is a strong one.",
+      "name": "Ravi D.",
+      "date": "2026-07-24"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Small box",
+      "text": "It holds two folded throws, not three. As a footstool it is the right height for our sofa.",
+      "name": "Frances Y.",
+      "date": "2026-04-11"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Loose lid",
+      "text": "The lid rests on top with no hinge. My cat has learned to push it off.",
+      "name": "Milan V.",
+      "date": "2026-10-02"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "item": 193037,
+  "name": "Cup drawer pull",
+  "maker": "store",
+  "category": "handles-knobs",
+  "price": 23,
+  "added": "2025-03-15",
+  "summary": "A half-round shell pull that you hook your fingers up into. Sold as ten.",
+  "description": "An old apothecary shape for drawers, where the grip comes from underneath and nothing sticks out to catch a pocket. It is fixed by two screws from inside. It is not suited to upright doors.",
+  "highlights": [
+    "Ten pulls with screws",
+    "Fingers hook under the shell",
+    "Two screw fixing"
+  ],
+  "size": {
+    "w": 9.4,
+    "d": 2.5,
+    "h": 4.1
+  },
+  "photoWidth": 10.5,
+  "measures": {
+    "Hole spacing": 7.6
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "pack": 10
+  },
+  "specs": {
+    "Pack": "10 pulls",
+    "Width": "{9.4cm}",
+    "Hole spacing": "{7.6cm}",
+    "Stands out": "{2.5cm}"
+  },
+  "keywords": [
+    "bin pull",
+    "shell handle",
+    "apothecary",
+    "vintage handle",
+    "cup pull"
+  ],
+  "colours": [
+    {
+      "name": "Antique silver",
+      "family": "grey",
+      "swatch": "#3f3f47",
+      "stock": 18,
+      "source": "B01N135WPA",
+      "photos": [
+        {
+          "file": "antique-silver-1",
+          "kind": "main",
+          "source": "af/afe74ffc.jpg"
+        },
+        {
+          "file": "antique-silver-2",
+          "kind": "scene",
+          "note": "centred on a white drawer",
+          "source": "df/df6c03fa.jpg"
+        },
+        {
+          "file": "antique-silver-3",
+          "kind": "angle",
+          "note": "side view of the hollow shell",
+          "source": "81/81985603.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Flat black",
+      "family": "black",
+      "swatch": "#19191f",
+      "stock": 4,
+      "source": "B01MUCW89X",
+      "photos": [
+        {
+          "file": "flat-black-1",
+          "kind": "main",
+          "source": "98/98315900.jpg"
+        },
+        {
+          "file": "flat-black-2",
+          "kind": "scene",
+          "note": "on a white drawer front",
+          "source": "7c/7ce5ec4a.jpg"
+        },
+        {
+          "file": "flat-black-3",
+          "kind": "angle",
+          "note": "seen from the front",
+          "source": "56/56c31255.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Satin nickel",
+      "family": "silver",
+      "swatch": "#b9b2ac",
+      "stock": 40,
+      "source": "B01MR8942L",
+      "photos": [
+        {
+          "file": "satin-nickel-1",
+          "kind": "main",
+          "source": "65/653587b5.jpg"
+        },
+        {
+          "file": "satin-nickel-2",
+          "kind": "scene",
+          "note": "on a white drawer front",
+          "source": "ee/eeb9327b.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Looks old",
+      "text": "The mottled silver passes for something from a junk shop, in a good way.",
+      "name": "Harriet W.",
+      "date": "2026-05-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Deep enough",
+      "text": "My fingers fit underneath. Long nails might not.",
+      "name": "Zainab Q.",
+      "date": "2026-09-23"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Uneven pack",
+      "text": "Two of the ten were a shade darker than the rest.",
+      "name": "Milan V.",
+      "date": "2026-11-29"
+    }
+  ]
+}

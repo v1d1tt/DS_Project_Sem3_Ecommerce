@@ -1,0 +1,102 @@
+{
+  "item": 182022,
+  "name": "Lotus locket necklace",
+  "maker": "Ines Marr",
+  "category": "necklaces-bracelets",
+  "price": 58,
+  "added": "2025-11-25",
+  "summary": "An oval sterling locket with a cut-out lotus over blue lining.",
+  "description": "The front is pierced so the blue fabric inside shows through the lotus pattern. It opens on a hinge to two oval windows for photos. The chain is a rolo link with a spring ring clasp, and sits a little below the collarbone on most people.",
+  "highlights": [
+    "Opens to two photo windows",
+    "Pierced lotus front",
+    "Sterling silver rolo chain"
+  ],
+  "size": {
+    "w": 1.8,
+    "d": 0.6,
+    "h": 3.2
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Chain length": 45.7
+  },
+  "materials": [
+    "silver",
+    "fabric"
+  ],
+  "attributes": {
+    "length": 45.7
+  },
+  "specs": {
+    "Metal": "Sterling silver",
+    "Chain": "Rolo, {45.7cm}",
+    "Clasp": "Spring ring",
+    "Photos": "Two oval windows"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "locket",
+    "photo necklace",
+    "lotus pendant",
+    "keepsake",
+    "silver necklace",
+    "blue pendant"
+  ],
+  "colours": [
+    {
+      "name": "Silver and blue",
+      "family": "blue",
+      "swatch": "#27338c",
+      "stock": 39,
+      "source": "B008LR2XHM",
+      "photos": [
+        {
+          "file": "silver-and-blue-1",
+          "kind": "main",
+          "source": "d5/d5f1325e.jpg",
+          "cut": "object-floor"
+        },
+        {
+          "file": "silver-and-blue-2",
+          "kind": "detail",
+          "note": "locket open showing both windows",
+          "source": "01/01ee87ea.jpg"
+        },
+        {
+          "file": "silver-and-blue-3",
+          "kind": "scene",
+          "note": "shown on a grey outline for scale",
+          "source": "17/1763f56a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The blue is rich",
+      "text": "Holds a photo of each of my children. Closes firmly.",
+      "name": "Amrita C.",
+      "date": "2026-06-14"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Trimming photos is fiddly",
+      "text": "The windows are tiny. I printed four times to get the size right.",
+      "name": "Sean M.",
+      "date": "2026-10-29"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Lining colour",
+      "text": "Inside is more lilac than the front suggests.",
+      "name": "Liv H.",
+      "date": "2026-03-23"
+    }
+  ],
+  "photoWidth": 2.4
+}

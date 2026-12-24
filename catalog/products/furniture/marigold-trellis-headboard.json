@@ -1,0 +1,160 @@
+{
+  "item": 107029,
+  "name": "Marigold trellis headboard",
+  "maker": "store",
+  "category": "beds-headboards",
+  "price": 159,
+  "added": "2026-11-02",
+  "summary": "A king headboard in patterned fabric with a shaped top and nailheads.",
+  "description": "A white trellis pattern covers the padded panel, edged with a row of small nails round a curved top. It is a quick way to give a plain bed a colour. It fits a king bed. The frame and mattress are not included.",
+  "highlights": [
+    "Padded plywood panel",
+    "Nailhead edging",
+    "Assembly takes 15 minutes or less"
+  ],
+  "size": {
+    "w": 197.1,
+    "d": 7.9,
+    "h": 136.4,
+    "kg": 12
+  },
+  "materials": [
+    "plywood",
+    "foam",
+    "fabric",
+    "metal"
+  ],
+  "specs": {
+    "Size": "King",
+    "Frame": "Plywood with metal legs",
+    "Padding": "Foam",
+    "Assembly": "15 minutes or less"
+  },
+  "care": "Vacuum gently. Spot clean.",
+  "keywords": [
+    "headboard",
+    "king headboard",
+    "yellow headboard",
+    "patterned headboard",
+    "upholstered headboard",
+    "bed head"
+  ],
+  "colours": [
+    {
+      "name": "Yellow and cream",
+      "family": "yellow",
+      "swatch": "#dfb054",
+      "stock": 10,
+      "source": "B07MCCRNLV",
+      "model": "B07MCCRNLV",
+      "photos": [
+        {
+          "file": "yellow-and-cream-1",
+          "kind": "main",
+          "source": "dc/dcaf16b5.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "yellow-and-cream-2",
+          "kind": "scene",
+          "note": "behind a white bed with a navy runner",
+          "source": "6d/6da67369.jpg"
+        },
+        {
+          "file": "yellow-and-cream-3",
+          "kind": "detail",
+          "note": "close view of the corner and nailheads",
+          "source": "90/90f3ef4b.jpg"
+        },
+        {
+          "file": "yellow-and-cream-4",
+          "kind": "angle",
+          "note": "seen from behind",
+          "source": "b0/b0675891.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Blue and cream",
+      "family": "blue",
+      "swatch": "#5a8a8c",
+      "stock": 14,
+      "source": "B07MM5DHSC",
+      "model": "B07MM5DHSC",
+      "photos": [
+        {
+          "file": "blue-and-cream-1",
+          "kind": "main",
+          "source": "a2/a23e14a8.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "blue-and-cream-2",
+          "kind": "scene",
+          "note": "behind a white bed with a navy runner",
+          "source": "b5/b59122ee.jpg"
+        },
+        {
+          "file": "blue-and-cream-3",
+          "kind": "detail",
+          "note": "close view of the pattern and nailheads",
+          "source": "77/77cac884.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Grey and cream",
+      "family": "grey",
+      "swatch": "#8f7f6e",
+      "stock": 17,
+      "source": "B07MSWZ5WC",
+      "model": "B07MSWZ5WC",
+      "photos": [
+        {
+          "file": "grey-and-cream-1",
+          "kind": "main",
+          "source": "5f/5f5feeeb.jpg",
+          "cut": "whole"
+        },
+        {
+          "file": "grey-and-cream-2",
+          "kind": "scene",
+          "note": "behind a white bed with a navy runner",
+          "source": "36/363d0d75.jpg"
+        },
+        {
+          "file": "grey-and-cream-3",
+          "kind": "detail",
+          "note": "close view of the pattern",
+          "source": "07/07f0688a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Bright morning",
+      "text": "The yellow wakes the room up. The pattern lines up well at the edges.",
+      "name": "Renee O.",
+      "date": "2026-06-12"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Check the bolt holes",
+      "text": "It matched our frame after moving one washer. Padding is thin but fine.",
+      "name": "Kazimir P.",
+      "date": "2026-03-08"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Sits high",
+      "text": "With our low mattress there is a gap under the panel. Pillows hide it.",
+      "name": "Nanami E.",
+      "date": "2026-10-21"
+    }
+  ]
+}

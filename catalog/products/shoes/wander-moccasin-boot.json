@@ -1,0 +1,164 @@
+{
+  "item": 162065,
+  "name": "Wander moccasin boot",
+  "maker": "Cobbe",
+  "category": "boots",
+  "price": 65,
+  "added": "2025-03-07",
+  "summary": "A suede ankle boot with a stitched moccasin toe and a pale crepe-look sole.",
+  "description": "Two eyelets and a short lace, a raised seam round the toe and a flat, pale sole: this is the relaxed boot for jeans with a turned hem. The ankle is soft and unpadded. The light sole edge will darken with street wear, which most people come to like.",
+  "highlights": [
+    "Stitched moccasin toe",
+    "Two-eyelet lace",
+    "Flat pale sole"
+  ],
+  "size": {
+    "w": 10,
+    "d": 27,
+    "h": 12
+  },
+  "sizeFrom": "photo",
+  "measures": {
+    "Shaft height": 8
+  },
+  "materials": [
+    "suede",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Suede",
+    "Fastening": "Short lace",
+    "Sole": "Flat, pale"
+  },
+  "care": "Brush the suede gently. Protect it before rain.",
+  "keywords": [
+    "desert boots",
+    "chukka boots",
+    "moccasins",
+    "suede boots",
+    "casual boots",
+    "lace up ankle boot"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Coral brick",
+      "family": "red",
+      "swatch": "#c8503a",
+      "stock": [
+        6,
+        19,
+        8,
+        15,
+        16,
+        11
+      ],
+      "source": "B0812CF945",
+      "photos": [
+        {
+          "file": "coral-brick-1",
+          "kind": "main",
+          "source": "1c/1cd72a7a.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "coral-brick-2",
+          "kind": "detail",
+          "note": "toe and lace seen from above",
+          "source": "60/60ac1c2b.jpg"
+        },
+        {
+          "file": "coral-brick-3",
+          "kind": "angle",
+          "note": "as a pair, seen from behind",
+          "source": "5c/5c4e89bb.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dark brown",
+      "family": "brown",
+      "swatch": "#3b2316",
+      "stock": [
+        4,
+        7,
+        13,
+        0,
+        7,
+        20
+      ],
+      "source": "B0812CGVVZ",
+      "photos": [
+        {
+          "file": "dark-brown-1",
+          "kind": "main",
+          "source": "a6/a6321a98.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "dark-brown-2",
+          "kind": "scene",
+          "note": "worn with turned up jeans",
+          "source": "1c/1cb0f540.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#141416",
+      "stock": [
+        3,
+        10,
+        13,
+        8,
+        19,
+        18
+      ],
+      "source": "B0812CM7XP",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "b1/b1214488.jpg",
+          "cut": "fine-floor"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "worn with turned up jeans",
+          "source": "20/20a147fb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The coral one",
+      "text": "I bought it for the colour and it turned out to be the most comfortable thing I own.",
+      "name": "Hannah M.",
+      "date": "2026-05-04"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Soft sole, quiet floors",
+      "text": "No clacking in the library where I work. Wears a little fast at the heel.",
+      "name": "Rosa D.",
+      "date": "2026-10-02"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Laces too short",
+      "text": "They run a bit big and the short lace cannot take up much slack.",
+      "name": "Ivy C.",
+      "date": "2026-12-12"
+    }
+  ]
+}

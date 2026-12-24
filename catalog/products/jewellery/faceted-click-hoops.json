@@ -1,0 +1,95 @@
+{
+  "item": 181065,
+  "name": "Faceted click hoops",
+  "maker": "Small Orbit",
+  "category": "earrings",
+  "price": 24,
+  "was": 30,
+  "added": "2025-03-11",
+  "summary": "Small rose gold plated hoops cut with facets, closing with a click.",
+  "description": "A thin tube hoop of sterling silver, plated rose gold and cut all round so it glitters without any stones. The post folds down and clicks into the other end, so there is nothing separate to lose. A size you can sleep near and wear every day.",
+  "highlights": [
+    "Click top closure",
+    "Faceted surface",
+    "Rose gold plated sterling silver"
+  ],
+  "size": {
+    "w": 0.25,
+    "d": 2,
+    "h": 2
+  },
+  "photoWidth": 2.9,
+  "sizeFrom": "photo",
+  "materials": [
+    "silver",
+    "gold plated"
+  ],
+  "specs": {
+    "Metal": "Sterling silver, rose gold plated",
+    "Tube": "{0.25cm} thick",
+    "Across": "{2cm}",
+    "Closure": "Click top"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "small hoops",
+    "rose gold hoops",
+    "everyday earrings",
+    "huggie",
+    "sparkle hoops"
+  ],
+  "colours": [
+    {
+      "name": "Rose gold",
+      "family": "pink",
+      "swatch": "#e3ab9c",
+      "stock": 28,
+      "source": "B07ZD4JYT4",
+      "photos": [
+        {
+          "file": "rose-gold-1",
+          "kind": "main",
+          "source": "3f/3f9e48df.jpg"
+        },
+        {
+          "file": "rose-gold-2",
+          "kind": "angle",
+          "note": "one hoop seen from the side",
+          "source": "82/8269ef25.jpg"
+        },
+        {
+          "file": "rose-gold-3",
+          "kind": "angle",
+          "note": "seen edge on",
+          "source": "ba/bad8657a.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My daily pair",
+      "text": "On since spring, showers and all, no tarnish I can see.",
+      "name": "Bianca R.",
+      "date": "2026-11-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Good click",
+      "text": "Stiff at first, which I prefer to loose.",
+      "name": "Nora K.",
+      "date": "2026-04-03"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Pinker than gold",
+      "text": "Quite a pink shade of rose gold. It looks good on me.",
+      "name": "Temi A.",
+      "date": "2026-09-02"
+    }
+  ]
+}

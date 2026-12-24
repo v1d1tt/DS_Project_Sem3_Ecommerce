@@ -1,0 +1,97 @@
+{
+  "item": 142042,
+  "name": "Plaid woven throw",
+  "maker": "store",
+  "category": "pillows-throws",
+  "price": 24,
+  "added": "2026-11-13",
+  "summary": "A white throw with red, blue and green checks and a multicolour fringe.",
+  "description": "A loose basket weave in a classic check, useful on a sofa, in the car or on a bench by the door. The open weave traps a little air and lets the rest through, so it is warm without being stifling. The fringe picks up all the colours of the check.",
+  "highlights": [
+    "Open basket weave",
+    "Fringed ends",
+    "Folds or rolls small"
+  ],
+  "size": {
+    "w": 127,
+    "d": 152,
+    "h": 0.5
+  },
+  "photoWidth": 50,
+  "materials": [
+    "fabric"
+  ],
+  "specs": {
+    "Weave": "Basket weave check",
+    "Edge": "Multicolour fringe",
+    "Size": "{127cm} by {152cm}"
+  },
+  "keywords": [
+    "tartan blanket",
+    "check throw",
+    "picnic blanket",
+    "sofa throw",
+    "christmas throw",
+    "travel blanket"
+  ],
+  "colours": [
+    {
+      "name": "Red plaid",
+      "family": "red",
+      "swatch": "#a83232",
+      "stock": 25,
+      "source": "B07HLP3LXS",
+      "photos": [
+        {
+          "file": "red-plaid-1",
+          "kind": "main",
+          "source": "82/820fec53.jpg"
+        },
+        {
+          "file": "red-plaid-2",
+          "kind": "angle",
+          "note": "rolled up with the fringe loose",
+          "source": "25/251146ad.jpg"
+        },
+        {
+          "file": "red-plaid-3",
+          "kind": "detail",
+          "note": "close view of the folded weave",
+          "source": "aa/aaea899b.jpg"
+        },
+        {
+          "file": "red-plaid-4",
+          "kind": "detail",
+          "note": "close view of the fringe",
+          "source": "d0/d01984b3.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Lives in the car",
+      "text": "Handy and cheap. Washed twice and still in one piece.",
+      "name": "Bjorn E.",
+      "date": "2026-04-29"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Festive",
+      "text": "On the sofa all December and nobody wants it put away.",
+      "name": "Carmen R.",
+      "date": "2026-12-11"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Sheds threads",
+      "text": "Loose strands came off for weeks. It has settled but it was annoying.",
+      "name": "Vikram S.",
+      "date": "2026-09-19"
+    }
+  ]
+}

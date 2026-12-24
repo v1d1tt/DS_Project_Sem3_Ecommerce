@@ -1,0 +1,114 @@
+{
+  "item": 181024,
+  "name": "Arc threader earrings",
+  "maker": "Ines Marr",
+  "category": "earrings",
+  "price": 29,
+  "added": "2026-11-30",
+  "summary": "A curved bar on a fine wire that threads straight through the ear.",
+  "description": "There is no clasp and no back to lose: the wire goes through the piercing and the faceted arc hangs in front while the tail hangs behind. The cuts along the bar catch light as you move. It is plated sterling silver, in a rose or a yellow gold colour.",
+  "highlights": [
+    "No separate backs",
+    "Faceted arc",
+    "Sterling silver, plated"
+  ],
+  "size": {
+    "w": 2.4,
+    "d": 0.2,
+    "h": 5.5
+  },
+  "photoWidth": 3.8,
+  "sizeFrom": "photo",
+  "materials": [
+    "silver",
+    "gold plated"
+  ],
+  "specs": {
+    "Metal": "Plated sterling silver",
+    "Fitting": "Threader",
+    "Finish": "Faceted"
+  },
+  "care": "Keep dry and store away from other pieces so the surface does not scratch.",
+  "keywords": [
+    "threader earrings",
+    "pull through earrings",
+    "minimalist earrings",
+    "long earrings",
+    "rose gold",
+    "curved bar"
+  ],
+  "colours": [
+    {
+      "name": "Rose gold",
+      "family": "pink",
+      "swatch": "#dea089",
+      "stock": 15,
+      "source": "B07ZD3KB4N",
+      "photos": [
+        {
+          "file": "rose-gold-1",
+          "kind": "main",
+          "source": "9a/9a7ae219.jpg"
+        },
+        {
+          "file": "rose-gold-2",
+          "kind": "angle",
+          "note": "one earring seen from the front",
+          "source": "1c/1c61fc0c.jpg"
+        },
+        {
+          "file": "rose-gold-3",
+          "kind": "angle",
+          "note": "seen edge on",
+          "source": "fa/fa5fef2c.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Yellow gold",
+      "family": "gold",
+      "swatch": "#d7b35e",
+      "stock": 34,
+      "source": "B07ZD3RTF5",
+      "photos": [
+        {
+          "file": "yellow-gold-1",
+          "kind": "main",
+          "source": "33/33b1e0bd.jpg"
+        },
+        {
+          "file": "yellow-gold-2",
+          "kind": "angle",
+          "note": "one earring seen from the front",
+          "source": "34/3497ad60.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Easy to put in",
+      "text": "Took a moment to learn, now quicker than studs. The tail can tickle.",
+      "name": "Keira J.",
+      "date": "2026-05-02"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Light",
+      "text": "I forget I have them on until someone mentions them.",
+      "name": "Fatima Z.",
+      "date": "2026-09-14"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Slid out once",
+      "text": "With short hair they are fine. A jumper neckline dragged one through.",
+      "name": "Mia G.",
+      "date": "2026-08-07"
+    }
+  ]
+}

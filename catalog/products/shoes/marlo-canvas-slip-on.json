@@ -1,0 +1,144 @@
+{
+  "item": 161026,
+  "name": "Marlo canvas slip-on",
+  "maker": "Cobbe",
+  "category": "trainers",
+  "price": 32,
+  "added": "2025-07-14",
+  "summary": "A plain canvas slip-on with elastic at the sides and a thick white sole.",
+  "description": "No laces and no buckle: the two elastic panels open as your foot goes in and close again after it. The canvas sits low around the ankle and looks right with rolled jeans or a cotton skirt. The toe is round and there is no padding to speak of, so it wears close to the foot.",
+  "highlights": [
+    "Elastic panels at both sides",
+    "Cotton canvas upper",
+    "Thick white sole"
+  ],
+  "size": {
+    "w": 9,
+    "d": 25,
+    "h": 9
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "canvas",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Canvas",
+    "Fastening": "Slip on",
+    "Toe": "Round"
+  },
+  "care": "Sponge the canvas with mild soap. Dry flat in the shade.",
+  "keywords": [
+    "plimsoll",
+    "slip on sneaker",
+    "canvas shoe",
+    "deck shoe",
+    "summer shoe",
+    "casual shoe"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "Turquoise",
+      "family": "blue",
+      "swatch": "#0d9fd8",
+      "stock": [
+        7,
+        12,
+        3,
+        20,
+        0,
+        1
+      ],
+      "source": "B07XRZ34X8",
+      "photos": [
+        {
+          "file": "turquoise-1",
+          "kind": "main",
+          "source": "11/11a1eb90.jpg"
+        },
+        {
+          "file": "turquoise-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "a3/a36dc353.jpg"
+        },
+        {
+          "file": "turquoise-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "55/55dc161b.jpg"
+        },
+        {
+          "file": "turquoise-4",
+          "kind": "detail",
+          "note": "close view of the heel and sole edge",
+          "source": "ad/ad3cf0ff.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Poppy red",
+      "family": "red",
+      "swatch": "#d92b1c",
+      "stock": [
+        19,
+        11,
+        6,
+        13,
+        0,
+        18
+      ],
+      "source": "B07XRYSBJ8",
+      "photos": [
+        {
+          "file": "poppy-red-1",
+          "kind": "main",
+          "source": "d3/d3302efb.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "poppy-red-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "82/82bfb25d.jpg"
+        },
+        {
+          "file": "poppy-red-3",
+          "kind": "angle",
+          "note": "as a pair",
+          "source": "f4/f4b04a72.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The colour is the point",
+      "text": "The turquoise is as loud as the photo and I wear it with everything plain. Easy to kick off at the door.",
+      "name": "Lucía M.",
+      "date": "2026-05-21"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "School run shoes",
+      "text": "On in a second. The white sole marks easily but a damp cloth gets it back.",
+      "name": "Fatima H.",
+      "date": "2026-08-11"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Heel lifts a bit",
+      "text": "I have narrow heels and they slip on stairs. An insole mostly sorted it.",
+      "name": "Nora B.",
+      "date": "2026-11-03"
+    }
+  ]
+}

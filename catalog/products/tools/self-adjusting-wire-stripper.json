@@ -1,0 +1,95 @@
+{
+  "item": 191049,
+  "name": "Self-adjusting wire stripper",
+  "maker": "Brackett",
+  "category": "hand-tools",
+  "price": 16.5,
+  "added": "2025-08-05",
+  "summary": "Squeeze once and it grips the wire, cuts the sleeve and pulls it off.",
+  "description": "The jaws set themselves to the thickness of the wire, so there is no matching of notches. A sliding stop keeps every bare end the same length. It also cuts wire and crimps terminals lower down the handles.",
+  "highlights": [
+    "Sets itself to the wire",
+    "Stop for equal bare lengths",
+    "Also cuts and crimps"
+  ],
+  "size": {
+    "w": 10.9,
+    "d": 21.6,
+    "h": 3,
+    "kg": 0.32
+  },
+  "photoWidth": 14.8,
+  "materials": [
+    "steel",
+    "plastic"
+  ],
+  "attributes": {
+    "pieces": 1
+  },
+  "specs": {
+    "Strips": "10 to 24 AWG",
+    "Crimps": "10 to 22 AWG terminals",
+    "Jaw width": "{5cm}"
+  },
+  "keywords": [
+    "cable stripper",
+    "crimping tool",
+    "electrician",
+    "wiring",
+    "wire cutter"
+  ],
+  "colours": [
+    {
+      "name": "Red and black",
+      "family": "red",
+      "swatch": "#d9483f",
+      "stock": 30,
+      "source": "B07TS6KCXD",
+      "photos": [
+        {
+          "file": "red-and-black-1",
+          "kind": "main",
+          "source": "86/8627903c.jpg"
+        },
+        {
+          "file": "red-and-black-2",
+          "kind": "detail",
+          "note": "the jaws and length stop",
+          "source": "1d/1d19cd42.jpg"
+        },
+        {
+          "file": "red-and-black-3",
+          "kind": "detail",
+          "note": "crimping notches with printed wire sizes",
+          "source": "c6/c657c049.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "So quick",
+      "text": "I rewired two lamps and a doorbell in the time one end used to take me.",
+      "name": "Devon C.",
+      "date": "2026-05-11"
+    },
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Even ends",
+      "text": "The stop is the good part. Every lead came out the same.",
+      "name": "Yuki T.",
+      "date": "2026-09-01"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Flat cable trouble",
+      "text": "On very thin flat speaker cable it tore one side. Round wire is fine.",
+      "name": "Pavel S.",
+      "date": "2026-11-20"
+    }
+  ]
+}

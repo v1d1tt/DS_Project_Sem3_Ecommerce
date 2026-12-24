@@ -1,0 +1,106 @@
+{
+  "item": 106039,
+  "name": "Marguerite three-drawer desk",
+  "maker": "Fennick",
+  "category": "desks-dining-tables",
+  "price": 449,
+  "was": 529,
+  "added": "2025-09-15",
+  "summary": "A washed navy writing desk with brass knobs and tapered legs.",
+  "description": "Panelled drawer fronts and slim tapered legs give it the look of an old French desk. The three drawers are lined with velvet inside. The back is finished plainly and it sits well under a window.",
+  "highlights": [
+    "Three velvet-lined drawers",
+    "Solid poplar and hardwoods",
+    "Screw the legs to the top"
+  ],
+  "size": {
+    "w": 114.3,
+    "d": 54.6,
+    "h": 79.4,
+    "kg": 18.1
+  },
+  "materials": [
+    "hardwood",
+    "wood",
+    "metal"
+  ],
+  "attributes": {
+    "seats": 1
+  },
+  "specs": {
+    "Material": "Solid poplar and engineered hardwood",
+    "Finish": "Washed navy",
+    "Knobs": "Antique brass finish",
+    "Assembly": "Legs, under an hour"
+  },
+  "care": "Keep dry. Wipe with a soft cloth.",
+  "keywords": [
+    "writing desk",
+    "blue desk",
+    "french style desk",
+    "desk with drawers",
+    "vanity table",
+    "study desk"
+  ],
+  "colours": [
+    {
+      "name": "Washed navy",
+      "family": "blue",
+      "swatch": "#25283a",
+      "stock": 18,
+      "source": "B07B7DKRW4",
+      "model": "B07B7DKRW4",
+      "photos": [
+        {
+          "file": "washed-navy-1",
+          "kind": "main",
+          "source": "48/480983dd.jpg"
+        },
+        {
+          "file": "washed-navy-2",
+          "kind": "scene",
+          "note": "under a skylight with a wooden office chair",
+          "source": "b8/b8e5f524.jpg"
+        },
+        {
+          "file": "washed-navy-3",
+          "kind": "angle",
+          "note": "with a drawer open",
+          "source": "31/31359d9c.jpg"
+        },
+        {
+          "file": "washed-navy-4",
+          "kind": "detail",
+          "note": "close view of a drawer front and knob",
+          "source": "62/623e1283.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Feels like an heirloom",
+      "text": "The velvet lining is a small pleasure every time. The finish has brush marks that suit it.",
+      "name": "Josephine M.",
+      "date": "2026-05-28"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Deeper drawers than hoped",
+      "text": "Room for a tablet and all my pens. I expected shallow ones.",
+      "name": "Samir K.",
+      "date": "2026-08-06"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Mind the finish",
+      "text": "A wet glass left a pale ring on the first week. I use a mat now.",
+      "name": "Tereza H.",
+      "date": "2026-11-10"
+    }
+  ]
+}

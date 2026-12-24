@@ -1,0 +1,88 @@
+{
+  "item": 152066,
+  "name": "Folding tablet and phone stand",
+  "maker": "store",
+  "category": "computer",
+  "price": 12,
+  "added": "2026-12-16",
+  "summary": "A pocket stand that holds a phone or tablet at the angle you pick.",
+  "description": "Press the side button, set the angle and it stays there, with the device upright or on its side. It takes screens from {10cm} to {25cm} corner to corner on rubber pads and folds down to {2.2cm} thick for a bag. The zinc alloy body is rated to hold {4.9kg}. The size shown is folded.",
+  "highlights": [
+    "Many angles, set with one button",
+    "Folds to {2.2cm}",
+    "Rubber pads against scratches"
+  ],
+  "size": {
+    "w": 8.6,
+    "d": 9.9,
+    "h": 2.2,
+    "kg": 0.17
+  },
+  "photoWidth": 10.5,
+  "materials": [
+    "zinc",
+    "rubber"
+  ],
+  "specs": {
+    "Fits": "{10cm} to {25cm} screens",
+    "Load": "Up to {4.9kg}",
+    "Body": "Zinc alloy"
+  },
+  "keywords": [
+    "phone stand",
+    "tablet stand",
+    "folding stand",
+    "desk holder",
+    "travel stand"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#2a282a",
+      "stock": 29,
+      "source": "B01IJ5A2UA",
+      "model": "B01IJ5A2UA",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "36/368b1b11.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "black-3",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "5c/5c8637aa.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Lives in my bag",
+      "text": "Recipes in the kitchen, films on the train. It has not loosened.",
+      "name": "Camila R.",
+      "date": "2026-07-23"
+    },
+    {
+      "stars": 4,
+      "fit": "smaller",
+      "title": "Very small",
+      "text": "Holds a big tablet but I had to tilt it further back to feel safe.",
+      "name": "Yusuf E.",
+      "date": "2026-10-02"
+    },
+    {
+      "stars": 2,
+      "fit": "expected",
+      "title": "Stiff button",
+      "text": "The angle button needs two hands, which rather spoils it.",
+      "name": "Berit N.",
+      "date": "2026-03-26"
+    }
+  ]
+}

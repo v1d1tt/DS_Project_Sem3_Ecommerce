@@ -1,0 +1,121 @@
+{
+  "item": 211011,
+  "name": "Raised mesh dog bed",
+  "maker": "store",
+  "category": "pet-beds",
+  "price": 36,
+  "added": "2026-11-03",
+  "summary": "A green mesh bed on a black steel frame that keeps a dog off the floor.",
+  "description": "Air moves above and below the mesh, so it is a cool place to lie in summer, indoors or on a porch. The frame comes apart into straight tubes and corner legs and takes a few minutes to put together. Measure your dog lying stretched out before choosing.",
+  "highlights": [
+    "Open mesh lets air through",
+    "Steel frame, simple assembly",
+    "Two sizes"
+  ],
+  "size": {
+    "w": 110,
+    "d": 65,
+    "h": 18.5
+  },
+  "photoWidth": 118,
+  "sizeFrom": "bullets",
+  "materials": [
+    "steel",
+    "mesh"
+  ],
+  "attributes": {
+    "for": "dogs"
+  },
+  "specs": {
+    "Height": "{18.5cm} off the floor",
+    "Frame": "Black steel",
+    "Cover": "Green mesh"
+  },
+  "keywords": [
+    "elevated dog bed",
+    "cot bed",
+    "cooling bed",
+    "raised pet bed",
+    "outdoor dog bed",
+    "camping dog bed"
+  ],
+  "sizes": [
+    {
+      "name": "Large",
+      "w": 110,
+      "d": 65,
+      "h": 18.5,
+      "price": 36
+    },
+    {
+      "name": "Small",
+      "w": 70,
+      "d": 50,
+      "h": 18.5,
+      "price": 24
+    }
+  ],
+  "colours": [
+    {
+      "name": "Green",
+      "family": "green",
+      "swatch": "#146b43",
+      "stock": [
+        12,
+        18
+      ],
+      "source": "B075RWSM31",
+      "photos": [
+        {
+          "file": "green-1",
+          "kind": "main",
+          "source": "a6/a633fe38.jpg"
+        },
+        {
+          "file": "green-2",
+          "kind": "scene",
+          "note": "with a dog lying on it",
+          "source": "c3/c31bd87b.jpg"
+        },
+        {
+          "file": "green-3",
+          "kind": "detail",
+          "note": "close view of one corner and leg",
+          "source": "4f/4f2fb72a.jpg"
+        },
+        {
+          "file": "green-4",
+          "kind": "detail",
+          "note": "close view of the mesh",
+          "source": "39/39ffbe14.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Summer spot",
+      "text": "He went off the tiles and on to this the first afternoon. Easy to hose.",
+      "name": "Gareth L.",
+      "date": "2026-07-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "One leg was tight",
+      "text": "Had to lean on the last corner to seat it. Solid since.",
+      "name": "Priya M.",
+      "date": "2026-05-14"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Chewers beware",
+      "text": "Our puppy started on the edge of the mesh within a week.",
+      "name": "Anton K.",
+      "date": "2026-09-21"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "item": 193078,
+  "name": "Faceted glass knob",
+  "maker": "store",
+  "category": "handles-knobs",
+  "price": 22,
+  "was": 27,
+  "added": "2026-06-21",
+  "summary": "A clear cut-glass knob on a bright metal base. Sold as twenty five.",
+  "description": "Catches the light on a plain dresser or a bathroom unit. Each knob takes one screw from inside the drawer. Tighten by hand until snug, since forcing the glass head is the way to spoil one.",
+  "highlights": [
+    "Twenty five knobs",
+    "Cut glass head",
+    "Single screw fixing"
+  ],
+  "size": {
+    "w": 3,
+    "d": 2.8,
+    "h": 3
+  },
+  "photoWidth": 6,
+  "materials": [
+    "glass",
+    "metal"
+  ],
+  "attributes": {
+    "pack": 25
+  },
+  "specs": {
+    "Pack": "25 knobs",
+    "Diameter": "{3cm}",
+    "Stands out": "{2.8cm}",
+    "Fixing": "One screw each"
+  },
+  "keywords": [
+    "crystal knob",
+    "dresser knob",
+    "diamond knob",
+    "vanity knob",
+    "clear drawer pull"
+  ],
+  "colours": [
+    {
+      "name": "Clear",
+      "family": "clear",
+      "swatch": "#dfe6ea",
+      "stock": 7,
+      "source": "B08F3GQSYR",
+      "photos": [
+        {
+          "file": "clear-1",
+          "kind": "main",
+          "source": "9b/9b4097fc.jpg"
+        },
+        {
+          "file": "clear-2",
+          "kind": "detail",
+          "note": "two knobs showing the cut faces",
+          "source": "e5/e5d16c2a.jpg"
+        },
+        {
+          "file": "clear-3",
+          "kind": "detail",
+          "note": "one knob with its screw thread on wood",
+          "source": "52/521c7820.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Little sparkle",
+      "text": "Put them on a white chest in my daughter's room. They throw small rainbows in the morning.",
+      "name": "Olivia G.",
+      "date": "2026-04-02"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Screws vary",
+      "text": "Lovely knobs. I needed shorter screws for one thin drawer.",
+      "name": "Kenji U.",
+      "date": "2026-07-28"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "One wobbled",
+      "text": "One head was loose on its base out of the box. The other twenty four are firm.",
+      "name": "Beatriz C.",
+      "date": "2026-11-17"
+    }
+  ]
+}

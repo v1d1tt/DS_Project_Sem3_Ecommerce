@@ -1,37 +1,74 @@
-# Browser threat table
+# Browser security
 
-Trie & True has no server, no accounts and no payments, so the usual endpoint table does not apply. The attack surface is the browser: text and numbers from the URL, the visitor's own saved event log in IndexedDB, the messages between the page and the engine worker, the static headers, and the supply chain that builds the site.
+Status on 2026-12-24.
 
-Last full review: 2026-12-16. Findings from that review are GitHub issues #21 to #28 (label `finding`).
+## What we protect
 
-## Threats and how they are handled
+There is no server and no account. Three things need protection:
 
-| Threat | What an attacker tries | Defence | Evidence |
-| --- | --- | --- | --- |
-| Script injection (XSS) | Markup in the search box, the URL or a tampered log | All text renders through Vue `{{ }}`. No `v-html`, `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `eval` or `new Function` in `web/src`. Cover titles in SVG are text nodes. | `grep` over `web/src`; e2e test "markup in the query stays text" in `e2e/search.spec.ts` |
-| Injected script running anyway | A script tag that slips past the templates | CSP: `script-src 'self' 'wasm-unsafe-eval'`, no `unsafe-inline`, `object-src 'none'`, `base-uri 'none'`, `frame-ancestors 'none'`, `form-action 'none'`. The built `index.html` has one external module script and no inline code. | `vercel.json`; `vite preview` serves the same headers, so every e2e run happens under the real CSP |
-| Links built from input | `javascript:` or off-site URLs | The only built link is `/book/<id>`, and the id comes from the bundled catalog. | `RouterLink` uses in `web/src` |
-| Hostile URL values | `?sort=drop`, `?min=-1e308`, a 10 kB query, an unknown book id | `sort` is checked against a list in the page and again by `Sort::parse` in the engine. `min`/`max` must be 1 to 5 digits, then the engine clamps them (tested with `i64::MIN` and `i64::MAX`). The query is cut to 64 characters and 6 terms. An unknown book id shows the not-found page. | `web/src/shop/browse.ts`; `engine/src/browse.rs` and `search.rs` tests; e2e "a hostile URL falls back to the defaults" in `e2e/price-tree.spec.ts` |
-| Tampered saved log | Negative or huge quantities, unknown books, wrong versions, junk entries | The engine checks every event: known book, quantity 1 to 99, at most 50 cart lines, at most 500 waiting orders, 1 to 20 simulated shoppers, event version. A bad event is skipped. See #21 and #22 for the remaining hardening. | `engine/src/session.rs` tests |
-| Price tampering | Edit a price in the log or the page | Events carry no prices. The engine reads every price from the bundled catalog when it builds the cart and the orders. | `Session::draft` and `view()` in `engine/src/session.rs` |
-| Overflow | Totals past `u32::MAX` | The largest possible cart is 6,000 cents x 99 x 50 lines = 29.7 million cents. Step counters are `u64` and saturate. | Limits in `engine/src/session.rs` |
-| Engine crash from input | A panic in the wasm engine | No `unwrap`, `expect` or unchecked indexing on outside data. The one `expect` is on the bundled catalog, which a unit test parses. | Review of `engine/src`; `catalog.rs` tests |
-| Mixed-up worker replies | A slow reply answering a newer request | Every request has an id and a timeout; late replies are dropped. | `web/src/engine/client.test.ts` (out-of-order replies) |
-| Third-party requests | Tracking, a font CDN, a compromised script host | Fonts are self-hosted with `@fontsource`. `connect-src 'self'` blocks any other host. | `vercel.json`; `web/src/main.ts` |
-| Framing and sniffing | Clickjacking, MIME confusion | `frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS for two years with subdomains. | `vercel.json`; `curl -I` on the live site |
+1. The data of the visitor in their browser: cart, saved items, orders, reviews, name and address.
+2. The site itself: what it sends and which code runs.
+3. The trust of the visitor: nothing is sold or charged, and no page asks for a card ([decision 0013](../adr/0013-no-server-and-no-card-field.md)).
 
-## Supply chain
+## The policy
 
-| Risk | Defence | Evidence |
+`vercel.json` holds the headers. `npm run preview` sends the same ones (`scripts/site/hosting.ts`).
+
+| Line of the content security policy | Reason |
+| --- | --- |
+| `default-src 'self'` | All files come from this address, unless another line says more |
+| `script-src 'self' 'wasm-unsafe-eval'` | Scripts only from files of this site. The second word lets the browser build WebAssembly for the engine and the 3D viewer. It does not allow `eval` |
+| `style-src 'self' 'sha256-PXtZ...'` | Style files of this site, and one style element of the 3D viewer. No style attributes in the HTML |
+| `img-src 'self'` | Pictures only from this site, and no `data:` addresses |
+| `font-src 'self'` | One typeface, from this site |
+| `connect-src 'self' blob:` | The catalogue and product data. `blob:` is for the 3D viewer |
+| `worker-src 'self'` | The engine runs in a worker from this site |
+| `object-src 'none'` | No plug-ins |
+| `base-uri 'none'` | No tag can move where the addresses of the page point |
+| `frame-ancestors 'none'` | No other site can show the store in a frame |
+| `form-action 'self'` | A form can only open a page of this site. The search works before the scripts are there. The button of the order form is off until the scripts run, so an address never gets into a link |
+
+The data blocks in the HTML are JSON, which the browser does not run.
+
+| Header | Reason |
+| --- | --- |
+| `Cross-Origin-Opener-Policy: same-origin` | A window of another site gets no handle on the store |
+| `X-Content-Type-Options: nosniff` | The browser does not guess the type of a file |
+| `Referrer-Policy: strict-origin-when-cross-origin` | Another site learns the address of the store, not the page or the search |
+| `Permissions-Policy` | Camera, microphone, location and payment are off |
+| `Strict-Transport-Security` | The browser uses HTTPS only, for two years, also on subdomains |
+
+## What the browser keeps
+
+| Place | Name | What |
 | --- | --- | --- |
-| A changed dependency | Exact npm versions with a lockfile and `npm ci`; `Cargo.lock` committed; Rust toolchain pinned to 1.100.1; wasm-bindgen pinned to `=0.2.130`, and the build checks the version. | `package.json`, `Cargo.lock`, `rust-toolchain.toml`, `scripts/build-wasm.mjs` |
-| Known vulnerabilities | `npm audit` and `cargo audit` run in CI on every push and pull request. | `.github/workflows/ci.yml` |
-| A changed GitHub Action | Every action is pinned to a commit SHA. CI has `permissions: contents: read`. | `.github/workflows/` |
-| Dependabot auto-merge | Runs on `pull_request` (not `pull_request_target`), only for `dependabot[bot]`, patch and minor only, and only after the required check passes. Majors wait for the owner. See #26 for the tightening. | `.github/workflows/dependabot-auto-merge.yml` |
-| Leaked secrets | The site needs none. A scan of the tree and the whole git history for tokens, private keys and `.env` files found nothing; `.env*` is in `.gitignore`. | Scan run on 2026-12-16 |
+| IndexedDB | `yardstick:shop` | Cart, saved items, comparison, products looked at, reviews, orders with name, address and email, and changes of stock and prices |
+| localStorage | `yardstick:buyer` | Name, email and address from the checkout |
+| localStorage | `yardstick:units`, `space`, `screen`, `height` | Units, the free space, the screen size and the height of the visitor |
 
-## Not in scope
+The store sets no cookie. On `/account` the visitor can download all of it as `yardstick-data.json`, or delete all of it. `/privacy` says what is kept and why.
 
-- Accounts, sign-in, payments and personal data: the shop has none. Checkout asks only for Standard or Express shipping.
-- Denial of service against the host: the site is static files on Vercel.
-- A visitor attacking their own browser storage: the worst result is their own broken session, which #21 makes recoverable.
+## Text from outside
+
+- **The address.** A value that makes no sense is ignored. Search text is cut at 120 characters, and the engine reads at most 300 bytes and 16 words. A product address may hold only small letters, digits and hyphens.
+- **Reviews and checkout.** The page and the engine limit the length. The engine also checks the stars, one review for each product, the address fields and the shape of the email address.
+- **Saved state.** It can be old, damaged or changed by hand. The engine checks all of it, drops what it cannot use and limits quantities and prices (`engine/src/save.rs`). It reads an order only when its steps and sums fit.
+- **Assistants in the browser.** They get four tools. The same engine checks each call, and no tool places an order.
+- **On the page.** Vue escapes all text that it puts into the page. A search of `web/src`, `web/public` and `scripts` for `v-html`, `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `eval(`, `new Function`, `document.write` and `DOMParser` found nothing. The build escapes the text that goes into the head of a page.
+
+## The supply chain
+
+- The npm packages have exact versions in `package.json`, and `package-lock.json` is in git. The host installs with `npm ci`.
+- `Cargo.lock` holds the exact version of each Rust package. `rust-toolchain.toml` holds the version of Rust.
+- `scripts/engine/install.sh` downloads wasm-bindgen 0.2.130 and checks its SHA-256. It knows two systems: Linux x86_64 and macOS on Apple silicon.
+- CI reads the repository only. Each action is pinned to a commit. The checkout keeps no token on the disk. It runs `npm audit` and `cargo audit`.
+- Dependabot asks for updates each week. Small npm and Rust updates merge when CI passes. Large ones and updates of actions wait for the owner.
+- The built engine is in git ([decision 0010](../adr/0010-prebuilt-engine.md)).
+
+## What is not covered
+
+- CI tests the built engine in git, and checks its fingerprint against the code. It does not compare the file byte by byte with a new build.
+- The engine sets no limit on the number of orders, so none on the size of the saved state. This affects only the browser of the visitor.
+- The data is not encrypted. Anyone who can use this browser can read it, and so can an extension with access to the site.
+- The host sees the internet address of a visitor and the files the browser asks for.
+- The tools that make photos run on the computer of a developer. Only `rembg` has a fixed version there, and the originals have no checksum.

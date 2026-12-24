@@ -1,0 +1,146 @@
+{
+  "item": 124024,
+  "name": "Two-tone patterned planter",
+  "maker": "Merrow",
+  "category": "vases-planters",
+  "price": 34,
+  "added": "2025-04-11",
+  "summary": "A stoneware pot with a glossy glazed top and a band of dark triangles below.",
+  "description": "The upper glaze runs as it fires, so each pot comes out a little differently shaded. It has a drainage hole, which means it needs a saucer indoors. The rounded base and straight sides hold a medium house plant such as a fern or a small palm. The price is for one pot. Plants are not included.",
+  "highlights": [
+    "Has a drainage hole",
+    "Reactive glaze, each one differs",
+    "Wipes clean"
+  ],
+  "size": {
+    "w": 20,
+    "d": 20,
+    "h": 21.5
+  },
+  "materials": [
+    "stoneware"
+  ],
+  "specs": {
+    "Material": "Stoneware",
+    "Drainage": "Hole in the base, saucer not included",
+    "Glaze": "Reactive"
+  },
+  "keywords": [
+    "flower pot",
+    "plant pot",
+    "indoor outdoor pot",
+    "glazed planter",
+    "geometric pot"
+  ],
+  "colours": [
+    {
+      "name": "Coral",
+      "family": "pink",
+      "swatch": "#d46a54",
+      "stock": 14,
+      "source": "B07QHL15NM",
+      "model": "B07QHL15NM",
+      "photos": [
+        {
+          "file": "coral-1",
+          "kind": "main",
+          "source": "f9/f9bdfc37.jpg"
+        },
+        {
+          "file": "coral-2",
+          "kind": "scene",
+          "note": "on a tall side table with a fern",
+          "source": "12/122647dc.jpg"
+        },
+        {
+          "file": "coral-3",
+          "kind": "detail",
+          "note": "close view of the triangle band",
+          "source": "51/51f95499.jpg"
+        },
+        {
+          "file": "coral-4",
+          "kind": "detail",
+          "note": "close view of the glaze",
+          "source": "cb/cb8fcef6.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Teal green",
+      "family": "green",
+      "swatch": "#4d7a64",
+      "stock": 40,
+      "source": "B07QGG6C67",
+      "model": "B07QGG6C67",
+      "photos": [
+        {
+          "file": "teal-green-1",
+          "kind": "main",
+          "source": "5a/5ad459cf.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "teal-green-2",
+          "kind": "detail",
+          "note": "close view of the triangle band",
+          "source": "0c/0cadb136.jpg"
+        },
+        {
+          "file": "teal-green-3",
+          "kind": "detail",
+          "note": "close view of the glaze",
+          "source": "8f/8f7ad238.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Dark green",
+      "family": "green",
+      "swatch": "#37451c",
+      "stock": 17,
+      "source": "B07QHL81NZ",
+      "model": "B07QHL81NZ",
+      "photos": [
+        {
+          "file": "dark-green-1",
+          "kind": "main",
+          "source": "35/353d826c.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "dark-green-2",
+          "kind": "detail",
+          "note": "close view of the triangle band",
+          "source": "c3/c3c3d2f2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Coral is cheerful",
+      "text": "It looks like a piece from a craft fair. My pothos trails over the triangles nicely.",
+      "name": "Joy E.",
+      "date": "2026-04-18"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Needs a saucer",
+      "text": "Water came straight through onto the shelf the first time. Nothing says so on the pot.",
+      "name": "Henrik P.",
+      "date": "2026-07-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Glaze differs",
+      "text": "Mine is darker than the picture and I prefer it. Heavy for its size.",
+      "name": "Salma R.",
+      "date": "2026-09-21"
+    }
+  ]
+}

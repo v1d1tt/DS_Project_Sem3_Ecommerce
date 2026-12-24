@@ -1,0 +1,105 @@
+{
+  "item": 105031,
+  "name": "Jali carved drum table",
+  "maker": "Osterby",
+  "category": "coffee-side-tables",
+  "price": 259,
+  "added": "2026-12-06",
+  "summary": "A round mango wood drum table with a hand-carved lattice side.",
+  "description": "The side is made of upright sections carved through in a fine lattice, under a thick round top. A whitewash finish lets the grain show. One works as a side table and two pushed together make a coffee table.",
+  "highlights": [
+    "Solid mango wood",
+    "Hand-carved open sides",
+    "No assembly"
+  ],
+  "size": {
+    "w": 60.9,
+    "d": 60.9,
+    "h": 46.9,
+    "kg": 14.6
+  },
+  "materials": [
+    "wood",
+    "hardwood"
+  ],
+  "attributes": {
+    "shape": "round"
+  },
+  "specs": {
+    "Material": "Solid mango",
+    "Finish": "Whitewash",
+    "Shape": "Round drum",
+    "Assembly": "None"
+  },
+  "care": "Clean with a soft damp cloth and dry. Keep away from heaters.",
+  "keywords": [
+    "drum table",
+    "carved table",
+    "round coffee table",
+    "boho table",
+    "mango wood table",
+    "side table"
+  ],
+  "colours": [
+    {
+      "name": "Whitewashed mango",
+      "family": "beige",
+      "swatch": "#a98a68",
+      "stock": 11,
+      "source": "B07HSLKFD5",
+      "model": "B07HSLKFD5",
+      "photos": [
+        {
+          "file": "whitewashed-mango-1",
+          "kind": "main",
+          "source": "2d/2d88a30e.jpg",
+          "cut": "fine"
+        },
+        {
+          "file": "whitewashed-mango-2",
+          "kind": "scene",
+          "note": "in a living room between a sofa and a chair",
+          "source": "52/52999721.jpg"
+        },
+        {
+          "file": "whitewashed-mango-3",
+          "kind": "detail",
+          "note": "close view of the carved side",
+          "source": "58/58373a19.jpg"
+        },
+        {
+          "file": "whitewashed-mango-4",
+          "kind": "detail",
+          "note": "close view of the rim",
+          "source": "c9/c9511cdb.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Handmade and it shows",
+      "text": "No two cut-outs are quite alike. The whitewash is thin and the grain comes through.",
+      "name": "Vanessa K.",
+      "date": "2026-06-25"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavier than it looks",
+      "text": "Solid wood all through. Lift from the bottom, not the rim.",
+      "name": "Paolo D.",
+      "date": "2026-03-12"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "A small coffee table",
+      "text": "One alone looks lost in front of our long sofa. We are saving for a second.",
+      "name": "Shira L.",
+      "date": "2026-09-14"
+    }
+  ]
+}

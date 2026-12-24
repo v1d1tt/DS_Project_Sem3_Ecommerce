@@ -1,0 +1,104 @@
+{
+  "item": 163030,
+  "name": "Meadow printed ballet flat",
+  "maker": "Cobbe",
+  "category": "smart-shoes",
+  "price": 24,
+  "added": "2026-11-06",
+  "summary": "A white canvas flat covered in small flowers, on a flexible white sole.",
+  "description": "Small blue, pink and yellow flowers cover the whole upper, with a navy tab at the back. It is built like a plimsoll cut low: canvas, a thin lining and a rubber sole that bends easily. Good for warm days and short distances, less so for long walks on hard ground.",
+  "highlights": [
+    "All-over flower print",
+    "Flexible rubber sole",
+    "Slightly pointed toe"
+  ],
+  "size": {
+    "w": 8,
+    "d": 25,
+    "h": 7
+  },
+  "sizeFrom": "photo",
+  "materials": [
+    "canvas",
+    "rubber"
+  ],
+  "attributes": {
+    "for": "women"
+  },
+  "specs": {
+    "Upper": "Printed canvas",
+    "Fastening": "Slip on",
+    "Sole": "White rubber"
+  },
+  "care": "Spot clean with mild soap and air dry.",
+  "keywords": [
+    "ballet pumps",
+    "floral shoes",
+    "flats",
+    "summer shoes",
+    "slip ons",
+    "dolly shoes"
+  ],
+  "scale": "eu-women",
+  "colours": [
+    {
+      "name": "White flower print",
+      "family": "multi",
+      "swatch": "#e8e4ee",
+      "stock": [
+        7,
+        11,
+        0,
+        10,
+        7,
+        16
+      ],
+      "source": "B07WSHXH15",
+      "photos": [
+        {
+          "file": "white-flower-print-1",
+          "kind": "main",
+          "source": "e1/e1758679.jpg"
+        },
+        {
+          "file": "white-flower-print-2",
+          "kind": "angle",
+          "note": "seen from the side",
+          "source": "f0/f0db4689.jpg"
+        },
+        {
+          "file": "white-flower-print-3",
+          "kind": "angle",
+          "note": "as a pair, seen from behind",
+          "source": "0e/0e36f7a2.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Cheerful",
+      "text": "Goes with my plain summer dresses. Three strangers have asked about them.",
+      "name": "Lucie B.",
+      "date": "2026-07-06"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Washes up well",
+      "text": "Pavement grime came off with soap and a toothbrush.",
+      "name": "Keisha M.",
+      "date": "2026-09-01"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "A bit tight at first",
+      "text": "The canvas gave after a week but the back rubbed until then.",
+      "name": "Mina H.",
+      "date": "2026-05-09"
+    }
+  ]
+}

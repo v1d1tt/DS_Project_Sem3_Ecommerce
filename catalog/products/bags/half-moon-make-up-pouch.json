@@ -1,0 +1,99 @@
+{
+  "item": 174045,
+  "name": "Half-moon make-up pouch",
+  "maker": "store",
+  "category": "wallets-small",
+  "price": 8.5,
+  "added": "2026-03-25",
+  "summary": "A printed half-moon pouch with unicorns, flamingos and fruit.",
+  "description": "The zip follows the curve from side to side, so the pouch opens wide enough to see the bottom. It is one compartment in washable PVC with a pale lining, sized for a handbag: lip colour, a compact, a few brushes. Full length brushes longer than the pouch will not close inside it.",
+  "highlights": [
+    "One wide compartment",
+    "Washable PVC outside",
+    "Light enough to live in a handbag"
+  ],
+  "size": {
+    "w": 17,
+    "d": 8,
+    "h": 14,
+    "kg": 0.05
+  },
+  "materials": [
+    "plastic",
+    "nylon"
+  ],
+  "specs": {
+    "Outer": "PVC",
+    "Zip": "Nylon",
+    "Compartments": "One"
+  },
+  "keywords": [
+    "cosmetic bag",
+    "makeup bag",
+    "unicorn pouch",
+    "toiletry pouch",
+    "pencil case",
+    "gift for girls"
+  ],
+  "colours": [
+    {
+      "name": "Pink unicorn",
+      "family": "pink",
+      "swatch": "#efc3df",
+      "stock": 29,
+      "source": "B07ZZ9PWZP",
+      "photos": [
+        {
+          "file": "pink-unicorn-1",
+          "kind": "main",
+          "source": "d5/d57a80db.jpg",
+          "cut": "outline"
+        },
+        {
+          "file": "pink-unicorn-2",
+          "kind": "scene",
+          "note": "tipped over with make-up spilling out",
+          "source": "6d/6df11c2c.jpg"
+        },
+        {
+          "file": "pink-unicorn-3",
+          "kind": "angle",
+          "note": "seen at an angle",
+          "source": "a4/a49e2c5c.jpg"
+        },
+        {
+          "file": "pink-unicorn-4",
+          "kind": "detail",
+          "note": "open to show the lining",
+          "source": "35/35ad53ef.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "My daughter's pencil case now",
+      "text": "It was meant for my make-up. It went to school full of pens within a day.",
+      "name": "Hollie W.",
+      "date": "2026-09-09"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Wipes clean",
+      "text": "A leaked lip gloss came off the lining with a wet tissue. The zip catches a bit at the corner.",
+      "name": "Sana A.",
+      "date": "2026-07-28"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Holds the basics only",
+      "text": "Fine for a few things. My foundation bottle stands too tall for it to close.",
+      "name": "Petra H.",
+      "date": "2026-05-06"
+    }
+  ]
+}

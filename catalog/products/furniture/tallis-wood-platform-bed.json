@@ -1,0 +1,105 @@
+{
+  "item": 107045,
+  "name": "Tallis wood platform bed",
+  "maker": "Larkwell",
+  "category": "beds-headboards",
+  "price": 899,
+  "was": 1049,
+  "added": "2025-05-10",
+  "summary": "A queen wooden bed with a tall headboard of angled planks.",
+  "description": "The headboard is laid in diamonds of warm brown planks, so it needs nothing hung above it. The low platform has slats to carry the mattress directly. It is heavy and solid, and takes two to build.",
+  "highlights": [
+    "Queen size",
+    "Slats included, no box spring needed",
+    "Two people, 30 to 60 minutes"
+  ],
+  "size": {
+    "w": 162.6,
+    "d": 223.5,
+    "h": 152.4,
+    "kg": 77
+  },
+  "measures": {
+    "Leg height": 22.9
+  },
+  "materials": [
+    "wood",
+    "hardwood"
+  ],
+  "specs": {
+    "Size": "Queen, mattress not included",
+    "Base": "Slatted platform",
+    "Finish": "Warm brown",
+    "Assembly": "Two people, 30 to 60 minutes"
+  },
+  "care": "Dust with a soft dry cloth.",
+  "keywords": [
+    "wooden bed",
+    "platform bed",
+    "queen bed frame",
+    "rustic bed",
+    "bed with headboard",
+    "mid century bed"
+  ],
+  "colours": [
+    {
+      "name": "Warm brown",
+      "family": "brown",
+      "swatch": "#8a5326",
+      "stock": 18,
+      "source": "B07B4W81YX",
+      "model": "B07B4W81YX",
+      "photos": [
+        {
+          "file": "warm-brown-1",
+          "kind": "main",
+          "source": "3b/3bb0409e.jpg"
+        },
+        {
+          "file": "warm-brown-2",
+          "kind": "scene",
+          "note": "in a bedroom with a matching chest",
+          "source": "33/33033772.jpg"
+        },
+        {
+          "file": "warm-brown-3",
+          "kind": "detail",
+          "note": "close view of the headboard planks",
+          "source": "c8/c831e1ce.jpg"
+        },
+        {
+          "file": "warm-brown-4",
+          "kind": "detail",
+          "note": "close view of a corner leg",
+          "source": "73/73c83704.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "The grain is the decoration",
+      "text": "Friends ask who made the headboard. It is very steady.",
+      "name": "Lasse K.",
+      "date": "2026-08-20"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Weighs a lot",
+      "text": "The boxes are a workout. Once up it does not move an inch.",
+      "name": "Folasade A.",
+      "date": "2026-04-03"
+    },
+    {
+      "stars": 4,
+      "fit": "larger",
+      "title": "Tall headboard",
+      "text": "It covers more wall than I pictured and hid a socket. Still happy.",
+      "name": "Dimitri V.",
+      "date": "2026-10-15"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "item": 122010,
+  "name": "Thin frame wall mirror",
+  "maker": "store",
+  "category": "mirrors",
+  "price": 59,
+  "added": "2026-08-18",
+  "summary": "A plain rectangular mirror in a narrow raised frame that hangs upright or sideways.",
+  "description": "The frame has a slight peak along its middle and otherwise stays out of the way. Two brackets on the back let it hang tall in a hall or wide above a chest of drawers. Screws and wall plugs are in the box, so check that the plugs suit your wall.",
+  "highlights": [
+    "Hangs upright or sideways",
+    "Brackets and screws included",
+    "Flat glass, narrow frame"
+  ],
+  "size": {
+    "w": 61,
+    "d": 3.9,
+    "h": 91.4,
+    "kg": 5.67
+  },
+  "materials": [
+    "glass",
+    "metal",
+    "mdf"
+  ],
+  "attributes": {
+    "shape": "rectangular"
+  },
+  "specs": {
+    "Frame": "Narrow peaked trim",
+    "Backing": "Fibreboard with two brackets",
+    "Fixings": "Screws and wall plugs"
+  },
+  "keywords": [
+    "rectangular mirror",
+    "hall mirror",
+    "bathroom mirror",
+    "framed mirror",
+    "bedroom mirror",
+    "entryway"
+  ],
+  "sizes": [
+    {
+      "name": "Large",
+      "w": 61,
+      "d": 3.9,
+      "h": 91.4,
+      "kg": 5.67,
+      "price": 59
+    },
+    {
+      "name": "Medium",
+      "w": 50.8,
+      "d": 3.9,
+      "h": 71.1,
+      "kg": 3.7,
+      "price": 45
+    },
+    {
+      "name": "Extra large",
+      "w": 76.2,
+      "d": 3.9,
+      "h": 101.6,
+      "kg": 7.9,
+      "price": 79
+    }
+  ],
+  "colours": [
+    {
+      "name": "Brass",
+      "family": "gold",
+      "swatch": "#b8964f",
+      "stock": [
+        9,
+        0,
+        10
+      ],
+      "source": "B07RTZ5493",
+      "model": "B07RTZ5493",
+      "photos": [
+        {
+          "file": "brass-1",
+          "kind": "main",
+          "source": "01/0101f232.jpg"
+        },
+        {
+          "file": "brass-2",
+          "kind": "scene",
+          "note": "standing on a dark table by a window",
+          "source": "ac/ac5e0005.jpg"
+        },
+        {
+          "file": "brass-3",
+          "kind": "detail",
+          "note": "close view of one corner of the frame",
+          "source": "27/27c6632b.jpg"
+        },
+        {
+          "file": "brass-4",
+          "kind": "angle",
+          "note": "seen from the back with its brackets",
+          "source": "75/75446853.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Black",
+      "family": "black",
+      "swatch": "#232323",
+      "stock": [
+        4,
+        12,
+        16
+      ],
+      "source": "B07RRR2NDD",
+      "model": "B07RRR2NDD",
+      "photos": [
+        {
+          "file": "black-1",
+          "kind": "main",
+          "source": "7d/7d9bfd7d.jpg"
+        },
+        {
+          "file": "black-2",
+          "kind": "scene",
+          "note": "standing on a dark table by a window",
+          "source": "65/65059ae8.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Walnut",
+      "family": "brown",
+      "swatch": "#5a4130",
+      "stock": [
+        8,
+        12,
+        17
+      ],
+      "source": "B07RPPBPV4",
+      "model": "B07RPPBPV4",
+      "photos": [
+        {
+          "file": "walnut-1",
+          "kind": "main",
+          "source": "42/42bf2b77.jpg"
+        },
+        {
+          "file": "walnut-2",
+          "kind": "scene",
+          "note": "standing on a dark table by a window",
+          "source": "2b/2b65e247.jpg"
+        }
+      ]
+    },
+    {
+      "name": "White",
+      "family": "white",
+      "swatch": "#ececea",
+      "stock": [
+        0,
+        4,
+        4
+      ],
+      "source": "B07RTZ4BWQ",
+      "model": "B07RTZ4BWQ",
+      "photos": [
+        {
+          "file": "white-1",
+          "kind": "main",
+          "source": "f7/f7edb066.jpg"
+        },
+        {
+          "file": "white-2",
+          "kind": "scene",
+          "note": "standing on a dark table by a window",
+          "source": "7b/7be5b9a9.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Straight and clear",
+      "text": "No warping in the glass, which I cannot say for my last one. Up in fifteen minutes.",
+      "name": "Priya N.",
+      "date": "2026-04-14"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Changed the plugs",
+      "text": "The plugs did not suit my plasterboard. With the right ones it is solid and looks tidy.",
+      "name": "Owen T.",
+      "date": "2026-08-02"
+    },
+    {
+      "stars": 3,
+      "fit": "larger",
+      "title": "Heavier than expected",
+      "text": "Fine mirror, but I needed help lining up both brackets on my own wall. Measure twice.",
+      "name": "Sara L.",
+      "date": "2026-10-09"
+    }
+  ]
+}

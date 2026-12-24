@@ -1,0 +1,138 @@
+{
+  "item": 193011,
+  "name": "Bar cabinet handle",
+  "maker": "store",
+  "category": "handles-knobs",
+  "price": 21,
+  "added": "2025-04-14",
+  "summary": "A round bar on two posts, for drawers and cupboard doors. Sold as ten.",
+  "description": "The plain bar suits flat and shaker fronts alike and can run level on a drawer or upright on a door. Check the spacing of your old holes before ordering. The bronze finish comes on a slightly thicker rod than the other two. Screws in two lengths are in the pack.",
+  "highlights": [
+    "Ten handles with screws",
+    "Two screw lengths included",
+    "Level on drawers, upright on doors"
+  ],
+  "size": {
+    "w": 15.6,
+    "d": 3.5,
+    "h": 1.2
+  },
+  "photoWidth": 10.6,
+  "sizeFrom": "photo",
+  "measures": {
+    "Hole spacing": 9.5
+  },
+  "materials": [
+    "metal"
+  ],
+  "attributes": {
+    "pack": 10
+  },
+  "specs": {
+    "Pack": "10 handles",
+    "Length": "{16cm}",
+    "Hole spacing": "{9.5cm}",
+    "Stands out": "{3.5cm}"
+  },
+  "keywords": [
+    "drawer pull",
+    "t bar handle",
+    "kitchen handle",
+    "cupboard handle",
+    "wardrobe hardware"
+  ],
+  "colours": [
+    {
+      "name": "Satin nickel",
+      "family": "silver",
+      "swatch": "#a9a098",
+      "stock": 20,
+      "source": "B01N135YPT",
+      "photos": [
+        {
+          "file": "satin-nickel-1",
+          "kind": "main",
+          "source": "ca/ca0a872c.jpg"
+        },
+        {
+          "file": "satin-nickel-2",
+          "kind": "scene",
+          "note": "fixed level across a white drawer",
+          "source": "4d/4d2f5157.jpg"
+        },
+        {
+          "file": "satin-nickel-3",
+          "kind": "scene",
+          "note": "on a drawer under a dark counter",
+          "source": "05/05f97b5f.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Oil-rubbed bronze",
+      "family": "brown",
+      "swatch": "#3a2a24",
+      "stock": 35,
+      "source": "B01N135VOH",
+      "photos": [
+        {
+          "file": "oil-rubbed-bronze-1",
+          "kind": "main",
+          "source": "ad/aded27a7.jpg"
+        },
+        {
+          "file": "oil-rubbed-bronze-2",
+          "kind": "scene",
+          "note": "upright on a pair of white doors",
+          "source": "16/16b35cdf.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Polished chrome",
+      "family": "silver",
+      "swatch": "#d4d8de",
+      "stock": 22,
+      "source": "B01MUCWAUF",
+      "photos": [
+        {
+          "file": "polished-chrome-1",
+          "kind": "main",
+          "source": "7c/7c79542d.jpg"
+        },
+        {
+          "file": "polished-chrome-2",
+          "kind": "scene",
+          "note": "fixed to a white cupboard front",
+          "source": "50/50460df6.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Kitchen looks new",
+      "text": "Swapped all the old knobs in an afternoon. The long screws suited my thick drawer fronts.",
+      "name": "Paolo M.",
+      "date": "2026-03-30"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "One spare short",
+      "text": "All ten fine, though I needed eleven. Buy two packs.",
+      "name": "Siobhan K.",
+      "date": "2026-07-16"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Shorter than I thought",
+      "text": "They look small on a wide pan drawer. Right on the narrow ones.",
+      "name": "Rahul J.",
+      "date": "2026-10-19"
+    }
+  ]
+}

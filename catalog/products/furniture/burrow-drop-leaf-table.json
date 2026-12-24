@@ -1,0 +1,109 @@
+{
+  "item": 106047,
+  "name": "Burrow drop-leaf table",
+  "maker": "Fennick",
+  "category": "desks-dining-tables",
+  "price": 499,
+  "added": "2025-10-29",
+  "summary": "A narrow cabinet table whose two leaves lift to seat a family.",
+  "description": "Folded, it is a small chest with a drawer and a cupboard. Lift one leaf and it is a desk for the evening, lift both and it takes a full dinner. The size given is with both leaves down.",
+  "highlights": [
+    "Two folding leaves",
+    "Drawer and cupboard in the base",
+    "No assembly"
+  ],
+  "size": {
+    "w": 48.3,
+    "d": 73.7,
+    "h": 76.2,
+    "kg": 45
+  },
+  "photoWidth": 70,
+  "sizeFrom": "bullets",
+  "measures": {
+    "Width with leaves up": 152.4
+  },
+  "materials": [
+    "hardwood",
+    "wood"
+  ],
+  "attributes": {
+    "seats": 4
+  },
+  "specs": {
+    "Material": "Hardwood with acacia veneer",
+    "Finish": "Butterscotch",
+    "Storage": "One drawer and a cupboard",
+    "Assembly": "None"
+  },
+  "care": "Wipe with a soft dry cloth. Use mats under hot dishes.",
+  "keywords": [
+    "drop leaf table",
+    "folding dining table",
+    "small dining table",
+    "extending table",
+    "kitchen table with storage",
+    "gateleg table"
+  ],
+  "colours": [
+    {
+      "name": "Butterscotch",
+      "family": "brown",
+      "swatch": "#8c5427",
+      "stock": 18,
+      "source": "B07B7B6PJ2",
+      "model": "B07B7B6PJ2",
+      "photos": [
+        {
+          "file": "butterscotch-1",
+          "kind": "main",
+          "source": "ed/ed2dc01f.jpg"
+        },
+        {
+          "file": "butterscotch-2",
+          "kind": "scene",
+          "note": "with one side raised and two grey chairs",
+          "source": "da/da3316bb.jpg"
+        },
+        {
+          "file": "butterscotch-3",
+          "kind": "angle",
+          "note": "with both leaves up and a drawer open",
+          "source": "51/51bc76fe.jpg"
+        },
+        {
+          "file": "butterscotch-4",
+          "kind": "detail",
+          "note": "close view of the leaf support",
+          "source": "67/6784e862.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "One table, small flat",
+      "text": "It stays folded all week and feeds four on Sunday. The drawer holds the cutlery.",
+      "name": "Ingeborg S.",
+      "date": "2026-04-15"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "Heavy to shift",
+      "text": "No building needed, which was a relief. Get help to carry it in.",
+      "name": "Marcus J.",
+      "date": "2026-07-11"
+    },
+    {
+      "stars": 3,
+      "fit": "smaller",
+      "title": "Legroom is tight",
+      "text": "With four seated, the cabinet in the middle gets in the way of knees.",
+      "name": "Lina Q.",
+      "date": "2026-09-27"
+    }
+  ]
+}

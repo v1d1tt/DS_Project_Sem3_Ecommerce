@@ -1,0 +1,118 @@
+{
+  "item": 123042,
+  "name": "Plain dash wall clock",
+  "maker": "store",
+  "category": "clocks",
+  "price": 18.5,
+  "added": "2025-06-06",
+  "summary": "A simple white clock face with four figures, thin dashes and a coloured rim.",
+  "description": "Only 12, 3, 6 and 9 are written and the rest are dashes, which is enough for a kitchen or a desk wall. The movement is silent, so it can hang in a bedroom. The body is light polypropylene and needs only one nail or hook.",
+  "highlights": [
+    "Silent movement",
+    "Light plastic body",
+    "Takes one AA battery, not included"
+  ],
+  "size": {
+    "w": 31.8,
+    "d": 4.4,
+    "h": 31.8,
+    "kg": 1.13
+  },
+  "materials": [
+    "plastic"
+  ],
+  "specs": {
+    "Body": "Polypropylene plastic",
+    "Movement": "Silent",
+    "Power": "One AA battery, not included",
+    "Mounting": "Hardware and instructions included"
+  },
+  "keywords": [
+    "silent clock",
+    "bedroom clock",
+    "office clock",
+    "classroom clock",
+    "minimal clock",
+    "quiet"
+  ],
+  "colours": [
+    {
+      "name": "Copper",
+      "family": "orange",
+      "swatch": "#d39a7e",
+      "stock": 19,
+      "source": "B07PVSHK8G",
+      "photos": [
+        {
+          "file": "copper-1",
+          "kind": "main",
+          "source": "5a/5a337250.jpg"
+        },
+        {
+          "file": "copper-2",
+          "kind": "scene",
+          "note": "above a wooden counter with a blue vase",
+          "source": "97/97996577.jpg"
+        },
+        {
+          "file": "copper-3",
+          "kind": "detail",
+          "note": "close view of the rim and figures",
+          "source": "84/84a8cbe0.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Nickel",
+      "family": "silver",
+      "swatch": "#bdbbb6",
+      "stock": 1,
+      "source": "B07PXWWG4K",
+      "photos": [
+        {
+          "file": "nickel-1",
+          "kind": "main",
+          "source": "9b/9b685998.jpg"
+        },
+        {
+          "file": "nickel-2",
+          "kind": "scene",
+          "note": "above a wooden counter with a blue vase",
+          "source": "9d/9de14ede.jpg"
+        },
+        {
+          "file": "nickel-3",
+          "kind": "detail",
+          "note": "close view of the rim and figures",
+          "source": "75/75106da7.jpg"
+        }
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "stars": 5,
+      "fit": "expected",
+      "title": "Truly silent",
+      "text": "I am a light sleeper and have had clocks in drawers. This one I cannot hear.",
+      "name": "Mira S.",
+      "date": "2026-05-15"
+    },
+    {
+      "stars": 3,
+      "fit": "expected",
+      "title": "Feels light",
+      "text": "It is plastic and feels it in the hand. On the wall nobody knows.",
+      "name": "George L.",
+      "date": "2026-08-31"
+    },
+    {
+      "stars": 4,
+      "fit": "expected",
+      "title": "One for each room",
+      "text": "Bought three. They all agree with each other after two months, which is new for me.",
+      "name": "Aisha Q.",
+      "date": "2026-11-11"
+    }
+  ]
+}

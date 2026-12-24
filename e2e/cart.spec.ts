@@ -1,181 +1,178 @@
-import { expect, expectNoSidewaysScroll, test } from "./fixtures";
 import type { Page } from "@playwright/test";
+import { MIRROR, SOFA, addToCart, delivery, expect, message, money, product, promo, reload, saved, sumLine, test, used } from "./shop";
 
-const dollars = (text: string | null) => Math.round(Number((text ?? "").replace(/[^0-9.]/g, "")) * 100);
-const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+const mirror = product(MIRROR);
+const sofa = product(SOFA);
+const carrier = product("pets/top-loading-pet-carrier");
+const standard = delivery("standard");
+const express = delivery("express");
 
-/** Open a book from the shelf by clicking its card, and return its demo price in cents. */
-async function openFromShelf(page: Page, title: RegExp) {
-  await page.goto("/");
-  const grid = page.getByTestId("shelf-grid");
-  await grid.getByRole("article").first().waitFor();
-  await grid.getByRole("heading", { name: title }).first().click();
-  await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
-  return dollars(await page.locator(".price .num").first().textContent());
+const cart = (page: Page) => page.getByRole("region", { name: "In your cart" });
+const later = (page: Page) => page.getByRole("region", { name: "Saved for later" });
+const line = (page: Page, name: string) => cart(page).getByRole("listitem").filter({ has: page.getByRole("heading", { name }) });
+const howMany = (page: Page, name: string) => page.getByRole("textbox", { name: `Quantity of ${name}` });
+const oneMore = (page: Page, name: string) => page.getByRole("group", { name: `Quantity of ${name}` }).getByRole("button", { name: "One more" });
+const total = (page: Page) => sumLine(page, /^Total$/);
+/** Moves inside the site, so no save has to finish first. */
+const openCart = (page: Page) => page.getByRole("link", { name: /^Cart/ }).click();
+
+async function useCode(page: Page, code: string) {
+  await page.getByText("Add a promo code").click();
+  await page.getByRole("textbox", { name: "Code" }).fill(code);
+  await page.getByRole("button", { name: "Apply" }).click();
 }
 
-test.describe("book page and cart", () => {
-  test("add two copies, change, remove, undo and redo", async ({ page }) => {
-    const price = await openFromShelf(page, /^The Odyssey$/);
-    await page.getByRole("button", { name: "One more, quantity" }).click();
-    await expect(page.getByLabel("Quantity", { exact: true })).toHaveValue("2");
-    await page.getByRole("button", { name: "Add to cart" }).click();
-    await expect(page.getByRole("button", { name: "Added" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Cart, 2 items/ })).toBeVisible();
+test("I change the number, remove a thing, then undo and redo", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await addToCart(page, carrier.id);
+  await openCart(page);
+  await expect(total(page)).toHaveText(money(mirror.price + carrier.price));
 
-    await page.getByRole("link", { name: /Cart/ }).click();
-    await expect(page.getByTestId("subtotal")).toHaveText(money(2 * price));
+  await oneMore(page, mirror.name).click();
+  await expect(howMany(page, mirror.name)).toHaveValue("2");
+  await expect(total(page)).toHaveText(money(2 * mirror.price + carrier.price));
 
-    await page.getByRole("button", { name: "One more, quantity of The Odyssey" }).click();
-    await expect(page.getByTestId("subtotal")).toHaveText(money(3 * price));
-    await expect(page.getByRole("link", { name: /Cart, 3 items/ })).toBeVisible();
-
-    await page.getByRole("button", { name: "Remove The Odyssey" }).click();
-    await expect(page.getByText("Your cart is empty.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Browse the shelf" })).toBeVisible();
-
-    await page.getByRole("button", { name: "Undo Remove The Odyssey" }).click();
-    await expect(page.getByTestId("subtotal")).toHaveText(money(3 * price));
-
-    await page.getByRole("button", { name: "Redo Remove The Odyssey" }).click();
-    await expect(page.getByText("Your cart is empty.")).toBeVisible();
-    await expect(page.getByRole("button", { name: /^Redo/ })).toBeDisabled();
-
-    // The X-ray shows the two stacks after a redo.
-    const xray = page.locator("section[aria-labelledby=xray-title]");
-    await expect(xray.getByText("undo stack · redo")).toBeVisible();
-    await expect(xray.getByLabel("undone stack, top first")).toBeVisible();
-  });
-
-  test("a reload keeps the cart and recently viewed, and the X-ray shows the replay", async ({ page }) => {
-    await openFromShelf(page, /^The Odyssey$/);
-    await page.getByRole("button", { name: "Add to cart" }).click();
-    await expect(page.getByRole("button", { name: "Added" })).toBeVisible();
-    await page.goto("/");
-    await page.getByTestId("shelf-grid").getByRole("article").first().waitFor();
-    await expect(page.locator("section[aria-labelledby=recent-title]")).toBeVisible();
-
-    await page.reload();
-    await expect(page.locator("section[aria-labelledby=recent-title]").getByRole("link", { name: "The Odyssey" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Cart, 1 item/ })).toBeVisible();
-    await expect(page.locator("section[aria-labelledby=xray-title]").getByText(/Replayed \d+ events/)).toBeVisible();
-
-    await page.getByRole("link", { name: /Cart/ }).click();
-    await expect(page.getByTestId("cart-lines").getByRole("link", { name: "The Odyssey" })).toBeVisible();
-    // The undo history is rebuilt by the replay too.
-    await expect(page.getByRole("button", { name: "Undo Add The Odyssey" })).toBeEnabled();
-  });
-
-  test("recently viewed keeps the six newest books, newest first", async ({ page }) => {
-    await page.goto("/");
-    const grid = page.getByTestId("shelf-grid");
-    await grid.getByRole("article").first().waitFor();
-    const slugs = await grid.getByRole("link").evaluateAll((a) => a.slice(0, 8).map((x) => x.getAttribute("href")!));
-    for (const [i, href] of slugs.entries()) {
-      await page.goto(href);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-      // Each visit is saved to IndexedDB after the page shows; wait for it before the next full page load.
-      await waitForSavedEvents(page, i + 1);
-    }
-    await page.goto("/");
-    const strip = page.locator("section[aria-labelledby=recent-title] a");
-    await expect(strip).toHaveCount(6);
-    await expect(strip.first()).toHaveAttribute("href", slugs[7]!);
-    await expect(strip.last()).toHaveAttribute("href", slugs[2]!);
-  });
-
-  test("Cmd or Ctrl + Z undoes and Shift + Z redoes on the cart page", async ({ page }) => {
-    await openFromShelf(page, /^The Iliad$/);
-    await page.getByRole("button", { name: "Add to cart" }).click();
-    await expect(page.getByRole("button", { name: "Added" })).toBeVisible();
-    await page.getByRole("link", { name: /Cart/ }).click();
-    await expect(page.getByTestId("cart-lines")).toBeVisible();
-
-    await page.getByRole("button", { name: "Remove The Iliad" }).click();
-    await expect(page.getByText("Your cart is empty.")).toBeVisible();
-    await page.keyboard.press("ControlOrMeta+z");
-    await expect(page.getByTestId("cart-lines")).toBeVisible();
-    await page.keyboard.press("ControlOrMeta+Shift+z");
-    await expect(page.getByText("Your cart is empty.")).toBeVisible();
-  });
-
-  test("a book card is one link: reachable by keyboard and by clicking the cover", async ({ page }) => {
-    await page.goto("/");
-    const grid = page.getByTestId("shelf-grid");
-    await grid.getByRole("article").first().waitFor();
-    const link = grid.getByRole("article").first().getByRole("link");
-    const href = await link.getAttribute("href");
-    await link.focus();
-    await expect(link).toBeFocused();
-    await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(new RegExp(`${href}$`));
-
-    await page.goBack();
-    await grid.getByRole("article").nth(1).click({ position: { x: 30, y: 40 } }); // on the cover
-    await expect(page).toHaveURL(/\/book\/./);
-  });
-
-  test("an unknown book address shows a not-found state with a way back", async ({ page }) => {
-    await page.goto("/book/no-such-book");
-    await expect(page.getByTestId("book-not-found")).toBeVisible();
-    await page.getByTestId("book-not-found").getByRole("link", { name: "Back to the shelf" }).click();
-    await expect(page.getByTestId("shelf-grid").getByRole("article")).toHaveCount(200);
-  });
-
-  test("the quantity field pulls 0 and 1000 back into 1 to 99", async ({ page }) => {
-    await openFromShelf(page, /^The Odyssey$/);
-    const qty = page.getByLabel("Quantity", { exact: true });
-    await qty.fill("0");
-    await expect(page.getByText("Use a number from 1 to 99.")).toBeVisible();
-    await qty.blur();
-    await expect(qty).toHaveValue("1");
-    await qty.fill("1000");
-    await expect(page.getByText("Use a number from 1 to 99.")).toBeVisible();
-    await qty.blur();
-    await expect(qty).toHaveValue("99");
-    await qty.fill("abc");
-    await qty.blur();
-    await expect(qty).toHaveValue("99");
-    await expect(page.getByRole("button", { name: "One more, quantity" })).toBeDisabled();
-    await page.getByRole("button", { name: "Add to cart" }).click();
-    await expect(page.getByRole("link", { name: /Cart, 99 items/ })).toBeVisible();
-  });
-
-  test("an empty cart offers a way to the shelf", async ({ page }) => {
-    await page.goto("/cart");
-    await expect(page.getByText("Your cart is empty.")).toBeVisible();
-    await page.getByRole("link", { name: "Browse the shelf" }).click();
-    await expect(page.getByTestId("shelf-grid").getByRole("article")).toHaveCount(200);
-  });
-
-  test("the book page and the cart fit a 375 px screen", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
-    await openFromShelf(page, /^The Odyssey$/);
-    await expectNoSidewaysScroll(page);
-    await page.getByRole("button", { name: "Add to cart" }).click();
-    await expect(page.getByRole("button", { name: "Added" })).toBeVisible();
-    await page.getByRole("link", { name: /Cart/ }).click();
-    await expect(page.getByTestId("cart-lines")).toBeVisible();
-    await expectNoSidewaysScroll(page);
-  });
+  await page.getByRole("button", { name: `Remove ${carrier.name}` }).click();
+  await expect(line(page, carrier.name)).toHaveCount(0);
+  await cart(page).getByRole("button", { name: "Undo" }).press("Enter");
+  await expect(line(page, carrier.name)).toBeVisible();
+  await cart(page).getByRole("button", { name: "Undo" }).click();
+  await expect(howMany(page, mirror.name)).toHaveValue("1");
+  await cart(page).getByRole("button", { name: "Redo" }).click();
+  await expect(howMany(page, mirror.name)).toHaveValue("2");
+  await cart(page).getByRole("button", { name: "Redo" }).press("Enter");
+  await expect(line(page, carrier.name)).toHaveCount(0);
+  await expect(total(page)).toHaveText(money(2 * mirror.price));
 });
 
-/** Resolves when the saved event log in IndexedDB holds at least `n` events. */
-async function waitForSavedEvents(page: import("@playwright/test").Page, n: number) {
-  await page.waitForFunction(
-    (want) =>
-      new Promise<boolean>((resolve) => {
-        const open = indexedDB.open("keyval-store");
-        open.onerror = () => resolve(false);
-        open.onsuccess = () => {
-          const get = open.result.transaction("keyval", "readonly").objectStore("keyval").get("trie-true:events:v1");
-          get.onerror = () => resolve(false);
-          get.onsuccess = () => {
-            const saved = get.result as { events?: unknown[] } | undefined;
-            resolve((saved?.events?.length ?? 0) >= want);
-          };
-        };
-      }),
-    n,
-  );
-}
+test("I save a thing for later and move it back", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await openCart(page);
+  await line(page, mirror.name).getByRole("button", { name: "Save for later" }).click();
+  await expect(later(page).getByRole("heading", { name: mirror.name })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your cart is empty" })).toBeVisible();
+
+  await later(page).getByRole("button", { name: "Move to cart" }).click();
+  await expect(cart(page).getByRole("heading", { name: mirror.name })).toBeVisible();
+  await expect(later(page)).toHaveCount(0);
+});
+
+test("a good code takes money off and can be removed", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await openCart(page);
+  await useCode(page, "firstinch");
+  const off = Math.round((mirror.price * promo("FIRSTINCH").value) / 100);
+  await expect(sumLine(page, "Code FIRSTINCH")).toHaveText(`−${money(off)}`);
+  await expect(total(page)).toHaveText(money(mirror.price - off + standard.price * 100));
+
+  await page.getByRole("complementary", { name: "Sum" }).getByRole("button", { name: "Remove", exact: true }).click();
+  await expect(sumLine(page, "Code FIRSTINCH")).toHaveCount(0);
+  await expect(total(page)).toHaveText(money(mirror.price + standard.price * 100));
+});
+
+test("a wrong code is named, and a code below its limit says how much is missing", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await openCart(page);
+  await useCode(page, "NOPE");
+  await expect(page.getByRole("alert")).toHaveText("The code NOPE doesn't exist.");
+
+  await page.getByRole("textbox", { name: "Code" }).fill("BIGFIT");
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByText(`Spend ${money(promo("BIGFIT").from * 100 - mirror.price)} more to use BIGFIT.`)).toBeVisible();
+  await expect(sumLine(page, "Code BIGFIT")).toHaveCount(0);
+});
+
+test("the free delivery code makes standard delivery free", async ({ page }) => {
+  await addToCart(page, carrier.id);
+  await openCart(page);
+  await expect(total(page)).toHaveText(money(carrier.price + standard.price * 100));
+  await useCode(page, "POSTFREE");
+  await expect(sumLine(page, standard.name)).toHaveText("Free");
+  await expect(total(page)).toHaveText(money(carrier.price));
+});
+
+used("the first order code does not work for a second order", async ({ page }) => {
+  await page.goto("/cart");
+  await useCode(page, "FIRSTINCH");
+  await expect(page.getByText("FIRSTINCH works on a first order only.")).toBeVisible();
+});
+
+test("I choose a delivery and reach free delivery", async ({ page }) => {
+  await addToCart(page, carrier.id);
+  await openCart(page);
+  const free = standard.freeFrom! * 100;
+  await expect(page.getByText(`Add ${money(free - carrier.price)} more for free delivery.`)).toBeVisible();
+  await page.getByRole("radio", { name: new RegExp(`^${express.name}`) }).check();
+  await expect(sumLine(page, express.name)).toHaveText(money(express.price * 100));
+  await expect(total(page)).toHaveText(money(carrier.price + express.price * 100));
+
+  await page.getByRole("radio", { name: new RegExp(`^${standard.name}`) }).check();
+  await expect(total(page)).toHaveText(money(carrier.price + standard.price * 100));
+  await addToCart(page, MIRROR);
+  await openCart(page);
+  await expect(page.getByText("You get free delivery.", { exact: true }).first()).toBeVisible();
+  await expect(sumLine(page, standard.name)).toHaveText("Free");
+  await expect(total(page)).toHaveText(money(carrier.price + mirror.price));
+});
+
+test("the sum is right to the cent and is the same after a reload", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await addToCart(page, SOFA);
+  await openCart(page);
+  await howMany(page, mirror.name).fill("3");
+  await page.keyboard.press("Enter");
+  await useCode(page, "FIRSTINCH");
+
+  const subtotal = sofa.price + 3 * mirror.price;
+  const off = Math.round((subtotal * promo("FIRSTINCH").value) / 100);
+  const large = delivery("two-person");
+  // The code takes the sum under the limit more for free delivery. Delivery stays free: a code never makes a cart dearer.
+  expect(subtotal).toBeGreaterThan(large.freeFrom! * 100);
+  expect(subtotal - off).toBeLessThan(large.freeFrom! * 100);
+  const check = async () => {
+    await expect(sumLine(page, /^Items$/)).toHaveText(money(sofa.was! + 3 * mirror.price));
+    await expect(sumLine(page, "Discounts")).toHaveText(`−${money(sofa.was! - sofa.price)}`);
+    await expect(sumLine(page, "Code FIRSTINCH")).toHaveText(`−${money(off)}`);
+    await expect(sumLine(page, large.name)).toHaveText("Free");
+    await expect(total(page)).toHaveText(money(subtotal - off));
+  };
+  await check();
+  await saved(page);
+  await reload(page);
+  await check();
+  await expect(howMany(page, mirror.name)).toHaveValue("3");
+});
+
+test("the button to go on is on the first screen of a low window", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await addToCart(page, MIRROR);
+  await addToCart(page, SOFA);
+  await openCart(page);
+  await expect(page.getByRole("link", { name: "Go to checkout" })).toBeInViewport({ ratio: 1 });
+  // Large things have one way of delivery, so there is nothing to choose.
+  await expect(page.getByText("so two people will carry it")).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
+});
+
+test("an empty cart offers a way on", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await openCart(page);
+  await page.getByRole("button", { name: "Empty cart" }).click();
+  await expect(page.getByRole("heading", { name: "Your cart is empty" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Check my space" })).toBeVisible();
+  await page.getByRole("link", { name: "Browse all products" }).click();
+  await expect(page).toHaveURL("/search");
+});
+
+test("I cannot put more in the cart than there is in stock", async ({ page }) => {
+  await addToCart(page, carrier.id);
+  await addToCart(page, carrier.id);
+  await expect(message(page, `Only 1 left of ${carrier.name}.`)).toBeVisible();
+  await openCart(page);
+  await expect(howMany(page, carrier.name)).toHaveValue("1");
+  await expect(oneMore(page, carrier.name)).toBeDisabled();
+  await howMany(page, carrier.name).fill("5");
+  await page.keyboard.press("Enter");
+  await expect(howMany(page, carrier.name)).toHaveValue("1");
+  await expect(total(page)).toHaveText(money(carrier.price + standard.price * 100));
+});
