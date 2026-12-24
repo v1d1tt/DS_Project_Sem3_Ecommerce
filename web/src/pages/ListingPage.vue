@@ -94,7 +94,7 @@ watch(() => route.path, () => sheet.value?.close());
         </div>
 
         <p v-if="page.listing.corrected.length" class="note">We read <s v-for="c in page.listing.corrected" :key="c.from">{{ c.from }}</s> as <strong>{{ page.listing.corrected.map((c) => c.to).join(" ") }}</strong>.</p>
-        <p v-if="page.listing.partial" class="note">No product has all of these words. These have most of them.</p>
+        <p v-if="page.listing.partial" class="note">Nothing matches all of these words. Here are the closest products.</p>
 
         <ul v-if="chips.length" class="chips" aria-label="Filters that are on">
           <li v-for="c in chips" :key="c.key"><button type="button" :aria-label="`Remove ${c.text}`" @click="change(c.off)">{{ c.text }}<Icon name="close" :size="14" /></button></li>
