@@ -12,8 +12,8 @@ const run = promisify(execFile);
 const QUICK = "target/engine";
 
 /** The first error of cargo, for the terminal and for the page. The rest often follows from it. */
-export function firstError(output: string) {
-  const errors = output.trim().split(/\n\s*\n/).filter((part) => /^error/.test(part) && !/^error: (could not compile|aborting)/.test(part));
+export function firstError(output: string): { message: string; frame?: string; loc?: { file: string; line: number; column: number } } {
+  const errors = output.trim().split(/\n\s*\n/).filter((part) => part.startsWith("error") && !/^error: (could not compile|aborting)/.test(part));
   const [first] = errors;
   if (!first) return { message: output.trim() };
   const [head, ...rest] = first.split("\n");
