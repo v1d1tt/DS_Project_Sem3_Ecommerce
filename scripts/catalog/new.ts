@@ -1,18 +1,21 @@
 // npm run new:product: adds one product to the store. It asks for what it needs. With options it asks for nothing:
 //   npm run new:product -- --name "Oak step stool" --category stools-benches --price 39 --size 40x30x22 \
 //     --colour "Natural oak" --materials hardwood --photo ~/Desktop/stool.jpg --summary "…" --description "…"
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { execFileSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { spawn, type ChildProcess } from "node:child_process";
+import { once } from "node:events";
 import { extname, join } from "node:path";
 import { stdin, stdout } from "node:process";
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
-import { cutPlain, cutoutPath } from "../photos/cut.ts";
+import { CACHE, cutPlain, cutoutPath } from "../photos/cut.ts";
 import { buildCatalog } from "./build.ts";
 import { slugify, type Category, type Departments, type Product } from "./files.ts";
-import { checkDigit, readCatalog } from "./read.ts";
+import { checkDigit, readCatalog, wording } from "./read.ts";
 
+const wrong = buildCatalog({ quiet: true });
+if (wrong.length) { console.error(`The catalogue has a mistake. Correct it first:\n${wrong.slice(0, 5).join("\n")}`); process.exit(1); }
 const { catalog } = readCatalog();
 const { departments } = catalog.departments as Departments;
 const allowed = (JSON.parse(readFileSync("catalog/schema/product.schema.json", "utf8")) as { properties: { materials: { items: { enum: string[] } } } }).properties.materials.items.enum;
@@ -21,12 +24,19 @@ const places = departments.flatMap((department) => department.categories.map((ca
 type Answer<T> = { value: T } | { problem: string };
 const good = <T>(value: T): Answer<T> => ({ value });
 const bad = (problem: string): Answer<never> => ({ problem });
+const prose = (words: string, least: number, most: number): Answer<string> => {
+  if (words.length < least || words.length > most) return bad(`Use ${least} to ${most} letters. This has ${words.length}.`);
+  const [problem] = wording(words);
+  return problem ? bad(`${problem}.`) : good(words);
+};
+/** The cut-out of the photo, until the product has a number. */
+const CUT = join(CACHE, "new.png");
 
 /** Each question: the option, the words, and how to read the answer. */
 const read = {
-  name: (text: string): Answer<string> => {
-    if (text.length < 3 || text.length > 48) return bad("Use 3 to 48 letters.");
-    return catalog.products.some((p) => p.slug === slugify(text)) ? bad("There is a product with this name.") : good(text);
+  name: (words: string): Answer<string> => {
+    if (!slugify(words)) return bad("Use letters from a to z, or digits.");
+    return catalog.products.some((p) => p.slug === slugify(words)) ? bad("There is a product with this name.") : prose(words, 3, 48);
   },
   category: (text: string): Answer<(typeof places)[number]> => {
     const word = text.toLowerCase();
@@ -47,13 +57,19 @@ const read = {
     const wrong = list.filter((m) => !allowed.includes(m));
     return !list.length || wrong.length ? bad(`${wrong.length ? `${wrong.join(", ")}: not in the list. ` : ""}Use: ${allowed.join(", ")}`) : good([...new Set(list)]);
   },
-  photo: (text: string): Answer<string> => {
+  photo: async (text: string): Promise<Answer<string>> => {
     // A file dropped on the terminal comes with quotes or backslashes.
     const path = text.replace(/^(['"])(.*)\1$/, "$2").replaceAll("\\ ", " ").replace(/^~(?=\/)/, process.env.HOME ?? "~");
-    return existsSync(path) ? good(path) : bad(`There is no file ${path}.`);
+    if (!existsSync(path) || !statSync(path).isFile()) return bad(`There is no file ${path}.`);
+    try {
+      const problem = await cutPlain(path, CUT);
+      return problem ? bad(problem) : good(path);
+    } catch {
+      return bad(`${path} is not a photo that can be read. Use JPEG, PNG, WebP or AVIF.`);
+    }
   },
-  summary: (text: string): Answer<string> => (text.length >= 10 && text.length <= 130 ? good(text) : bad(`Use 10 to 130 letters. This has ${text.length}.`)),
-  description: (text: string): Answer<string> => (text.length >= 100 && text.length <= 520 ? good(text) : bad(`Use 100 to 520 letters. This has ${text.length}.`)),
+  summary: (words: string) => prose(words, 10, 130),
+  description: (words: string) => prose(words, 100, 520),
 };
 const ASK: Record<keyof typeof read, string> = {
   name: "Name", category: "Category, or a word from it", price: "Price in dollars", size: "Size in cm, width x depth x height", colour: "Name of the colour",
@@ -62,14 +78,37 @@ const ASK: Record<keyof typeof read, string> = {
 
 let values: Record<string, unknown> = {};
 const lines = stdin.isTTY ? createInterface({ input: stdin, output: stdout }) : null;
-async function ask<K extends keyof typeof read>(key: K): Promise<Extract<ReturnType<(typeof read)[K]>, { value: unknown }>["value"]> {
+
+/** What this run made. When it stops early, all of it goes away again. */
+const made: string[] = [];
+const PHOTOS = "catalog/photos.json";
+const photosBefore = readFileSync(PHOTOS, "utf8");
+let photos: ChildProcess | undefined;
+let asking = true;
+let done = false;
+/** Clears the work files, and the product too when it is not finished. */
+function clear() {
+  for (const path of [CUT, `${CUT}.json`, ...(done ? [] : made)]) rmSync(path, { recursive: true, force: true });
+  if (!done && readFileSync(PHOTOS, "utf8") !== photosBefore) writeFileSync(PHOTOS, photosBefore);
+}
+function stop() {
+  // Without its photos the product is not finished, and the lines at the end of this file clear it.
+  if (photos) { photos.kill(); return; }
+  clear();
+  console.error("\nStopped. Nothing was added.");
+  process.exit(130);
+}
+process.on("SIGINT", stop).on("SIGTERM", stop);
+// Ctrl+C and Ctrl+D while it asks.
+lines?.on("SIGINT", stop).on("close", () => { if (asking) stop(); });
+async function ask<K extends keyof typeof read>(key: K): Promise<Extract<Awaited<ReturnType<(typeof read)[K]>>, { value: unknown }>["value"]> {
   let text = values[key] as string | undefined;
   for (;;) {
     if (text === undefined) {
       if (!lines) throw new Error(`Give --${key}: ${ASK[key]}.`);
       text = await lines.question(`${ASK[key]}: `);
     }
-    const answer = read[key](text.trim()) as Answer<never>;
+    const answer = (await read[key](text.trim())) as Answer<never>;
     if ("value" in answer) return answer.value;
     if (!lines) throw new Error(`--${key}: ${answer.problem}`);
     console.log(`  ${answer.problem}`);
@@ -113,17 +152,22 @@ try {
   const photo = await ask("photo");
   const summary = await ask("summary");
   const description = await ask("description");
-  lines?.close();
 
   const item = nextItem(category);
   const slug = slugify(name);
   const file = `${slugify(colour)}-1`;
-  const original = join("catalog/originals", String(item), `${file}${extname(photo).toLowerCase()}`);
-  mkdirSync(join("catalog/originals", String(item)), { recursive: true });
-  copyFileSync(photo, original);
+  const originals = join("catalog/originals", String(item));
   const cutout = cutoutPath(`${item}/${file}`);
-  const problem = await cutPlain(original, cutout);
-  if (problem) throw new Error(`${photo}: ${problem}`);
+  const path = join("catalog/products", department.id, `${slug}.json`);
+  const original = join(originals, `${file}${extname(photo).toLowerCase()}`);
+  made.push(existsSync(originals) ? original : originals, cutout, `${cutout}.json`, join("web/public/photos", String(item)), path);
+  asking = false;
+  lines?.close();
+  mkdirSync(originals, { recursive: true });
+  copyFileSync(photo, original);
+  mkdirSync(join(CACHE, "cutout"), { recursive: true });
+  copyFileSync(CUT, cutout);
+  copyFileSync(`${CUT}.json`, `${cutout}.json`);
 
   const words = [...name.split(/\s+/), ...category.name.split(/\s+/), ...materials].map((w) => w.toLowerCase()).filter((w) => w.length > 3);
   const product: Product = {
@@ -132,9 +176,13 @@ try {
     size, materials, keywords: [...new Set([name.toLowerCase(), ...words])].slice(0, 10),
     colours: [{ name: colour, ...(await colourOf(cutout)), stock: 12, photos: [{ file, kind: "main" }] }], reviews: [],
   };
-  const path = join("catalog/products", department.id, `${slug}.json`);
   writeFileSync(path, `${JSON.stringify(product, null, 2)}\n`);
-  execFileSync("node", ["scripts/photos/build.ts", "--only", `/${slug}.json`], { stdio: ["ignore", "ignore", "inherit"] });
+  photos = spawn("node", ["scripts/photos/build.ts", "--only", `/${slug}.json`], { stdio: ["ignore", "ignore", "inherit"] });
+  const [code] = (await once(photos, "close")) as [number | null];
+  photos = undefined;
+  if (code !== 0) throw new Error("Stopped: the photos are not made. Nothing was added.");
+  done = true;
+  clear();
 
   const problems = buildCatalog({ quiet: true });
   if (problems.length) {
@@ -145,7 +193,7 @@ try {
     console.log(`\n${name} is in the store.\n  File  ${path}\n  Page  http://localhost:5173/p/${slug} (when npm start runs)\n\nThe file can hold more: colours, sizes, photos, specs${more.length ? `, and for ${category.name.toLowerCase()}: ${more.join(", ")}` : ""}. The editor completes the fields.`);
   }
 } catch (error) {
-  lines?.close();
+  clear();
   console.error((error as Error).message);
   process.exitCode = 1;
 }

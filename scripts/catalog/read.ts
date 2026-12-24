@@ -31,6 +31,16 @@ const HYPE = /\b(perfect|stunning|amazing|elevate|luxurious|premium|versatile|sl
 const RAW_MEASURE = /\b\d+([.,]\d+)?\s?(cm|mm|m|kg|g|inch(es)?|in(?! [a-z])|ft|feet|lbs?|oz|l|ml|litres?)\b(?![^{]*})/i;
 const TOKEN = /\{(\d+(?:\.\d+)?)(cm|kg|L)\}/g;
 
+/** What is wrong with the words of a text. */
+export function wording(text: string): string[] {
+  const hype = text.match(HYPE);
+  const raw = text.replace(TOKEN, "").match(RAW_MEASURE);
+  return [
+    ...(hype ? [`"${hype[0]}" sells instead of tells. Say what the product does`] : []),
+    ...(raw ? [`"${raw[0]}" is a plain measure. Write a token, for example {28cm}, {2.5kg} or {0.4L}`] : []),
+  ];
+}
+
 /** The last digit of an item number guards against typing mistakes (Luhn). */
 export function checkDigit(first: string): number {
   let sum = 0;
@@ -102,12 +112,7 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos", 
       if (p.sizes && p.sizes[0]!.price !== p.price) say("the first size must have the price of the product");
 
       const texts = [p.name, p.summary, p.description, p.care ?? "", ...p.highlights, ...Object.values(p.specs ?? {}), ...p.reviews.flatMap((r) => [r.title, r.text])];
-      for (const text of texts) {
-        const hype = text.match(HYPE);
-        if (hype) say(`"${hype[0]}" sells instead of tells. Say what the product does`);
-        const raw = text.replace(TOKEN, "").match(RAW_MEASURE);
-        if (raw) say(`"${raw[0]}" is a plain measure. Write a token, for example {28cm}, {2.5kg} or {0.4L}`);
-      }
+      texts.flatMap(wording).forEach(say);
 
       for (const [id, value] of Object.entries(p.attributes ?? {})) {
         const choices = category?.attributes[id];
