@@ -21,7 +21,7 @@ let turn = 0;
 async function look() {
   const mine = ++turn;
   const query = readQuery({});
-  query.filters.fits = space.value;
+  query.filters.fits = { ...space.value };
   query.sort = "large-first";
   const found = await (await engine()).browse(query);
   if (mine !== turn) return;
