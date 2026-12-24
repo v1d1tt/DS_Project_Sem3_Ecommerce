@@ -47,14 +47,17 @@ test("I compare four things and can hide the rows that are the same", async ({ p
   await expect(page).toHaveURL("/compare");
   const table = page.getByRole("region", { name: "Comparison" }).getByRole("table");
   await expect(table.getByRole("columnheader")).toHaveCount(5);
-  await expect(table.getByRole("row", { name: /^Material/ })).toBeVisible();
+  // The facts of each product arrive one by one. All have a material, so this row is full at the end.
+  await expect(table.getByRole("row", { name: /^Material/ })).not.toContainText("Not given");
   /** True for each shown row whose cells are all the same. */
   const same = () => table.locator("tbody").getByRole("row").evaluateAll((rows) => rows.map((row) => new Set([...row.querySelectorAll("td")].map((cell) => cell.textContent)).size === 1));
-  const all = await same();
-  expect(all).toContain(true);
+  const rows = table.locator("tbody").getByRole("row");
+  await expect.poll(same).toContain(true);
+  const before = await rows.count();
 
   await page.getByRole("checkbox", { name: "Show only what is different" }).check();
-  await expect.poll(same).toEqual(all.filter((equal) => !equal));
+  await expect.poll(same).not.toContain(true);
+  expect(await rows.count()).toBeLessThan(before);
   await page.getByRole("button", { name: `Remove ${names[0]}` }).click();
   await expect(table.getByRole("columnheader")).toHaveCount(4);
 });

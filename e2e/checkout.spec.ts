@@ -68,7 +68,10 @@ test("from a product to a placed order takes at most 4 screens and 8 fields", as
   await page.getByRole("link", { name: "Go to checkout" }).click();
   await placeButton(page).click();
   await expect(wrong(page).first()).toBeFocused();
-  expect(await wrong(page).count()).toBeLessThanOrEqual(8);
+  // Each empty field that must be filled is marked at once. The country comes from the browser.
+  const needed = await wrong(page).count();
+  expect(needed).toBeGreaterThanOrEqual(5);
+  expect(needed).toBeLessThanOrEqual(8);
   await fillAddress(page);
   await expect(wrong(page)).toHaveCount(0);
   await placeButton(page).click();

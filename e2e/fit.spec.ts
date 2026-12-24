@@ -20,6 +20,8 @@ test("from the home page to all that fits a 90 cm gap takes 3 clicks or fewer", 
   const click = async (target: Locator) => { clicks++; await target.click(); };
 
   await click(page.getByRole("banner").getByRole("link", { name: "Will it fit?" }));
+  // The home page has fields with the same names, so the fit page must be there first.
+  await expect(page.getByRole("heading", { level: 1, name: "Will it fit?" })).toBeVisible();
   await click(page.getByRole("textbox", { name: "Width cm" }));
   await page.keyboard.press("ControlOrMeta+a");
   await page.keyboard.type("90");
@@ -41,7 +43,7 @@ test("from the home page to all that fits a 90 cm gap takes 3 clicks or fewer", 
   for (const name of names) expect(goesIn(productNamed(name), { w: 90 }), name).toBe(true);
 });
 
-// FAULT: on the home page a typed size throws 'could not be cloned', so the count and the drawing keep the old size.
+// FAULT: on the home page a typed or kept size throws "could not be cloned", so the count stays the old one.
 test.fixme("the home page counts what fits while I type the size", async ({ page }) => {
   await visit(page, "/");
   const see = page.getByRole("button", { name: /^See \d+ products that fit$/ });

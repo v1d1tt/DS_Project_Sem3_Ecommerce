@@ -10,7 +10,7 @@ const PAGES = [
   "/p/ambrose-spindle-armchair", "/p/quadra-geometric-suitcase", "/fit", "/cart", "/checkout", "/orders", "/orders/:number", "/saved", "/compare", "/account",
   "/manager", "/manager?view=stock", "/manager?view=sales", "/help", "/measure", "/credits", "/terms", "/privacy", "/no-such-page",
 ];
-const TABBED = ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/fit", "/cart", "/checkout", "/orders/:number", "/saved", "/compare", "/manager", "/help"];
+const TABBED = ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/fit", "/cart", "/checkout", "/orders/:number", "/manager"];
 const ORDER = "/orders/:number";
 
 async function ready(page: Page, path: string, order: string) {

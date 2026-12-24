@@ -9,8 +9,11 @@ async function order(page: Page) {
   await addToCart(page, MIRROR);
   return placeOrder(page);
 }
+const searchProduct = (page: Page, name: string) => page.getByRole("searchbox", { name: "Find a product" }).fill(name);
 async function findProduct(page: Page) {
-  await page.getByRole("searchbox", { name: "Find a product" }).fill(mirror.name);
+  // The page first opens the best seller by itself. A choice made before that shows would be lost.
+  await expect(page.getByRole("table", { name: "In stock" })).toBeVisible();
+  await searchProduct(page, mirror.name);
   await page.getByRole("button", { name: new RegExp(mirror.name) }).click();
 }
 
@@ -72,6 +75,25 @@ test.fixme("a colour is no longer marked as sold out when its stock comes back",
   const done = await sellOutGold(page);
   await done.getByRole("button", { name: "Undo" }).click();
   await expect(page.getByRole("radio", { name: "Gold, sold out" })).toHaveCount(0);
+});
+
+// FAULT: a product that I pick before the best seller has loaded is replaced by the best seller.
+test.fixme("the product that I pick stays, also on a slow line", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((done) => { release = done; });
+  await page.route("**/data/p/*.json", async (route) => { await held; await route.continue(); });
+  await visit(page, "/manager?view=stock");
+  await searchProduct(page, mirror.name);
+  await page.getByRole("button", { name: new RegExp(mirror.name) }).click();
+  const picked = page.getByRole("region", { name: "Price and stock of one product" }).getByRole("heading", { level: 3, name: mirror.name }).first();
+  await expect(picked).toBeVisible();
+  const late = page.waitForEvent("requestfinished", (request) => request.url().includes("/data/p/"));
+  release();
+  await late;
+  // The engine answers in order, so the late product is on the page when this search has its answer.
+  await searchProduct(page, "wall clock");
+  await expect(page.getByRole("button", { name: /wall clock/i }).first()).toBeVisible();
+  await expect(picked).toBeVisible();
 });
 
 test("I order more of what runs out first", async ({ page }) => {
