@@ -86,6 +86,7 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos", 
       const slug = basename(file, ".json");
       const category = categories.get(p.category);
       if (!category) say(`category "${p.category}" is not in ${department.id}. Use one of: ${[...categories.keys()].join(", ")}`);
+      if (slug !== slugify(slug)) say(`the file name is the address of the product. Use small letters, digits and hyphens: ${slugify(slug) || slugify(p.name)}.json`);
       if (slugs.has(slug)) say(`the file name is used twice, also by ${slugs.get(slug)}`);
       if (items.has(p.item)) say(`item number ${p.item} is used twice, also by ${items.get(p.item)}`);
       slugs.set(slug, path);
@@ -113,6 +114,13 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos", 
         if (choices === undefined) say(`attribute "${id}" is not used in ${p.category}`);
         else if (Array.isArray(choices) && !choices.includes(String(value))) say(`${id} "${value}" must be one of: ${choices.join(", ")}`);
         else if (choices === null && typeof value !== "number") say(`${id} must be a number`);
+      }
+
+      for (const [what, names] of [["colours", p.colours], ["sizes", p.sizes ?? []]] as const) {
+        const ids = names.map((n) => slugify(n.name));
+        const twice = names.find((_, i) => ids.indexOf(ids[i]!) !== i);
+        if (twice) say(`two ${what} have the name ${twice.name}. Each needs its own`);
+        if (ids.includes("")) say(`a name in ${what} needs a letter or a digit`);
       }
 
       const sizeCount = p.scale ? SHOE_SIZES[p.scale].length : (p.sizes?.length ?? 1);

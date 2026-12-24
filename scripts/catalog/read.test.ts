@@ -89,6 +89,10 @@ describe("readCatalog", () => {
     ["an unknown category", HAMMER, /category "saws" is not in tools\. Use one of: hand-tools/, (f) => { hammer(f).category = "saws"; delete hammer(f).attributes; }],
     ["a double item number", MALLET, /item number \d+ is used twice, also by .*hammer\.json/, (f) => second(f, { item: ITEM })],
     ["a file name that is in two departments", "products/pets/hammer.json", /the file name is used twice, also by .*tools\/hammer\.json/, (f) => { f.products["pets/hammer"] = product(OTHER); }],
+    ["a file name that makes a bad address", "products/tools/Big Mallet.json", /Use small letters, digits and hyphens: big-mallet\.json/, (f) => { f.products["tools/Big Mallet"] = product(OTHER); }],
+    ["two colours with one name", HAMMER, /two colours have the name black\. Each needs its own/, (f) => { hammer(f).colours.push({ ...black(f), name: "black" }); }],
+    ["two sizes with one name", HAMMER, /two sizes have the name Small/, (f) => { hammer(f).sizes = [...sizes(19), { name: "Small", price: 30 }]; black(f).stock = [1, 1, 1]; }],
+    ["a colour name with no letter", HAMMER, /a name in colours needs a letter or a digit/, (f) => { hammer(f).colours.push({ ...black(f), name: "???" }); }],
     ["a wrong last digit", MALLET, /has a wrong last digit\. It must be \d/, (f) => {
       const wrong = OTHER % 10 === 9 ? OTHER - 1 : OTHER + 1;
       second(f, { item: wrong });
