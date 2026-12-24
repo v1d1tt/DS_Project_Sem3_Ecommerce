@@ -22,7 +22,8 @@
     "test": "vitest run",
     "test:engine": "cargo test --workspace",
     "e2e": "playwright test",
-    "check": "node scripts/check.ts"
+    "check": "node scripts/check.ts",
+    "metrics": "node scripts/metrics/run.ts"
   },
   "dependencies": {
     "@fontsource-variable/national-park": "5.3.1",
