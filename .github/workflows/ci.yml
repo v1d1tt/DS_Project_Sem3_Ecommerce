@@ -14,12 +14,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Two jobs for Rust, because cargo runs only one build at a time in one folder.
+  # No restore-keys: an old target folder would come along each time, and the cache would only grow.
   engine:
     name: Engine
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      CARGO_INCREMENTAL: 0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Rust toolchain (from rust-toolchain.toml)
         run: rustup show active-toolchain || rustup toolchain install
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -28,15 +34,35 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: cargo-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'Cargo.toml', 'rust-toolchain.toml') }}
-          restore-keys: cargo-${{ runner.os }}-
+          key: cargo-test-${{ runner.os }}-${{ hashFiles('Cargo.lock', '**/Cargo.toml', 'rust-toolchain.toml') }}
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
       - name: Format, lint, tests
         run: npm run check -- rust
+
+  engine-build:
+    name: Engine build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Rust toolchain (from rust-toolchain.toml)
+        run: rustup show active-toolchain || rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-build-${{ runner.os }}-${{ hashFiles('Cargo.lock', '**/Cargo.toml', 'rust-toolchain.toml') }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
       - name: The engine builds, and its types are up to date
         run: npm run engine && git diff --exit-code web/src/engine/types.ts
       - uses: taiki-e/install-action@796b71f44efba433c90f3fb578eeb2fc2e0c364c # v2.91.2
@@ -51,6 +77,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -58,9 +86,7 @@ jobs:
       - run: npm ci
       - name: Catalogue, types, lint, unit tests
         run: npm run check -- web
-      - name: Known faults in packages of the store
-        run: npm audit --omit=dev --audit-level=high
-      - name: Known faults in all packages
+      - name: Known faults in packages
         run: npm audit --audit-level=high
 
   browser:
@@ -73,9 +99,12 @@ jobs:
         part: [1, 2]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          # The host builds the site with the newest Node that package.json allows.
+          node-version: 26
           cache: npm
       - run: npm ci
       - name: Build the store
@@ -92,10 +121,10 @@ jobs:
   # The one check that main requires.
   check:
     name: Lint and test
-    needs: [engine, web, browser]
+    needs: [engine, engine-build, web, browser]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: All parts passed
-        run: test "${{ needs.engine.result }} ${{ needs.web.result }} ${{ needs.browser.result }}" = "success success success"
+        run: test "${{ join(needs.*.result, ' ') }}" = "success success success success"
