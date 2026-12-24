@@ -19,7 +19,7 @@ const values = computed(() => (long.value && !all.value ? facet.values.filter((v
       <label :class="[facet.kind === 'size' ? `rod-${v.id} len-${v.id}` : '', { on: v.on, none: !v.count && !v.on }]">
         <input type="checkbox" :checked="v.on" @change="emit('flip', v.id)" />
         <template v-if="facet.kind === 'size'"><span class="bar" aria-hidden="true"></span><span>{{ classText(Number(v.id)) }}</span></template>
-        <template v-else-if="facet.kind === 'colour'"><svg class="swatch" width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><rect x=".5" y=".5" width="21" height="15" rx="2" :fill="v.swatch ?? '#fff'" stroke="#1d1a22" stroke-opacity=".28" /></svg><span>{{ v.name }}</span></template>
+        <template v-else-if="facet.kind === 'colour'"><svg class="swatch" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.5" :fill="v.swatch ?? '#fff'" stroke="#1d1a22" stroke-opacity=".28" /></svg><span>{{ v.name }}</span></template>
         <template v-else-if="facet.id === 'rating'"><Stars :rating="Number(v.id)" :size="15" /><span>and up</span></template>
         <span v-else>{{ v.name }}</span>
         <span class="num count">{{ v.count }}</span>

@@ -47,7 +47,7 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
       <span v-else class="soft small">No reviews yet</span>
       <span v-if="card.colours.length > 1" class="colours" role="group" :aria-label="`Colours of ${card.name}`">
         <button v-for="(c, i) in card.colours.slice(0, 5)" :key="c.id" type="button" :aria-label="c.name" :aria-pressed="i === at" :title="c.name" @click="picked = i" @mouseenter="picked = i">
-          <svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><rect x=".5" y=".5" width="19" height="11" rx="1.5" :fill="c.swatch" stroke="#1d1a22" stroke-opacity=".28" /></svg>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.5" :fill="c.swatch" stroke="#1d1a22" stroke-opacity=".28" /></svg>
         </button>
         <span v-if="card.colours.length > 3" class="more num">+{{ card.colours.length - 3 }}<span class="hide"> more colours</span></span>
       </span>
@@ -78,15 +78,15 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
 .add span { display: none; }
 .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.5rem; min-height: 1.75rem; }
 .colours { position: relative; z-index: 2; display: flex; min-width: 0; }
-.colours button { display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border-bottom: 3px solid transparent; }
-.colours [aria-pressed="true"] { border-color: var(--ink); }
+.colours button { display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; }
+.colours svg { border-radius: 50%; }
+.colours [aria-pressed="true"] svg { outline: 2px solid var(--ink); outline-offset: 2px; }
 .more { display: none; align-self: center; padding-left: 0.5rem; font-size: var(--t-2); font-weight: 650; }
 /* A finger needs more room than a mouse: three large buttons, and the rest as a number. */
 @media (pointer: coarse) {
   .foot { gap: 0; }
   .colours { margin-left: -0.75rem; }
-  .colours button { min-width: var(--tap); height: var(--tap); border: 0; }
-  .colours [aria-pressed="true"] svg { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 1px; }
+  .colours button { min-width: var(--tap); height: var(--tap); }
   .colours button:nth-child(n + 4) { display: none; }
   .more { display: inline; }
 }
