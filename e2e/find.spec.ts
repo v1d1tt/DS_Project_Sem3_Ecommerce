@@ -37,6 +37,15 @@ test("suggestions come while I type and I can choose one with the keyboard", asy
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(chair.name);
 });
 
+test("on a low window the suggestions start with the kinds of products, and none is cut", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 480 });
+  await visit(page, "/");
+  await page.getByRole("combobox", { name: "Search products" }).fill("sofa");
+  const options = page.getByRole("listbox", { name: "Suggestions" }).getByRole("option");
+  await expect(options.first()).toContainText("Sofas");
+  await expect(options.last()).toBeInViewport({ ratio: 1 });
+});
+
 test("a typing mistake is read as the right word", async ({ page }) => {
   await search(page, "armchiar");
   await expect(list(page).getByText("We read armchiar as armchair.")).toBeVisible();
