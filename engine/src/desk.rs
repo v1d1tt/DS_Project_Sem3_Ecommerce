@@ -5,6 +5,7 @@
 //! sale gets one of them by a fixed rule, so the same catalogue always gives the
 //! same numbers.
 
+use crate::catalog::SizeChoice;
 use crate::engine::Engine;
 use crate::heap::MinHeap;
 use crate::order::sort_by;
@@ -66,6 +67,14 @@ impl Engine {
         variants.start + (mix % u64::from(variants.end - variants.start)) as u32
     }
 
+    /// The size of a variant with the price of the catalogue file: the old orders
+    /// were paid before the store manager changed a price.
+    fn past_size(&self, variant: u32) -> &SizeChoice {
+        let v = &self.catalog.variants[variant as usize];
+        let today = &self.catalog.products[v.product as usize].sizes;
+        &self.first_sizes.get(&v.product).unwrap_or(today)[v.size]
+    }
+
     /// The made-up orders at this time, from the newest old orders.
     pub(crate) fn samples(&self, now: i64) -> Vec<Order> {
         let past = self.catalog.past.iter().enumerate().rev();
@@ -73,7 +82,10 @@ impl Engine {
         let orders = newest.enumerate().filter_map(|(i, (place, past))| {
             let lines = past.products.iter().map(|&p| {
                 // They were sold before the stock was counted.
-                let mut line = self.catalog.line(self.past_variant(place, p), 1);
+                let variant = self.past_variant(place, p);
+                let mut line = self.catalog.line(variant, 1);
+                let size = self.past_size(variant);
+                (line.price, line.was) = (size.price, size.was);
                 line.qty = 1;
                 line.total = u64::from(line.price);
                 line
@@ -158,10 +170,7 @@ impl Engine {
         for (i, past) in self.catalog.past.iter().enumerate() {
             let mut lines = past.products.iter().map(|&p| {
                 let v = self.past_variant(i, p);
-                let price = self.catalog.products[p as usize].sizes
-                    [self.catalog.variants[v as usize].size]
-                    .price;
-                (v, 1, u64::from(price))
+                (v, 1, u64::from(self.past_size(v).price))
             });
             sale(past.ago, &mut lines);
         }
