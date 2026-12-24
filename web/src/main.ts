@@ -19,12 +19,13 @@ const router = makeRouter(createWebHistory());
 const asks = location.search !== "" && router.resolve(location.pathname + location.search).meta.asks;
 const block = asks ? null : document.getElementById("page");
 const first = block ? (JSON.parse(block.textContent!) as { path: string; data: unknown }) : null;
+const LOST = "The page did not load. Check your connection and try again.";
 const tools: Tools = {
   engine,
   json: async <T>(path: string) => {
     const reply = await fetch(path);
-    if (reply.status === 404 || !reply.headers.get("content-type")?.includes("json")) throw new NotFound();
-    if (!reply.ok) throw new Error("The page did not load. Check your connection and try again.");
+    if (reply.status === 404) throw new NotFound();
+    if (!reply.ok || !reply.headers.get("content-type")?.includes("json")) throw new Error(LOST);
     return (await reply.json()) as T;
   },
 };
@@ -88,7 +89,7 @@ function noEngine(error: unknown) {
 }
 
 // A part of the site that does not load any more: there is a newer version. Open the page anew.
-router.onError((_error, to) => { if (started) location.assign(to.fullPath); });
+router.onError((_error, to) => { if (started) location.assign(to.fullPath); else broken.value = LOST; });
 
 await router.isReady().catch(() => { broken.value ||= "A part of it is missing. Check your connection and try again."; });
 if (broken.value) document.getElementById("app")!.replaceChildren();
