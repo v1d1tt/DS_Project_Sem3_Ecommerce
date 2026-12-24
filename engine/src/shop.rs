@@ -332,11 +332,13 @@ impl Engine {
         }
         let sku = &self.catalog.variants[variant as usize].sku;
         let basket = &mut self.visitor.basket;
-        let wish = basket.number(List::Cart, sku).min(most).saturating_add(qty);
+        let had = basket.number(List::Cart, sku);
+        let wish = had.min(most).saturating_add(qty);
         if wish > most {
             news.cart.push(self.catalog.limit_notice(variant));
         }
-        basket.set(List::Cart, sku, wish.min(most), edits);
+        // The number from before the stock went down stays.
+        basket.set(List::Cart, sku, wish.min(most).max(had), edits);
         Ok(())
     }
 
