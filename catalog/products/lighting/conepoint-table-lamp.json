@@ -5,18 +5,18 @@
   "category": "table-lamps",
   "price": 79,
   "added": "2025-03-08",
-  "summary": "A matt black lamp with a cone base, a black shade and two bulbs on separate pull chains.",
-  "description": "Two sockets sit under the shade, each with its own chain, so one bulb gives a low evening light and both are enough to read by. The black linen shade sends nearly all of it up and down rather than through the sides. Good against a pale wall.",
+  "summary": "A matt black lamp with a cone base, a black drum shade and a pull chain.",
+  "description": "A pull chain under the shade switches the light, so there is no cord switch to hunt for behind the table. The black linen shade sends nearly all of the light up and down rather than through the sides. Good against a pale wall.",
   "highlights": [
-    "Two bulbs, two pull chains",
+    "Pull chain switch",
     "Black linen drum shade",
-    "Bulbs included"
+    "Bulb included"
   ],
   "size": {
     "w": 38.1,
     "d": 38.1,
     "h": 57.9,
-    "kg": 0.54
+    "kg": 2.4
   },
   "sizeFrom": "bullets",
   "materials": [
@@ -24,15 +24,15 @@
     "linen"
   ],
   "specs": {
-    "Bulbs": "2, included",
-    "Switch": "One pull chain for each bulb",
+    "Bulbs": "Included",
+    "Switch": "Pull chain",
     "Finish": "Matt black powder coat",
     "Use": "Indoors"
   },
   "keywords": [
     "black lamp",
+    "black table lamp",
     "pull chain lamp",
-    "two light lamp",
     "bedroom lamp",
     "office lamp",
     "modern lamp"
@@ -70,8 +70,8 @@
     {
       "stars": 5,
       "fit": "expected",
-      "title": "Two chains is clever",
-      "text": "One side for me reading, both when I need to find an earring.",
+      "title": "The chain is handy",
+      "text": "I find it in the dark without knocking anything off the table.",
       "name": "Sofia G.",
       "date": "2026-04-22"
     },
