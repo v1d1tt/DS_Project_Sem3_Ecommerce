@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The checkout on one page: who, where, how, and the sum next to it. The store takes no money, so
 // there is no field for a card.
-import { computed, ref } from "vue";
+import { computed, ref, shallowRef } from "vue";
 import { useRouter } from "vue-router";
 import AddressFields from "../cart/AddressFields.vue";
 import DeliveryChoices from "../cart/DeliveryChoices.vue";
@@ -13,27 +13,32 @@ import Icon from "../parts/Icon.vue";
 import PageHead from "../parts/PageHead.vue";
 import Photo from "../parts/Photo.vue";
 import { money, plural } from "../shop/format";
+import type { Cart } from "../engine/types";
 import { buyer } from "../shop/prefs";
 import { apply, shop } from "../shop/store";
 
 const router = useRouter();
-const cart = computed(() => shop.value?.cart);
+/** The cart on its way to the store. It stays on the screen until the page of the order is there. */
+const sent = shallowRef<Cart>();
+const cart = computed(() => sent.value ?? shop.value?.cart);
 const lines = computed(() => cart.value?.lines.filter((l) => l.qty > 0) ?? []);
 const fields = ref<InstanceType<typeof AddressFields>>();
 const note = ref("");
 const refused = ref("");
-const busy = ref(false);
 const fill = () => { buyer.value = { ...SAMPLE }; fields.value!.reset(); };
 
 async function place() {
   refused.value = "";
   if (!(await fields.value!.check())) return;
-  busy.value = true;
+  sent.value = cart.value;
   try {
-    const { email, ...address } = buyer.value;
-    const next = await apply({ type: "place", at: Date.now(), email: email.trim(), address: { ...address }, note: note.value.trim() });
+    const { email, ...address } = Object.fromEntries(Object.entries(buyer.value).map(([field, text]) => [field, text.trim()])) as typeof buyer.value;
+    const next = await apply({ type: "place", at: Date.now(), email, address, note: note.value });
     await router.push({ path: `/orders/${next.orders[0]!.number}`, state: { fresh: true } });
-  } catch (error) { refused.value = (error as Error).message; } finally { busy.value = false; }
+  } catch (error) {
+    refused.value = (error as Error).message;
+    sent.value = undefined;
+  }
 }
 </script>
 
@@ -77,11 +82,12 @@ async function place() {
               <span class="num">{{ money(l.total) }}</span>
             </li>
           </ul>
+          <div class="less" role="status"><p v-for="n in new Set(cart?.notices)" :key="n" class="wrong">{{ n }}</p></div>
           <RouterLink to="/cart" class="link small">Change the cart</RouterLink>
           <PromoCode v-if="cart" :cart="cart" />
           <Sums v-if="cart" :sums="cart" :delivery="cart.delivery.find((d) => d.on)?.name ?? 'Delivery'" />
           <p v-if="refused" class="wrong" role="alert">{{ refused }}</p>
-          <button type="submit" class="btn wide go" :disabled="busy || !lines.length">{{ busy ? "One moment" : "Place demo order" }}</button>
+          <button type="submit" class="btn wide go" :disabled="Boolean(sent) || !lines.length">{{ sent ? "One moment" : "Place demo order" }}</button>
         </aside>
       </form>
     </template>
@@ -106,6 +112,8 @@ h2 { font-size: var(--t-5); margin-bottom: 1rem; }
 .pic { width: 3.5rem; height: 3.5rem; padding: 0.25rem; background: var(--wash); border-radius: var(--r); }
 .pic img { width: 100%; height: 100%; object-fit: contain; }
 .side li p { display: grid; line-height: 1.3; font-size: var(--t-2); }
+/* It is always there, so that a screen reader reads what comes into it. Empty, it takes no room. */
+.less:empty { margin-top: -1.25rem; }
 .side li > .num { font-weight: 700; }
 .go { min-height: 3.5rem; font-size: var(--t-4); }
 @media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } .main { max-width: none; } .side { position: static; margin-top: 2.5rem; margin-inline: calc(var(--side) * -1); padding: 1.5rem var(--side); border-radius: 0; } }
