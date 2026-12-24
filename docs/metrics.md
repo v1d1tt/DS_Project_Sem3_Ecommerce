@@ -50,7 +50,7 @@ Lighthouse was already at 99 to 100 for version 0.1.0, because that shop had no 
 | Add a product | edit a 3,200-line file, rebuild Rust, make a cover | 1 command, no Rust | 1 command (`npm run new:product`), no Rust; the product shows after 0.9 s |
 | Lines of page-to-engine types written by hand | 258 | 0, generated from Rust | 0 |
 | All local checks (`npm run check`) | 9.8 s | under 10 s | 8.1 s |
-| CI on a pull request, median | 124 s | under 100 s | |
+| CI on a pull request, median | 124 s | under 100 s | 113 s, so the target is missed; there are 136 browser tests now, before there were 5 |
 
 ## AX
 

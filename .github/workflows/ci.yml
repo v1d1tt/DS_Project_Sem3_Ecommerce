@@ -95,7 +95,7 @@ jobs:
         run: npm audit --audit-level=high
 
   browser:
-    name: Browser tests ${{ matrix.part }} of 6
+    name: Browser tests ${{ matrix.part }} of 4
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.browsers == 'all' && 40 || 15 }}
     env:
@@ -103,7 +103,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -117,7 +117,7 @@ jobs:
       - name: Build the store
         run: npm run build
       - run: npx playwright install ${{ inputs.browsers == 'all' && '--with-deps' || 'chromium --only-shell' }}
-      - run: npm run e2e -- --shard=${{ matrix.part }}/6
+      - run: npm run e2e -- --shard=${{ matrix.part }}/4
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

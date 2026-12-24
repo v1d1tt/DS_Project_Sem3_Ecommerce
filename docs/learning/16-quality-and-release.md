@@ -11,7 +11,7 @@ The example is one change on a pull request. `.github/workflows/ci.yml` starts t
 1. Engine: `cargo fmt`, `cargo clippy` with warnings as errors, and `cargo test`.
 2. Engine build: `npm run engine` must give the page types that are in the repository. `cargo audit` looks for known faults in packages.
 3. Web: the catalogue, both type checks, the linter, the unit tests, `npm audit`, and a check that the built engine belongs to the Rust code.
-4. Browser tests in six parts. Each part builds the store and runs its share of `e2e/` against it (`playwright.config.ts`).
+4. Browser tests in four parts. Each part builds the store and runs its share of `e2e/` against it (`playwright.config.ts`).
 
 The job 'Lint and test' passes when all of them have passed, and `main` requires that one. A run by hand can also use Firefox and WebKit: `gh workflow run ci.yml --ref <branch> -f browsers=all`.
 
