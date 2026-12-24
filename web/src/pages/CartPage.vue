@@ -55,7 +55,7 @@ onMounted(() => { void look(); watch(key, () => void look()); });
 
     <div class="wrap">
       <ul v-if="shop && (shop.notices.length || cart!.notices.length)" class="notes" role="status">
-        <li v-for="n in [...cart!.notices, ...shop.notices]" :key="n"><Icon name="info" :size="20" />{{ n }}</li>
+        <li v-for="n in new Set([...cart!.notices, ...shop.notices])" :key="n"><Icon name="info" :size="20" />{{ n }}</li>
       </ul>
       <div v-if="!shop" class="split" aria-busy="true"><ul><li v-for="n in 3" :key="n" class="blank"></li></ul><div class="blank side"></div></div>
       <div v-else-if="cart!.lines.length" class="split">
@@ -72,7 +72,7 @@ onMounted(() => { void look(); watch(key, () => void look()); });
           <div v-if="near" class="near"><p><strong>{{ near.text }}</strong></p><GrowRod :part="near.part" :label="near.text" /></div>
           <DeliveryChoices :cart="cart!" />
           <PromoCode :cart="cart!" />
-          <Sums :sums="cart!" :delivery="`${chosen?.name ?? 'Delivery'}`" />
+          <Sums :sums="cart!" :delivery="chosen?.name ?? 'Delivery'" />
           <RouterLink v-if="cart!.count" class="btn wide go" to="/checkout">Go to checkout</RouterLink>
           <p v-else class="wrong">Everything here is sold out. Remove it or save it for later.</p>
         </aside>
