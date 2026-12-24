@@ -8,12 +8,12 @@ const RULES: [Field, (text: string) => string | false][] = [
   ["email", (t) => (!t ? "Tell us your email address." : !EMAIL.test(t) && "This email address is not complete.")],
   ["name", (t) => !t && "Tell us your name."],
   ["line1", (t) => !t && "Tell us your street and house number."],
-  ["city", (t) => !t && "Tell us your city."],
   ["postcode", (t) => !t && "Tell us your postcode."],
+  ["city", (t) => !t && "Tell us your city."],
   ["country", (t) => !t && "Tell us your country."],
 ];
 
-/** One sentence for each field that is not right yet. */
+/** One sentence for each field that is not right yet, in the order of the form. */
 export const problemsOf = (form: Record<Field, string>): Partial<Record<Field, string>> =>
   Object.fromEntries(RULES.map(([field, rule]) => [field, rule(form[field].trim())]).filter(([, problem]) => problem));
 

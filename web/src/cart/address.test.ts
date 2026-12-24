@@ -9,6 +9,7 @@ describe("the address form", () => {
       email: "Tell us your email address.", name: "Tell us your name.", line1: "Tell us your street and house number.",
       city: "Tell us your city.", postcode: "Tell us your postcode.", country: "Tell us your country.",
     }));
+  it("starts with the field that stands first in the form", () => expect(Object.keys(problemsOf(empty))).toEqual(["email", "name", "line1", "postcode", "city", "country"]));
   it("takes spaces only as empty", () => expect(Object.keys(problemsOf({ ...SAMPLE, name: "   ", postcode: "\t" }))).toEqual(["name", "postcode"]));
   it("has no problem with the sample address, with no second line and no region", () => expect(problemsOf({ ...SAMPLE, line2: "", region: "" })).toEqual({}));
   it.each(["a@b.co", " sam.taylor+1@mail.example.co.uk ", "o'brien@x.ie"])("takes %s as an email address", (email) => expect(problemsOf({ ...SAMPLE, email })).toEqual({}));
