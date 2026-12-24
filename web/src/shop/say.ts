@@ -1,18 +1,18 @@
-// Short messages at the bottom of the screen. A message can offer one action, for example Undo.
+// Short messages at the edge of the screen. A message can offer the way to the cart and one action, for example Undo.
 import { ref, watch } from "vue";
 import { apply, shop } from "./store";
 import type { Event, Shop } from "../engine/types";
 
-export interface Message { id: number; text: string; tone: "plain" | "bad"; action?: { name: string; run: () => void; /** The cart that the action takes back. */ cart?: string } }
+export interface Message { id: number; text: string; tone: "plain" | "bad"; /** Something came into the cart, so the next step is to go there. */ added?: boolean; action?: { name: string; run: () => void; /** The cart that the action takes back. */ cart?: string } }
 export const messages = ref<Message[]>([]);
 let next = 1;
 
 export const dismiss = (id: number) => { messages.value = messages.value.filter((m) => m.id !== id); };
 
-export function say(text: string, action?: Message["action"], tone: Message["tone"] = "plain") {
+export function say(text: string, action?: Message["action"], tone: Message["tone"] = "plain", added = false) {
   const id = next++;
-  messages.value = [...messages.value.slice(-1), action ? { id, text, tone, action } : { id, text, tone }];
-  fade(id, action ? 8000 : 5000);
+  messages.value = [...messages.value.slice(-1), { id, text, tone, added, ...(action && { action }) }];
+  fade(id, action || added ? 8000 : 5000);
 }
 /** A message stays while someone points at it or has the focus in it. */
 let held = false;
@@ -35,7 +35,7 @@ export async function act(event: Event, done?: string, back?: Event | "undo"): P
   try {
     const next = await apply(event);
     const notice = next.cart.notices[0];
-    if (done) say(notice ? `${done} ${notice}` : done, back === "undo" ? undo(next) : back && { name: "Undo", run: () => void act(back) });
+    if (done) say(notice ? `${done} ${notice}` : done, back === "undo" ? undo(next) : back && { name: "Undo", run: () => void act(back) }, "plain", event.type === "add");
     return next;
   } catch (error) {
     say(error instanceof Error ? error.message : "That did not work. Try again.", undefined, "bad");

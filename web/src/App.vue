@@ -16,10 +16,10 @@ const again = () => location.reload();
   <div class="busy" :class="{ on: waiting }" role="progressbar" aria-label="Page is loading" :aria-hidden="!waiting"><span v-for="n in 10" :key="n" :class="`rod-${n}`"></span></div>
   <CheckoutHeader v-if="$route.name === 'checkout'" />
   <SiteHeader v-else />
+  <Messages />
   <main id="main" tabindex="-1"><PageHead v-if="broken" :rod="2" title="This page did not load" :line="broken"><p class="again"><button type="button" class="btn" @click="again">Try again</button></p></PageHead><RouterView v-else v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></RouterView></main>
   <SiteFooter />
   <CompareBar />
-  <Messages />
 </template>
 
 <style>

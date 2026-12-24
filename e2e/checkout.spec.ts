@@ -63,7 +63,7 @@ test("from a product to a placed order takes at most 4 screens and 8 fields", as
   const screens = new Set<string>();
   page.on("framenavigated", (frame) => { if (frame === page.mainFrame()) screens.add(new URL(frame.url()).pathname.replace(/(\/orders)\/.+/, "$1")); });
   await addToCart(page, CHAIR);
-  await page.getByRole("link", { name: "Go to cart" }).click();
+  await message(page, `${chair.name} is in your cart.`).getByRole("link", { name: "Go to cart" }).click();
   await page.getByRole("link", { name: "Go to checkout" }).click();
   await placeButton(page).click();
   await expect(wrong(page).first()).toBeFocused();
@@ -76,6 +76,26 @@ test("from a product to a placed order takes at most 4 screens and 8 fields", as
   await placeButton(page).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thank you, Kim.");
   expect([...screens]).toEqual([`/p/${chair.slug}`, "/cart", "/checkout", "/orders"]);
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+  test("the message after 'Add to cart' leads to the cart and on to the checkout", async ({ page }) => {
+    await addToCart(page, MIRROR);
+    const added = message(page, `${mirror.name} is in your cart.`);
+    await expect(added.getByRole("button", { name: "Undo" })).toBeInViewport({ ratio: 1 });
+    await added.getByRole("link", { name: "Go to cart" }).tap();
+    await expect(page).toHaveURL("/cart");
+    await expect(added.getByRole("link", { name: "Go to cart" })).toHaveCount(0);
+    await page.getByRole("link", { name: "Go to checkout" }).tap();
+    await expect(page).toHaveURL("/checkout");
+    const head = page.getByRole("banner");
+    await expect(head.getByRole("link")).toHaveText(["", "Back to cart", "Help"]);
+    await expect(page.getByRole("searchbox")).toHaveCount(0);
+    await head.getByRole("link", { name: "Back to cart" }).tap();
+    await expect(page.getByRole("region", { name: "In your cart" }).getByRole("heading", { name: mirror.name })).toBeVisible();
+  });
 });
 
 test("the confirmation gives the number and the delivery date, and the order can be tracked", async ({ page }) => {

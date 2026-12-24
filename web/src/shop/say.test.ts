@@ -34,3 +34,9 @@ it("keeps the offer when something else changes", async () => {
   await change({ type: "view", item: 1 }, holds("Remove a", "b"));
   expect(texts()).toEqual(["a is removed."]);
 });
+it("offers the way to the cart after something came into it, and only then", async () => {
+  await change({ type: "add", sku: "c", qty: 1 }, holds("Add c", "b", "c"), "c is in your cart.", "undo");
+  expect(messages.value.map((m) => [m.text, m.added, m.action?.name])).toEqual([["c is in your cart.", true, "Undo"]]);
+  await change({ type: "remove", sku: "c" }, holds("Remove c", "b"), "c is removed.", "undo");
+  expect(messages.value.map((m) => m.added)).toEqual([false]);
+});

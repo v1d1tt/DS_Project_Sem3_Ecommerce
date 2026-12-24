@@ -66,7 +66,7 @@ const ready = computed(() => picked.value.every((c) => !c.sizes && c.stock !== "
 async function buy() {
   try {
     for (const c of picked.value) await apply({ type: "add", sku: `${c.item}-${c.colours[c.colour]!.id}`, qty: 1 });
-    say(`${plural(picked.value.length, "thing")} from your plan in the cart.`, { name: "Go to cart", run: () => void router.push("/cart") });
+    say(`${plural(picked.value.length, "thing")} from your plan in the cart.`, undefined, "plain", true);
   } catch (error) { say((error as Error).message, undefined, "bad"); }
 }
 /** The same things as a list with all filters. */

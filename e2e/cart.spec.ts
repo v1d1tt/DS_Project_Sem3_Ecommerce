@@ -143,6 +143,17 @@ test("the sum is right to the cent and is the same after a reload", async ({ pag
   await expect(howMany(page, mirror.name)).toHaveValue("3");
 });
 
+test("the button to go on is on the first screen of a low window", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await addToCart(page, MIRROR);
+  await addToCart(page, SOFA);
+  await openCart(page);
+  await expect(page.getByRole("link", { name: "Go to checkout" })).toBeInViewport({ ratio: 1 });
+  // Large things have one way of delivery, so there is nothing to choose.
+  await expect(page.getByText("so two people bring it")).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(0);
+});
+
 test("an empty cart offers a way on", async ({ page }) => {
   await addToCart(page, MIRROR);
   await openCart(page);
