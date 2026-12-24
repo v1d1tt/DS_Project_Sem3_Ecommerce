@@ -154,7 +154,7 @@ export function readCatalog(root = "catalog", photosRoot = "web/public/photos", 
   }
   const known = new Set(products.flatMap((p) => p.colours.filter((c) => c.model).map((c) => modelKey(p.item, c.name))));
   for (const [key, model] of Object.entries(models)) {
-    if (!known.has(key)) problems.push(`${modelsFile}: there is no product with a 3D model called ${key}`);
+    if (!known.has(key)) problems.push(`${modelsFile}: there is no product with a 3D model called ${key}. Take the line out, and its file in ${modelsRoot}`);
     else if (!model.bytes || !existsSync(join(modelsRoot, `${key}.glb`))) problems.push(`${modelsFile}: ${join(modelsRoot, `${key}.glb`)} does not exist. Run: npm run models`);
   }
   return { catalog: { store, departments, synonyms, lineup, rooms, photos, models, products }, problems };
