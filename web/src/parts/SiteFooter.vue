@@ -12,7 +12,7 @@ const stairs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
         <div class="about">
           <Logo />
           <p>{{ store.tagline }}. Every product is measured in three directions and drawn at one scale.</p>
-          <p class="note">This is a demonstration shop. Orders are not real, no card is asked for, and reviews are samples.</p>
+          <p class="note">This is a demonstration store. Orders are not real, no card is asked for, and reviews are samples.</p>
         </div>
         <nav aria-label="Shop"><h2>Shop</h2>
           <ul><li v-for="d in departments" :key="d.id"><RouterLink :to="`/d/${d.id}`">{{ d.name }}</RouterLink></li></ul>

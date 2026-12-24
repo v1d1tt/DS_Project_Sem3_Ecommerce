@@ -19,7 +19,7 @@ const classes = store.sizeClasses.map((c) => ({ id: c.id, part: ((c.mm ?? WIDE) 
   <TextPage :rod="5" title="How we measure" line="Three measures, one scale, ten colours.">
     <section class="prose">
       <h2>A colour is a length</h2>
-      <p>Every length in the store has a rod, and the colour of the rod tells you how long it is. Red is always up to {{ length(100) }}. Orange is always over {{ length(2000) }}. The number stands next to the colour, so you never have to know the colours or to see them.</p>
+      <p>Every length in the store has a rod, and the colour of the rod tells you how long it is. Red is always {{ classText(2) }}. Orange is always {{ classText(10).toLowerCase() }}. The number stands next to the colour, so you never have to know the colours or to see them.</p>
       <ol class="classes full">
         <li v-for="c in classes" :key="c.id" :class="`rod-${c.id}`">
           <RouterLink :to="`/search?size=${c.id}`">

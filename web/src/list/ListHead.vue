@@ -22,7 +22,7 @@ const line = computed(() => {
   if (c.value) return "";
   if (d.value) return d.value.line;
   if (name === "deals") return "Every product with a lower price today.";
-  if (name === "new") return "The newest things in the shop, latest first.";
+  if (name === "new") return "The newest products in the store, latest first.";
   return "";
 });
 const trail = computed(() => (c.value && d.value ? [{ name: d.value.name, to: `/d/${d.value.id}` }] : []));

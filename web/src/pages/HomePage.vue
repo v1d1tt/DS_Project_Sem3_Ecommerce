@@ -18,7 +18,7 @@ const page = usePage<HomePage>();
     <DepartmentWall />
     <div class="wrap block"><CardRow title="Best sellers" :cards="page.popular" to="/search?sort=popular" more="See all best sellers" /></div>
     <FitBand :first="page.fit" />
-    <div class="wrap block"><CardRow title="Lower prices this week" :cards="page.deals" to="/deals" more="See all deals" /></div>
+    <div class="wrap block"><CardRow title="Lower prices today" :cards="page.deals" to="/deals" more="See all deals" /></div>
     <Rooms />
     <div class="wrap block"><CardRow title="New in" :cards="page.fresh" to="/new" more="See all new products" /></div>
   </div>
