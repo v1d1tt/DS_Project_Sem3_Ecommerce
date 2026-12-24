@@ -242,7 +242,7 @@ test("the 3D view loads its library and model only when I ask for it", async ({ 
   expect(heavy()).toEqual([]);
   await page.getByRole("button", { name: "3D" }).click();
   if (!(await page.evaluate(() => document.createElement("canvas").getContext("webgl2")))) {
-    await expect(page.getByText("This browser cannot show 3D.")).toBeVisible();
+    await expect(page.getByText("This browser can't show 3D.")).toBeVisible();
     return expect(heavy()).toEqual([]);
   }
   await expect.poll(() => heavy().some((path) => path.endsWith(".glb"))).toBe(true);
