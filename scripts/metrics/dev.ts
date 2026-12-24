@@ -27,6 +27,9 @@ async function editEngine(page: Page, clone: string) {
     await page.waitForFunction(() => !(window as { old?: boolean }).old && document.querySelector("main h1"), null, { timeout: 600_000 });
     return seconds(start);
   };
+  await page.goto(new URL("/p/ambrose-spindle-armchair", page.url()).href, { waitUntil: "networkidle" });
+  // A new dev server can show the wrong page at the first visit of a product. A reload is right.
+  await page.reload({ waitUntil: "networkidle" });
   await page.getByRole("button", { name: "Add to cart", exact: true }).first().click();
   await page.getByRole("banner").getByRole("link", { name: /^Cart/ }).click();
   await change("We do not know this code"); // not timed: the first build compiles all crates
@@ -66,7 +69,7 @@ export async function dev() {
     // detached: npm, Node and Vite get one process group, so that all of them can be stopped.
     server = spawn("npm", ["start", "--", "--port", String(port), "--strictPort"], { cwd: clone, detached: true, env: { ...process.env, CI: "1" } });
     for (const stream of [server.stdout!, server.stderr!]) stream.on("data", (text) => { output += text; });
-    const url = `http://localhost:${port}/p/ambrose-spindle-armchair`;
+    const url = `http://localhost:${port}/`;
     while (!(await fetch(url).then((r) => r.ok, () => false))) {
       if (server.exitCode !== null || seconds(start) > 180) throw new Error(`npm start did not answer.\n${output}`);
       await sleep(100);
