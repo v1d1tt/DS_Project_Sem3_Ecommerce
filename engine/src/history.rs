@@ -47,22 +47,12 @@ impl<T> Stack<T> {
         self.items.is_empty()
     }
 
-    /// Items from the top down.
-    pub fn iter(&self) -> impl Iterator<Item = &T> {
-        self.items.iter().rev()
-    }
-
     /// All items, the bottom one first.
     pub fn to_vec(&self) -> Vec<T>
     where
         T: Clone,
     {
         self.items.clone()
-    }
-
-    /// Take the bottom (oldest) item off. O(n), used only on short stacks.
-    pub fn drop_bottom(&mut self) -> Option<T> {
-        (!self.items.is_empty()).then(|| self.items.remove(0))
     }
 
     fn clear(&mut self) {
@@ -79,18 +69,7 @@ pub struct History<C: Clone> {
     limit: usize,
 }
 
-impl<C: Clone> Default for History<C> {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl<C: Clone> History<C> {
-    /// An empty history with no limit.
-    pub fn new() -> Self {
-        Self::with_limit(usize::MAX)
-    }
-
     /// An empty history that keeps at most `limit` commands (at least 1).
     pub fn with_limit(limit: usize) -> Self {
         Self {
@@ -113,7 +92,8 @@ impl<C: Clone> History<C> {
     pub fn record(&mut self, cmd: C) {
         self.done.push(cmd);
         if self.done.len() > self.limit {
-            self.done.drop_bottom();
+            // Moves every other item, but the stack is short.
+            self.done.items.remove(0);
         }
         self.undone.clear();
     }
@@ -165,13 +145,13 @@ mod tests {
         s.push(2);
         s.push(3);
         assert_eq!((s.len(), s.peek()), (3, Some(&3)));
-        assert_eq!(s.iter().copied().collect::<Vec<_>>(), [3, 2, 1]);
+        assert_eq!(s.to_vec(), [1, 2, 3]);
         assert_eq!(s.pop(), Some(3));
     }
 
     #[test]
     fn undo_redo_round_trip() {
-        let mut h = History::new();
+        let mut h = History::with_limit(9);
         h.record("a");
         h.record("b");
         assert_eq!(h.undo(), Some("b"));
@@ -187,7 +167,7 @@ mod tests {
         for x in 1..=5 {
             h.record(x);
         }
-        assert_eq!(h.done().iter().copied().collect::<Vec<_>>(), [5, 4, 3]);
+        assert_eq!(h.done().to_vec(), [3, 4, 5]);
         for _ in 0..3 {
             assert!(h.undo().is_some());
         }
@@ -233,10 +213,9 @@ mod tests {
                         prop_assert_eq!(mine.redo(), expected);
                     }
                 }
-                let done: Vec<u8> = mine.done().iter().copied().collect();
-                let undone: Vec<u8> = mine.undone().iter().copied().collect();
-                prop_assert_eq!(done, cmds[floor..cursor].iter().rev().copied().collect::<Vec<_>>());
-                prop_assert_eq!(undone, cmds[cursor..].to_vec());
+                prop_assert_eq!(mine.done().to_vec(), cmds[floor..cursor].to_vec());
+                let undone: Vec<u8> = cmds[cursor..].iter().rev().copied().collect();
+                prop_assert_eq!(mine.undone().to_vec(), undone);
             }
         }
     }

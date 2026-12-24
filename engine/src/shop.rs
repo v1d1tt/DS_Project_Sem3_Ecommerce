@@ -125,11 +125,11 @@ impl Engine {
                 if self.visitor.basket.number(List::Cart, &sku) == 0 {
                     return Err(NOT_IN_CART.into());
                 }
-                if qty > 0 && self.catalog.most(variant) == 0 {
+                let most = self.catalog.most(variant);
+                if qty > 0 && most == 0 {
                     return Err(self.sold_out(variant));
                 }
                 let label = if qty == 0 { "Remove" } else { "Change" };
-                let most = self.catalog.most(variant);
                 if qty > most {
                     news.cart.push(self.catalog.limit_notice(variant));
                 }

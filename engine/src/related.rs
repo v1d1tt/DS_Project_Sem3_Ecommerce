@@ -39,15 +39,12 @@ fn shared<'a>(
     both as u32 * points / all as u32
 }
 
+fn families(p: &Product) -> impl Iterator<Item = &String> {
+    p.colours.iter().map(|c| &c.family)
+}
+
 /// How alike two products are.
 fn closeness(a: &Product, b: &Product) -> u32 {
-    let families = |p: &'_ Product| {
-        p.colours
-            .iter()
-            .map(|c| c.family.clone())
-            .collect::<Vec<_>>()
-    };
-    let (fa, fb) = (families(a), families(b));
     let category = if a.category == b.category {
         SAME_CATEGORY
     } else {
@@ -57,7 +54,7 @@ fn closeness(a: &Product, b: &Product) -> u32 {
         + near(a.longest(), b.longest(), 300)
         + near(a.cheapest().price, b.cheapest().price, 300)
         + shared(a.materials.iter(), b.materials.iter(), 200)
-        + shared(fa.iter(), fb.iter(), 100)
+        + shared(families(a), families(b), 100)
         + if a.maker == b.maker { 100 } else { 0 }
 }
 

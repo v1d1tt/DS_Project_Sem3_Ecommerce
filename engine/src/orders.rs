@@ -18,18 +18,6 @@ pub const DAY: i64 = 86_400_000;
 /// Times outside 2000 to 2100 are a mistake.
 const TIMES: std::ops::Range<i64> = 946_684_800_000..4_102_444_800_000;
 
-/// All steps, in the order of a normal life.
-pub const STEPS: [Step; 8] = [
-    Step::Placed,
-    Step::Packed,
-    Step::Sent,
-    Step::Arriving,
-    Step::Delivered,
-    Step::Cancelled,
-    Step::ReturnAsked,
-    Step::Returned,
-];
-
 /// The table: where an order can go from here.
 pub fn next_steps(from: Step) -> &'static [Step] {
     match from {
@@ -269,6 +257,17 @@ impl Order {
 mod tests {
     use super::*;
     use proptest::prelude::*;
+
+    const STEPS: [Step; 8] = [
+        Step::Placed,
+        Step::Packed,
+        Step::Sent,
+        Step::Arriving,
+        Step::Delivered,
+        Step::Cancelled,
+        Step::ReturnAsked,
+        Step::Returned,
+    ];
 
     #[test]
     fn the_table_allows_exactly_these_pairs() {

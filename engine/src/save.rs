@@ -5,7 +5,7 @@
 //! as the difference from the catalogue file: a new file with new numbers stays
 //! right.
 
-use crate::basket::{Basket, Change, Edit, Item, List, MOST_UNDO};
+use crate::basket::{Basket, Change, Edit, Item, MOST_UNDO};
 use crate::engine::Engine;
 use crate::history::History;
 use crate::order::sort_by;
@@ -323,13 +323,7 @@ impl Engine {
         let ways = &self.catalog.store.delivery;
         let way = |w: &Option<String>| w.as_ref().is_none_or(|w| ways.iter().any(|d| d.id == *w));
         match edit {
-            Edit::Number {
-                list: List::Cart | List::Later,
-                sku,
-                from,
-                to,
-                ..
-            } => {
+            Edit::Number { sku, from, to, .. } => {
                 let most = self.catalog.store.max_per_line;
                 self.catalog.variant(sku).is_some() && *from <= most && *to <= most
             }
