@@ -21,7 +21,7 @@ defineProps<{ rod?: number; title: string; line?: string; parts?: { id: string; 
 nav { position: sticky; top: 1.5rem; }
 nav a { display: flex; align-items: center; min-height: var(--tap-row); font-weight: 650; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
-article { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+article { display: grid; gap: clamp(2rem, 3vw, 2.75rem); }
 @media (max-width: 52rem) {
   .page { grid-template-columns: minmax(0, 1fr); margin-top: 1.25rem; }
   nav { position: static; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--side) * -1); padding-inline: var(--side); }
@@ -34,6 +34,8 @@ article { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
 /* The text of these pages comes from other files, so its style is not scoped. */
 .prose { display: grid; gap: 0.875rem; }
 .prose > * { max-width: 42rem; }
+/* About 75 characters in a line. */
+.prose > p, .prose > ul:not([class]), .prose > ol:not([class]) { max-width: 34rem; }
 .prose > .full { max-width: none; }
 .prose h2 { margin-bottom: 0.25rem; }
 .prose h3 { margin-top: 0.75rem; }
@@ -44,6 +46,16 @@ article { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
 .prose .table { overflow-x: auto; }
 .prose table { width: 100%; }
 .prose th, .prose td { text-align: left; padding: 0.625rem 1.25rem 0.625rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+.prose td.num { white-space: nowrap; }
 .prose thead th { border-top: 0; font-size: var(--t-2); color: var(--soft); font-weight: 650; }
 .prose tbody th { font-weight: 700; }
+/* On a wide screen the headings stand at the left and the answers beside them. */
+@media (min-width: 70rem) {
+  article > .prose { grid-template-columns: minmax(0, 1fr) minmax(0, 42rem); column-gap: 2rem; }
+  article > .prose + .prose { padding-top: clamp(2rem, 3vw, 2.75rem); border-top: 1px solid var(--line); }
+  article > .prose > * { grid-column: 2; }
+  article > .prose > h2 { grid-column: 1; }
+  article > .prose > h2, article > .prose > h2 + * { grid-row: 1; align-self: first baseline; }
+  article > .prose > .wide { grid-column: 1 / -1; max-width: none; }
+}
 </style>

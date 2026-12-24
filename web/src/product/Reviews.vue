@@ -99,11 +99,12 @@ td:last-child { width: 2.25rem; text-align: right; color: var(--soft); }
 .ground { fill: var(--ground-2); }
 rect { fill: var(--ink); }
 .sum .btn { margin-top: 0.75rem; }
-.list { display: grid; gap: 0; align-content: start; }
-article { display: grid; gap: 0.375rem; justify-items: start; padding: 1.5rem 0; border-bottom: 1px solid var(--line); max-width: 68ch; }
-article:first-child { padding-top: 0.25rem; }
+/* Two columns when there is room for two lines of a good length. */
+.list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); gap: 0 4rem; align-content: start; }
+form, .mine { grid-column: 1 / -1; }
+article { display: grid; gap: 0.375rem; align-content: start; justify-items: start; padding: 1.5rem 0; border-top: 1px solid var(--line); max-width: 34rem; }
 .by { font-size: var(--t-2); color: var(--soft); }
-.mine { background: var(--wash); padding: 1.25rem !important; border: 0; border-radius: var(--r); margin-bottom: 0.5rem; }
+.mine { background: var(--wash); padding: 1.25rem !important; border: 0; border-radius: var(--r); margin-bottom: 1.5rem; max-width: none; }
 .mine .by { color: var(--ink); }
 form { display: grid; gap: 1rem; justify-items: start; max-width: 36rem; padding: 1.25rem; margin-bottom: 1rem; background: var(--ground-2); border-radius: var(--r); }
 .field { width: 100%; }
