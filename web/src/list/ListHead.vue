@@ -47,7 +47,7 @@ const trail = computed(() => (c.value && d.value ? [{ name: d.value.name, to: `/
 
 <style scoped>
 .kinds { display: block; margin-top: 1.25rem; }
-.kinds ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(6.5rem, 1fr); gap: 0.75rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--side) * -1); padding: 4px var(--side); }
+.kinds ul { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(6.5rem, 11rem); gap: 0.75rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--side) * -1); padding: 4px var(--side); }
 .kinds a { display: grid; gap: 0.375rem; text-decoration: none; font-weight: 650; font-size: var(--t-2); line-height: 1.25; border-radius: var(--r); }
 .pic { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); height: 5.75rem; padding: 0.625rem; background: var(--wash); border-radius: var(--r); border-bottom: 5px solid transparent; }
 .pic img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: transform var(--move) var(--out); }
