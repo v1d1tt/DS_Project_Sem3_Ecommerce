@@ -26,7 +26,8 @@ export function hosting(): Plugin {
       const file = (path: string) => { const f = join(root, path); return f.startsWith(root + sep) && existsSync(f) && statSync(f).isFile() ? f : undefined; };
       server.middlewares.use((req, res, next) => {
         const url = new URL(req.url!, "http://local");
-        const path = decodeURIComponent(url.pathname);
+        let path: string;
+        try { path = decodeURIComponent(url.pathname); } catch { res.writeHead(400).end(); return; }
         for (const rule of host.headers) if (matches(rule.source, path)) for (const h of rule.headers) res.setHeader(h.key, h.value);
 
         const moved = host.redirects.find((r) => matches(r.source, path))?.destination ?? (/.\/$|\.html$/.test(path) ? path.replace(/\/$|(\/index)?\.html$/, "") || "/" : undefined);

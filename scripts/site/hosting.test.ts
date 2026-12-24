@@ -52,6 +52,9 @@ describe("the preview server", () => {
     const page = get(url);
     expect([page.passed, page.status, page.body]).toEqual([false, 404, "404.html"]);
   });
+  it.each(["/%zz", "/p/%E0%A4%A"])("refuses %s, an address with a broken character", (url) => {
+    expect([get(url).status, get(url).passed]).toEqual([400, false]);
+  });
   it("keeps built files for a year and photos for a week", () => {
     expect(get("/assets/app.js").headers).toMatchObject(promised("/assets/(.*)"));
     const photo = get("/photos/1/a.avif");
