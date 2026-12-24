@@ -732,3 +732,31 @@ fn a_clock_that_was_wrong_once_does_not_end_the_time_for_returns() {
     assert!(!e.apply(review(START + 900 * DAY)).unwrap().orders[0].can_return);
     assert!(e.apply(review(START + DAY)).unwrap().orders[0].can_return);
 }
+
+#[test]
+fn an_order_of_the_dearest_things_survives_a_reload() {
+    let mut e = store();
+    let c = catalog();
+    let sized = c.products.iter().find(|p| {
+        let dearer = |s: &engine::catalog::SizeChoice| s.price > p.cheapest().price;
+        p.sizes.iter().any(dearer)
+            && c.variants[p.first_variant as usize..][..p.sizes.len()]
+                .iter()
+                .all(|v| v.stock > 0)
+    });
+    let sized = sized.unwrap();
+    let price = engine::catalog::MAX_PRICE;
+    let answer = e.apply(Event::Price {
+        item: sized.item,
+        price,
+        was: None,
+    });
+    for v in &c.variants[sized.first_variant as usize..][..sized.sizes.len()] {
+        e.apply(add(&v.sku, 1)).unwrap();
+    }
+    e.apply(place(START)).unwrap();
+    let shop = e.load(&e.save());
+    assert_eq!(shop.notices, [String::new(); 0]);
+    assert_eq!(shop.orders.len(), 1);
+    assert!(answer.is_err());
+}

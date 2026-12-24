@@ -494,11 +494,15 @@ impl Engine {
         price: u32,
         was: Option<u32>,
     ) -> Result<(), String> {
-        if price > crate::catalog::MAX_PRICE {
-            return Err("This price is too high.".into());
-        }
         if let Some(product) = self.catalog.product(item) {
-            let sizes = &self.catalog.products[product as usize].sizes;
+            let p = &self.catalog.products[product as usize];
+            let sizes = &p.sizes;
+            // The dearest size moves with the cheapest one.
+            let dearest = sizes.iter().map(|s| s.price).max().unwrap_or(0);
+            let more = dearest - p.cheapest().price;
+            if price.saturating_add(more) > crate::catalog::MAX_PRICE {
+                return Err("This price is too high.".into());
+            }
             let first = self.first_sizes.entry(product);
             first.or_insert_with(|| sizes.clone());
             self.catalog.set_price(product, price, was);
