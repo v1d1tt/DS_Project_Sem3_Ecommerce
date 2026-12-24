@@ -106,7 +106,11 @@ test.describe("on a phone", () => {
     await expect(enlarge(page)).toHaveAccessibleName(/^Enlarge photo 2 of/);
     await expect(closeUp(page)).toBeHidden();
 
-    await enlarge(page).tap();
+    // Chromium can drop a tap that comes a few milliseconds after a swipe.
+    await expect(async () => {
+      await enlarge(page).tap();
+      await expect(closeUp(page)).toBeVisible({ timeout: 1000 });
+    }).toPass();
     await swipe(closeUp(page).getByRole("button", { name: /^Zoom in on/ }));
     await expect(closeUp(page).getByText(/^Photo 3 of/)).toBeVisible();
     // The swipe is not also a tap: the photo stays at its normal size.
