@@ -4,6 +4,7 @@ import { optionsOf, thatFit } from "./suggest";
 
 const card = (item: number) => ({ item, slug: `sofa-${item}`, name: `Sofa ${item}`, price: 64900, price_from: item === 2 }) as Card;
 const options = optionsOf({
+  total: 6,
   corrected: [],
   searches: ["sofa throw", "sofa lamp", "sofa table", "sofa pillow"],
   categories: [{ department: "furniture", category: "sofas", name: "Sofas", count: 6 }],
