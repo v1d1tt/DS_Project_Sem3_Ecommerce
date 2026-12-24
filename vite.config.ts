@@ -23,6 +23,6 @@ export default defineConfig({
   test: {
     root: ".",
     environment: "jsdom",
-    include: ["web/src/**/*.test.ts"],
+    include: ["web/src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });
