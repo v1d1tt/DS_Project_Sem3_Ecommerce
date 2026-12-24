@@ -19,7 +19,7 @@ const emit = defineEmits<{ pick: [scaled: boolean] }>();
 .views [aria-pressed="false"]:hover { background: var(--ground-2); }
 .views [aria-pressed="true"] { background: var(--ink); color: #fff; }
 @media (max-width: 48rem) {
-  .views button { flex: 1; justify-content: center; padding: 0 0.375rem; }
+  .views button { flex: 1 1 auto; justify-content: center; padding: 0 0.625rem; white-space: nowrap; }
   .views .icon { display: none; }
 }
 </style>
