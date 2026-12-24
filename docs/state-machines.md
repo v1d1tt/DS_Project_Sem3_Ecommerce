@@ -65,7 +65,7 @@ Files: `web/src/main.ts`, `web/src/shop/page.ts`, `web/public/early.js`, `web/sr
 | Shell | An address `/orders/:number` | The frame, then the order |
 | Waiting | The next page takes more than 0.12 seconds | A bar of ten colours at the top |
 | Failed, later page | The data of the next page does not come | A message. The old page stays |
-| Failed, first page | The data of an asks page does not come | 'This page did not load', one sentence why, and the button 'Try again' |
+| Failed, first page | The script of the page or the data of an asks page does not come. On a page with the visitor's own things: the engine does not start | 'This page did not load', one sentence why, and the button 'Try again' |
 | Newer version | A script of the next page is gone | The browser opens the address again |
 | Not found | No such product, department or address | 'This page is not here' |
 
@@ -79,6 +79,7 @@ stateDiagram-v2
   starting --> ready: catalogue and saved state are read
   starting --> failed: a file does not load
   ready --> down: the worker breaks
+  failed --> starting: the next page or button that needs it
   failed --> [*]: reload
   down --> [*]: reload
 ```
@@ -87,7 +88,7 @@ stateDiagram-v2
 | --- | --- |
 | Starting | Cart, saved items and orders are not there yet |
 | Ready | The store works |
-| Failed to start | 'The store did not load completely. Check your connection and try again.' Pages that need the saved state stay in their waiting state |
+| Failed to start | 'The store did not load completely. Check your connection and try again.' Cart, checkout, orders, saved items, compare, account and store manager show it in place of the page, other pages as a message |
 | Down | 'The store stopped. Reload the page to go on. Your cart is saved.' |
 | Saved state refused | The store starts fresh and says: 'We could not read what was saved on this device, so the store starts fresh.' |
 | A part of the saved state refused | The rest is there, and the store says: 'We could not read a part of what was saved on this device. The rest is here.' |
@@ -151,6 +152,7 @@ Files: `web/src/pages/CheckoutPage.vue`, `web/src/cart/AddressFields.vue`.
 | --- | --- | --- |
 | Waiting | The engine is not ready | The form with an empty summary. The button is off |
 | Empty | No line can be bought | 'Nothing to pay for yet' |
+| Less than asked | A thing in the cart is sold out, or there are fewer than asked for | One sentence for each such thing, under the list |
 | Filling | The start | The fields. A wrong field says so after the visitor leaves it |
 | Stopped | 'Place demo order' with a wrong field | All problems, with the focus on the first one |
 | Busy | All fields are right | 'One moment'. The button is off |
