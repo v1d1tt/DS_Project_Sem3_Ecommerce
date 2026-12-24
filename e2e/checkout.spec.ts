@@ -1,0 +1,126 @@
+import type { Page } from "@playwright/test";
+import { CHAIR, MIRROR, addToCart, delivery, expect, fillAddress, message, money, placeOrder, product, test, used, visit } from "./shop";
+
+const chair = product(CHAIR);
+const mirror = product(MIRROR);
+const carrier = product("pets/top-loading-pet-carrier");
+
+const placeButton = (page: Page) => page.getByRole("button", { name: "Place demo order" });
+const wrong = (page: Page) => page.locator("form [aria-invalid=true]");
+
+async function toStep(page: Page, ...steps: string[]) {
+  for (const step of steps) await page.getByRole("button", { name: step, exact: true }).click();
+}
+async function confirm(page: Page, ask: string, yes: string) {
+  await page.getByRole("button", { name: ask }).click();
+  await page.getByRole("dialog").getByRole("button", { name: yes }).click();
+}
+
+test("a missing or wrong field gets the focus and says what is wrong", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await visit(page, "/checkout");
+  const email = page.getByLabel("Email");
+  await placeButton(page).click();
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAccessibleDescription("Tell us your email address.");
+
+  await fillAddress(page);
+  await email.fill("kim.lee@example");
+  await placeButton(page).click();
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAccessibleDescription("This email address is not complete.");
+
+  await email.fill("kim.lee@example.com");
+  await page.getByLabel("Postcode").fill("");
+  await placeButton(page).click();
+  await expect(page.getByLabel("Postcode")).toBeFocused();
+  await expect(page.getByLabel("Postcode")).toHaveAccessibleDescription("Tell us your postcode.");
+  await expect(page).toHaveURL("/checkout");
+});
+
+// FAULT: the store accepts any text as a postcode, for example '!' for the United States.
+test.fixme("a wrong postcode gets the focus and says what is wrong", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await visit(page, "/checkout");
+  await fillAddress(page);
+  await page.getByLabel("Postcode").fill("!");
+  await placeButton(page).click();
+  await expect(page.getByLabel("Postcode")).toBeFocused();
+  await expect(page.getByLabel("Postcode")).toHaveAttribute("aria-invalid", "true");
+});
+
+test("there is no field for a card", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  await visit(page, "/checkout");
+  await page.getByRole("button", { name: "Add flat, floor or company" }).click();
+  await page.getByText("Add a note for the driver").click();
+  await expect(page.getByLabel("Note for the driver")).toBeVisible();
+  const fields = await page.locator("input, select, textarea").evaluateAll((all: HTMLInputElement[]) => all.map((f) => `${f.name} ${f.id} ${f.autocomplete} ${f.placeholder} ${f.labels?.[0]?.textContent ?? ""} ${f.ariaLabel ?? ""}`));
+  expect(fields.length).toBeGreaterThan(8);
+  expect(fields.filter((f) => /card|\bcc-|cvc|cvv|iban|expiry/i.test(f))).toEqual([]);
+});
+
+test("from a product to a placed order takes at most 4 screens and 8 fields", async ({ page }) => {
+  const screens = new Set<string>();
+  page.on("framenavigated", (frame) => { if (frame === page.mainFrame()) screens.add(new URL(frame.url()).pathname.replace(/(\/orders)\/.+/, "$1")); });
+  await addToCart(page, CHAIR);
+  await page.getByRole("link", { name: "Go to cart" }).click();
+  await page.getByRole("link", { name: "Go to checkout" }).click();
+  await placeButton(page).click();
+  await expect(wrong(page).first()).toBeFocused();
+  expect(await wrong(page).count()).toBeLessThanOrEqual(8);
+  await fillAddress(page);
+  await expect(wrong(page)).toHaveCount(0);
+  await placeButton(page).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thank you, Kim.");
+  expect([...screens]).toEqual([`/p/${chair.slug}`, "/cart", "/checkout", "/orders"]);
+});
+
+test("the confirmation gives the number and the delivery date, and the order can be tracked", async ({ page }) => {
+  await page.clock.setFixedTime("2026-03-02T12:00:00Z");
+  await addToCart(page, MIRROR);
+  const number = await placeOrder(page);
+  const arrives = "Arrives Thu, Mar 5 to Mon, Mar 9";
+  await expect(page.getByText(`Your order ${number} is placed.`)).toBeVisible();
+  await expect(page.getByRole("heading", { name: arrives })).toBeVisible();
+  await expect(page.getByRole("complementary", { name: "Order details" }).getByText(money(mirror.price + delivery("standard").price * 100))).toBeVisible();
+
+  await page.getByRole("link", { name: "Track an order" }).first().click();
+  const order = page.getByRole("main").getByRole("listitem").filter({ hasText: number }).first();
+  await expect(order.getByRole("heading", { name: arrives })).toBeVisible();
+  await order.getByRole("link", { name: "Track it" }).click();
+  await expect(page).toHaveURL(`/orders/${number}`);
+});
+
+test("a cancelled order puts the units back in stock", async ({ page }) => {
+  await addToCart(page, carrier.id);
+  await placeOrder(page);
+  const things = page.getByRole("region", { name: "In this order" });
+  await things.getByRole("link", { name: carrier.name }).click();
+  await expect(page.getByText("Sold out in blue and white")).toBeVisible();
+
+  await page.goBack();
+  await confirm(page, "Cancel the order", "Cancel the order");
+  await expect(message(page, "The order is cancelled.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cancelled. Nothing was charged" })).toBeVisible();
+  await things.getByRole("link", { name: carrier.name }).click();
+  await expect(page.getByText("Only 1 left")).toBeVisible();
+});
+
+used("a delivered order can be sent back", async ({ page, usedShop }) => {
+  await visit(page, `/orders/${usedShop.order}`);
+  await toStep(page, "Pack it", "Send it", "Put it in the van", "Deliver it");
+  await expect(page.getByRole("heading", { name: /^Delivered on / })).toBeVisible();
+  await confirm(page, "Send it back", "Start the return");
+  await expect(page.getByRole("heading", { name: /^Return started/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send it back" })).toHaveCount(0);
+});
+
+used("I buy the same again with one click on the orders page", async ({ page }) => {
+  await visit(page, "/orders");
+  await page.getByRole("button", { name: "Buy again" }).click();
+  await expect(page).toHaveURL("/cart");
+  const cart = page.getByRole("region", { name: "In your cart" });
+  await expect(cart.getByRole("heading", { name: chair.name })).toBeVisible();
+  await expect(cart.getByRole("link", { name: "Sorrel tufted sofa" })).toBeVisible();
+});
