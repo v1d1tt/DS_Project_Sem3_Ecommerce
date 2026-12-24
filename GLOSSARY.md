@@ -10,6 +10,7 @@
 - **Event:** one change that the engine can apply, such as add to cart, undo or place an order.
 - **Facet:** one group of filter choices, with the count of products for each.
 - **Finished page:** the HTML file of one address, made at build time.
+- **Hangs:** a mark on a category of things for a wall, such as mirrors and clocks; they do not turn when the engine looks for what fits.
 - **Item number:** the six digits of a product: two for the department, one for the category, two running, one check digit.
 - **Line-up:** the products on the home page, on one floor line at one scale.
 - **Listing:** the answer to one search: the cards of one page, the count, the facets and the help.
@@ -28,4 +29,5 @@
 - **SKU:** the id of one thing to buy: item number, colour and, if there is one, size.
 - **Standing row:** things drawn next to each other on one floor at one scale.
 - **Takes over:** the scripts attach to a finished page; the store also takes over an engine that `early.js` started.
+- **Workbench:** the page `/workbench` in development; it shows each component in each state.
 - **Worker:** the Web Worker that runs the engine, next to the page.
