@@ -1,11 +1,12 @@
 <script setup lang="ts">
 // One order: the thank-you page right after the checkout, and the place to track it later.
 import { computed, onMounted, ref } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 import Sums from "../cart/Sums.vue";
 import { countryName } from "../cart/address";
 import { colourInfo, largest, standing } from "../cart/lines";
 import StepRod from "../orders/StepRod.vue";
+import { useAgain } from "../orders/again";
 import { isOpen, sentenceOf, WORK_NAMES } from "../orders/steps";
 import Ask from "../parts/Ask.vue";
 import Icon from "../parts/Icon.vue";
@@ -15,13 +16,14 @@ import type { Step } from "../engine/types";
 import { store } from "../shop/catalogue";
 import { dateText, money, plural } from "../shop/format";
 import { act } from "../shop/say";
-import { engine, shop } from "../shop/store";
+import { shop } from "../shop/store";
 
 const route = useRoute();
-const router = useRouter();
 const order = computed(() => shop.value?.orders.find((o) => o.number === route.params.number));
-const fresh = ref(false);
-onMounted(() => { fresh.value = Boolean(history.state?.fresh); void engine(); });
+/** The visitor comes from the checkout, and nothing has happened to the order since. */
+const sent = ref(false);
+onMounted(() => { sent.value = Boolean(history.state?.fresh); });
+const fresh = computed(() => sent.value && order.value?.step === "placed");
 
 const title = computed(() => (fresh.value && order.value ? `Thank you, ${order.value.address.name.split(" ")[0]}.` : `Order ${String(route.params.number)}`));
 const line = computed(() => {
@@ -31,9 +33,7 @@ const line = computed(() => {
 });
 const move = (to: Step, done?: string) => act({ type: "step", number: order.value!.number, to, at: Date.now() }, done);
 const next = computed(() => (order.value?.step === "return-asked" ? "returned" : order.value?.next.find((s) => s !== "cancelled" && s !== "return-asked")));
-async function again() {
-  if (await act({ type: "reorder", number: order.value!.number }, "The same things are in your cart.", "undo")) void router.push("/cart");
-}
+const again = useAgain();
 const cancel = ref<InstanceType<typeof Ask>>();
 const giveBack = ref<InstanceType<typeof Ask>>();
 const print = () => window.print();
@@ -76,7 +76,7 @@ const print = () => window.print();
           <div class="whole-part"><h3>Goes to</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ order.address.postcode }} {{ order.address.city }}<br /><template v-if="order.address.region">{{ order.address.region }}, </template>{{ countryName(order.address.country) }}</address></div>
           <div v-if="order.note"><h3>Note for the driver</h3><p>{{ order.note }}</p></div>
           <div class="do no-print">
-            <button type="button" class="btn wide" @click="again">Buy it again</button>
+            <button type="button" class="btn wide" @click="again(order.number)">Buy it again</button>
             <button type="button" class="btn line wide" @click="print"><Icon name="print" :size="20" />Print the receipt</button>
             <button v-if="order.can_cancel" type="button" class="btn line wide" @click="cancel!.open()">Cancel the order</button>
             <button v-if="order.can_return" type="button" class="btn line wide" @click="giveBack!.open()">Send it back</button>
@@ -108,7 +108,7 @@ h3 { font-size: var(--t-3); margin-bottom: 0.25rem; }
 .pic { width: 5.5rem; height: 5.5rem; padding: 0.5rem; background: var(--wash); border-radius: var(--r); }
 .pic img { width: 100%; height: 100%; object-fit: contain; }
 .sum { font-weight: 750; }
-.side { display: grid; gap: 1.5rem; padding: 1.375rem; background: var(--ground-2); border-radius: var(--r); }
+.side { display: grid; gap: 1.5rem; padding: 1.375rem; background: var(--ground-2); border-radius: var(--r); overflow-wrap: anywhere; }
 address { font-style: normal; }
 .do { display: grid; gap: 0.625rem; }
 @media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } .side { margin-top: 2.5rem; margin-inline: calc(var(--side) * -1); padding: 1.5rem var(--side); border-radius: 0; } }

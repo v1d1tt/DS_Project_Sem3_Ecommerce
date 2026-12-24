@@ -17,7 +17,7 @@ const part = computed(() => (at.value >= 0 ? (at.value + 1) / WAY.length : 1));
 
 <template>
   <div class="way" :class="{ small, off: order.step === 'cancelled' }">
-    <GrowRod :part="part" :rod="largest(order.lines)" :label="`${STEP_NAMES[order.step]}, step ${Math.max(1, at + 1)} of ${WAY.length}`" />
+    <GrowRod :part="part" :rod="largest(order.lines)" :label="at >= 0 ? `${STEP_NAMES[order.step]}, step ${at + 1} of ${WAY.length}` : STEP_NAMES[order.step]" />
     <ol v-if="!small" :class="`of-${steps.length}`">
       <li v-for="s in steps" :key="`${s.step}${s.time}`" :class="{ done: s.time, now: s.step === order.step }" :aria-current="s.step === order.step ? 'step' : undefined">
         <span class="name">{{ STEP_NAMES[s.step] }}</span><span v-if="s.time" class="time num">{{ timeText(s.time) }}</span>
