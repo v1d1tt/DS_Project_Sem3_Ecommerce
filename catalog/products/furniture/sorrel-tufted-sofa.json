@@ -7,7 +7,7 @@
   "was": 899,
   "added": "2026-09-23",
   "summary": "A mid-century three seater with a buttoned back and splayed wooden legs.",
-  "description": "Sorrel has a straight back with two rows of buttons and narrow arms that take little of the width from the seat. The splayed legs lift it off the floor, so a robot vacuum or a low box fits underneath. It suits a room where the sofa stands clear of the wall and shows its profile.",
+  "description": "Sorrel has a straight back with one row of buttons and narrow arms that take little of the width from the seat. The splayed legs lift it off the floor, so a robot vacuum or a low box fits underneath. It suits a room where the sofa stands clear of the wall and shows its profile.",
   "highlights": [
     "Buttoned back",
     "Solid wood frame and legs",
@@ -57,12 +57,6 @@
           "source": "69/69f8f3a8.jpg"
         },
         {
-          "file": "mustard-2",
-          "kind": "scene",
-          "note": "in a grey room with framed prints above it",
-          "source": "06/06bce230.jpg"
-        },
-        {
           "file": "mustard-3",
           "kind": "angle",
           "note": "seen from the side",
@@ -94,12 +88,6 @@
           "file": "forest-green-1",
           "kind": "main",
           "source": "cf/cfc32ba4.jpg"
-        },
-        {
-          "file": "forest-green-2",
-          "kind": "scene",
-          "note": "in a grey room beside a small side table",
-          "source": "fc/fc51ddc2.jpg"
         },
         {
           "file": "forest-green-3",

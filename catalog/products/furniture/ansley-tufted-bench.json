@@ -46,7 +46,7 @@
   ],
   "colours": [
     {
-      "name": "Navy",
+      "name": "Teal blue",
       "family": "blue",
       "swatch": "#1f4f6e",
       "stock": 14,
@@ -97,8 +97,8 @@
     {
       "stars": 4,
       "fit": "expected",
-      "title": "Colour is more teal",
-      "text": "In our light it leans green-blue. I like it, but do not expect a dark navy.",
+      "title": "Colour has some green",
+      "text": "In our light it leans a little green. I like it, but it is not a true blue.",
       "name": "Anders L.",
       "date": "2026-03-15"
     },

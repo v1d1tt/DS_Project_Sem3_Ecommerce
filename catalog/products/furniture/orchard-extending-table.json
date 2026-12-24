@@ -23,14 +23,13 @@
     "Length extended": 214.1
   },
   "materials": [
-    "hardwood",
     "wood"
   ],
   "attributes": {
     "seats": 6
   },
   "specs": {
-    "Material": "Hardwood, 60% reclaimed fir",
+    "Material": "Wood, 60% reclaimed fir",
     "Base": "Painted white",
     "Extension": "1 leaf, supplied",
     "Assembly": "30 minutes or less"

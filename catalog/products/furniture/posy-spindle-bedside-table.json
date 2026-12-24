@@ -15,7 +15,7 @@
   "size": {
     "w": 46,
     "d": 38.1,
-    "h": 53,
+    "h": 65,
     "kg": 8.8
   },
   "materials": [
@@ -79,7 +79,7 @@
       "stars": 5,
       "fit": "expected",
       "title": "Right by the cot",
-      "text": "Low and narrow, holds the monitor and a bottle. The drawer front is neat.",
+      "text": "Narrow, and it holds the monitor and a bottle. The drawer front is neat.",
       "name": "Meera J.",
       "date": "2026-06-16"
     },
@@ -99,5 +99,6 @@
       "name": "Ruby F.",
       "date": "2026-03-31"
     }
-  ]
+  ],
+  "sizeFrom": "photo"
 }

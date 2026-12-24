@@ -10,7 +10,7 @@
   "description": "The arms and back sit at almost the same height, so Edgeware reads as one clean block and stays low under a window. The seat is deep enough to sit sideways in. Back and seat cushions come off and turn over, which evens out the wear.",
   "highlights": [
     "Back and seat cushions turn over",
-    "Hardwood frame, steel legs",
+    "Pine frame, steel legs",
     "Legs screw on in about 15 minutes"
   ],
   "size": {
@@ -28,7 +28,7 @@
   "materials": [
     "polyester",
     "velvet",
-    "hardwood",
+    "wood",
     "steel"
   ],
   "attributes": {
@@ -36,7 +36,7 @@
   },
   "specs": {
     "Cover": "Polyester velvet or weave, by colour",
-    "Frame": "Pine hardwood",
+    "Frame": "Pine",
     "Legs": "Steel with a bronze finish",
     "Assembly": "Four legs, 15 minutes"
   },

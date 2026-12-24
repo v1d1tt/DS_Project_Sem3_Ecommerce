@@ -26,7 +26,7 @@
   },
   "materials": [
     "leather",
-    "hardwood",
+    "wood",
     "foam",
     "metal"
   ],
@@ -35,9 +35,9 @@
   },
   "specs": {
     "Cover": "Top grain leather",
-    "Frame": "Hardwood pine",
+    "Frame": "Pine",
     "Mechanism": "Push back",
-    "Trim": "Nailheads, gold finish"
+    "Trim": "Nailheads, antique brass finish"
   },
   "care": "Wipe with a dry cloth.",
   "keywords": [

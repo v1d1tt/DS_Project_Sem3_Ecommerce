@@ -6,26 +6,25 @@
   "price": 299,
   "added": "2025-08-14",
   "summary": "A tall winged headboard with buttons in a lattice of stitched lines.",
-  "description": "High enough to lean against while reading, with short wings that close in the pillows. Buttons are pulled by hand along diagonal seams. It fits a king bed. The bed frame and mattress are sold separately.",
+  "description": "High enough to lean against while reading, with short wings that close in the pillows. Buttons are pulled by hand along diagonal seams. It fits a queen bed. The bed frame and mattress are sold separately.",
   "highlights": [
     "Padded, with hardwood frame",
     "Birch legs",
     "Tools and fittings included"
   ],
   "size": {
-    "w": 205.1,
+    "w": 155,
     "d": 18.4,
     "h": 152.4,
     "kg": 31.4
   },
-  "photoWidth": 155,
   "materials": [
     "polyester",
     "hardwood",
     "foam"
   ],
   "specs": {
-    "Size": "King",
+    "Size": "Queen",
     "Cover": "Polyester, linen texture",
     "Frame": "Hardwood",
     "Legs": "Birch"
@@ -33,7 +32,7 @@
   "care": "Vacuum gently. Spot clean.",
   "keywords": [
     "headboard",
-    "king headboard",
+    "queen headboard",
     "pink headboard",
     "wingback headboard",
     "tufted headboard",
@@ -138,9 +137,10 @@
       "stars": 2,
       "fit": "larger",
       "title": "Wings caught the lamp",
-      "text": "It is wider than the bed and our wall lamps had to move. I should have measured.",
+      "text": "It is a little wider than the bed and our wall lamps had to move. I should have measured.",
       "name": "Janine C.",
       "date": "2026-07-05"
     }
-  ]
+  ],
+  "sizeFrom": "photo"
 }
