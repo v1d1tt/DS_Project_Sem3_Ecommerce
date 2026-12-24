@@ -73,13 +73,13 @@ const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `$
             <thead>
               <tr>
                 <th scope="col" class="side"><span class="hide">Fact</span></th>
-                <th v-for="(t, i) in things" :key="t.card.item" scope="col">
+                <th v-for="t in things" :key="t.card.item" scope="col">
                   <div class="col">
                     <RouterLink :to="`/p/${t.card.slug}`" tabindex="-1" aria-hidden="true" class="pic" :class="`rod-${t.card.size_class}`"><Photo :photo="t.photo" alt="" sizes="(max-width: 40rem) 44vw, 22vw" :style="{ width: `${t.wide * px}px` }" /></RouterLink>
                     <RouterLink :to="`/p/${t.card.slug}`" class="name tap">{{ t.card.name }}</RouterLink>
                     <Price :price="t.card.price" :was="t.card.was" :from="t.card.price_from" />
                     <Stars :rating="t.card.rating" :count="t.card.reviews" />
-                    <button type="button" class="link small" :aria-label="`Remove ${cards[i]!.name}`" @click="remove(cards[i]!)"><Icon name="close" :size="16" />Remove</button>
+                    <button type="button" class="link small" :aria-label="`Remove ${t.card.name}`" @click="remove(t.card)"><Icon name="close" :size="16" />Remove</button>
                   </div>
                 </th>
               </tr>
