@@ -4,7 +4,7 @@ import { readCatalog } from "../catalog/read.ts";
 import { row, withPreview } from "./report.ts";
 
 const PHONE = { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" } as const;
-const ADDRESS: Record<string, string> = { email: "pat@example.com", name: "Pat Doe", line1: "1 Test Street", line2: "Flat 2", city: "Portland", region: "Oregon", postcode: "97205", country: "US" };
+const ADDRESS: Record<string, string> = { email: "pat@example.com", name: "Pat Doe", line1: "1 Test Street", city: "Portland", region: "Oregon", postcode: "97205", country: "US" };
 
 /** The shorter side of the area that takes a tap, for each control. A link inside a sentence does not count. */
 const targets = (page: Page) => page.evaluate(() => {
@@ -60,7 +60,7 @@ function counter(page: Page) {
   };
 }
 
-/** From the cart button to a placed order. Fills each address field that the page shows empty, or all of them. */
+/** From the cart button to a placed order. Types each address field, or only the empty ones. The second line stays closed. */
 async function checkOut(page: Page, shopper: ReturnType<typeof counter>, everyField: boolean) {
   await shopper.click(page.getByRole("link", { name: "Go to checkout" }));
   await page.locator("#f-email").waitFor();
@@ -125,7 +125,7 @@ export const use = () => withPreview(async (base) => {
     await fit.click(width);
     await fit.type(width, "90");
     await width.press("Tab");
-    await page.getByRole("button", { name: /^Put it in/ }).first().waitFor();
+    await page.waitForURL(/fits=900x/);
     row("Clicks to list everything that fits a 90 cm gap", `${fit.count.clicks} clicks and ${fit.count.fields} field`, "3", fit.count.clicks <= 3);
   } finally {
     await browser.close();

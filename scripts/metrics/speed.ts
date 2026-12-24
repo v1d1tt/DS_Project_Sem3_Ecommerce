@@ -80,13 +80,13 @@ export const speed = () => withPreview(async (base) => {
   const line = await slowLine(base);
   const browser = await chromium.launch();
   const slow: number[] = [];
-  const shifts = reports.map((r) => r.audits["cumulative-layout-shift"]!.numericValue);
+  const shifts = reports.map((r, i) => ({ path: PAGES[i]!, shift: r.audits["cumulative-layout-shift"]!.numericValue }));
   try {
     for (const path of PAGES) {
       const runs = [];
       for (let i = 0; i < 3; i++) runs.push(await paint(browser, line.base + path));
       slow.push(runs.map((r) => r.largest).sort((a, b) => a - b)[1]!);
-      shifts.push(...runs.map((r) => r.shift));
+      shifts.push(...runs.map((r) => ({ path, shift: r.shift })));
     }
   } finally {
     await browser.close();
@@ -97,7 +97,7 @@ export const speed = () => withPreview(async (base) => {
   const seconds = (ms: number[]) => ms.map((t) => `${(t / 1000).toFixed(1)} s`).join(", ");
   const paints = [0, 2].map((i) => reports[i]!.audits["largest-contentful-paint"]!.numericValue);
   const agentic = scores("agentic-browsing");
-  const shift = Math.max(...shifts);
+  const worst = shifts.sort((a, b) => b.shift - a.shift)[0]!;
   row(`Lighthouse performance, mobile (${NAMES})`, scores("performance").join(", "), "95 or more, with photos", scores("performance").every((s) => s >= 95));
   for (const [category, name] of [["accessibility", "accessibility"], ["best-practices", "best practices"], ["seo", "SEO"]] as const) {
     row(`Lighthouse ${name}, mobile (${NAMES})`, scores(category).join(", "));
@@ -105,5 +105,5 @@ export const speed = () => withPreview(async (base) => {
   row("Lighthouse agentic browsing score", agentic.join(", "), "100", agentic.every((s) => s === 100));
   row("Largest paint, mobile (home, product)", seconds(paints), "under 2.5 s, with photos", paints.every((t) => t < 2500));
   row(`Largest paint over a slow line (${NAMES})`, seconds(slow));
-  row("Layout shift", +shift.toFixed(3), "under 0.02", shift < 0.02);
+  row("Layout shift", worst.shift < 0.001 ? 0 : `${worst.shift.toFixed(3)} on ${worst.path}`, "under 0.02", worst.shift < 0.02);
 });
