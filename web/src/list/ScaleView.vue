@@ -4,10 +4,11 @@
 // style attribute: sizes are attributes of pictures, and the rest follows from them.
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import Yardstick from "./Yardstick.vue";
+import Price from "../parts/Price.vue";
 import Stars from "../parts/Stars.vue";
 import { placed, scaleFor, shelves, type Placed } from "../shop/shelf";
 import type { Card } from "../engine/types";
-import { length, money, longest } from "../shop/format";
+import { length, longest } from "../shop/format";
 import { cordOf, hangs } from "../shop/hang";
 import { morph } from "../shop/morph";
 
@@ -52,7 +53,7 @@ const spot = (event: MouseEvent) => morph((event.currentTarget as HTMLElement).q
 </script>
 
 <template>
-  <div ref="box" class="shelves" :class="{ narrow, one }">
+  <div ref="box" class="shelves" :class="{ narrow, one, sale: cards.some((c) => c.was) }">
     <div v-for="(row, n) in rows" :key="n" class="shelf" :class="{ ceiling: lamps(row) }">
       <Yardstick :high="highest(row)" :scale="scale" />
       <ul :class="{ loose: loose(row) }">
@@ -65,7 +66,7 @@ const spot = (event: MouseEvent) => morph((event.currentTarget as HTMLElement).q
             <span class="label" :class="`rod-${i.card.size_class}`">
               <span class="name">{{ i.card.name }}</span>
               <b class="num">{{ length(longest(i.card.size)) }}</b>
-              <span class="num"><span v-if="i.card.price_from">from </span>{{ money(i.card.price) }}<template v-if="i.card.was"><span class="hide">, was</span> <s>{{ money(i.card.was) }}</s></template></span>
+              <Price class="cost" :price="i.card.price" :was="i.card.was" :from="i.card.price_from" />
               <Stars v-if="i.card.reviews" :rating="i.card.rating" :count="i.card.reviews" :size="13" />
             </span>
           </RouterLink>
@@ -78,6 +79,9 @@ const spot = (event: MouseEvent) => morph((event.currentTarget as HTMLElement).q
 <style scoped>
 .shelves { --label: 7rem; display: grid; gap: 2rem; }
 .shelves.narrow { --label: 8.25rem; }
+/* A lower price takes one line more. */
+.shelves.sale { --label: 8rem; }
+.shelves.narrow.sale { --label: 9.5rem; }
 .shelf { position: relative; display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
 .shelf > .stick { margin-bottom: var(--label); }
 /* The floor, and the ceiling when a lamp hangs there. */
@@ -100,12 +104,12 @@ a:hover img { transform: translateY(-6px); }
 .hung a:hover .pic { transform: rotate(2deg); }
 .hung a:hover img { transform: none; }
 .cord { display: block; flex: none; fill: var(--ink); }
-.label { position: relative; display: grid; align-content: start; gap: 0.125rem; width: 0; min-width: 100%; height: var(--label); padding-top: 0.75rem; font-size: var(--t-2); line-height: 1.25; }
+.label { position: relative; display: grid; align-content: start; gap: 0.125rem; grid-auto-rows: max-content; width: 0; min-width: 100%; height: var(--label); padding-top: 0.75rem; font-size: var(--t-2); line-height: 1.25; }
 .label::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 6px; background: var(--rod); border-radius: 0 0 1.5px 1.5px; }
 .rod-1::after { box-shadow: inset 0 0 0 1px var(--deep); }
 .name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; font-weight: 650; }
 a:hover .name { text-decoration: underline; }
-s { color: var(--soft); }
+.label .cost { font-size: var(--t-3); }
 
 /* One shelf goes on to the edge of the screen, so that a cut product shows that there is more. */
 .one ul { overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; gap: 0.75rem; margin: -0.5rem calc(var(--side) * -1) 0 -4px; padding: 0.5rem var(--side) 0 4px; }
