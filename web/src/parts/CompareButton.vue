@@ -11,7 +11,7 @@ const flip = () => void act({ type: "compare", item, on: !on.value });
 
 <template>
   <button type="button" class="compare" :class="{ on, text }" :aria-pressed="on" :aria-label="text ? undefined : `Compare ${name}`" @click="flip">
-    <Icon :name="on ? 'check' : 'compare'" :size="22" /><span v-if="text">{{ on ? "In your comparison" : "Compare" }}</span>
+    <Icon :name="on ? 'check' : 'compare'" :size="22" /><span v-if="text">{{ on ? "Comparing" : "Compare" }}</span>
   </button>
 </template>
 

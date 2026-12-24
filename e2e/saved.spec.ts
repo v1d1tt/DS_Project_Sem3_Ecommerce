@@ -65,11 +65,11 @@ test("I compare four things and can hide the rows that are the same", async ({ p
 test("saved things and the comparison are still there after a reload", async ({ page }) => {
   await saveFromProductPage(page, chair.slug);
   await page.getByRole("button", { name: "Compare", exact: true }).click();
-  await expect(page.getByRole("button", { name: "In your comparison" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Comparing" })).toBeVisible();
   await saved(page);
   await reload(page);
   await expect(page.getByRole("button", { name: "Saved", exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "In your comparison" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Comparing" })).toBeVisible();
   await visit(page, "/saved");
   await expect(kept(page, chair.name)).toBeVisible();
 });

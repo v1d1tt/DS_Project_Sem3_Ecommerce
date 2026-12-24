@@ -44,7 +44,7 @@ export const test = base.extend<{ trouble: Trouble }, { usedShop: Used }>({
         await addToCart(page, id);
         await page.getByRole("button", { name: "Save", exact: true }).click();
         await page.getByRole("button", { name: "Compare", exact: true }).click();
-        await expect(page.getByRole("button", { name: "In your comparison" })).toBeVisible();
+        await expect(page.getByRole("button", { name: "Comparing" })).toBeVisible();
         await saved(page);
       }
       const order = await placeOrder(page);

@@ -31,6 +31,8 @@ const box = useBox(table);
 const things = computed(() => cards.value.map(placed));
 const column = computed(() => Math.max(140, (box.w || 1000) / Math.max(2, cards.value.length)));
 const px = computed(() => scaleFor(things.value, column.value - 32, box.w < 620 ? 220 : 340));
+/** Every column has a picture of this height, so all things stand on one floor. */
+const tallest = computed(() => Math.max(...things.value.map((t) => (t.wide * px.value * t.photo.h) / t.photo.w)));
 
 interface Row { name: string; cells: (string | null)[]; /** Lengths in mm, drawn as rods. */ mm?: number[] }
 const line = (name: string, of: (c: Card, d: ProductDetail | undefined) => string | null | undefined): Row => ({ name, cells: cards.value.map((c) => of(c, details.get(c.item)) || null) });
@@ -75,7 +77,7 @@ const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `$
                 <th scope="col" class="side"><span class="hide">Fact</span></th>
                 <th v-for="t in things" :key="t.card.item" scope="col">
                   <div class="col">
-                    <RouterLink :to="`/p/${t.card.slug}`" tabindex="-1" aria-hidden="true" class="pic" :class="`rod-${t.card.size_class}`"><Photo :photo="t.photo" alt="" sizes="(max-width: 40rem) 44vw, 22vw" :style="{ width: `${t.wide * px}px` }" /></RouterLink>
+                    <RouterLink :to="`/p/${t.card.slug}`" tabindex="-1" aria-hidden="true" class="pic" :class="`rod-${t.card.size_class}`" :style="{ height: `${tallest}px` }"><Photo :photo="t.photo" alt="" sizes="(max-width: 40rem) 44vw, 22vw" :style="{ width: `${t.wide * px}px` }" /></RouterLink>
                     <RouterLink :to="`/p/${t.card.slug}`" class="name tap">{{ t.card.name }}</RouterLink>
                     <Price :price="t.card.price" :was="t.card.was" :from="t.card.price_from" />
                     <Stars :rating="t.card.rating" :count="t.card.reviews" />
@@ -109,9 +111,9 @@ const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `$
 table { width: 100%; table-layout: fixed; }
 th, td { text-align: left; vertical-align: top; font-weight: inherit; padding: 0.875rem 1rem 0.875rem 0; }
 .side { width: 9rem; }
-thead th { vertical-align: bottom; padding-bottom: 1.5rem; }
+thead th { padding-bottom: 1.5rem; }
 .col { display: grid; gap: 0.375rem; justify-items: start; }
-.pic { width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 5px solid var(--rod); padding: 1rem 0.5rem 0; }
+.pic { box-sizing: content-box; width: calc(100% - 1rem); display: flex; align-items: flex-end; justify-content: center; border-bottom: 5px solid var(--rod); padding: 1rem 0.5rem 0; }
 .name { display: block; font-weight: 700; font-size: var(--t-4); line-height: 1.25; text-decoration: none; }
 .name:hover { text-decoration: underline; }
 thead .link { display: inline-flex; align-items: center; gap: 0.25rem; }
@@ -130,6 +132,5 @@ tbody th { font-weight: 700; }
   .side { grid-column: 1 / -1; grid-row: 1; width: auto; padding-bottom: 0; position: sticky; left: 0; justify-self: start; }
   td, thead th:not(.side) { grid-row: 2; padding-top: 0.25rem; min-width: 0; overflow-wrap: anywhere; }
   thead .side { display: none; }
-  thead th { align-self: end; }
 }
 </style>
