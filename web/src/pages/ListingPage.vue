@@ -10,7 +10,7 @@ import ScaleView from "../list/ScaleView.vue";
 import { chipsOf, cut, type Edit } from "../list/chips";
 import Icon from "../parts/Icon.vue";
 import ProductCard from "../parts/ProductCard.vue";
-import type { Sort } from "../engine/types";
+import type { Query, Sort } from "../engine/types";
 import type { ListingPage } from "../router";
 import { plural } from "../shop/format";
 import { usePage } from "../shop/page";
@@ -37,6 +37,7 @@ function address(edit: Edit) {
   if (name === "deals") delete query.sale;
   if (name === "new") delete query.new;
   if (q.sort === usual) delete query.sort;
+  else if (q.sort === "best") query.sort = "popular";
   if (scaled.value) query.view = "scale";
   return { path: route.path, query };
 }
@@ -49,6 +50,14 @@ async function showTop() {
 async function change(edit: Edit) {
   await router.push(address(edit));
   await showTop();
+}
+/** The same search with one limit less. When the page itself sets that limit, the shopper goes to a wider page. */
+function widen(q: Query) {
+  const { department, category } = page.value.place;
+  const view = scaled.value ? { view: "scale" } : {};
+  if ((department && !q.department) || (name === "deals" && !q.filters.sale) || (name === "new" && !q.filters.is_new)) return router.push({ path: "/search", query: { ...writeQuery(q), ...view } });
+  if (category && !q.filters.category.length) return router.push({ path: `/d/${department}`, query: { ...writeQuery(q, { department }), ...view } });
+  return change((now) => Object.assign(now, q));
 }
 const clear = () => change((q) => { q.filters = { ...noFilters(), category: page.value.place.category ? q.filters.category : [] }; for (const r of page.value.listing.readings) q.text = cut(q.text, r.phrase); });
 const view = (scale: boolean) => { const to = address(() => undefined); if (page.value.query.page > 1) to.query.page = page.value.query.page; if (scale) to.query.view = "scale"; else delete to.query.view; void router.replace(to); };
@@ -90,7 +99,7 @@ watch(() => route.path, () => sheet.value?.close());
           <li><button type="button" class="link" @click="clear">Clear all</button></li>
         </ul>
 
-        <NoMatch v-if="!page.listing.total" :page="page" @edit="change" />
+        <NoMatch v-if="!page.listing.total" :page="page" @widen="widen" />
         <ScaleView v-else-if="scaled" :cards="page.listing.cards" />
         <TransitionGroup v-else tag="ul" name="grid" class="grid">
           <li v-for="(c, i) in page.listing.cards" :key="c.item"><ProductCard :card="c" :eager="i < 4" :level="2" sizes="(max-width: 40rem) 46vw, (max-width: 64rem) 30vw, 19rem" /></li>

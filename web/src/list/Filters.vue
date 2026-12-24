@@ -13,8 +13,12 @@ const emit = defineEmits<{ edit: [edit: Edit] }>();
 
 const flags = computed(() => facets.filter((f) => f.kind === "flag" && !fixed.has(f.id)));
 const groups = computed(() => facets.filter((f) => f.kind !== "flag" && !fixed.has(f.id)));
-/** The first groups are open, and every group with a choice in it. */
-const open = (f: Facet, i: number) => i < 4 || f.values.some((v) => v.on) || Boolean(f.range && (f.range.from !== null || f.range.to !== null));
+/** The first groups are open, and every group that has or had a choice in it: it must not close while the shopper is in it. */
+const used = new Set<string>();
+function open(f: Facet, i: number): boolean {
+  if (i < 4 || f.values.some((v) => v.on) || (f.range && (f.range.from !== null || f.range.to !== null))) used.add(f.id);
+  return used.has(f.id);
+}
 
 const free = computed<Space>(() => query.filters.fits ?? { w: null, d: null, h: null });
 function fits(next: Space) {

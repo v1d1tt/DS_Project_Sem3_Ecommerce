@@ -44,7 +44,7 @@ const send = () => emit("pick", low.value <= min.value ? null : low.value, high.
 
 /** How many base units one typed unit has. */
 const factor = computed(() => (facet.unit === "cents" ? 100 : facet.unit === "mm" ? (units.value === "cm" ? 10 : 25.4) : facet.unit === "g" ? (units.value === "cm" ? 1000 : 453.592) : facet.unit === "ml" ? 1000 : 1));
-const shown = (n: number) => String(Number((n / factor.value).toFixed(facet.unit === "cents" ? 0 : 1)));
+const shown = (n: number) => String(Number((n / factor.value).toFixed(facet.unit === "mm" ? 1 : 2)));
 const unit = computed(() => ({ cents: "$", mm: units.value, g: units.value === "cm" ? "kg" : "lb", ml: "L", "": "" })[facet.unit]);
 function typed(which: "low" | "high", event: Event) {
   const box = event.target as HTMLInputElement;
@@ -58,7 +58,7 @@ function typed(which: "low" | "high", event: Event) {
 </script>
 
 <template>
-  <div class="range">
+  <div class="range" role="group" :aria-label="facet.name">
     <svg class="bars" viewBox="0 0 160 36" preserveAspectRatio="none" aria-hidden="true">
       <rect v-for="(b, i) in bars" :key="i" :x="b.x" :width="b.w" :y="36 - b.high" :height="b.high" :class="{ on: b.on }" />
     </svg>

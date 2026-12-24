@@ -36,12 +36,16 @@ function address(change: { space?: Space; items?: number[]; category?: string[] 
   const items = change.items ?? picked.value.map((c) => c.item);
   return { path: "/fit", query: { ...writeQuery(query), ...(items.length ? { with: items.join(",") } : {}) } };
 }
+/** The width of the things in the space, in mm. */
+const taken = computed(() => picked.value.reduce((sum, c) => sum + c.size.w, 0));
+/** The width that is left. Below 0 when a link puts in more than the space holds. */
+const rest = computed(() => (page.value.space.w === null ? null : page.value.space.w - taken.value));
 const space = computed({
   get: () => page.value.space,
   // Another space can be too small for the things in it, so it starts empty when they do not go in.
   set: (next) => {
     kept.value = next;
-    const stays = next.w === null || picked.value.reduce((sum, c) => sum + c.size.w, 0) <= next.w;
+    const stays = (next.w === null || taken.value <= next.w) && picked.value.every((c) => c.size.d <= (next.d ?? Infinity) && c.size.h <= (next.h ?? Infinity));
     void router.push(address({ space: next, items: stays ? undefined : [] }));
   },
 });
@@ -54,7 +58,8 @@ const toggle = (id: string) => { const now = page.value.query.filters.category; 
 
 const put = (card: Card) => { void router.push(address({ items: [...picked.value.map((c) => c.item), card.item] })); scrollTo({ top: 0, behavior: "smooth" }); };
 const out = (at: number) => router.push(address({ items: picked.value.filter((_, i) => i !== at).map((c) => c.item) }));
-const wide = (card: Card) => page.value.left.w !== null && card.size.w > page.value.left.w;
+/** The list also has things that go in only when they are turned. The plan stands them with the front to the visitor. */
+const turned = (card: Card) => card.size.w > (page.value.left.w ?? Infinity) || card.size.d > (page.value.left.d ?? Infinity);
 const sum = computed(() => picked.value.reduce((n, c) => n + c.price, 0));
 /** A thing with sizes needs a choice on its own page first. */
 const ready = computed(() => picked.value.every((c) => !c.sizes && c.stock !== "out"));
@@ -85,7 +90,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
             <button type="button" :aria-label="`Take ${c.name} out`" @click="out(i)"><Icon name="close" :size="16" /></button>
           </li>
         </ul>
-        <p class="rest"><strong v-if="page.left.w !== null" class="num">{{ length(page.left.w) }} of the width is left.</strong> <span class="num">{{ money(sum) }} so far.</span></p>
+        <p class="rest"><strong v-if="rest !== null" class="num">{{ rest < -1 ? `This is ${length(-rest)} too wide for the space.` : rest < 2 ? "The width is full." : `${length(rest)} of the width is left.` }}</strong> <span class="num">{{ money(sum) }} so far.</span></p>
         <button v-if="ready" type="button" class="btn slim" @click="buy">{{ picked.length === 1 ? "Add it to cart" : `Add all ${picked.length} to cart` }}</button>
       </div>
     </section>
@@ -102,7 +107,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
       <ul class="cards">
         <li v-for="c in listing.cards" :key="c.item">
           <ProductCard :card="c" />
-          <button v-if="c.category !== 'rugs'" type="button" class="btn line slim" :disabled="wide(c)" :aria-label="`${wide(c) ? 'Goes in only turned' : 'Put it in'}: ${c.name}`" @click="put(c)">{{ wide(c) ? "Goes in only turned" : "Put it in" }}</button>
+          <button v-if="c.category !== 'rugs'" type="button" class="btn line slim" :disabled="turned(c)" :aria-label="`${turned(c) ? 'Goes in only turned' : 'Put it in'}: ${c.name}`" @click="put(c)">{{ turned(c) ? "Goes in only turned" : "Put it in" }}</button>
         </li>
       </ul>
     </div>

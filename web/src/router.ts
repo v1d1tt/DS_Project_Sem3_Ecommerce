@@ -85,7 +85,7 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: "/new", name: "new", component: () => import("./pages/ListingPage.vue"),
-    meta: { asks: true, load: listing(() => ({}), (q) => { q.filters.is_new = true; if (q.sort === "best") q.sort = "newest"; }), head: simple(`New in | ${store.name}`, "The newest products in the shop.") },
+    meta: { asks: true, load: listing(() => ({}), (q) => { q.filters.is_new = true; if (q.sort === "best") q.sort = "newest"; }), head: simple(`New in | ${store.name}`, "The newest products in the store.") },
   },
   {
     path: "/p/:slug", name: "product", component: () => import("./pages/ProductPage.vue"),
@@ -109,7 +109,7 @@ export const routes: RouteRecordRaw[] = [
         const e = await engine();
         const query = readQuery(route.query);
         const space = query.filters.fits ?? START_SPACE;
-        const items = String(route.query.with ?? "").split(",").filter((x) => /^\d{6}$/.test(x)).slice(0, 8).map(Number);
+        const items = String(route.query.with ?? "").split(",").filter((x) => /^\d{6}$/.test(x)).map(Number);
         const picked = items.length ? await e.cards(items) : [];
         const left = { ...space, w: space.w === null ? null : Math.max(1, space.w - picked.reduce((sum, c) => sum + c.size.w, 0)) };
         query.filters.fits = left;

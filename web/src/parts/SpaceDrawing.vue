@@ -73,7 +73,7 @@ const standing = computed(() => (picked.length ? put.value : chosen.value).map((
       <rect :x="box.x + box.w - rest * scale" :y="box.y" :width="rest * scale" :height="box.h" />
       <text v-if="rest * scale > 24" class="num" :transform="`translate(${box.x + box.w - (rest * scale) / 2 + 6} ${box.y + box.h / 2}) rotate(-90)`" text-anchor="middle">{{ length(rest) }} left</text>
     </g>
-    <image v-for="s in standing" :key="s.card.item" :href="s.src" :x="s.x" :y="s.y" :width="s.w" :height="s.h" />
+    <image v-for="(s, i) in standing" :key="`${s.card.item}${i}`" :href="s.src" :x="s.x" :y="s.y" :width="s.w" :height="s.h" />
     <g class="lines">
       <path :d="`M${box.x} ${box.y - 14}v-10M${box.x + box.w} ${box.y - 14}v-10M${box.x} ${box.y - 19}H${box.x + box.w}M${box.x - 14} ${box.y}h-10M${box.x - 14} ${VIEW.h - 1}h-10M${box.x - 19} ${box.y}V${VIEW.h}`" />
       <text class="num" :x="box.x + box.w / 2" :y="box.y - 26" text-anchor="middle">{{ length(room.w) }}</text>

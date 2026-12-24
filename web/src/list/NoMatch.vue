@@ -1,13 +1,13 @@
 <script setup lang="ts">
 // Nothing fits all limits. Say which limit is in the way, and show what comes close.
-import type { Edit } from "./chips";
 import ProductCard from "../parts/ProductCard.vue";
+import type { Query } from "../engine/types";
 import type { ListingPage } from "../router";
 import { departments } from "../shop/catalogue";
 import { plural } from "../shop/format";
 
 const { page } = defineProps<{ page: ListingPage }>();
-const emit = defineEmits<{ edit: [edit: Edit] }>();
+const emit = defineEmits<{ widen: [query: Query] }>();
 </script>
 
 <template>
@@ -17,7 +17,7 @@ const emit = defineEmits<{ edit: [edit: Edit] }>();
       <p>Leave out one thing:</p>
       <ul class="ways">
         <li v-for="r in page.listing.rescue" :key="r.drop">
-          <button type="button" class="btn line" @click="emit('edit', (q) => Object.assign(q, r.query))">{{ r.label }} <span class="num">{{ plural(r.total, "product") }}</span></button>
+          <button type="button" class="btn line" @click="emit('widen', r.query)">{{ r.label }} <span class="num">{{ plural(r.total, "product") }}</span></button>
         </li>
       </ul>
     </template>
