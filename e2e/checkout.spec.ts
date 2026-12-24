@@ -141,11 +141,25 @@ used("a delivered order can be sent back, and the return can be stopped", async 
   await expect(page.getByRole("button", { name: "Send it back" })).toBeVisible();
 });
 
-used("I buy the same again with one click on the orders page", async ({ page }) => {
+used("I buy the same again and see the cart, because something else is in it", async ({ page }) => {
   await visit(page, "/orders");
   await page.getByRole("button", { name: "Buy again" }).click();
   await expect(page).toHaveURL("/cart");
   const cart = page.getByRole("region", { name: "In your cart" });
   await expect(cart.getByRole("heading", { name: chair.name })).toBeVisible();
   await expect(cart.getByRole("link", { name: "Sorrel tufted sofa" })).toBeVisible();
+});
+
+test("with an empty cart, 'Buy again' and one more click place the same order", async ({ page }) => {
+  await addToCart(page, MIRROR);
+  const first = await placeOrder(page);
+  await page.getByRole("link", { name: "Track an order" }).first().click();
+  await page.getByRole("button", { name: "Buy again" }).click();
+  await expect(page).toHaveURL("/checkout");
+  const order = page.getByRole("complementary", { name: "Your order" });
+  await expect(order.getByRole("listitem")).toContainText([mirror.name]);
+  await expect(order.getByText(money(mirror.price + delivery("standard").price * 100))).toBeVisible();
+  await placeButton(page).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Thank you, Sam.");
+  await expect(page).not.toHaveURL(`/orders/${first}`);
 });
