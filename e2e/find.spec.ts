@@ -224,7 +224,8 @@ test("a colour from my search words can be switched off among the filters", asyn
 });
 
 test("a page that cannot load says so and loads on the next try", async ({ page, trouble }) => {
-  trouble.allow(/\.wasm/, /Failed to load resource/, /Failed to fetch/, /did not load/);
+  // Each browser has its own words for the same fault.
+  trouble.allow(/\.wasm/, /Failed to load resource/, /Failed to fetch|Load failed|JSHandle@object/, /did not load/);
   await page.route("**/*.wasm", (route) => route.abort());
   await page.goto("/search?q=lamp");
   await expect(page.getByRole("heading", { level: 1, name: "This page did not load" })).toBeVisible();

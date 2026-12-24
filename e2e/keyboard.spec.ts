@@ -11,7 +11,8 @@ const PHONE = { width: 390, height: 844 };
 /** What is wrong with the place that has the focus now, or null when the focus has left the page. */
 function focused(page: Page) {
   return page.evaluate(async () => {
-    // A link that slides into view on focus must arrive first.
+    // The page scrolls to the focus one frame later in some browsers, and a link that slides into view must arrive.
+    await new Promise((next) => requestAnimationFrame(() => requestAnimationFrame(next)));
     await Promise.all(document.getAnimations().map((a) => a.finished));
     const e = document.activeElement as HTMLElement | null;
     if (!e || e === document.body) return null;
@@ -36,10 +37,12 @@ function focused(page: Page) {
 }
 
 async function walk(page: Page) {
+  // Safari on a Mac goes to links only with the Option key.
+  const safari = process.platform === "darwin" && page.context().browser()!.browserType().name() === "webkit";
   const faults = new Set<string>();
   let stops = 0;
   for (let last = ""; stops < 170; stops++) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(safari ? "Alt+Tab" : "Tab");
     const stop = await focused(page);
     if (!stop || stop.at === last) break;
     last = stop.at;

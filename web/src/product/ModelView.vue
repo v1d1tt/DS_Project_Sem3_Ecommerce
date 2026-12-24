@@ -16,7 +16,7 @@ const REST = "30deg 75deg 120%";
 const FROM = "-20deg 75deg 120%";
 
 const viewer = useTemplateRef<ModelViewerElement>("viewer");
-const state = ref<"loading" | "ready" | "error">("loading");
+const state = ref<"loading" | "ready" | "error" | "none">("loading");
 const library = ref(false);
 const progress = ref(0);
 /** A failed file stays in the viewer's memory, so a new try asks for it under a new address. */
@@ -28,6 +28,8 @@ const decay = ref(50);
 async function start() {
   state.value = "loading";
   progress.value = 0;
+  // The library would wait for ever in a browser that does not draw in 3D.
+  if (!document.createElement("canvas").getContext("webgl2")) { state.value = "none"; return; }
   try {
     await import("@google/model-viewer");
     library.value = true;
@@ -157,6 +159,7 @@ const watchSize = (el: unknown) => {
       <p>The 3D view did not load.</p>
       <button type="button" class="btn slim" @click="retry">Try again</button>
     </div>
+    <div v-else-if="state === 'none'" class="cover" role="alert"><p>This browser cannot show 3D. The photos show the same product.</p></div>
   </div>
 </template>
 

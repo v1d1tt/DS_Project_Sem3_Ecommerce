@@ -80,7 +80,9 @@ watch(view, async (v) => {
 // The close-up loads only when a visitor opens it, like the 3D view.
 const CloseUp = shallowRef<Component>();
 const closeUp = useTemplateRef<{ open: () => void }>("closeUp");
-async function enlarge() {
+async function enlarge(e: MouseEvent) {
+  // The close-up gives the focus back to what had it. Safari gives a button no focus on a click.
+  (e.currentTarget as HTMLElement).focus();
   try {
     CloseUp.value ??= (await import("../product/CloseUp.vue")).default;
   } catch {
