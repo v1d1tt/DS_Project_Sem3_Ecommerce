@@ -30,19 +30,18 @@ const cm = (mm: number) => ({ "@type": "QuantitativeValue", value: mm / 10, unit
 
 export function productHead({ card, detail }: ProductPage): Head {
   const url = `${store.url}/p/${card.slug}`;
-  const image = `${store.url}${card.colours[0]!.photo.src}.avif`;
   const c = category(card.category)!;
   return {
     title: `${card.name} | ${store.name}`,
-    description: rich(detail.summary, "cm"),
-    image,
+    description: `${rich(detail.summary, "cm")} A product of the demo store ${store.name}.`,
+    image: `${store.url}/share/${card.slug}.jpg`,
     ld: [
       {
-        "@context": "https://schema.org", "@type": "Product", name: card.name, sku: String(card.item), url, image: [image], description: rich(detail.description, "cm"),
+        // No offer in here: this is a demo store, and a price in a search result would look real.
+        "@context": "https://schema.org", "@type": "Product", name: card.name, sku: String(card.item), url, image: [`${store.url}${card.colours[0]!.photo.src}.avif`], description: rich(detail.description, "cm"),
         brand: { "@type": "Brand", name: card.maker }, category: c.category.name, material: detail.materials.join(", "),
         width: cm(detail.size.w), depth: cm(detail.size.d), height: cm(detail.size.h),
         ...(detail.size.g ? { weight: { "@type": "QuantitativeValue", value: detail.size.g / 1000, unitCode: "KGM" } } : {}),
-        offers: { "@type": "Offer", price: (card.price / 100).toFixed(2), priceCurrency: store.currency, availability: `https://schema.org/${card.stock === "out" ? "OutOfStock" : "InStock"}`, url },
       },
       {
         "@context": "https://schema.org", "@type": "BreadcrumbList",

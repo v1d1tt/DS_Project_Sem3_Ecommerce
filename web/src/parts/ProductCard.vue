@@ -24,7 +24,7 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
 <template>
   <article class="card" :class="[`rod-${card.size_class}`, { out: colour.stock === 'out' }]">
     <div ref="tile" class="tile">
-      <Photo class="cut" :photo="colour.photo" alt="" :sizes="sizes" :eager="eager" />
+      <Photo class="cut" :photo="colour.photo" alt="" :sizes="sizes" :room="0.82" :eager="eager" />
       <Photo v-if="colour.scene" class="scene" :photo="colour.scene" alt="" :sizes="sizes" />
       <p v-if="card.was || card.is_new || colour.stock === 'out'" class="flag">
         <template v-if="colour.stock === 'out'">Sold out</template>
@@ -76,6 +76,7 @@ const add = () => act({ type: "add", sku: `${card.item}-${colour.value.id}`, qty
 .colours { position: relative; z-index: 2; display: flex; }
 .colours button { display: grid; place-items: center; min-width: 1.75rem; height: 1.75rem; border-bottom: 3px solid transparent; }
 .colours [aria-pressed="true"] { border-color: var(--ink); }
+@media (pointer: coarse) { .colours button { min-width: 2rem; height: 2.25rem; } }
 .out .cut { opacity: 0.55; }
 @media (hover: hover) and (min-width: 48rem) {
   .second { inset: 3rem 0.125rem auto auto; }

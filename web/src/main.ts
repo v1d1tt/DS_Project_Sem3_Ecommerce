@@ -12,9 +12,10 @@ import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 
-// Filters in the address change what a page shows, so such a page does not take over the ready-made
-// HTML: it starts anew. The product page reads its colour and size after the start.
-const asks = location.search !== "" && !location.pathname.startsWith("/p/");
+const router = makeRouter(createWebHistory());
+// Some pages show something else when the address has a query. The ready-made HTML does not know
+// about it, so such a page starts anew.
+const asks = location.search !== "" && router.resolve(location.pathname + location.search).meta.asks;
 const block = asks ? null : document.getElementById("page");
 const first = block ? (JSON.parse(block.textContent!) as { path: string; data: unknown }) : null;
 const tools: Tools = {
@@ -27,7 +28,6 @@ const tools: Tools = {
   },
 };
 
-const router = makeRouter(createWebHistory());
 const app = (first ? createSSRApp : createApp)(App);
 app.use(router);
 if (first) setPage(first.path, first.data);
@@ -37,7 +37,8 @@ let started = false;
 let finish: (() => void) | undefined;
 
 router.beforeResolve(async (to, from) => {
-  if (!started && first && trim(to.path) === first.path) return true; // the data is in the HTML
+  // The data is in the HTML. The host sends the 404 page for every address that it does not know.
+  if (!started && first && (trim(to.path) === first.path || (first.path === "/404" && to.name === "nowhere"))) return true;
   const slow = setTimeout(() => { waiting.value = true; }, 120);
   try {
     const data = (await to.meta.load?.(to, tools)) ?? null;
@@ -68,8 +69,12 @@ router.afterEach(async (to, from, failure) => {
   if (started && to.path !== from.path && !to.hash) document.getElementById("main")?.focus({ preventScroll: true });
 });
 
+// A part of the site that does not load any more: there is a newer version. Open the page anew.
+router.onError((_error, to) => { if (started) location.assign(to.fullPath); });
+
 await router.isReady().catch(() => undefined);
 app.mount("#app");
+document.documentElement.classList.remove("asks");
 started = true;
 readPrefs();
 // The ready-made HTML scrolls to a part of the page by itself. A page that starts empty has to do it now.
@@ -78,3 +83,4 @@ if (!first && location.hash) document.getElementById(location.hash.slice(1))?.sc
 // The engine loads after the first paint, when the browser has time.
 const soon = "requestIdleCallback" in window ? (f: () => void) => requestIdleCallback(f, { timeout: 1500 }) : (f: () => void) => setTimeout(f, 300);
 soon(() => void engine().catch((error: unknown) => say((error as Error).message, undefined, "bad")));
+if ("modelContext" in document) soon(() => void import("./shop/assistant").then((a) => a.offerTools()));

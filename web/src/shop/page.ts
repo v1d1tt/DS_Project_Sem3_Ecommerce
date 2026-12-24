@@ -10,13 +10,15 @@ export interface Tools {
   json: <T>(path: string) => Promise<T>;
 }
 export type Loader<T = unknown> = (route: RouteLocationNormalized, tools: Tools) => Promise<T>;
-export interface Head { title: string; description: string; image?: string; noindex?: boolean; ld?: object[] }
+export interface Head { title: string; description: string; image?: string; /** The picture that the page opens with. */ first?: string; noindex?: boolean; ld?: object[] }
 export interface PageState { path: string; data: unknown }
 
 declare module "vue-router" {
   interface RouteMeta {
     load?: Loader;
     head?: (data: never, route: RouteLocationNormalized) => Head;
+    /** The query of the address changes what the page shows. */
+    asks?: true;
   }
 }
 

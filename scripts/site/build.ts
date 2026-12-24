@@ -2,7 +2,7 @@
 //   1. the catalogue files
 //   2. two Vite builds: the scripts for the browser, and the same pages for Node
 //   3. one finished HTML file for each address, with its data in it, so a page needs no script to show
-//   4. sitemap.xml, robots.txt and llms.txt
+//   4. a picture of each product for links, and the files for search engines and assistants
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -10,6 +10,9 @@ import { build, type Manifest } from "vite";
 import { buildCatalog } from "../catalog/build.ts";
 import { Engine, initSync } from "../../web/src/engine/pkg/engine.js";
 import type { EngineApi } from "../../web/src/engine/api.ts";
+import type { Photo } from "../../web/src/engine/types.ts";
+import { searchFiles } from "./search.ts";
+import { shareImages } from "./share.ts";
 
 const OUT = "dist";
 const NODE = ".cache/site";
@@ -44,9 +47,12 @@ function filesOf(names: string[], js = new Set<string>(), css = new Set<string>(
   return { js, css };
 }
 const base = filesOf(["index.html"]);
-const linksOf = (parts: string[]) => {
+const font = Object.values(manifest).flatMap((c) => c.assets ?? []).find((f) => f.endsWith(".woff2"))!;
+const linksOf = (parts: string[], asks: boolean) => {
   const { js, css } = filesOf(parts.filter((p) => manifest[p]?.isDynamicEntry));
   return [
+    ...(asks ? [`<script src="/early.js"></script>`] : []),
+    `<link rel="preload" as="font" type="font/woff2" crossorigin href="/${font}">`,
     ...[...css].filter((f) => !base.css.has(f)).map((f) => `<link rel="stylesheet" crossorigin href="/${f}">`),
     ...[...js].filter((f) => !base.js.has(f)).map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`),
   ].join("\n    ");
@@ -57,7 +63,7 @@ const fill = (head: string, links: string, html: string, data: string) =>
   template.replace(/<!--head-->[\s\S]*<!--\/head-->/, () => head).replace("</head>", () => `  ${links}\n  </head>`).replace("<!--app-->", () => html).replace("<!--data-->", () => data);
 const write = (path: string, content: string) => { mkdirSync(dirname(join(OUT, path)), { recursive: true }); writeFileSync(join(OUT, path), content); };
 
-const products = (JSON.parse(catalog) as { products: { slug: string }[] }).products;
+const products = (JSON.parse(catalog) as { products: (Parameters<typeof searchFiles>[1][number] & { colours: { photo: Photo }[] })[] }).products;
 const addresses = [
   "/", "/deals", "/new", "/search", "/fit",
   ...page.departments.flatMap((d) => [`/d/${d.id}`, ...d.categories.map((c) => `/d/${d.id}/${c.id}`)]),
@@ -68,8 +74,8 @@ const addresses = [
 const open: string[] = [];
 let bytes = 0;
 for (const path of addresses) {
-  const { html, head, data, parts, noindex } = await page.render(path, tools);
-  const file = fill(head, linksOf(parts), html, `<script type="application/json" id="page">${data}</script>`);
+  const { html, head, data, parts, noindex, asks } = await page.render(path, tools);
+  const file = fill(head, linksOf(parts, asks), html, `<script type="application/json" id="page">${data}</script>`);
   bytes += file.length;
   write(path === "/" ? "index.html" : `${path.slice(1)}.html`, file);
   if (!noindex) open.push(path);
@@ -78,4 +84,6 @@ for (const path of addresses) {
 write("shell.html", fill(`<title>${page.store.name}</title>\n    <meta name="robots" content="noindex" />`, "", "", ""));
 console.log(`${addresses.length} pages ok, ${Math.round(bytes / 1024 / addresses.length)} KB each, ${lap()}`);
 
-write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${open.map((p) => `  <url><loc>${page.store.url}${p}</loc></url>`).join("\n")}\n</urlset>\n`);
+for (const [name, content] of Object.entries(searchFiles(page, products, open))) write(name, content);
+await shareImages(products.map((p) => ({ slug: p.slug, photo: p.colours[0]!.photo, rod: page.classOf(page.longest(p.size)) })), join(OUT, "share"));
+console.log(`pictures and search files ok, ${lap()}`);

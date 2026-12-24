@@ -1,7 +1,7 @@
 {
   "name": "Yardstick",
   "tagline": "Everything at its true size",
-  "description": "A general store that shows every product at its true size: furniture, lighting, kitchen, shoes, bags, tools and more.",
+  "description": "A demo store that shows every product at its true size: furniture, lighting, kitchen, shoes, bags, tools and more.",
   "url": "https://yardstick-store.vercel.app",
   "email": "hello@yardstick.example",
   "currency": "USD",

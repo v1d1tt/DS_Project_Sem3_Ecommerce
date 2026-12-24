@@ -22,9 +22,10 @@ export function headHtml(head: Head, path: string): string {
     `<meta property="og:url" content="${escape(url)}" />`,
     `<meta property="og:site_name" content="${escape(store.name)}" />`,
     `<meta property="og:type" content="website" />`,
-    `<meta property="og:image" content="${escape(head.image ?? `${store.url}/share.png`)}" />`,
+    `<meta property="og:image" content="${escape(head.image ?? `${store.url}/share.jpg`)}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
   ];
+  if (head.first) tags.push(`<link rel="preload" as="image" type="image/avif" fetchpriority="high" href="${head.first}" />`);
   if (head.noindex) tags.push(`<meta name="robots" content="noindex" />`);
   for (const block of head.ld ?? []) tags.push(`<script type="application/ld+json">${safeJson(block)}</script>`);
   return tags.join("\n    ");
