@@ -43,8 +43,7 @@ test("from the home page to all that fits a 90 cm gap takes 3 clicks or fewer", 
   for (const name of names) expect(goesIn(productNamed(name), { w: 90 }), name).toBe(true);
 });
 
-// FAULT: on the home page a typed or kept size throws "could not be cloned", so the count stays the old one.
-test.fixme("the home page counts what fits while I type the size", async ({ page }) => {
+test("the home page counts what fits while I type the size", async ({ page }) => {
   await visit(page, "/");
   const see = page.getByRole("button", { name: /^See \d+ products that fit$/ });
   const before = await see.innerText();

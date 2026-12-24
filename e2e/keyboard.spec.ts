@@ -60,8 +60,7 @@ used.describe("with the keyboard", () => {
   }
 });
 
-// FAULT: on a product page in a window 720 px high, the "Will it fit?" line gets the focus below the window.
-used.fixme("the Tab key shows where I am on a product page in a low window", async ({ page, usedShop }) => {
+used("the Tab key shows where I am on a product page in a low window", async ({ page, usedShop }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await ready(page, "/p/ambrose-spindle-armchair", usedShop.order);
   await walk(page);

@@ -47,8 +47,8 @@ describe("the stars", () => {
   const stars = (rating: number, count?: number) => mount(Stars, { props: { rating, ...(count === undefined ? {} : { count }) } });
   it("fill to the nearest half star", () =>
     expect([0, 1, 4.2, 4.3, 4.8, 5].map((r) => stars(r).get("svg svg").attributes("width"))).toEqual(["0", "18", "72", "80", "90", "90"]));
-  it("say the rating and the number of reviews", () => {
-    expect(stars(4.3, 12).attributes("aria-label")).toBe("4.3 out of 5 stars, 12 reviews");
+  it("say the rating and the number of ratings", () => {
+    expect(stars(4.3, 12).attributes("aria-label")).toBe("4.3 out of 5 stars, 12 ratings");
     expect([stars(4.3).attributes("aria-label"), stars(4.3).find(".count").exists()]).toEqual(["4.3 out of 5 stars", false]);
   });
 });

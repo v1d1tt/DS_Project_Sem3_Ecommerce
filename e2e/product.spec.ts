@@ -161,8 +161,7 @@ test("things that are often bought together stand under the product", async ({ p
   }
 });
 
-// FAULT: a click on a card here names two pictures 'product-photo', so the page move fails with an error.
-test.fixme("a thing that is often bought together opens without an error", async ({ page }) => {
+test("a thing that is often bought together opens without an error", async ({ page }) => {
   await visit(page, `/p/${suitcase.slug}`);
   const link = boughtTogether(page);
   const name = await link.innerText();

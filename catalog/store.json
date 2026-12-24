@@ -28,7 +28,7 @@
   },
   "returns": { "days": 60 },
   "promos": [
-    { "code": "FIRSTINCH", "text": "10 % off your first order over $50", "kind": "percent", "value": 10, "from": 50, "firstOrder": true },
+    { "code": "FIRSTINCH", "text": "10% off your first order over $50", "kind": "percent", "value": 10, "from": 50, "firstOrder": true },
     { "code": "BIGFIT", "text": "$40 off orders over $400", "kind": "amount", "value": 40, "from": 400 },
     { "code": "POSTFREE", "text": "Free standard delivery", "kind": "delivery", "value": 0, "from": 25 }
   ],

@@ -72,8 +72,7 @@ test("I change the stock and take it back, and the product page shows both", asy
   await expect(page.getByRole("button", { name: "Add to cart", exact: true }).first()).toBeEnabled();
 });
 
-// FAULT: an open product page keeps "sold out" on a colour after the stock comes back, until a reload.
-test.fixme("a colour is no longer marked as sold out when its stock comes back", async ({ page }) => {
+test("a colour is no longer marked as sold out when its stock comes back", async ({ page }) => {
   const done = await sellOutGold(page);
   await done.getByRole("button", { name: "Undo" }).click();
   await expect(page.getByRole("radio", { name: "Gold, sold out" })).toHaveCount(0);

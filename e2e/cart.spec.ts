@@ -126,15 +126,15 @@ test("the sum is right to the cent and is the same after a reload", async ({ pag
   const subtotal = sofa.price + 3 * mirror.price;
   const off = Math.round((subtotal * promo("FIRSTINCH").value) / 100);
   const large = delivery("two-person");
-  // The code takes the cart under the limit for free delivery.
+  // The code takes the sum under the limit for free delivery. Delivery stays free: a code never makes a cart dearer.
   expect(subtotal).toBeGreaterThan(large.freeFrom! * 100);
   expect(subtotal - off).toBeLessThan(large.freeFrom! * 100);
   const check = async () => {
     await expect(sumLine(page, /^Products$/)).toHaveText(money(sofa.was! + 3 * mirror.price));
     await expect(sumLine(page, "Lower prices")).toHaveText(`−${money(sofa.was! - sofa.price)}`);
     await expect(sumLine(page, "Code FIRSTINCH")).toHaveText(`−${money(off)}`);
-    await expect(sumLine(page, large.name)).toHaveText(money(large.price * 100));
-    await expect(total(page)).toHaveText(money(subtotal - off + large.price * 100));
+    await expect(sumLine(page, large.name)).toHaveText("Free");
+    await expect(total(page)).toHaveText(money(subtotal - off));
   };
   await check();
   await saved(page);
