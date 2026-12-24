@@ -16,7 +16,7 @@
     "w": 11.1,
     "d": 2.7,
     "h": 1.5,
-    "kg": 0.08
+    "kg": 0.8
   },
   "photoWidth": 8,
   "measures": {
@@ -38,7 +38,7 @@
     "cabinet handle",
     "arch pull",
     "classic handle",
-    "cupboard door",
+    "cupboard door handle",
     "drawer handle"
   ],
   "colours": [
@@ -77,7 +77,7 @@
     {
       "name": "Polished chrome",
       "family": "silver",
-      "swatch": "#8f8a94",
+      "swatch": "#c9cdd2",
       "stock": 36,
       "source": "B01N1364HX",
       "photos": [

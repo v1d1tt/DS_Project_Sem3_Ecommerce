@@ -7,7 +7,7 @@
   "was": 24,
   "added": "2025-12-11",
   "summary": "A one-piece forged hammer with a checkered striking face and a padded handle.",
-  "description": "Head and shank are one forging, so there is no wedge to work loose. The face is checkered, which helps it stay on a nail head and also marks finished wood. The grip is shaped over fibreglass to take some of the sting out of each blow.",
+  "description": "Head and shank are one forging, so there is no wedge to work loose. The face is checkered, which helps it stay on a nail head and also marks finished wood. The padded grip takes some of the sting out of each blow.",
   "highlights": [
     "Head and shank in one piece",
     "Checkered face grips nail heads",
@@ -31,7 +31,7 @@
     "Head weight": "{0.45kg}",
     "Face": "Checkered",
     "Claw": "Curved",
-    "Handle": "Padded over fibreglass"
+    "Handle": "Padded grip"
   },
   "keywords": [
     "nail hammer",

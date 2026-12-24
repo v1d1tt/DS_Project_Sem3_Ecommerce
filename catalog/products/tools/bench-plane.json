@@ -13,9 +13,9 @@
     "Front knob and rear handle"
   ],
   "size": {
-    "w": 12.2,
+    "w": 6.3,
     "d": 24.9,
-    "h": 6.3,
+    "h": 12.2,
     "kg": 1.21
   },
   "photoWidth": 25,
@@ -61,12 +61,6 @@
           "kind": "detail",
           "note": "the flat sole and blade slot",
           "source": "c5/c58acc6a.jpg"
-        },
-        {
-          "file": "black-3",
-          "kind": "angle",
-          "note": "seen from the front corner",
-          "source": "5d/5d823f23.jpg"
         }
       ]
     }

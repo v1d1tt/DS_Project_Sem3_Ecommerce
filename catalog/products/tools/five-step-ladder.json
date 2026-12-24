@@ -34,8 +34,7 @@
     "step ladder",
     "household ladder",
     "folding ladder",
-    "decorating",
-    "high shelves"
+    "decorating"
   ],
   "colours": [
     {
@@ -50,12 +49,6 @@
           "file": "silver-1",
           "kind": "main",
           "source": "63/63d9817a.jpg"
-        },
-        {
-          "file": "silver-2",
-          "kind": "scene",
-          "note": "standing open beside a shelf unit and a door",
-          "source": "ca/ca8e1046.jpg"
         },
         {
           "file": "silver-3",

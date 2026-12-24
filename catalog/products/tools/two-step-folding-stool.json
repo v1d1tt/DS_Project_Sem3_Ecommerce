@@ -33,7 +33,7 @@
     "step stool",
     "kitchen step",
     "small ladder",
-    "caravan",
+    "caravan step",
     "bathroom stool"
   ],
   "colours": [
@@ -49,12 +49,6 @@
           "file": "white-1",
           "kind": "main",
           "source": "3d/3d24cad5.jpg"
-        },
-        {
-          "file": "white-2",
-          "kind": "scene",
-          "note": "open on the floor beside a shelf unit",
-          "source": "70/702266b8.jpg"
         },
         {
           "file": "white-3",
