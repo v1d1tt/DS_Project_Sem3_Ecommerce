@@ -26,7 +26,6 @@ function escape() {
   menu.value = false;
   opener.value?.focus();
 }
-// The rods of the menu get longer from the smallest department to the largest.
 const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
 </script>
 
@@ -51,7 +50,7 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
         <Icon :name="menu ? 'close' : 'menu'" /><span>Shop</span>
       </button>
       <RouterLink to="/" class="home" :aria-label="`${store.name}, home page`"><Logo /></RouterLink>
-      <SearchField class="find" />
+      <SearchField class="find" @focusin="menu = false" />
       <nav class="tools" aria-label="Your things">
         <RouterLink to="/account"><Icon name="user" /><span>Account</span></RouterLink>
         <RouterLink to="/saved"><Icon name="heart" /><span>Saved</span> <b v-if="shop?.saved.length" class="num badge">{{ shop.saved.length }}</b></RouterLink>
@@ -132,7 +131,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .inside h2 { font-size: var(--t-5); margin-bottom: 1rem; }
 .inside ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem; }
 .inside li a { display: grid; gap: 0.5rem; text-decoration: none; font-weight: 650; }
-.pic { display: grid; place-items: end center; aspect-ratio: 1.15; padding: 0.875rem; background: var(--wash); border-radius: var(--r); }
+.pic { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); overflow: hidden; aspect-ratio: 1.15; padding: 0.875rem; background: var(--wash); border-radius: var(--r); }
 .pic img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transition: transform var(--move) var(--out); }
 .inside li a:hover img { transform: scale(1.05); }
 .inside li a:hover .name { text-decoration: underline; }
