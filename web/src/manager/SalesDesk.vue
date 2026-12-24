@@ -40,7 +40,7 @@ const most = computed(() => Math.max(1, ...d.value.departments.map((x) => x.reve
             <thead class="hide"><tr><th scope="col">Department</th><th scope="col">Share</th><th scope="col">Sales in 30 days</th></tr></thead>
             <tbody>
               <tr v-for="x in d.departments" :key="x.id">
-                <th scope="row"><RouterLink :to="`/d/${x.id}`">{{ department(x.id)?.short ?? x.name }}</RouterLink></th>
+                <th scope="row"><RouterLink :to="`/d/${x.id}`" class="tap">{{ department(x.id)?.short ?? x.name }}</RouterLink></th>
                 <td class="bar"><svg width="100%" height="20" aria-hidden="true"><rect :width="`${Math.max(0.5, (x.revenue / most) * 100)}%`" height="20" rx="3" /></svg></td>
                 <td class="num">{{ dollars(x.revenue) }}</td>
               </tr>
@@ -52,7 +52,7 @@ const most = computed(() => Math.max(1, ...d.value.departments.map((x) => x.reve
           <ol>
             <li v-for="t in d.top" :key="t.card.item" :class="`rod-${t.card.size_class}`">
               <span class="pic"><Photo :photo="t.card.colours[t.card.colour]!.photo" alt="" sizes="56px" /></span>
-              <RouterLink :to="`/p/${t.card.slug}`">{{ t.card.name }}</RouterLink>
+              <RouterLink :to="`/p/${t.card.slug}`" class="tap">{{ t.card.name }}</RouterLink>
               <span class="num sold">{{ t.units }} sold</span>
               <span class="num soft small">{{ dollars(t.revenue) }}</span>
             </li>

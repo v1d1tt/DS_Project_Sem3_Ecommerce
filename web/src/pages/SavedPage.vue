@@ -39,7 +39,7 @@ const scaled = ref(false);
 <style scoped>
 .start { margin-top: 1.25rem; }
 .views { display: inline-flex; margin: 1.75rem 0 1.25rem; border: 2px solid var(--ink); border-radius: var(--r); }
-.views button { display: flex; align-items: center; gap: 0.375rem; min-height: 2.5rem; padding: 0.25rem 0.875rem; font-weight: 700; font-size: var(--t-2); }
+.views button { display: flex; align-items: center; gap: 0.375rem; min-height: var(--tap); padding: 0.25rem 0.875rem; font-weight: 700; font-size: var(--t-2); }
 .views [aria-pressed="true"] { background: var(--ink); color: #fff; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 44%), 1fr)); gap: 2.25rem 1.25rem; }
 .recent { margin-top: clamp(3rem, 6vw, 5rem); }

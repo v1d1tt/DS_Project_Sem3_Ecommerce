@@ -29,7 +29,7 @@ while (left.length) {
     <div v-for="(row, i) in rows" :key="i" class="row">
       <div v-for="d in row" :key="d.id" class="block" :class="[`rod-${d.rod}`, `len-${d.rod}`, { short: d.rod < 4 }]">
         <div class="text">
-          <h3><RouterLink :to="`/d/${d.id}`">{{ d.rod < 4 ? d.short : d.name }}</RouterLink></h3>
+          <h3><RouterLink :to="`/d/${d.id}`" class="tap">{{ d.rod < 4 ? d.short : d.name }}</RouterLink></h3>
           <ul v-if="d.rod > 5">
             <li v-for="c in d.categories.slice(0, d.rod > 8 ? 8 : 6)" :key="c.id"><RouterLink :to="`/d/${d.id}/${c.id}`">{{ c.name }}</RouterLink></li>
           </ul>

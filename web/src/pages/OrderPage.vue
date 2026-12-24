@@ -46,6 +46,7 @@ const print = () => window.print();
       <p class="start"><RouterLink class="btn" to="/orders">See my orders</RouterLink></p>
     </PageHead>
     <template v-else>
+      <p class="wrap on-paper">{{ store.name }}, order {{ order.number }}, {{ dateText(order.at) }}</p>
       <PageHead :rod="largest(order.lines)" :title="title" :line="line" :row="standing(order.lines)" :pair="standing(order.lines, 2, 1.7)">
         <template v-if="!fresh" #title>Order <span class="whole">{{ order.number }}</span></template>
       </PageHead>
@@ -62,7 +63,7 @@ const print = () => window.print();
             <ul class="things">
               <li v-for="l in order.lines" :key="l.sku" :class="`rod-${l.size_class}`">
                 <RouterLink class="pic" :to="colourInfo(l)" tabindex="-1" aria-hidden="true"><Photo :photo="l.photo" alt="" sizes="88px" /></RouterLink>
-                <p><RouterLink :to="colourInfo(l)"><strong>{{ l.name }}</strong></RouterLink><span>{{ [l.colour_name, l.size_name].filter(Boolean).join(", ") }}</span><span class="soft num">{{ l.qty }} × {{ money(l.price) }}</span></p>
+                <p><RouterLink :to="colourInfo(l)" class="tap"><strong>{{ l.name }}</strong></RouterLink><span>{{ [l.colour_name, l.size_name].filter(Boolean).join(", ") }}</span><span class="soft num">{{ l.qty }} × {{ money(l.price) }}</span></p>
                 <RouterLink v-if="order.step === 'delivered'" class="link small" :to="{ path: `/p/${l.slug}`, hash: '#reviews' }">Write a review</RouterLink>
                 <span class="num sum">{{ money(l.total) }}</span>
               </li>
@@ -72,7 +73,7 @@ const print = () => window.print();
 
         <aside class="side" aria-label="Order details">
           <Sums :sums="order" :delivery="order.delivery.name" />
-          <div><h3>Goes to</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ order.address.postcode }} {{ order.address.city }}<br /><template v-if="order.address.region">{{ order.address.region }}, </template>{{ countryName(order.address.country) }}</address></div>
+          <div class="whole-part"><h3>Goes to</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ order.address.postcode }} {{ order.address.city }}<br /><template v-if="order.address.region">{{ order.address.region }}, </template>{{ countryName(order.address.country) }}</address></div>
           <div v-if="order.note"><h3>Note for the driver</h3><p>{{ order.note }}</p></div>
           <div class="do no-print">
             <button type="button" class="btn wide" @click="again">Buy it again</button>
@@ -111,4 +112,9 @@ address { font-style: normal; }
 .do { display: grid; gap: 0.625rem; }
 @media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } .side { margin-top: 2.5rem; margin-inline: calc(var(--side) * -1); padding: 1.5rem var(--side); border-radius: 0; } }
 @media (max-width: 40rem) { .things li { grid-template-columns: auto 1fr auto; gap: 0.25rem 1rem; } .pic { grid-row: span 2; width: 4.75rem; height: 4.75rem; } .things .link { grid-column: 2 / -1; grid-row: 2; } .play .link { margin-left: 0; } }
+.on-paper { display: none; }
+@media print {
+  .on-paper { display: block; padding-top: 1rem; font-weight: 700; }
+  .whole-part, li { break-inside: avoid; }
+}
 </style>

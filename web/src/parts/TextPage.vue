@@ -19,7 +19,7 @@ defineProps<{ rod: number; title: string; line?: string; parts?: { id: string; n
 .page { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: start; margin-top: clamp(2rem, 4vw, 3.5rem); }
 .alone { grid-template-columns: minmax(0, 1fr); }
 nav { position: sticky; top: 1.5rem; }
-nav a { display: block; padding: 0.375rem 0; font-weight: 650; text-decoration: none; }
+nav a { display: flex; align-items: center; min-height: var(--tap-row); font-weight: 650; text-decoration: none; }
 nav a:hover { text-decoration: underline; }
 article { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
 @media (max-width: 52rem) {

@@ -2,6 +2,9 @@
 @property --z { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 :root {
+  /* The least height of a small control, and of a line in a list of controls. 44 px for a finger. */
+  --tap: 2.5rem;
+  --tap-row: 2rem;
   --rod-1: #e6dcc6; --on-1: #1d1a22; --wash-1: #f6f1e6; --deep-1: #cfc2a5;
   --rod-2: #d2372a; --on-2: #ffffff; --wash-2: #fbdfda; --deep-2: #ab2519;
   --rod-3: #8fc241; --on-3: #1d1a22; --wash-3: #e4f0cc; --deep-3: #74a52b;
@@ -50,3 +53,5 @@
 .rod-10 { --rod: var(--rod-10); --on: var(--on-10); --wash: var(--wash-10); --deep: var(--deep-10); }
 .len-1 { --len: 1; } .len-2 { --len: 2; } .len-3 { --len: 3; } .len-4 { --len: 4; } .len-5 { --len: 5; }
 .len-6 { --len: 6; } .len-7 { --len: 7; } .len-8 { --len: 8; } .len-9 { --len: 9; } .len-10 { --len: 10; }
+
+@media (pointer: coarse) { :root { --tap: 2.75rem; --tap-row: 2.75rem; } }

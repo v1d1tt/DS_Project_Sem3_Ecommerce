@@ -50,7 +50,7 @@ const rod = computed(() => Math.max(6, ...gone.value.slice(0, 6).map((g) => g.ca
           <thead><tr><th scope="col">Product</th><th scope="col">Sold in 30 days</th><th scope="col">In stock</th><th scope="col">Lasts</th><th scope="col"><span class="hide">Order</span></th></tr></thead>
           <tbody>
             <tr v-for="r in all ? rows : rows.slice(0, 8)" :key="r.sku">
-              <th scope="row"><span class="pic"><Photo :photo="r.photo" alt="" sizes="56px" /></span><span><RouterLink :to="`/p/${r.slug}`">{{ r.name }}</RouterLink><span class="soft small">{{ r.variant }}</span></span></th>
+              <th scope="row"><span class="pic"><Photo :photo="r.photo" alt="" sizes="56px" /></span><span><RouterLink :to="`/p/${r.slug}`" class="tap">{{ r.name }}</RouterLink><span class="soft small">{{ r.variant }}</span></span></th>
               <td class="num" data-name="Sold in 30 days">{{ r.sold_30 }}</td>
               <td class="num" data-name="In stock">{{ left(r) }}</td>
               <td class="lasts" data-name="Lasts">

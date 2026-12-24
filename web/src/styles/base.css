@@ -57,7 +57,7 @@ summary { cursor: pointer; }
 .btn:disabled, .btn[aria-disabled="true"] { background: var(--ground-2); border-color: var(--line); color: var(--soft); transform: none; }
 .btn.line { background: transparent; color: var(--ink); }
 .btn.line:hover { background: var(--ink); color: #fff; }
-.btn.slim { min-height: 2.5rem; padding: 0.375rem 0.875rem; font-size: var(--t-2); }
+.btn.slim { min-height: var(--tap); padding: 0.375rem 0.875rem; font-size: var(--t-2); }
 .btn.wide { width: 100%; }
 .on-dark .btn { background: #fff; color: var(--ink); border-color: #fff; }
 .on-dark .btn:hover { background: transparent; color: #fff; }
@@ -87,4 +87,13 @@ select.input { appearance: none; padding-right: 2.25rem; background: #fff url(".
 }
 ::view-transition-group(*) { animation-duration: 320ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+/* Some pages have a bar at the lower edge. It must not cover messages or the thing that has the focus. */
+html:has([data-foot]) { --foot: 4.5rem; scroll-padding-bottom: 6rem; }
 @media print { .no-print { display: none !important; } }
+
+/* A finger needs 44 px. The drawing stays as it is; only the part that takes the tap grows. */
+@media (pointer: coarse) {
+  summary { min-height: var(--tap); }
+  .link, .tap, .crumbs a { position: relative; }
+  .link::after, .tap::after, .crumbs a::after { content: ""; position: absolute; inset: -0.5625rem -0.375rem; }
+}

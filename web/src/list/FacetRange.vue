@@ -88,7 +88,7 @@ function typed(which: "low" | "high", event: Event) {
 .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
 .fields label { display: grid; gap: 0.125rem; }
 .with { position: relative; display: block; }
-.input { min-height: 2.5rem; padding-right: 2rem; }
+.input { min-height: var(--tap); padding-right: 2rem; }
 .unit { position: absolute; right: 0.625rem; top: 50%; transform: translateY(-50%); color: var(--soft); font-size: var(--t-2); pointer-events: none; }
 .before .input { padding-right: 0.5rem; padding-left: 1.5rem; }
 .before .unit { right: auto; left: 0.625rem; }

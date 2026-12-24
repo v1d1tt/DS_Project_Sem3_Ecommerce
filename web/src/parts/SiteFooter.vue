@@ -53,7 +53,7 @@ footer { margin-top: auto; padding-top: 5rem; }
 .about { display: grid; gap: 1.25rem; align-content: start; max-width: 24rem; }
 .note { color: #cdc9d4; font-size: var(--t-2); }
 h2 { font-size: var(--t-3); margin-bottom: 0.5rem; }
-nav li a, .last a { display: inline-flex; align-items: center; min-height: 2rem; color: #e6e3ea; text-decoration: none; }
+nav li a, .last a { display: inline-flex; align-items: center; min-height: var(--tap-row); min-width: var(--tap-row); color: #e6e3ea; text-decoration: none; }
 nav li a:hover, .last a:hover { color: #fff; text-decoration: underline; }
 nav:first-of-type ul { columns: 2; column-gap: 1.5rem; }
 .last { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; font-size: var(--t-2); color: #cdc9d4; }

@@ -37,8 +37,8 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
         <p>Free standard delivery from {{ money(freeFrom).replace(".00", "") }}</p>
         <p class="demo">Demo store. Nothing is sold or charged.</p>
         <div class="right">
-          <button type="button" class="units" :aria-label="`Units: ${units === 'cm' ? 'centimetres' : 'inches'}. Change units`" @click="flip">
-            <span :class="{ on: units === 'cm' }">cm</span><span :class="{ on: units === 'in' }">in</span>
+          <button type="button" class="units" @click="flip">
+            <span class="hide">Units:</span> <span :class="{ on: units === 'cm' }">cm</span> <span :class="{ on: units === 'in' }">in</span> <span class="hide">Now {{ units === "cm" ? "centimetres" : "inches" }}</span>
           </button>
           <RouterLink to="/help">Help</RouterLink>
           <RouterLink to="/orders" class="wide-only">Track an order</RouterLink>
@@ -48,14 +48,14 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
 
     <div class="wrap main">
       <button ref="opener" type="button" class="open" :aria-expanded="menu" aria-controls="menu" @click="toggle">
-        <Icon :name="menu ? 'close' : 'menu'" /><span class="wide-only">Shop</span>
+        <Icon :name="menu ? 'close' : 'menu'" /><span>Shop</span>
       </button>
       <RouterLink to="/" class="home" :aria-label="`${store.name}, home page`"><Logo /></RouterLink>
       <SearchField class="find" />
       <nav class="tools" aria-label="Your things">
         <RouterLink to="/account"><Icon name="user" /><span>Account</span></RouterLink>
-        <RouterLink to="/saved"><Icon name="heart" /><span>Saved</span><b v-if="shop?.saved.length" class="num badge">{{ shop.saved.length }}</b></RouterLink>
-        <RouterLink to="/cart" class="cart" :aria-label="`Cart, ${cartCount} item${cartCount === 1 ? '' : 's'}`"><Icon name="bag" /><span>Cart</span><b v-if="cartCount" class="num badge">{{ cartCount }}</b></RouterLink>
+        <RouterLink to="/saved"><Icon name="heart" /><span>Saved</span> <b v-if="shop?.saved.length" class="num badge">{{ shop.saved.length }}</b></RouterLink>
+        <RouterLink to="/cart" class="cart"><Icon name="bag" /><span>Cart</span> <b v-if="cartCount" class="num badge">{{ cartCount }}</b></RouterLink>
       </nav>
     </div>
 
@@ -101,9 +101,9 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .right { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .right a { text-decoration: none; min-height: 2rem; display: inline-flex; align-items: center; }
 .right a:hover { text-decoration: underline; }
-.units { display: inline-flex; border: 1px solid #77717f; border-radius: var(--r); overflow: hidden; }
+.units { position: relative; display: inline-flex; border: 1px solid #77717f; border-radius: var(--r); }
 .units span { padding: 0.125rem 0.625rem; min-height: 1.625rem; color: #cdc9d4; }
-.units .on { background: #fff; color: var(--ink); font-weight: 700; }
+.units .on { background: #fff; color: var(--ink); font-weight: 700; border-radius: 1.5px; }
 
 .main { display: flex; align-items: center; gap: 1rem 1.5rem; padding-block: 0.875rem 0.625rem; }
 .open { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3rem; padding: 0 1rem 0 0.75rem; font-weight: 700; border: 2px solid var(--ink); border-radius: var(--r); }
@@ -137,11 +137,17 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .inside li a:hover img { transform: scale(1.05); }
 .inside li a:hover .name { text-decoration: underline; }
 .more { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-weight: 650; }
-.more a { min-height: 2rem; }
+.more a { min-height: var(--tap-row); }
 .shade { position: fixed; inset: 0; z-index: -1; background: rgb(29 26 34 / 0.35); }
 
 @media (max-width: 64rem) {
   .demo { display: none; }
+}
+@media (pointer: coarse) {
+  .rows a { min-width: 2.75rem; justify-content: center; }
+  .units::after { content: ""; position: absolute; inset: -0.5rem 0; }
+  .right { gap: 0.75rem; }
+  .right a { min-height: 2.5rem; padding-inline: 0.5rem; margin-right: -0.5rem; }
 }
 @media (max-width: 52rem) {
   .wide-only, .right .wide-only { display: none; }
@@ -150,7 +156,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
   .find { order: 5; flex-basis: 100%; }
   .tools { margin-left: auto; }
   .tools a { min-width: 2.75rem; }
-  .tools span { display: none; }
+  .open span, .tools span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tools a:first-child { display: none; }
   .badge { top: 0.125rem; }
   .rows { margin-inline: 0; padding-inline: var(--side); mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); }

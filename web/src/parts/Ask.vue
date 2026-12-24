@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A question before a step that cannot be taken back.
+// A question before a step that cannot be taken back. The safe answer has the focus.
 import { ref } from "vue";
 defineProps<{ title: string; text: string; yes: string; no?: string }>();
 const emit = defineEmits<{ yes: [] }>();
@@ -12,7 +12,7 @@ defineExpose({ open: () => box.value!.showModal() });
     <form method="dialog">
       <h2 id="ask-title">{{ title }}</h2>
       <p>{{ text }}</p>
-      <div class="do"><button class="btn" value="yes" @click="emit('yes')">{{ yes }}</button><button class="btn line" value="no">{{ no ?? "No, go back" }}</button></div>
+      <div class="do"><button class="btn" value="yes" @click="emit('yes')">{{ yes }}</button><button class="btn line" value="no" autofocus>{{ no ?? "No, go back" }}</button></div>
     </form>
   </dialog>
 </template>

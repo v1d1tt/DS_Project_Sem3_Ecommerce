@@ -65,7 +65,7 @@ svg { width: 100%; height: 100%; overflow: visible; }
 text { font-weight: 700; font-size: 0.9375rem; fill: var(--ink); }
 .tools { display: grid; justify-items: center; gap: 0.5rem; padding-top: 0.5rem; }
 .things { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
-.things button { min-height: 2.5rem; padding: 0 0.625rem; font-weight: 650; font-size: var(--t-2); border-radius: var(--r); border: 2px solid transparent; }
+.things button { min-height: var(--tap); padding: 0 0.625rem; font-weight: 650; font-size: var(--t-2); border-radius: var(--r); border: 2px solid transparent; }
 .things button:hover { border-color: var(--ink); }
 .things [aria-pressed="true"] { background: var(--ink); color: #fff; }
 .height { display: flex; align-items: center; gap: 0.75rem; font-weight: 650; font-size: var(--t-2); }

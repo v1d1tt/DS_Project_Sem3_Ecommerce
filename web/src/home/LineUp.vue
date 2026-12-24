@@ -17,6 +17,7 @@ const live = ref(false);
 const moving = ref(false);
 const picked = ref<number | null>(null);
 const pointed = ref<LineupItem | null>(null);
+const focused = ref<LineupItem | null>(null);
 const large = ref(new Set([lineup[0]!.item]));
 const behind = ref(new Set<number>());
 
@@ -30,7 +31,7 @@ const ground = computed(() => picked.value ?? 10);
 const rods = computed(() => store.sizeClasses.map((c, i) => {
   const limit = c.mm ?? store.sizeClasses[i - 1]!.mm!;
   const n = units.value === "cm" ? limit / 10 : Math.round(limit / 25.4);
-  return { id: c.id, name: classText(c.id), label: c.mm ? String(n) : `${n}+`, count: sizeCounts[i]! };
+  return { id: c.id, name: c.mm ? classText(c.id) : `${n}+ ${units.value}`, label: c.mm ? String(n) : `${n}+`, count: sizeCounts[i]! };
 }));
 const shopTo = computed(() => (picked.value ? { path: "/search", query: { size: picked.value } } : "/search"));
 const shopText = computed(() => (picked.value ? `Shop ${plural(sizeCounts[picked.value - 1]!, "product")}, ${classText(picked.value).toLowerCase()}` : `Browse all ${productCount} products`));
@@ -65,6 +66,12 @@ const marks = computed<Mark[]>(() => {
     return { id: i.item, line, y, text: length(i.side), name: i.name, at: anchor === "start" ? r.left : anchor === "end" ? r.right : at, anchor };
   });
 });
+
+/** The frame around the product that has the keyboard focus. */
+function ring(i: LineupItem) {
+  const r = place(i, camera.value, frame.value);
+  return { x: r.left - 5, y: r.top - 5, width: r.right - r.left + 10, height: r.bottom - r.top + 3 };
+}
 
 let blocks: Rect[] = [];
 function measure() {
@@ -151,13 +158,14 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
       <g :transform="`translate(${camera.x.toFixed(2)} ${frame.h}) scale(${camera.s.toFixed(4)})`">
         <a
           v-for="i in lineup" :key="i.item" class="thing" :class="{ behind: behind.has(i.item) }" :href="productPath(i)" :aria-label="textOf(i)" :tabindex="behind.has(i.item) ? -1 : 0"
-          @click.exact.prevent="router.push(productPath(i))" @pointerenter="pointed = i" @pointerleave="pointed = null" @focus="pointed = i" @blur="pointed = null"
+          @click.exact.prevent="router.push(productPath(i))" @pointerenter="pointed = i" @pointerleave="pointed = null" @focus="pointed = focused = i" @blur="pointed = focused = null"
         >
           <svg v-if="i.crop" :x="i.x" :y="-i.high" :width="i.wide" :height="i.high" :viewBox="`${i.x} ${-i.high} ${i.wide} ${i.high}`"><image :href="photoOf(i)" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" /></svg>
           <image v-else :href="photoOf(i)" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" />
         </a>
       </g>
       <g class="marks" aria-hidden="true">
+        <rect v-if="focused && !moving" v-bind="ring(focused)" rx="3" />
         <g v-for="m in marks" :key="m.id">
           <path :d="m.line" />
           <text :x="m.at" :y="m.y - 28" :text-anchor="m.anchor">{{ m.name }}</text>
@@ -180,8 +188,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
 
     <div class="rods" role="group" aria-label="Pick a size">
       <button v-for="r in rods" :key="r.id" type="button" :class="[`rod-${r.id}`, `len-${r.id}`]" :aria-pressed="picked === r.id" :aria-label="`${r.name}, ${plural(r.count, 'product')}`" @click="pick(r.id)">
-        <span class="num">{{ r.label }}<span v-if="r.id > 3" class="unit">&nbsp;{{ units }}</span></span>
-        <span v-if="r.id > 5" class="count num">{{ plural(r.count, "product") }}</span>
+        <span class="num">{{ r.label }}<span v-if="r.id > 3" class="unit">&nbsp;{{ units }}</span></span> <span v-if="r.id > 5" class="count num">{{ plural(r.count, "product") }}</span>
       </button>
     </div>
   </section>
@@ -192,9 +199,9 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
 .stage { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: calc(100% - 4.25rem); overflow: hidden; }
 .thing { transition: opacity 180ms; outline: 0; cursor: pointer; }
 .thing.behind { opacity: 0; pointer-events: none; }
-.thing:focus-visible image { filter: drop-shadow(0 0 0.4px var(--on)); }
 .marks { pointer-events: none; animation: show 300ms var(--out); }
 .marks path { stroke: var(--on); stroke-width: 2; fill: none; }
+.marks rect { stroke: var(--on); stroke-width: 3; fill: none; }
 .marks text { fill: var(--on); font-size: 0.875rem; font-weight: 600; }
 .marks .cm { font-size: 1.0625rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 @keyframes show { from { opacity: 0; } }

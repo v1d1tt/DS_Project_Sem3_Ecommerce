@@ -116,13 +116,13 @@ watch(() => route.path, () => sheet.value?.close());
 
 <style scoped>
 .body { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 0 2.75rem; margin-top: 1.75rem; }
-.side { position: sticky; top: 0; align-self: start; max-height: 100dvh; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: 0.25rem 0.75rem 2rem 4px; margin-left: -4px; }
+.side { position: sticky; top: 0; align-self: start; max-height: calc(100dvh - var(--foot, 0rem)); scroll-padding-block: 1rem; overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain; padding: 0.25rem 0.75rem 2rem 4px; margin-left: -4px; }
 .main { min-width: 0; scroll-margin-top: 0.75rem; }
 .bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; min-height: 3rem; margin-bottom: 1rem; }
 .total { margin-right: auto; font-size: var(--t-4); }
 .filter { display: none; }
 .views { display: inline-flex; border: 2px solid var(--ink); border-radius: var(--r); }
-.views button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.875rem; font-weight: 650; }
+.views button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: var(--tap); padding: 0 0.875rem; font-weight: 650; }
 .views button:hover { background: var(--ground-2); }
 .views [aria-pressed="true"] { background: var(--ink); color: #fff; }
 .sort { display: inline-flex; align-items: center; gap: 0.625rem; font-weight: 650; }

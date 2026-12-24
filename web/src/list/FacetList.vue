@@ -30,7 +30,7 @@ const values = computed(() => (long.value && !all.value ? facet.values.filter((v
 </template>
 
 <style scoped>
-label { display: flex; align-items: center; gap: 0.625rem; min-height: 2rem; cursor: pointer; line-height: 1.25; }
+label { display: flex; align-items: center; gap: 0.625rem; min-height: var(--tap-row); cursor: pointer; line-height: 1.25; }
 label:hover > span { text-decoration: underline; text-underline-offset: 0.2em; }
 input { flex: none; appearance: none; width: 1.25rem; height: 1.25rem; margin: 0; border: 2px solid var(--line-2); border-radius: 2px; background: #fff; display: grid; place-items: center; }
 label:hover input { border-color: var(--ink); }

@@ -107,7 +107,7 @@ table { width: 100%; margin-top: 1rem; }
 caption { text-align: left; font-weight: 650; font-size: var(--t-2); padding-bottom: 0.375rem; }
 th, td { padding: 0.3125rem 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
 td { width: 7rem; }
-td .input { min-height: 2.5rem; padding-block: 0.25rem; }
+td .input { min-height: var(--tap); padding-block: 0.25rem; }
 .shown .label { margin-bottom: 0.75rem; }
 @media (max-width: 52rem) { .prices { grid-template-columns: minmax(0, 1fr); } .shown { max-width: 18rem; } }
 @media (max-width: 34rem) { form { grid-template-columns: 1fr 1fr; } form .btn { grid-column: 1 / -1; grid-row: 3; } }

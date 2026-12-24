@@ -22,7 +22,7 @@ const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sk
     <RouterLink class="pic" :to="to" tabindex="-1" aria-hidden="true"><Photo :photo="line.photo" alt="" sizes="(max-width: 40rem) 88px, 128px" /></RouterLink>
     <div class="what">
       <SizeRod class="rod" :rod="line.size_class" :mm="longest(line.size)" />
-      <h3><RouterLink :to="to">{{ line.name }}</RouterLink></h3>
+      <h3><RouterLink :to="to" class="tap">{{ line.name }}</RouterLink></h3>
       <p>{{ kind }}</p>
       <p class="soft num">{{ sizeText(line.size) }}</p>
       <p v-if="out" class="wrong">Sold out now. Save it for later or remove it.</p>

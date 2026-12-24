@@ -64,6 +64,6 @@ summary .icon { transition: transform var(--quick); }
 .body { display: grid; gap: 0.5rem; padding-bottom: 1.25rem; justify-items: stretch; }
 .body > .link { justify-self: start; text-align: left; }
 .filters :deep(.space) { gap: 0.5rem; }
-.filters :deep(.space .input) { min-height: 2.5rem; padding: 0.25rem 1.75rem 0.25rem 0.5rem; font-size: var(--t-3); }
+.filters :deep(.space .input) { min-height: var(--tap); padding: 0.25rem 1.75rem 0.25rem 0.5rem; font-size: var(--t-3); }
 .filters :deep(.space .unit) { right: 0.5rem; }
 </style>

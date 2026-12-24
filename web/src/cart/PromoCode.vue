@@ -42,7 +42,7 @@ async function use(text = code.value) {
 </template>
 
 <style scoped>
-summary { display: inline-flex; align-items: center; gap: 0.5rem; list-style: none; min-height: 2rem; }
+summary { display: inline-flex; align-items: center; gap: 0.5rem; list-style: none; min-height: var(--tap-row); }
 summary::-webkit-details-marker { display: none; }
 form { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; margin-top: 0.5rem; }
 .input { text-transform: uppercase; }

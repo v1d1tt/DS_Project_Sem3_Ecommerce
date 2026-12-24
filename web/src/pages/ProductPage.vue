@@ -123,7 +123,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); gap: 0 clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
 .stage { position: relative; height: clamp(24rem, 46vw, 41rem); background: var(--wash); border-radius: var(--r); overflow: hidden; }
 .views { position: absolute; left: 1rem; top: 1rem; display: inline-flex; background: #fff; border: 2px solid var(--ink); border-radius: var(--r); }
-.views button { min-height: 2.5rem; padding: 0 0.875rem; font-weight: 650; }
+.views button { min-height: var(--tap); padding: 0 0.875rem; font-weight: 650; }
 .views button:hover { background: var(--ground-2); }
 .views button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .thumbs { display: flex; gap: 0.625rem; margin-top: 0.625rem; overflow-x: auto; scrollbar-width: none; padding: 3px; margin-inline: -3px; }

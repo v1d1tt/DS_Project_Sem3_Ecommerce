@@ -86,7 +86,7 @@ const ask = ref<InstanceType<typeof Ask>>();
 .label { margin-bottom: 0.375rem; }
 #measures { gap: 1.5rem; }
 .units { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
-.units label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; }
+.units label { display: flex; align-items: center; gap: 0.5rem; min-height: var(--tap); }
 .units input { width: 1.125rem; height: 1.125rem; }
 .hint { margin-top: 0.5rem; }
 .height { display: grid; grid-template-columns: minmax(10rem, 20rem) auto; gap: 0 1rem; align-items: center; justify-content: start; }

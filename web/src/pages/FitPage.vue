@@ -102,7 +102,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
       <ul class="cards">
         <li v-for="c in listing.cards" :key="c.item">
           <ProductCard :card="c" />
-          <button v-if="c.category !== 'rugs'" type="button" class="btn line slim" :disabled="wide(c)" :aria-label="`Put ${c.name} in the space`" @click="put(c)">{{ wide(c) ? "Goes in only turned" : "Put it in" }}</button>
+          <button v-if="c.category !== 'rugs'" type="button" class="btn line slim" :disabled="wide(c)" :aria-label="`${wide(c) ? 'Goes in only turned' : 'Put it in'}: ${c.name}`" @click="put(c)">{{ wide(c) ? "Goes in only turned" : "Put it in" }}</button>
         </li>
       </ul>
     </div>
@@ -121,7 +121,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
 .rest { margin-right: auto; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 2.5rem; }
 .kinds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-.kinds button { min-height: 2.5rem; padding: 0.25rem 0.75rem; border-radius: var(--r); box-shadow: inset 0 0 0 2px var(--line-2); font-size: var(--t-2); font-weight: 650; }
+.kinds button { min-height: var(--tap); padding: 0.25rem 0.75rem; border-radius: var(--r); box-shadow: inset 0 0 0 2px var(--line-2); font-size: var(--t-2); font-weight: 650; }
 .kinds button:hover { box-shadow: inset 0 0 0 2px var(--ink); }
 .kinds span { color: var(--soft); font-weight: 500; }
 .kinds [aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }

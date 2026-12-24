@@ -83,9 +83,9 @@ defineExpose({ add, price, was });
 <template>
   <div class="buy">
     <div class="top">
-      <RouterLink class="maker" :to="{ path: '/search', query: { maker: card.maker } }">{{ card.maker }}</RouterLink>
+      <RouterLink class="maker tap" :to="{ path: '/search', query: { maker: card.maker } }">{{ card.maker }}</RouterLink>
       <h1>{{ card.name }}</h1>
-      <a v-if="card.reviews" href="#reviews" class="stars"><Stars :rating="card.rating" /><span class="num">{{ card.rating.toFixed(1) }} from {{ plural(card.reviews, "rating") }}</span></a>
+      <a v-if="card.reviews" href="#reviews" class="stars tap"><Stars :rating="card.rating" /><span class="num">{{ card.rating.toFixed(1) }} from {{ plural(card.reviews, "rating") }}</span></a>
       <SizeRod class="rod" :rod="card.size_class" :mm="longest(real)" :title="classText(card.size_class)" />
       <p class="num measures">{{ sizeText(real) }}</p>
       <Price big :price="price" :was="was" :from="card.price_from && !size" />
