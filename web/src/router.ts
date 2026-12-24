@@ -1,4 +1,5 @@
 import { createRouter, type RouteLocationNormalized, type RouteRecordRaw, type RouterHistory } from "vue-router";
+import { mixed } from "./home/deals";
 import { NotFound, type Head, type Loader } from "./shop/page";
 import type { Card, Listing, Query, Related, Space } from "./engine/types";
 import type { ProductDetail } from "./shop/product";
@@ -54,7 +55,7 @@ export const routes: RouteRecordRaw[] = [
           find((q) => { q.sort = "newest"; }),
           find((q) => { q.filters.fits = space; q.sort = "large-first"; }),
         ]);
-        return { popular, deals: deals.cards.slice(0, 12), fresh: fresh.cards.slice(0, 12), fit: { space, total: fits.total, cards: fits.cards } };
+        return { popular, deals: mixed(deals.cards.filter((c) => !lineup.some((l) => l.item === c.item))), fresh: fresh.cards.slice(0, 12), fit: { space, total: fits.total, cards: fits.cards } };
       },
       head: () => ({ title: `${store.name}: ${store.tagline.toLowerCase()}`, description: store.description, first: `${lineup[0]!.photo.src}-s.avif` }),
     },

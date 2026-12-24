@@ -1,10 +1,23 @@
 // The order of the departments on the home page.
 import type { DepartmentInfo } from "../shop/catalogue";
 
-/** Rows of departments that add up to ten. The next row has no colour of the row above it, as far as that is possible. */
-export function rowsOf(departments: DepartmentInfo[]): DepartmentInfo[][] {
+type Row = DepartmentInfo[];
+
+/** The first order, from large to small, in which no row has a colour of the row above it. */
+function order(rows: Row[], above: Row = []): Row[] | null {
+  if (!rows.length) return [];
+  for (const row of rows) {
+    if (row.some((d) => above.some((a) => a.rod === d.rod))) continue;
+    const rest = order(rows.filter((r) => r !== row), row);
+    if (rest) return [row, ...rest];
+  }
+  return null;
+}
+
+/** Rows of departments that add up to ten. */
+export function rowsOf(departments: DepartmentInfo[]): Row[] {
   const left = [...departments].sort((a, b) => b.rod - a.rod);
-  const rows: DepartmentInfo[][] = [];
+  const rows: Row[] = [];
   while (left.length) {
     const row = [left.shift()!];
     for (let room = 10 - row[0]!.rod; room > 0;) {
@@ -15,13 +28,7 @@ export function rowsOf(departments: DepartmentInfo[]): DepartmentInfo[][] {
     }
     rows.push(row);
   }
-  const out: DepartmentInfo[][] = [];
-  while (rows.length) {
-    const above = out[out.length - 1] ?? [];
-    const at = rows.findIndex((row) => !row.some((d) => above.some((a) => a.rod === d.rod)));
-    out.push(...rows.splice(Math.max(0, at), 1));
-  }
-  return out;
+  return order(rows) ?? rows;
 }
 
 /** On a phone the departments are stairs, one step for each size. A second department of a size starts new stairs below. */

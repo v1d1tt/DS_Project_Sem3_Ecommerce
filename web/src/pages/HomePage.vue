@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { mixed } from "../home/deals";
 import DepartmentWall from "../home/DepartmentWall.vue";
 import FitBand from "../home/FitBand.vue";
 import LineUp from "../home/LineUp.vue";
@@ -22,7 +21,7 @@ const page = usePage<HomePage>();
     <FitBand :first="page.fit" />
     <section class="wrap block" aria-labelledby="deals">
       <div class="head"><h2 id="deals">Lower prices today</h2><RouterLink to="/deals" class="link">See all deals</RouterLink></div>
-      <ScaleView :cards="mixed(page.deals)" one />
+      <ScaleView :cards="page.deals" one />
     </section>
     <Rooms />
     <div class="wrap block"><CardRow title="New in" :cards="page.fresh" to="/new" more="See all new products" /></div>

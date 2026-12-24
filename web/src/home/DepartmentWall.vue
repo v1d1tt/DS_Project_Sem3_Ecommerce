@@ -76,13 +76,13 @@ li a:hover { text-decoration: underline; }
   .block { flex: none; order: var(--len); height: 4.75rem; margin-top: 2px; background: linear-gradient(90deg, var(--rod) calc(var(--len) * 10%), var(--wash) 0); align-items: center; }
   .second { order: calc(var(--len) + 10); }
   .block::before, .goods, .thing { display: none; }
-  .block .text, .block:first-child .text, .short .text, .len-1 .text { padding: 0 0 0 var(--side); }
+  .block .text, .block:first-child .text, .short .text, .len-1 .text { flex-shrink: 1; padding: 0 0 0 var(--side); }
   .block h3 { font-size: 1.25rem; }
   .block .size { margin-top: 0.125rem; font-size: var(--t-3); }
   .block ul { display: none; }
   .short { flex-direction: row; }
-  .block.len-1 .text { padding-left: calc(10% + 0.75rem); } .block.len-2 .text { padding-left: calc(20% + 0.75rem); } .block.len-3 .text { padding-left: calc(30% + 0.75rem); }
-  .len-1 h3, .len-2 h3, .len-3 h3, .len-1 .size, .len-2 .size, .len-3 .size { color: var(--ink); }
-  .sign { display: block; align-self: flex-end; width: auto; height: 84%; max-width: 30%; margin: 0 var(--side) 0 auto; object-fit: contain; object-position: 100% 100%; }
+  .block.len-1 .text { padding-left: calc(10% + 0.75rem); } .block.len-2 .text { padding-left: calc(20% + 0.75rem); } .block.len-3 .text { padding-left: calc(30% + 0.75rem); } .block.len-4 .text { padding-left: calc(40% + 0.75rem); }
+  :is(.len-1, .len-2, .len-3, .len-4) :is(h3, .size) { color: var(--ink); }
+  .sign { flex: none; display: block; align-self: flex-end; width: auto; height: 84%; max-width: 30%; margin: 0 var(--side) 0 auto; object-fit: contain; object-position: 100% 100%; }
 }
 </style>

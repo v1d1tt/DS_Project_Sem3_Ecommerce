@@ -367,12 +367,12 @@
       "short": "Tech and office",
       "line": "Speakers, keyboards, cables, fans and office tools for a desk that has limits.",
       "sign": {
-        "item": 151019,
-        "colour": "walnut-and-gold"
+        "item": 151050,
+        "colour": "walnut-and-black"
       },
       "row": [
         {"item": 151043, "colour": "blue"},
-        {"item": 151019, "colour": "walnut-and-gold"}
+        {"item": 151050, "colour": "walnut-and-black"}
       ],
       "categories": [
         {
@@ -480,8 +480,8 @@
       "short": "Bags",
       "line": "Backpacks, handbags, suitcases and wallets. Check them against the seat in front of you.",
       "sign": {
-        "item": 171025,
-        "colour": "coral-and-violet"
+        "item": 173021,
+        "colour": "forest-green"
       },
       "row": [
         {"item": 172015, "colour": "poppy-red"},
