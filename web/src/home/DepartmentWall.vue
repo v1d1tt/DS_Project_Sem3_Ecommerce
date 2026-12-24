@@ -20,7 +20,7 @@ const rows = rowsOf(departments).map((row, i) => (i % 2 ? row : row.reverse()));
     <div v-for="(row, i) in rows" :key="i" class="row">
       <div v-for="d in row" :key="d.id" class="block" :class="[`rod-${d.rod}`, `len-${d.rod}`, { short: d.rod < 4, second: second(departments, d) }]">
         <div class="text">
-          <h3><RouterLink :to="`/d/${d.id}`" class="tap">{{ d.rod < 4 ? d.short : d.name }}</RouterLink></h3>
+          <h3><RouterLink :to="`/d/${d.id}`">{{ d.rod < 4 ? d.short : d.name }}</RouterLink></h3>
           <p class="size"><span class="thing">{{ d.sign.name }}, </span><span class="num">{{ length(d.sign.side) }}</span></p>
           <ul v-if="d.rod > 5">
             <li v-for="c in d.categories.slice(0, d.rod > 8 ? 8 : 6)" :key="c.id"><RouterLink :to="`/d/${d.id}/${c.id}`">{{ c.name }}</RouterLink></li>
@@ -76,7 +76,7 @@ li a:hover { text-decoration: underline; }
   .block { flex: none; order: var(--len); height: 4.75rem; margin-top: 2px; background: linear-gradient(90deg, var(--rod) calc(var(--len) * 10%), var(--wash) 0); align-items: center; }
   .second { order: calc(var(--len) + 10); }
   .block::before, .goods, .thing { display: none; }
-  .block .text, .block:first-child .text, .short .text, .len-1 .text { flex-shrink: 1; padding: 0 0 0 var(--side); }
+  .block .text, .block:first-child .text, .short .text, .len-1 .text { flex-shrink: 1; align-self: stretch; display: grid; align-content: center; padding: 0 0 0 var(--side); }
   .block h3 { font-size: 1.25rem; }
   .block .size { margin-top: 0.125rem; font-size: var(--t-3); }
   .block ul { display: none; }

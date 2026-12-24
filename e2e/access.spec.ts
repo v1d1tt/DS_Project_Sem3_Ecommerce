@@ -137,6 +137,12 @@ used.describe("with a finger", () => {
     const low = main.filter((c) => c.h < 44);
     expect(low.length / main.length, low.map((c) => `${c.h} px on ${c.path}: ${c.name}`).join("\n")).toBeLessThanOrEqual(0.1);
   });
+
+  used("a tap on the picture of a department opens the department", async ({ page, usedShop }) => {
+    await ready(page, "/", usedShop.order);
+    await page.getByRole("region", { name: /^Twelve departments/ }).locator(".block").filter({ has: page.getByRole("link", { name: "Lighting" }) }).locator(".sign").tap({ force: true });
+    await expect(page).toHaveURL("/d/lighting");
+  });
 });
 
 used.describe("on a small touch phone", () => {

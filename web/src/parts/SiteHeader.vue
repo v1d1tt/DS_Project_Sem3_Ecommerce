@@ -146,9 +146,9 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 }
 @media (pointer: coarse) {
   .rows a { min-width: 2.75rem; justify-content: center; }
-  .units::after { content: ""; position: absolute; inset: -0.5rem 0; }
+  .units::after { content: ""; position: absolute; inset: -0.5625rem 0; }
   .right { gap: 0.75rem; }
-  .right a { min-height: 2.5rem; padding-inline: 0.5rem; margin-right: -0.5rem; }
+  .right a { min-height: 2.75rem; padding-inline: 0.5rem; margin: -0.125rem -0.5rem -0.125rem 0; }
 }
 @media (max-width: 52rem) {
   .wide-only, .right .wide-only { display: none; }

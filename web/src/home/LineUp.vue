@@ -10,6 +10,7 @@ import { apart, close, far, fly, labelWidth, near, open, place, touches, type Ca
 
 const router = useRouter();
 // The ready-made HTML shows this frame; the browser scales it until the script has measured the real one.
+// It loads two photos: the one in the frame, and the one that comes in first when the camera opens.
 const still: Frame = { w: 1440, h: 560, left: 52, right: 1388 };
 const frame = shallowRef<Frame>(still);
 const camera = shallowRef<Camera>(near(lineup, still));
@@ -173,8 +174,8 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
           v-for="(i, n) in lineup" :key="i.item" class="thing" :class="{ behind: behind.has(i.item) }" :href="productPath(i)" :aria-label="textOf(i)" :tabindex="behind.has(i.item) ? -1 : 0"
           @click.exact.prevent="router.push(productPath(i))" @pointerenter="pointed = i" @pointerleave="pointed = null" @focus="pointed = focused = i" @blur="pointed = focused = null"
         >
-          <svg v-if="i.crop" :x="i.x" :y="-i.high" :width="i.wide" :height="i.high" :viewBox="`${i.x} ${-i.high} ${i.wide} ${i.high}`"><image :href="live || n === 0 ? photoOf(i) : undefined" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" /></svg>
-          <image v-else :href="live || n === 0 ? photoOf(i) : undefined" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" />
+          <svg v-if="i.crop" :x="i.x" :y="-i.high" :width="i.wide" :height="i.high" :viewBox="`${i.x} ${-i.high} ${i.wide} ${i.high}`"><image :href="live || n < 2 ? photoOf(i) : undefined" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" /></svg>
+          <image v-else :href="live || n < 2 ? photoOf(i) : undefined" :x="i.image.x" :y="i.image.y" :width="i.image.w" :height="i.image.h" />
         </a>
       </g>
       <g class="marks" aria-hidden="true">

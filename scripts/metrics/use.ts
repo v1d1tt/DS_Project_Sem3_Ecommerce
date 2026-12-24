@@ -13,15 +13,12 @@ const targets = (page: Page) => page.evaluate(() => {
     if (!e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || e.closest("[aria-hidden=true]")) continue;
     const inText = e.tagName === "A" && getComputedStyle(e).display === "inline" && e.parentElement!.textContent.trim().length > e.textContent.trim().length + 12;
     if (inText) continue;
-    // A ::after layer can make the area larger than the control: over its parent (inset 0), or around itself.
+    // A ::after layer can make the area larger than the control: around it, or over the box that holds it.
     const layer = getComputedStyle(e, "::after");
     const has = layer.content !== "none" && layer.position === "absolute";
-    const placed = getComputedStyle(e).position !== "static";
-    const over = has && layer.inset === "0px" ? ((placed ? e : e.offsetParent) ?? e) : null;
-    const box = (over ?? e.closest("label") ?? e).getBoundingClientRect();
-    const grown = has && !over && placed;
-    const width = Math.max(box.width, (grown && parseFloat(layer.width)) || 0);
-    const height = Math.max(box.height, (grown && parseFloat(layer.height)) || 0);
+    const box = (e.closest("label") ?? e).getBoundingClientRect();
+    const width = Math.max(box.width, (has && parseFloat(layer.width)) || 0);
+    const height = Math.max(box.height, (has && parseFloat(layer.height)) || 0);
     if (width >= 2 && height >= 2 && box.right >= 0 && box.left <= innerWidth) sizes.push(Math.round(Math.min(width, height)));
   }
   return sizes;
