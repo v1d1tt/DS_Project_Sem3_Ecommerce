@@ -6,7 +6,7 @@
   "price": 32,
   "added": "2025-08-27",
   "summary": "Foam tiles, {60cm} square, that join like a jigsaw to cover a workout corner.",
-  "description": "Press the toothed edges together to make a floor of the shape you need, then add the edge strips to finish it. The foam is {1.2cm} thick with a leaf texture on top, enough to quieten skipping and protect boards from weights set down gently. The size shown is one tile.",
+  "description": "Press the toothed edges together to make a floor of the shape you need, then add the edge strips to finish it. The foam is {1.2cm} thick with a leaf texture on top, enough to quieten skipping and protect boards from weights set down gently. A set has six tiles. The size shown is one tile.",
   "highlights": [
     "Each tile {60cm} square",
     "{1.2cm} thick foam",
@@ -23,6 +23,7 @@
     "foam"
   ],
   "specs": {
+    "Pieces": "6 tiles and edge strips",
     "Tile size": "{60cm} by {60cm}",
     "Thickness": "{1.2cm}",
     "Joint": "Toothed, no glue"

@@ -6,7 +6,7 @@
   "price": 45,
   "added": "2025-07-11",
   "summary": "A {6.8kg} rubber medicine ball with a grip moulded into each side.",
-  "description": "The two handles let you swing, twist and press it without the ball slipping, which a plain medicine ball cannot promise. It is {27cm} across with a lightly textured rubber skin. Use it for twists, lunges and sit-ups. It is not made for slamming.",
+  "description": "The two handles let you swing, twist and press it without the ball slipping, which a plain medicine ball cannot promise. It is {27cm} across with a lightly textured rubber skin. Use it for twists, lunges and sit-ups. It is not made for slamming. The weight printed on the ball is in pounds.",
   "highlights": [
     "Moulded handles on both sides",
     "Textured rubber shell",
@@ -33,9 +33,7 @@
     "grip ball",
     "weighted ball",
     "core training",
-    "russian twist",
-    "slam ball",
-    "exercise ball"
+    "russian twist"
   ],
   "colours": [
     {
