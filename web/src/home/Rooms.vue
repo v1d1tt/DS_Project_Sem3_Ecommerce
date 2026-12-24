@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// Room photos. The width of a photo in tenths decides the colour of its label.
+// Room photos. A photo is some tenths of its row wide; the colour of its label is the size class of the product.
 import Photo from "../parts/Photo.vue";
 import { productPath, rooms, type Room } from "../shop/catalogue";
 import { length, money } from "../shop/format";
@@ -16,7 +16,7 @@ for (const r of rooms) {
   <section class="rooms" aria-labelledby="rooms">
     <div class="wrap"><h2 id="rooms">Seen at home</h2></div>
     <div v-for="(row, i) in rows" :key="i" class="row">
-      <RouterLink v-for="r in row" :key="r.photo.src" :to="productPath(r)" class="room" :class="[`rod-${r.wide}`, `len-${r.wide}`]">
+      <RouterLink v-for="r in row" :key="r.photo.src" :to="productPath(r)" class="room" :class="[`rod-${r.rod}`, `len-${r.wide}`]">
         <span class="frame"><Photo :photo="r.photo" alt="" :sizes="`(max-width: 40rem) 100vw, ${r.wide * 10}vw`" /></span>
         <span class="label"><b>{{ r.name }}</b><span class="num">{{ length(r.side) }}</span><span class="num price">{{ money(r.price) }}</span></span>
       </RouterLink>
