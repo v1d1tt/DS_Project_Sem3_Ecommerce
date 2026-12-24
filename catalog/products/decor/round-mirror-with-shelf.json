@@ -6,7 +6,7 @@
   "price": 64,
   "added": "2026-06-13",
   "summary": "A round mirror in a metal band, with a small glass shelf across the lower third.",
-  "description": "The shelf is deep enough for keys, a lipstick or a very small plant, and saves fitting a second thing by the front door. A curved metal skirt below the shelf hides what you drop behind the glass. Both frame and skirt are painted by hand.",
+  "description": "The shelf is deep enough for keys, a lipstick or a very small plant, and saves fitting a second thing by the front door. Below the shelf, a curved metal panel closes the foot of the circle. Both frame and skirt are painted by hand.",
   "highlights": [
     "Glass shelf built in",
     "Hand painted metal frame",
@@ -33,11 +33,11 @@
   },
   "keywords": [
     "circle mirror",
+    "round mirror",
     "entryway mirror",
-    "shelf mirror",
-    "bathroom shelf",
-    "hall organiser",
-    "key shelf"
+    "bathroom mirror",
+    "hall mirror",
+    "shelf mirror"
   ],
   "colours": [
     {
@@ -68,7 +68,7 @@
         {
           "file": "gold-4",
           "kind": "detail",
-          "note": "close view of the lower skirt",
+          "note": "close view of the lower panel",
           "source": "1f/1f040756.jpg"
         }
       ]
