@@ -27,11 +27,11 @@
     "metal"
   ],
   "attributes": {
-    "capacity": 2.35,
+    "capacity": 1.5,
     "pieces": 3
   },
   "specs": {
-    "Jug": "{2.35L}, {22cm} tall",
+    "Jug": "{1.5L}, {22cm} tall",
     "Tumbler": "{10cm} tall",
     "Metal": "Copper"
   },
@@ -96,7 +96,7 @@
     },
     {
       "stars": 3,
-      "fit": "larger",
+      "fit": "expected",
       "title": "Tumblers narrow",
       "text": "The jug is large but the two glasses are tall and narrow. I cannot get my hand in to wash them.",
       "name": "Simone A.",

@@ -10,7 +10,7 @@
   "highlights": [
     "Two mugs in the box",
     "Thick base and sturdy handle",
-    "Listed as dishwasher friendly"
+    "Dishwasher safe"
   ],
   "size": {
     "w": 7.9,
@@ -28,8 +28,8 @@
   },
   "specs": {
     "Capacity": "{0.47L} each",
-    "Glass": "Made in Bulgaria",
-    "Pieces": "2"
+    "Pieces": "2",
+    "Made in": "Bulgaria"
   },
   "keywords": [
     "beer glasses",

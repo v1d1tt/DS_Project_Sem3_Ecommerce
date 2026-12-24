@@ -10,7 +10,7 @@
   "highlights": [
     "Raised ridges keep food out of the fat",
     "Red enamel outside, cream inside",
-    "Helper lip opposite the handle"
+    "Long handle with a hanging hole"
   ],
   "size": {
     "w": 42.3,
@@ -63,12 +63,6 @@
           "kind": "detail",
           "note": "close view of the handle and its hanging hole",
           "source": "db/db7b301a.jpg"
-        },
-        {
-          "file": "red-4",
-          "kind": "angle",
-          "note": "seen from a little higher",
-          "source": "01/016a0bb2.jpg"
         }
       ]
     }
