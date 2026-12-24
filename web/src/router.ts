@@ -132,6 +132,7 @@ export const routes: RouteRecordRaw[] = [
   { path: "/credits", name: "credits", component: () => import("./pages/CreditsPage.vue"), meta: { head: simple(`Credits | ${store.name}`, "Who made the photos, the 3D models and the data.") } },
   { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue"), meta: { head: simple(`Terms | ${store.name}`, "What this demonstration store is, and what it is not.") } },
   { path: "/privacy", name: "privacy", component: () => import("./pages/PrivacyPage.vue"), meta: { head: simple(`Privacy | ${store.name}`, "What the browser keeps and what we get: nothing leaves your device.") } },
+  ...(import.meta.env.DEV ? [{ path: "/workbench", name: "workbench", component: () => import("./workbench/WorkbenchPage.vue"), meta: { head: simple(`Workbench | ${store.name}`, "Each component of the store in each state.", true) } }] : []),
   { path: "/404", name: "missing", component: () => import("./pages/MissingPage.vue"), meta: { load: missing, head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },
   { path: "/:rest(.*)*", name: "nowhere", component: () => import("./pages/MissingPage.vue"), meta: { load: missing, head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },
 ];
