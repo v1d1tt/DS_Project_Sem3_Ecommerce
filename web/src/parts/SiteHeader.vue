@@ -12,7 +12,7 @@ import { cartCount, shop } from "../shop/store";
 
 const route = useRoute();
 /** On these pages the shopper has chosen already. A phone needs the room; the menu has the departments too. */
-const chosen = computed(() => ["product", "cart", "checkout", "orders", "order"].includes(String(route.name)));
+const chosen = computed(() => ["product", "cart", "orders", "order"].includes(String(route.name)));
 const menu = ref(false);
 const at = ref(0);
 const panel = ref<HTMLElement>();

@@ -80,7 +80,7 @@ async function place() {
         </div>
 
         <aside class="side" aria-label="Your order">
-          <h2>{{ plural(cart?.count ?? 0, "thing") }}</h2>
+          <div class="top"><h2>{{ plural(cart?.count ?? 0, "thing") }}</h2><RouterLink to="/cart" class="link small">Change the cart</RouterLink></div>
           <ul>
             <li v-for="l in lines" :key="l.sku" :class="`rod-${l.size_class}`">
               <span class="pic"><Photo :photo="l.photo" alt="" sizes="56px" /></span>
@@ -89,7 +89,6 @@ async function place() {
             </li>
           </ul>
           <div class="less" role="status"><p v-for="n in new Set(cart?.notices)" :key="n" class="wrong">{{ n }}</p></div>
-          <RouterLink to="/cart" class="link small">Change the cart</RouterLink>
           <PromoCode v-if="cart" :cart="cart" />
           <Sums v-if="cart" :sums="cart" :delivery="cart.delivery.find((d) => d.on)?.name ?? 'Delivery'" />
           <p v-if="refused" class="wrong" role="alert">{{ refused }}</p>
@@ -112,8 +111,10 @@ h2 { font-size: var(--t-5); margin-bottom: 1rem; }
 .note textarea { margin-top: 0.5rem; }
 .pay { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; }
 .side { position: sticky; top: 1.25rem; display: grid; gap: 1.25rem; padding: 1.375rem; background: var(--ground-2); border-radius: var(--r); }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 .side h2 { margin: 0; }
-.side ul { display: grid; gap: 0.75rem; max-height: 19rem; overflow-y: auto; }
+/* On a low window the list scrolls, so that the button stays in view. */
+.side ul { display: grid; gap: 0.75rem; max-height: clamp(8rem, 100dvh - 26rem, 19rem); overflow-y: auto; }
 .side li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; }
 .pic { width: 3.5rem; height: 3.5rem; padding: 0.25rem; background: var(--wash); border-radius: var(--r); }
 .pic img { width: 100%; height: 100%; object-fit: contain; }

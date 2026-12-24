@@ -51,7 +51,7 @@ onMounted(() => { void look(); watch(key, () => void look()); });
     <PageHead v-else-if="!cart!.lines.length" :rod="5" title="Your cart is empty" line="Look around, or type the size of your space and see what fits in it.">
       <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink><RouterLink class="btn line" to="/fit">Check my space</RouterLink></p>
     </PageHead>
-    <PageHead v-else :rod="largest(lines)" title="Your cart" :line="line" :row="standing(lines)" :pair="standing(lines, 2, 1.7)" />
+    <PageHead v-else :rod="largest(lines)" title="Your cart" low :line="line" :row="standing(lines)" :pair="standing(lines, 2, 1.7)" />
 
     <div class="wrap">
       <ul v-if="shop && (shop.notices.length || cart!.notices.length)" class="notes" role="status">
@@ -69,12 +69,12 @@ onMounted(() => { void look(); watch(key, () => void look()); });
           <ul class="lines"><CartLine v-for="l in cart!.lines" :key="l.sku" :line="l" /></ul>
         </section>
         <aside class="side" aria-label="Sum">
-          <div v-if="near" class="near"><p><strong>{{ near.text }}</strong></p><GrowRod :part="near.part" :label="near.text" /></div>
-          <DeliveryChoices :cart="cart!" />
-          <PromoCode :cart="cart!" />
           <Sums :sums="cart!" :delivery="chosen?.name ?? 'Delivery'" />
           <RouterLink v-if="cart!.count" class="btn wide go" to="/checkout">Go to checkout</RouterLink>
           <p v-else class="wrong">Everything here is sold out. Remove it or save it for later.</p>
+          <div v-if="near" class="near"><p><strong>{{ near.text }}</strong></p><GrowRod :part="near.part" :label="near.text" /></div>
+          <DeliveryChoices :cart="cart!" />
+          <PromoCode :cart="cart!" />
         </aside>
       </div>
 
@@ -90,13 +90,13 @@ onMounted(() => { void look(); watch(key, () => void look()); });
 
 <style scoped>
 .start { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; margin-top: 2rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; margin-top: 1.5rem; }
 .tools { display: flex; align-items: baseline; gap: 1.25rem; margin-bottom: 1rem; }
 h2 { font-size: var(--t-5); }
 .tools h2 { margin-right: auto; }
 .tools .link { font-size: var(--t-2); }
 .lines { border-bottom: 1px solid var(--line); }
-.side { position: sticky; top: 1.25rem; display: grid; gap: 1.375rem; padding: 1.375rem; background: var(--ground-2); border-radius: var(--r); }
+.side { position: sticky; top: 1.25rem; display: grid; gap: 1.125rem; padding: 1.25rem 1.375rem; background: var(--ground-2); border-radius: var(--r); }
 .near { display: grid; gap: 0.5rem; }
 .go { min-height: 3.5rem; font-size: var(--t-4); }
 .part { margin-top: clamp(3rem, 6vw, 5rem); }
