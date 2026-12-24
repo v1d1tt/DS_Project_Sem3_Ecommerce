@@ -110,13 +110,16 @@ test("a cancelled order puts the units back in stock", async ({ page }) => {
   await expect(page.getByText("Only 1 left")).toBeVisible();
 });
 
-used("a delivered order can be sent back", async ({ page, usedShop }) => {
+used("a delivered order can be sent back, and the return can be stopped", async ({ page, usedShop }) => {
   await visit(page, `/orders/${usedShop.order}`);
   await toStep(page, "Pack it", "Send it", "Put it in the van", "Deliver it");
   await expect(page.getByRole("heading", { name: /^Delivered on / })).toBeVisible();
   await confirm(page, "Send it back", "Start the return");
   await expect(page.getByRole("heading", { name: /^Return started/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Send it back" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Keep it after all" }).click();
+  await expect(message(page, "The return is stopped. You keep the order.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send it back" })).toBeVisible();
 });
 
 used("I buy the same again with one click on the orders page", async ({ page }) => {

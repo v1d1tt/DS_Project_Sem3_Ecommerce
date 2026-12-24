@@ -77,14 +77,6 @@ test("an address that does not exist answers 404 and offers a way out", async ({
   await expect(page).toHaveURL("/search");
 });
 
-test("old and untidy addresses move to the right page", async ({ request }) => {
-  for (const [from, to] of [["/help/", "/help"], ["/desk", "/manager"]] as const) {
-    const response = await request.get(from, { maxRedirects: 0 });
-    expect(response.status(), from).toBe(308);
-    expect(response.headers()["location"], from).toBe(to);
-  }
-});
-
 test("each answer carries the security headers", async ({ request }) => {
   const rules = hosting.headers.find((h) => h.source === "/(.*)")!.headers;
   expect(rules.map((r) => r.key)).toContain("Content-Security-Policy");

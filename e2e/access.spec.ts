@@ -30,7 +30,7 @@ async function axe(page: Page, skip: string[] = []) {
 interface State { name: string; path: string; phoneOnly?: boolean; skip?: string[]; open: (page: Page) => Promise<unknown> }
 const STATES: State[] = [
   {
-    name: "the shop menu", path: "/d/furniture", open: async (page) => {
+    name: "the store menu", path: "/d/furniture", open: async (page) => {
       await page.getByRole("button", { name: "Shop", exact: true }).click();
       await expect(page.getByRole("button", { name: "Lighting" })).toBeVisible();
     },
@@ -250,7 +250,7 @@ used.describe("on a small screen", () => {
   });
 });
 
-/** Each place of the home drawing over one and a half seconds. */
+/** Each place of the home drawing until it moved ten times, or for a second. */
 async function places(page: Page) {
   await page.goto("/");
   await mounted(page);
@@ -259,7 +259,8 @@ async function places(page: Page) {
     const start = performance.now();
     const look = () => {
       seen.add(document.querySelector("svg[aria-label='Products next to each other at one scale'] > g")!.getAttribute("transform")!);
-      if (performance.now() - start < 1500) requestAnimationFrame(look);
+      // The drawing starts to move after 650 ms, so a still drawing is watched past that.
+      if (seen.size <= 10 && performance.now() - start < 1100) requestAnimationFrame(look);
       else done(seen.size);
     };
     requestAnimationFrame(look);
@@ -277,5 +278,47 @@ test.describe("with motion allowed", () => {
 
   test("the drawing on the home page moves", async ({ page }) => {
     expect(await places(page)).toBeGreaterThan(10);
+  });
+});
+
+used.describe("on a small touch phone", () => {
+  used.use({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
+
+  used("no text leaves its box and the department links do not overlap", async ({ page, usedShop }) => {
+    const faults: string[] = [];
+    for (const path of ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/cart", "/checkout", "/manager"]) {
+      await ready(page, path, usedShop.order);
+      faults.push(...(await page.evaluate(() => {
+        const name = (e: Element) => e.textContent!.trim().replace(/\s+/g, " ").slice(0, 30);
+        // The text itself is measured: the larger tap area around a link is no fault, nor is a count badge set at a corner.
+        const leaves = (e: HTMLElement) => {
+          const box = e.getBoundingClientRect();
+          const texts = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+          for (let text = texts.nextNode(); text; text = texts.nextNode()) {
+            let apart = false;
+            for (let part = text.parentElement!; part !== e; part = part.parentElement!) apart ||= getComputedStyle(part).position === "absolute";
+            const range = document.createRange();
+            range.selectNodeContents(text);
+            if (!apart && text.textContent!.trim() && [...range.getClientRects()].some((r) => r.left < box.left - 2 || r.right > box.right + 2)) return true;
+          }
+          return false;
+        };
+        const wide = [...document.querySelectorAll<HTMLElement>("a, button, label, h1, h2, h3, h4, p")].filter((e) => {
+          const s = getComputedStyle(e);
+          return e.checkVisibility({ visibilityProperty: true }) && s.display !== "inline" && s.overflowX === "visible" && e.clientWidth > 1 && leaves(e);
+        }).map((e) => `text leaves its box: ${name(e)}`);
+        // Where the words of each link are, which is wider than the link when they do not fit in it.
+        const bar = [...document.querySelectorAll("header .rows a")].map((e) => {
+          const range = document.createRange();
+          range.selectNodeContents(e);
+          return { e, r: range.getBoundingClientRect() };
+        }).filter((a) => a.r.width > 0);
+        const over = bar.flatMap((a, i) => bar.slice(i + 1)
+          .filter((b) => Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1)
+          .map((b) => `links overlap: ${name(a.e)} and ${name(b.e)}`));
+        return bar.length ? [...wide, ...over] : ["no department links found"];
+      })).map((fault) => `${path}: ${fault}`));
+    }
+    expect(faults).toEqual([]);
   });
 });

@@ -170,7 +170,7 @@ test.fixme("a thing that is often bought together opens without an error", async
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
 });
 
-test("the shop remembers what I looked at", async ({ page }) => {
+test("the store remembers what I looked at", async ({ page }) => {
   await visit(page, `/p/${suitcase.slug}`);
   await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Suitcases" }).click();
   const other = page.getByRole("region", { name: "Products" }).getByRole("article").filter({ hasNotText: suitcase.name }).first().getByRole("heading").getByRole("link");

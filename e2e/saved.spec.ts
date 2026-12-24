@@ -89,3 +89,21 @@ test("a second tab shows the change at once", async ({ page, context }) => {
   await expect(kept(second, mirror.name)).toBeVisible();
   await expect(second.getByRole("link", { name: "Cart 1" })).toBeVisible();
 });
+
+test("what I delete in one tab does not come back from another tab", async ({ page, context }) => {
+  await saveFromProductPage(page, chair.slug);
+  const second = await context.newPage();
+  await second.goto("/saved");
+  await mounted(second);
+  await expect(kept(second, chair.name)).toBeVisible();
+
+  await visit(page, "/account");
+  await page.getByRole("button", { name: "Delete everything" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete everything" }).click();
+  await expect(second.getByRole("heading", { name: "Nothing saved yet" })).toBeVisible();
+
+  await saveFromProductPage(second, sofa.slug);
+  await visit(page, "/saved");
+  await expect(kept(page, sofa.name)).toBeVisible();
+  await expect(kept(page, chair.name)).toHaveCount(0);
+});

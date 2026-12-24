@@ -15,6 +15,8 @@ async function findProduct(page: Page) {
   await expect(page.getByRole("table", { name: "In stock" })).toBeVisible();
   await searchProduct(page, mirror.name);
   await page.getByRole("button", { name: new RegExp(mirror.name) }).click();
+  // The fields still hold the best seller until the picked product is here.
+  await expect(page.getByRole("region", { name: "Price and stock of one product" }).getByRole("heading", { level: 3, name: mirror.name }).first()).toBeVisible();
 }
 
 test("I pack and send an order, and the shopper sees the new step", async ({ page }) => {

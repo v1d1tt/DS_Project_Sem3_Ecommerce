@@ -166,7 +166,7 @@ test("an empty result says which limit is in the way and offers a way out", asyn
   await expect.poll(() => count(page)).toBeGreaterThan(0);
 });
 
-test("the shop menu and the breadcrumbs lead around the shop", async ({ page }) => {
+test("the store menu and the breadcrumbs lead around the store", async ({ page }) => {
   await visit(page, "/");
   await page.getByRole("button", { name: "Shop", exact: true }).click();
   await page.getByRole("button", { name: "Lighting" }).click();
@@ -197,4 +197,23 @@ test("the unit switch changes sizes everywhere and is kept", async ({ page }) =>
   await expect(page.getByRole("main").getByText(inches).first()).toBeVisible();
   await page.getByRole("button", { name: /^Units:/ }).click();
   await expect(page.getByRole("main").getByText(measures(chair.size)).first()).toBeVisible();
+});
+
+test("a colour from my search words can be switched off among the filters", async ({ page }) => {
+  await visit(page, "/search?q=red%20sofa");
+  const red = page.getByRole("complementary", { name: "Filters" }).getByRole("checkbox", { name: /^Red \d/ });
+  await expect(red).toBeChecked();
+  await red.click();
+  await expect(red).not.toBeChecked();
+  await expect(page).toHaveURL("/search?q=sofa");
+});
+
+test("a page that cannot load says so and loads on the next try", async ({ page, trouble }) => {
+  trouble.allow(/\.wasm/, /Failed to load resource/, /Failed to fetch/, /did not load/);
+  await page.route("**/*.wasm", (route) => route.abort());
+  await page.goto("/search?q=lamp");
+  await expect(page.getByRole("heading", { level: 1, name: "This page did not load" })).toBeVisible();
+  await page.unroute("**/*.wasm");
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("region", { name: "Products" }).getByRole("article").first()).toBeVisible();
 });
