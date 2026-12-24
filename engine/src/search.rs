@@ -10,8 +10,9 @@
 //! repaired).
 //!
 //! A "sofa throw" is not a sofa. So the index knows which word of a name says what
-//! the thing is: the head, "throw". When a word of the query names a kind of
-//! product, only things that are this count, as long as there are any.
+//! the thing is: the head, "throw". It reads a query the same way: the last word
+//! that names a thing is what the shopper asks for, and only things that are this
+//! count, as long as there are any.
 
 use crate::bits::Bits;
 use crate::catalog::{AttributeKind, Catalog, Product};
@@ -22,6 +23,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 /// Weights are times ten, so that extra fields can add a little.
 const NAME: u32 = 80;
+/// A word of the name after the head: "shelf" in "Mirror with shelf".
+const DETAIL: u32 = 40;
 const CATEGORY: u32 = 60;
 const KEYWORD: u32 = 50;
 const MAKER: u32 = 50;
@@ -32,6 +35,9 @@ const ATTRIBUTE: u32 = 30;
 const SUMMARY: u32 = 10;
 /// Added when the word says what the thing is.
 const HEAD: u32 = 20;
+/// Added when the word alone is the name of the category. More than a best seller
+/// gets, so "bed" shows the category "Beds" before "Pet beds".
+const ALONE: u32 = 10;
 
 /// How sure a match is, in percent. A prefix gets a little more the more of the
 /// word is there.
@@ -47,6 +53,10 @@ const PHRASE: u32 = 30 * EXACT;
 const LONGEST_PHRASE: usize = 3;
 /// A shopper does not type more words than this; a pasted page does.
 const MOST_WORDS: usize = 16;
+/// A product with less than this part of the best points only mentions the words.
+const PASSING: u32 = 5;
+/// After one of these words a text says more about a thing, not what it is.
+const CUTS: [&str; 7] = ["with", "in", "of", "on", "for", "to", "from"];
 
 /// One product in the list of a word.
 #[derive(Debug, Clone, Copy)]
@@ -55,12 +65,15 @@ struct Posting {
     weight: u32,
     /// The word says what the product is; otherwise it is only mentioned.
     head: bool,
-    /// The word names the category of the product.
-    category: bool,
+    /// It says so in the name of the product or of its category. Then the word
+    /// names a thing in every query.
+    names: bool,
 }
 
 /// Sorted by product.
 type Postings = Vec<Posting>;
+/// Lists of products, each with how sure the match is.
+type Lists<'a> = Vec<(&'a [Posting], u32)>;
 
 /// A text of a product that can be searched.
 struct Field {
@@ -70,7 +83,10 @@ struct Field {
     weight: u32,
     /// Synonyms count here. "Light" in a colour or a summary is not a lamp.
     synonyms: bool,
-    category: bool,
+    /// The name of the product or of its category.
+    names: bool,
+    /// The head is the only word.
+    alone: bool,
 }
 
 /// Where a word was found in one product.
@@ -78,8 +94,10 @@ struct Field {
 struct Hits {
     /// Weight and kind of field; one field counts once.
     fields: Vec<(u32, bool)>,
-    head: bool,
-    category: bool,
+    /// The best weight of a field where the word is the head.
+    head: Option<u32>,
+    names: bool,
+    alone: bool,
 }
 
 /// A word as it is written in the catalogue or in a synonym.
@@ -146,20 +164,24 @@ impl Hits {
         if !self.fields.contains(&kind) {
             self.fields.push(kind);
         }
-        self.head |= head;
-        self.category |= head && field.category;
+        if head {
+            self.head = self.head.max(Some(field.weight));
+            self.names |= field.names;
+            self.alone |= field.alone;
+        }
     }
 
     /// The best field counts in full, the others add a tenth.
     fn posting(&self, product: u32) -> Posting {
         let best = self.fields.iter().map(|f| f.0).max().unwrap_or(0);
         let all: u32 = self.fields.iter().map(|f| f.0).sum();
-        let head = if self.head { HEAD } else { 0 };
+        let head = self.head.map_or(0, |weight| weight + HEAD);
+        let alone = if self.alone { ALONE } else { 0 };
         Posting {
             product,
-            weight: best + (all - best) / 10 + head,
-            head: self.head,
-            category: self.category,
+            weight: best.max(head) + (all - best) / 10 + alone,
+            head: self.head.is_some(),
+            names: self.names,
         }
     }
 }
@@ -168,7 +190,6 @@ impl Hits {
 /// or a word like "with". "Mirror with shelf" is a mirror, "desk lamp" is a lamp,
 /// "wine glasses set of 4" are glasses.
 fn head(text: &str) -> Option<usize> {
-    const CUTS: [&str; 7] = ["with", "in", "of", "on", "for", "to", "from"];
     const COUNTS: [&str; 5] = ["set", "pair", "pack", "kit", "piece"];
     let main = words(text.split(',').next().unwrap_or(text));
     let cut = main.iter().position(|w| CUTS.contains(&w.as_str()));
@@ -210,9 +231,10 @@ impl Search {
         for c in &catalog.categories {
             s.phrase(&c.name, 0);
         }
-        let kinds = kinds(catalog);
-        for p in (0u32..).zip(&catalog.products) {
-            s.add(catalog, &kinds, p);
+        let kinds = Kinds::new(catalog, &s.groups);
+        for (i, p) in (0u32..).zip(&catalog.products) {
+            let fields = fields(catalog, &kinds, &s.groups, p);
+            s.add(fields, i, p);
         }
         for w in &mut s.written {
             w.use_ = s.postings[w.term as usize].iter().map(|p| p.weight).sum();
@@ -248,11 +270,11 @@ impl Search {
         }
     }
 
-    fn add(&mut self, catalog: &Catalog, kinds: &HashSet<String>, (i, p): (u32, &Product)) {
+    fn add(&mut self, fields: Vec<Field>, i: u32, p: &Product) {
         // One word can be found in many fields, so collect first.
         let mut found: BTreeMap<u32, Hits> = BTreeMap::new();
         let mut in_groups: BTreeMap<u32, Hits> = BTreeMap::new();
-        for field in fields(catalog, kinds, p) {
+        for field in fields {
             for (at, w) in field.words.iter().enumerate() {
                 if !is_filler(w) {
                     let hits = found.entry(self.term(w)).or_default();
@@ -303,9 +325,7 @@ impl Search {
 
     /// Do these two words mean the same: same stem or one synonym group?
     pub fn same_meaning(&self, a: &str, b: &str) -> bool {
-        let groups = |w: &str| self.groups.get(&stem(w));
-        stem(a) == stem(b)
-            || matches!((groups(a), groups(b)), (Some(a), Some(b)) if a.iter().any(|g| b.contains(g)))
+        same_meaning(&self.groups, a, b)
     }
 
     /// Products with exactly this word.
@@ -391,95 +411,112 @@ impl Search {
     /// The products that have all the words, or the most of them.
     pub fn matches(&self, words: &[Word]) -> Matches {
         let words = &words[..words.len().min(MOST_WORDS)];
-        // "Sofa": things that are sofas. "Sofa throw": no sofa is a throw, so
-        // things that only mention a sofa count as well.
-        let strict = self.count(words, true);
-        if strict.partial {
-            let loose = self.count(words, false);
-            if !loose.partial {
-                return loose;
+        let lists = self.lists(words);
+        let asked = asked(words, &lists);
+        let found = self.count(words, &lists, asked, true);
+        // "Lamp shelf": no shelf mentions a lamp, but a lamp has a shelf.
+        if found.partial && asked.is_some() {
+            let other = self.count(words, &lists, asked, false);
+            if !other.partial {
+                return other;
             }
         }
-        strict
+        found
     }
 
-    /// Count the words of every product. With `strict` a word that names a kind of
-    /// product only counts for products of this kind.
-    fn count(&self, words: &[Word], strict: bool) -> Matches {
+    /// For every word the lists of products, each with how sure the match is.
+    /// Small words have none.
+    fn lists(&self, words: &[Word]) -> Vec<Lists<'_>> {
         let meanings = self.meanings(words);
+        let one = |(i, word): (usize, &Word)| {
+            if is_filler(&word.text) {
+                return Lists::new();
+            }
+            let same = meanings[i]
+                .iter()
+                .map(|&g| (&self.group_postings[g][..], SYNONYM));
+            let mut lists: Lists = [(self.exact(&word.text), EXACT)]
+                .into_iter()
+                .chain(same)
+                .collect();
+            // A word that names a thing is complete: "cup" is not a cupboard and
+            // "pan" is not a panel.
+            if !names_a_thing(&lists) {
+                let longer = self.longer(&word.text, i + 1 == words.len()).into_iter();
+                lists.extend(longer.map(|(term, sure)| (&self.postings[term as usize][..], sure)));
+            }
+            if word.repaired {
+                lists.iter_mut().for_each(|l| l.1 = l.1 * REPAIRED / 100);
+            }
+            lists
+        };
+        words.iter().enumerate().map(one).collect()
+    }
+
+    /// Count the words of every product. Of the word that the shopper asks for,
+    /// only things that are this count. Without `strict` it is enough that a name,
+    /// a keyword or a material says it.
+    fn count(
+        &self,
+        words: &[Word],
+        lists: &[Lists],
+        asked: Option<usize>,
+        strict: bool,
+    ) -> Matches {
         let mut scores = vec![0u32; self.size];
         let mut found = vec![0u8; self.size];
-        // Products of a kind that the query names.
+        // The things that the shopper asks for.
         let mut of_kind = Bits::none(self.size);
         // The best match of the current word, for the products in `touched`.
         let mut best = vec![(0u32, false); self.size];
         let mut touched: Vec<u32> = Vec::new();
-        let mut needed = 0;
-        for (i, word) in words.iter().enumerate() {
-            if is_filler(&word.text) {
-                continue;
-            }
-            needed += 1;
-            let exact = self.exact(&word.text);
-            let exact_kind = exact.iter().any(|p| p.category);
-            let mut same = meanings[i].iter().map(|&g| &self.group_postings[g]);
-            let names_kind = exact_kind || same.any(|list| list.iter().any(|p| p.category));
-            let mut offer = |postings: &[Posting], certainty: u32| {
-                let certainty = if word.repaired {
-                    certainty * REPAIRED / 100
-                } else {
-                    certainty
-                };
-                for p in postings {
+        let needed = words.iter().filter(|w| !is_filler(&w.text)).count() as u8;
+        for (i, lists) in lists.iter().enumerate() {
+            let is_asked = asked == Some(i);
+            for (postings, sure) in lists {
+                for p in *postings {
                     let slot = &mut best[p.product as usize];
                     if slot.0 == 0 {
                         touched.push(p.product);
                     }
-                    slot.0 = slot.0.max(p.weight * certainty);
-                    slot.1 |= p.head;
-                }
-            };
-            offer(exact, EXACT);
-            for &g in &meanings[i] {
-                offer(&self.group_postings[g], SYNONYM);
-            }
-            // A word that is complete is not the start of another one: "cup" is
-            // not a cupboard and "bed" is not bedding.
-            if !names_kind {
-                for (term, certainty) in self.longer(&word.text, i + 1 == words.len()) {
-                    offer(&self.postings[term as usize], certainty);
+                    slot.0 = slot.0.max(p.weight * sure);
+                    slot.1 |= if strict { p.head } else { p.weight > SUMMARY };
                 }
             }
             for p in touched.drain(..) {
-                let (points, head) = std::mem::take(&mut best[p as usize]);
-                if head || !strict || !names_kind {
+                let (points, counts) = std::mem::take(&mut best[p as usize]);
+                if counts || !is_asked {
                     scores[p as usize] += points;
                     found[p as usize] += 1;
                 }
-                if head && exact_kind {
+                if counts && is_asked {
                     of_kind.set(p, true);
                 }
             }
         }
-        let most = found.iter().copied().max().unwrap_or(0);
+        // "Gaming chair" when no chair is for games: a chair is a better answer
+        // than a gaming mouse.
+        let any = of_kind.count() == 0;
+        let of = |p: u32| any || of_kind.has(p);
+        let counts = (0u32..).zip(&found).filter(|&(p, _)| of(p));
+        let most = counts.map(|(_, &n)| n).max().unwrap_or(0);
         let mut bits = Bits::none(self.size);
         for (p, &n) in (0u32..).zip(&found) {
-            bits.set(p, n == most && (n > 0 || needed == 0));
+            bits.set(p, n == most && (n > 0 || needed == 0) && of(p));
         }
-        // "Earrings for women" when no earring says for whom: earrings are a
-        // better answer than other things for women.
-        if most < needed && bits.meets(&of_kind) {
-            bits.and(&of_kind);
-        }
-        let terms: Vec<Option<u32>> = words
-            .iter()
-            .filter(|w| !is_filler(&w.text))
-            .map(|w| self.known_term(&w.text))
-            .collect();
+        let terms = words.iter().filter(|w| !is_filler(&w.text));
+        let terms: Vec<Option<u32>> = terms.map(|w| self.known_term(&w.text)).collect();
         if terms.len() > 1 {
             for p in bits.iter() {
                 let run = longest_run(&terms, &self.names[p as usize]);
                 scores[p as usize] += run.saturating_sub(1) as u32 * PHRASE;
+            }
+        }
+        // A cooker with "weights" in its text is no answer next to dumbbells.
+        let top = bits.iter().map(|p| scores[p as usize]).max().unwrap_or(0);
+        for (p, &points) in (0u32..).zip(&scores) {
+            if points * PASSING < top {
+                bits.set(p, false);
             }
         }
         Matches {
@@ -514,18 +551,69 @@ impl Search {
     }
 }
 
-/// Words that alone name a category, such as "rugs" and "office".
-fn kinds(catalog: &Catalog) -> HashSet<String> {
-    let parts = catalog
-        .categories
-        .iter()
-        .flat_map(|c| c.name.split(" and "));
-    let single = parts.map(words).filter(|w| w.len() == 1);
-    single.flatten().map(|w| stem(&w)).collect()
+/// Do these two words mean the same: same stem or one synonym group?
+fn same_meaning(groups: &HashMap<String, Vec<usize>>, a: &str, b: &str) -> bool {
+    let of = |w: &str| groups.get(&stem(w));
+    stem(a) == stem(b)
+        || matches!((of(a), of(b)), (Some(a), Some(b)) if a.iter().any(|g| b.contains(g)))
+}
+
+/// Does a product or a category have this word as its name?
+fn names_a_thing(lists: &Lists) -> bool {
+    lists.iter().any(|(list, _)| list.iter().any(|p| p.names))
+}
+
+/// The word that says what the shopper asks for: the last one that names a thing,
+/// "cushion" in "chair cushion" and "fan" in "fan with light".
+fn asked(words: &[Word], lists: &[Lists]) -> Option<usize> {
+    let cut = words.iter().position(|w| CUTS.contains(&w.text.as_str()));
+    let cut = cut.unwrap_or(words.len());
+    let last = |from: usize, to: usize| (from..to).rev().find(|&i| names_a_thing(&lists[i]));
+    last(0, cut).or_else(|| last(cut, words.len()))
+}
+
+/// The kinds of things that the names of the categories say.
+struct Kinds {
+    /// Words that alone name a category, such as "rugs" and "office".
+    alone: HashSet<String>,
+    /// For every category the parts of its name, and if a product of it is called
+    /// so. No product is a "Storage", so this part stands for the whole category.
+    parts: Vec<Vec<(String, bool)>>,
+}
+
+impl Kinds {
+    fn new(catalog: &Catalog, groups: &HashMap<String, Vec<usize>>) -> Self {
+        let mut alone = HashSet::new();
+        let mut all = Vec::new();
+        for (i, c) in catalog.categories.iter().enumerate() {
+            let mut parts = Vec::new();
+            for part in c.name.split(" and ") {
+                if let [word] = &words(part)[..] {
+                    alone.insert(stem(word));
+                }
+                let mut products = catalog.products.iter().filter(|p| p.category == i);
+                let called = products.any(|p| same_thing(groups, &p.name, part));
+                parts.push((part.to_string(), called));
+            }
+            all.push(parts);
+        }
+        Self { alone, parts: all }
+    }
+}
+
+/// Do two names say the same thing: "Faux fur throw" and "throws"?
+fn same_thing(groups: &HashMap<String, Vec<usize>>, a: &str, b: &str) -> bool {
+    let thing = |text: &str| Some(words(text).swap_remove(head(text)?));
+    matches!((thing(a), thing(b)), (Some(a), Some(b)) if same_meaning(groups, &a, &b))
 }
 
 /// All texts of a product with their weight.
-fn fields(catalog: &Catalog, kinds: &HashSet<String>, p: &Product) -> Vec<Field> {
+fn fields(
+    catalog: &Catalog,
+    kinds: &Kinds,
+    groups: &HashMap<String, Vec<usize>>,
+    p: &Product,
+) -> Vec<Field> {
     let category = &catalog.categories[p.category];
     let department = &catalog.departments[category.department];
     let plain = |text: &str, weight: u32| Field {
@@ -533,35 +621,60 @@ fn fields(catalog: &Catalog, kinds: &HashSet<String>, p: &Product) -> Vec<Field>
         heads: Vec::new(),
         weight,
         synonyms: false,
-        category: false,
+        names: false,
+        alone: false,
     };
-    let named = |text: &str, weight: u32, category: bool| Field {
+    let named = |text: &str, weight: u32| Field {
         heads: head(text).into_iter().collect(),
         synonyms: true,
-        category,
         ..plain(text, weight)
     };
+    let mut name = Field {
+        names: true,
+        ..named(&p.name, NAME)
+    };
+    let end = name.heads.first().map_or(name.words.len(), |at| at + 1);
+    let detail = plain(&name.words.split_off(end).join(" "), DETAIL);
     let mut out = vec![
-        named(&p.name, NAME, false),
+        name,
+        Field {
+            synonyms: true,
+            ..detail
+        },
         plain(&p.maker, MAKER),
         plain(&p.summary, SUMMARY),
     ];
-    // "Handles and knobs" are two kinds.
-    out.extend(
-        category
-            .name
-            .split(" and ")
-            .map(|part| named(part, CATEGORY, true)),
-    );
+    // "Pillows and throws" are two kinds. The name says which one this is, or
+    // else the keywords; a jug under "Glasses and mugs" is none of them.
+    let parts = &kinds.parts[p.category];
+    let is = |text: &str, part: &str| same_thing(groups, text, part);
+    let by_name = parts.iter().any(|(part, _)| is(&p.name, part));
+    for (part, called) in parts {
+        let of = match by_name {
+            _ if parts.len() == 1 || !called => true,
+            true => is(&p.name, part),
+            false => p.keywords.iter().any(|k| is(k, part)),
+        };
+        let field = named(part, CATEGORY);
+        out.push(Field {
+            heads: if of { field.heads } else { Vec::new() },
+            names: true,
+            alone: field.words.len() == 1,
+            ..field
+        });
+    }
     // A clock from "Rugs and decor" is decor, but it is not a rug.
     let mut whole = plain(&department.name, DEPARTMENT);
     whole
         .words
-        .retain(|w| !kinds.contains(&stem(w)) || category.name == department.name);
+        .retain(|w| !kinds.alone.contains(&stem(w)) || category.name == department.name);
     whole.heads = (0..whole.words.len()).collect();
     out.push(whole);
-    out.extend(p.keywords.iter().map(|k| named(k, KEYWORD, false)));
-    out.extend(p.materials.iter().map(|m| plain(m, MATERIAL)));
+    out.extend(p.keywords.iter().map(|k| named(k, KEYWORD)));
+    out.extend(p.materials.iter().map(|m| Field {
+        synonyms: true,
+        ..plain(m, MATERIAL)
+    }));
     for c in &p.colours {
         out.push(plain(&format!("{} {}", c.name, c.family), COLOUR));
     }
@@ -609,9 +722,10 @@ mod tests {
 
     /// The reference: read all texts of all products again.
     fn scan(catalog: &Catalog, has: impl Fn(&Field) -> bool) -> Vec<u32> {
-        let kinds = kinds(catalog);
+        let groups = &STORE.1.groups;
+        let kinds = Kinds::new(catalog, groups);
         let products = (0u32..).zip(&catalog.products);
-        let found = products.filter(|(_, p)| fields(catalog, &kinds, p).iter().any(&has));
+        let found = products.filter(|(_, p)| fields(catalog, &kinds, groups, p).iter().any(&has));
         found.map(|(i, _)| i).collect()
     }
 

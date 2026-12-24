@@ -11,7 +11,7 @@ use engine::Engine;
 use engine::types::{Card, Listing, Query};
 
 /// The text, and a category or a part of a product name.
-const TABLE: [(&str, &str); 84] = [
+const TABLE: [(&str, &str); 100] = [
     // Plain words and plurals.
     ("sofa", "sofas"),
     ("sofas", "sofas"),
@@ -104,6 +104,47 @@ const TABLE: [(&str, &str); 84] = [
     ("something for the dog to sleep on dog bed", "dog bed"),
     ("bed sheets", "bedding"),
     ("usb c charger", "USB-C charger"),
+    // Two words that both name a thing: the last one is what the shopper wants.
+    ("chair cushion", "cushions"),
+    ("desk chair", "dining-chairs"),
+    ("sofa throw", "throw"),
+    ("lamp shelf", "Threeshelf floor lamp"),
+    ("fan with light", "ceiling fan with light"),
+    ("sofa table", "coffee-side-tables"),
+    // Nobody sells this, so show the thing without the other word.
+    ("gaming chair", "chair"),
+    ("rain boots", "boots"),
+    // Words for a whole category.
+    ("storage", "storage-shelving"),
+    ("hardware", "ladders-hardware"),
+    ("cookware", "cookware"),
+    // The word for a thing, a material and a group.
+    ("wooden table", "table"),
+    ("wooden bed", "Tallis wood platform bed"),
+    ("cat 6 cable", "Network cable"),
+    ("bowl", "Pasta bowl"),
+    ("weights", "strength"),
+];
+
+/// Plain words: what the first result must be, and what must not show at all
+/// because it only mentions the word.
+const PLAIN: [(&str, &str, &str); 16] = [
+    ("cup", "mug", "drawer pull"),
+    ("mug", "mug", "jug"),
+    ("bed", "beds-headboards", "door"),
+    ("pillow", "pillows-throws", "throw"),
+    ("blanket", "throw", "pillow"),
+    ("handle", "handle", "Flat round knob"),
+    ("knob", "knob", "pull"),
+    ("headphones", "headphones", "speaker"),
+    ("stool", "stool", "bench"),
+    ("desk", "desk", "dining table"),
+    ("pan", "frying pan", "mirror"),
+    ("ladder", "ladder", "hinges"),
+    ("cat", "cat-trees", "dog bed"),
+    ("weights", "dumbbell", "cooker"),
+    ("kettle", "kettle", "pendant"),
+    ("padlock", "padlock", "pliers"),
 ];
 
 fn is(card: &Card, wanted: &str) -> bool {
@@ -139,6 +180,31 @@ fn shoppers_find_what_they_mean() {
         TABLE.len()
     );
     assert!(missed.is_empty(), "{}", missed.join("\n"));
+}
+
+#[test]
+fn a_plain_word_finds_the_thing_itself() {
+    let mut engine = store();
+    for (text, first, never) in PLAIN {
+        let all = engine.browse(&Query {
+            text: text.into(),
+            per_page: 48,
+            ..Query::default()
+        });
+        assert!(is(&all.cards[0], first), "{text}: {}", all.cards[0].name);
+        let wrong = all.cards.iter().find(|c| is(c, never));
+        assert!(wrong.is_none(), "{text}: {}", wrong.unwrap().name);
+        assert!(!all.partial);
+    }
+}
+
+#[test]
+fn an_unfinished_word_shows_what_it_can_become() {
+    // "Table l" becomes "table lamp", so it shows lamps and no tables.
+    let found = store().suggest("table l", None);
+    assert_eq!(found.categories[0].category, "table-lamps");
+    assert!(found.cards.iter().all(|c| is(c, "lamp")));
+    assert!(found.searches.contains(&"table lamps".to_string()));
 }
 
 #[test]
