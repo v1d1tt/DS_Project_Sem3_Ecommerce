@@ -4,7 +4,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  # By hand, also with Firefox and WebKit: gh workflow run ci.yml --ref <branch> -f browsers=all
   workflow_dispatch:
+    inputs:
+      browsers:
+        type: choice
+        options: [chromium, all]
 
 permissions:
   contents: read
@@ -92,7 +97,9 @@ jobs:
   browser:
     name: Browser tests ${{ matrix.part }} of 2
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: ${{ inputs.browsers == 'all' && 40 || 15 }}
+    env:
+      BROWSERS: ${{ inputs.browsers }}
     strategy:
       fail-fast: false
       matrix:
@@ -109,7 +116,7 @@ jobs:
       - run: npm ci
       - name: Build the store
         run: npm run build
-      - run: npx playwright install chromium --only-shell
+      - run: npx playwright install ${{ inputs.browsers == 'all' && '--with-deps' || 'chromium --only-shell' }}
       - run: npm run e2e -- --shard=${{ matrix.part }}/2
       - if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
