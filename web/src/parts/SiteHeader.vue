@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { nextTick, ref, watch } from "vue";
+import { computed, nextTick, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import Icon from "./Icon.vue";
 import Logo from "./Logo.vue";
@@ -11,6 +11,8 @@ import { units } from "../shop/prefs";
 import { cartCount, shop } from "../shop/store";
 
 const route = useRoute();
+/** On these pages the shopper has chosen already. A phone needs the room; the menu has the departments too. */
+const chosen = computed(() => ["product", "cart", "checkout", "orders", "order"].includes(String(route.name)));
 const menu = ref(false);
 const at = ref(0);
 const panel = ref<HTMLElement>();
@@ -58,7 +60,7 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
       </nav>
     </div>
 
-    <nav class="wrap rows" aria-label="Departments">
+    <nav class="wrap rows" :class="{ chosen }" aria-label="Departments">
       <RouterLink v-for="d in departments" :key="d.id" :to="`/d/${d.id}`" :class="`rod-${d.rod}`">{{ d.short }}</RouterLink>
       <RouterLink to="/fit" class="fit"><Icon name="ruler" :size="20" />Will it fit?</RouterLink>
     </nav>
@@ -159,6 +161,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
   .tools a:first-child { display: none; }
   .badge { top: 0.125rem; }
   .rows { margin-inline: 0; padding-inline: var(--side); mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent); }
+  .rows.chosen { display: none; }
   .fit { margin-left: 0; order: -1; }
   .menu > .wrap { grid-template-columns: 1fr; gap: 1rem; padding-block: 0.75rem 1.5rem; }
   .menu { max-height: calc(100dvh - 11rem); }

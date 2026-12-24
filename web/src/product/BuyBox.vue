@@ -162,6 +162,8 @@ h1 { font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem); font-weight: 800; lette
 .rod :deep(.text) { font-size: var(--t-3); }
 .measures { color: var(--soft); }
 .top > .price { margin-top: 0.5rem; }
+/* On a phone the price is on the first screen, right under the name. */
+@media (max-width: 40rem) { .top > .rod, .top > .measures { order: 1; } .top > .price { margin-top: 0.25rem; } }
 legend { padding: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.625rem; width: 100%; margin-bottom: 0.625rem; }
 legend .link { margin-left: auto; }
 .colours { display: flex; flex-wrap: wrap; gap: 0.5rem; }

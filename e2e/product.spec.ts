@@ -90,6 +90,18 @@ test("a photo opens large, I go through the photos and come back to the one I lo
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
+  test("the name, the price and the whole photo with its rods are on the first screen", async ({ page }) => {
+    for (const id of [CHAIR, "sport/long-foam-roller", "shoes/regent-cap-toe-oxford"]) {
+      const thing = product(id);
+      await visit(page, `/p/${thing.slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+      await expect(top(page).getByText(money(thing.price))).toBeInViewport({ ratio: 1 });
+      const rods = page.locator("svg.rods text");
+      await expect(rods.first()).toBeVisible();
+      for (const label of await rods.all()) await expect(label).toBeInViewport({ ratio: 1 });
+    }
+  });
+
   test("the close-up fits, and a swipe changes the photo on the page and in the close-up", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "only Chromium can send a moving finger");
     await visit(page, `/p/${sofa.slug}`);

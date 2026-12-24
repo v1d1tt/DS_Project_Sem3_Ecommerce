@@ -39,6 +39,7 @@ const colour = computed(() => {
   const asked = live.value ? card.value.colours.findIndex((x) => x.id === route.query.colour) : -1;
   return asked >= 0 ? asked : card.value.colour;
 });
+const choices = shallowRef<Choice[] | null>(null);
 const size = computed(() => {
   const asked = live.value ? detail.value.sizes.find((s) => s.id === route.query.size) : undefined;
   return asked?.id ?? (detail.value.scale ? null : (detail.value.sizes[0]?.id ?? null));
@@ -47,7 +48,6 @@ const own = computed(() => detail.value.sizes.find((s) => s.id === size.value) ?
 const real = computed(() => own.value ?? detail.value.size);
 const pick = (change: { colour?: string; size?: string }) => { at.value = 0; void router.replace({ query: { ...route.query, ...change } }); };
 
-const choices = shallowRef<Choice[] | null>(null);
 const load = async () => { choices.value = await (await engine()).choices(detail.value.item); };
 
 const view = ref<"photo" | "next" | "3d" | "life">("photo");
@@ -122,9 +122,9 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
       <Crumbs class="crumbs" :trail="[{ name: d.name, to: `/d/${d.id}` }, { name: c.name, to: `/d/${d.id}/${c.id}` }]" :here="card.name" />
       <div class="split">
         <section class="look" aria-label="Photos">
-          <div class="stage">
+          <div class="easel" :class="{ tall: view !== 'photo' }">
             <Stage v-if="view === 'photo' || (view === '3d' && !ModelView)" :photo="photo" :size="real" :sides="shown.sides" :alt="altOf(nth)" />
-            <NextTo v-else-if="view === 'next'" :photo="main" :size="real" :name="card.name" />
+            <NextTo v-else-if="view === 'next'" :photo="main" :size="real" :name="card.name" :category="card.category" />
             <component :is="ModelView" v-else-if="view === '3d' && shown.model" :key="shown.model" :src="shown.model" :name="card.name" :size="real" :photo="main" :rod="Rod" />
             <LifeSize v-else :photo="main" :name="card.name" />
             <button v-if="view === 'photo'" type="button" class="enlarge no-print" :aria-label="`Enlarge photo ${nth + 1} of ${shown.photos.length}`" v-on="swiping" @click="enlarge"><span><Icon name="expand" /></span></button>
@@ -158,7 +158,7 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
 <style scoped>
 .crumbs { padding-block: 1rem; }
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(20rem, 27rem); grid-template-rows: auto 1fr; gap: 0 clamp(2rem, 4.5vw, 4.5rem); align-items: start; }
-.stage { position: relative; height: clamp(24rem, 46vw, 41rem); background: var(--wash); border-radius: var(--r); overflow: hidden; }
+.easel { position: relative; height: clamp(24rem, 46vw, 41rem); background: var(--wash); border-radius: var(--r); overflow: hidden; }
 /* The whole photo is one button. The mark in the corner says so; the view buttons lie above it. */
 .enlarge { position: absolute; inset: 0; cursor: zoom-in; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; }
 .enlarge span { position: absolute; right: 0.5rem; bottom: 0.5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: #fff; border: 2px solid var(--ink); border-radius: var(--r); }
@@ -191,6 +191,22 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
   .split { grid-template: none / minmax(0, 1fr); }
   .right { grid-area: auto; position: static; margin-top: 1.5rem; }
   .text { margin-top: 2.5rem; }
-  .stage { height: clamp(23rem, 100vw, 38rem); margin-inline: calc(var(--side) * -1); border-radius: 0; }
+  .easel { height: clamp(23rem, 100vw, 38rem); margin-inline: calc(var(--side) * -1); border-radius: 0; }
 }
+/* On a phone the name and the price are on the first screen. */
+@media (max-width: 40rem) {
+  .crumbs { padding-block: 0.25rem; }
+  .crumbs :deep(li) { min-height: 2.25rem; }
+  .crumbs :deep(li:not(:nth-last-child(2))) { display: none; }
+  .crumbs :deep(li::before) { margin-left: 0.125rem; transform: rotate(-135deg); }
+  .easel { height: clamp(19rem, 41svh, 26rem); }
+  .easel.tall { height: 27rem; }
+  .views { left: 0.5rem; top: 0.5rem; }
+  .views button { padding-inline: 0.75rem; }
+  .enlarge span { top: 0.5rem; bottom: auto; }
+  .thumbs { gap: 0.5rem; margin-top: 0.5rem; }
+  .thumbs button { width: 3.75rem; height: 3.75rem; padding: 0.25rem; }
+  .right { margin-top: 1rem; }
+}
+@media (max-width: 23rem) { .views button { padding-inline: 0.375rem; } }
 </style>

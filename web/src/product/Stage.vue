@@ -57,7 +57,8 @@ const drawn = computed(() => {
 .angle .shot, .detail .shot { object-position: 50% 50%; }
 .scene { padding: 0; }
 .scene .shot { object-fit: cover; object-position: 50% 50%; }
-@media (max-width: 40rem) { .stage.main { padding: 3.75rem 2.75rem 3.75rem 3.5rem; } }
 /* The space under the product lets the lower rod end above the mark that enlarges the photo. */
 @media (max-width: 64rem) { .stage.main { padding-bottom: 5rem; } }
+/* The controls stand above the photo, and the rods fit to its left and below it. */
+@media (max-width: 40rem) { .stage.main { padding: 4.25rem 1.75rem 3.5rem 3.75rem; } }
 </style>

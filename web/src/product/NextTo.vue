@@ -5,13 +5,11 @@ import Rod from "./Rod.vue";
 import { THINGS } from "./things";
 import { useBox } from "./useBox";
 import type { Photo, Size } from "../engine/types";
-import type { ProductPage } from "../router";
 import { length, longest } from "../shop/format";
 import { cordOf, hangs } from "../shop/hang";
-import { usePage } from "../shop/page";
 import { bodyHeight, units } from "../shop/prefs";
 
-const { photo, size, name, category = usePage<ProductPage>().value.card.category } = defineProps<{ photo: Photo; size: Size; name: string; category?: string }>();
+const { photo, size, name, category } = defineProps<{ photo: Photo; size: Size; name: string; category: string }>();
 /** Height of the ceiling in mm. */
 const CEILING = 2400;
 const frame = ref<HTMLElement>();
