@@ -12,12 +12,18 @@ use crate::order::sort_by;
 use crate::orders::sane_time;
 use crate::shop::{COMPARED, News, Visitor};
 use crate::types::{Order, Review, Shop};
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
+use serde::de::DeserializeOwned;
+use serde_json::value::RawValue;
+use std::collections::HashMap;
 
 /// Changes when the shape changes. A text with another version is not read.
 const VERSION: u32 = 1;
 
-#[derive(Serialize, Deserialize)]
+/// More sentences than this help nobody.
+const MOST_NEWS: usize = 20;
+
+#[derive(Serialize)]
 struct Saved {
     version: u32,
     /// Item numbers to names, to name things that are no longer sold.
@@ -37,6 +43,67 @@ struct Saved {
     stock: Vec<(String, i64)>,
     prices: Vec<(u32, u32, Option<u32>)>,
     seen: i64,
+}
+
+/// The parts of a saved text. Each one is read by itself, and each entry of a
+/// list too, so a bad one does not harm the others.
+struct Parts<'a> {
+    parts: HashMap<String, &'a RawValue>,
+    /// Something could not be read.
+    broken: bool,
+}
+
+impl Parts<'_> {
+    /// One part. A part that is not there was not known yet when the text was saved.
+    fn one<T: DeserializeOwned + Default>(&mut self, name: &str) -> T {
+        let Some(part) = self.parts.get(name) else {
+            return T::default();
+        };
+        serde_json::from_str(part.get()).unwrap_or_else(|_| {
+            self.broken = true;
+            T::default()
+        })
+    }
+
+    /// The entries of a list that can be read.
+    fn list<T: DeserializeOwned>(&mut self, name: &str) -> Vec<T> {
+        let entries: Vec<Box<RawValue>> = self.one(name);
+        let good = entries.iter().map(|e| serde_json::from_str(e.get()).ok());
+        let good: Vec<T> = good.flatten().collect();
+        self.broken |= good.len() < entries.len();
+        good
+    }
+
+    fn read(&mut self) -> Saved {
+        Saved {
+            version: VERSION,
+            names: self.list("names"),
+            cart: self.list("cart"),
+            later: self.list("later"),
+            promo: self.one("promo"),
+            delivery: self.one("delivery"),
+            done: self.list("done"),
+            undone: self.list("undone"),
+            saved: self.list("saved"),
+            recent: self.list("recent"),
+            compare: self.list("compare"),
+            reviews: self.list("reviews"),
+            orders: self.list("orders"),
+            stock: self.list("stock"),
+            prices: self.list("prices"),
+            seen: self.one("seen"),
+        }
+    }
+}
+
+/// Tell something one time.
+fn tell(news: &mut Vec<String>, sentence: impl FnOnce() -> String) {
+    if news.len() < MOST_NEWS {
+        let sentence = sentence();
+        if !news.contains(&sentence) {
+            news.push(sentence);
+        }
+    }
 }
 
 /// The item number in a SKU.
@@ -86,14 +153,28 @@ impl Engine {
         serde_json::to_string(&saved).unwrap_or_default()
     }
 
-    /// Start again from a saved text. Things that are gone are dropped with a
-    /// notice, and a text that cannot be read gives a fresh start. An empty text
-    /// means that nothing is saved.
+    /// Start again from a saved text. Things that are gone and entries that cannot
+    /// be read are dropped with a notice. A text of another version, or one that is
+    /// no JSON, gives a fresh start. An empty text means that nothing is saved.
     pub fn load(&mut self, text: &str) -> Shop {
         self.start_fresh();
         let mut news = News::default();
-        match serde_json::from_str::<Saved>(text) {
-            Ok(saved) if saved.version == VERSION => self.restore(saved, &mut news),
+        let parts = serde_json::from_str(text).unwrap_or_default();
+        let mut parts = Parts {
+            parts,
+            broken: false,
+        };
+        match parts.one::<u32>("version") {
+            VERSION => {
+                let saved = parts.read();
+                if parts.broken {
+                    news.shop.push(
+                        "We could not read a part of what was saved on this device. The rest is here."
+                            .into(),
+                    );
+                }
+                self.restore(saved, &mut news);
+            }
             _ if text.is_empty() => {}
             _ => news.shop.push(
                 "We could not read what was saved on this device, so the store starts fresh."
@@ -144,7 +225,7 @@ impl Engine {
             for mut i in list {
                 if self.catalog.variant(&i.sku).is_none() {
                     let item = item_of(&i.sku).unwrap_or(0);
-                    news.cart.push(match self.catalog.product(item) {
+                    tell(&mut news.cart, || match self.catalog.product(item) {
                         Some(_) => {
                             format!("{} is no longer sold in this colour or size.", name(item))
                         }
@@ -170,13 +251,12 @@ impl Engine {
         let ways = &self.catalog.store.delivery;
         let delivery = saved.delivery.filter(|id| ways.iter().any(|d| d.id == *id));
 
-        let mut known = |items: Vec<u32>, tell: bool| {
+        let mut known = |items: Vec<u32>, named: bool| {
             let mut out: Vec<u32> = Vec::new();
             for item in items {
                 if self.catalog.product(item).is_none() {
-                    let notice = gone(item);
-                    if tell && !news.shop.contains(&notice) {
-                        news.shop.push(notice);
+                    if named {
+                        tell(&mut news.shop, || gone(item));
                     }
                 } else if !out.contains(&item) {
                     out.push(item);
@@ -195,7 +275,8 @@ impl Engine {
         let reviewed = saved.reviews.iter().map(|r| r.item).collect();
         let mut reviewed = known(reviewed, true);
         let mut reviews = saved.reviews;
-        reviews.retain(|r| {
+        reviews.retain_mut(|r| {
+            r.at = sane_time(r.at);
             let first = reviewed.iter().position(|i| *i == r.item);
             // One review for each product.
             let first = first.map(|i| reviewed.swap_remove(i));
@@ -206,8 +287,9 @@ impl Engine {
                 v.orders.push(order);
             } else {
                 let number: String = order.number.chars().take(30).collect();
-                news.shop
-                    .push(format!("We could not read the order {number}."));
+                tell(&mut news.shop, || {
+                    format!("We could not read the order {number}.")
+                });
             }
         }
         v.seen = if saved.seen == 0 {

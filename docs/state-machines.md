@@ -90,6 +90,7 @@ stateDiagram-v2
 | Failed to start | 'The store did not load completely. Check your connection and try again.' Pages that need the saved state stay in their waiting state |
 | Down | 'The store stopped. Reload the page to go on. Your cart is saved.' |
 | Saved state refused | The store starts fresh and says: 'We could not read what was saved on this device, so the store starts fresh.' |
+| A part of the saved state refused | The rest is there, and the store says: 'We could not read a part of what was saved on this device. The rest is here.' |
 | Deleted in another tab | The store in this tab is empty too |
 | Storage refused | No message. The store works until the tab closes, and writes nothing over what it cannot read |
 

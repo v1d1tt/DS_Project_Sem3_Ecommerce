@@ -37,7 +37,7 @@ The last 32 answers are kept. A new price, stock, order or review empties them.
 - **Cart** (`basket.rs`, `checkout.rs`). A change is a short list of edits, and each edit knows the state before and after it. Undo plays the edits backwards. All money is whole cents. The limit for free delivery counts the products before a code, so a code never makes a cart dearer.
 - **Orders** (`orders.rs`, `shop.rs`). A new order takes its units out of the stock. A cancelled or returned order puts them back.
 - **Reviews** (`shop.rs`). The review of the visitor counts in the rating of the product.
-- **Saved state** (`save.rs`). `save` gives a text and `load` reads it. The text can be old or damaged, so `load` checks everything and starts fresh when it cannot read it. Stock is saved as a difference from the catalogue file.
+- **Saved state** (`save.rs`). `save` gives a text and `load` reads it. The text can be old or damaged, so `load` reads each entry by itself, checks it and leaves out only the bad ones. It starts fresh when the text has another version or is no JSON. Stock is saved as a difference from the catalogue file.
 - **Desk** (`desk.rs`). It adds 14 made-up orders, marked as samples, so that the desk is never empty. `queue` holds what waits in the store, the most urgent order first. `moving` holds what is on the way to the customer or back. `low` holds the 80 colours and sizes that run out first, and the counts `sold_out` and `soon` (two weeks) cover the whole store.
 
 ## The bridge

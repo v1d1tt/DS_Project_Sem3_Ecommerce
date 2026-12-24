@@ -794,3 +794,116 @@ fn one_more_of_a_thing_that_runs_out_does_not_lower_the_wish() {
     assert_eq!(e.apply(add(&sku, 1)).unwrap().cart.lines[0].qty, 3);
     assert_eq!(e.apply(stock(8)).unwrap().cart.lines[0].qty, 8);
 }
+
+/// Every number in a value, however deep.
+fn numbers(value: &serde_json::Value, out: &mut Vec<f64>) {
+    match value {
+        serde_json::Value::Number(n) => out.push(n.as_f64().unwrap()),
+        serde_json::Value::Array(all) => all.iter().for_each(|v| numbers(v, out)),
+        serde_json::Value::Object(all) => all.values().for_each(|v| numbers(v, out)),
+        _ => {}
+    }
+}
+
+/// A saved text with a cart, an order and a review, as a JSON value.
+fn full() -> serde_json::Value {
+    let mut e = store();
+    let (sku, item) = plain(&catalog(), false, 9);
+    e.apply(add(&sku, 1)).unwrap();
+    e.apply(place(START)).unwrap();
+    e.apply(add(&sku, 2)).unwrap();
+    e.apply(add(&sku, 3)).unwrap();
+    e.apply(Event::Undo).unwrap();
+    e.apply(Event::Save { item, on: true }).unwrap();
+    e.apply(Event::View { item }).unwrap();
+    e.apply(Event::Compare { item, on: true }).unwrap();
+    let review = Event::Review {
+        item,
+        stars: 5,
+        fit: "expected".into(),
+        title: String::new(),
+        text: "Good.".into(),
+        name: String::new(),
+        at: START,
+    };
+    e.apply(review).unwrap();
+    serde_json::from_str(&e.save()).unwrap()
+}
+
+#[test]
+fn no_saved_number_is_too_large_for_a_page() {
+    let huge = i64::MAX;
+    let mut e = store();
+    for path in [
+        "/orders/0/list_total",
+        "/orders/0/at",
+        "/reviews/0/at",
+        "/seen",
+        "/orders/0/promise/0",
+        "/orders/0/return_until",
+    ] {
+        let mut text = full();
+        *text.pointer_mut(path).unwrap() = huge.into();
+        let shop = e.load(&text.to_string());
+        let mut all = Vec::new();
+        numbers(&serde_json::to_value(&shop).unwrap(), &mut all);
+        numbers(&serde_json::to_value(e.desk(START)).unwrap(), &mut all);
+        assert!(
+            all.iter().all(|n| n.abs() < 9_007_199_254_740_991.0),
+            "{path}"
+        );
+        assert_eq!(shop.reviews.len(), 1, "{path}");
+    }
+}
+
+#[test]
+fn one_bad_part_of_the_saved_text_does_not_harm_the_rest() {
+    let mut e = store();
+    let whole = full();
+    let good = e.load(&whole.to_string());
+    for name in [
+        "names", "cart", "later", "done", "undone", "saved", "recent", "compare", "reviews",
+        "orders", "stock", "prices",
+    ] {
+        // A bad entry next to the good ones.
+        let mut text = whole.clone();
+        text[name]
+            .as_array_mut()
+            .unwrap()
+            .insert(0, serde_json::json!({ "no": -1 }));
+        let mut shop = e.load(&text.to_string());
+        assert_eq!(shop.notices.len(), 1, "{name}");
+        shop.notices.clear();
+        assert_eq!(shop, good, "{name}");
+    }
+    for name in [
+        "names", "cart", "later", "promo", "delivery", "done", "undone", "saved", "recent",
+        "compare", "reviews", "orders", "stock", "prices", "seen",
+    ] {
+        // The whole part has a wrong type, or is not there.
+        for gone in [false, true] {
+            let mut text = whole.clone();
+            text[name] = serde_json::json!(true);
+            if gone {
+                text.as_object_mut().unwrap().remove(name);
+            }
+            let shop = e.load(&text.to_string());
+            assert_eq!(shop.notices.len(), usize::from(!gone), "{name}");
+            assert_eq!(shop.orders.len(), usize::from(name != "orders"), "{name}");
+            assert_eq!(shop.cart.lines.len(), usize::from(name != "cart"), "{name}");
+            assert_eq!(shop.reviews.len(), usize::from(name != "reviews"), "{name}");
+        }
+    }
+}
+
+#[test]
+fn a_very_long_saved_list_gives_a_few_notices() {
+    let mut text = full();
+    let skus = (0..60_000).map(|i| serde_json::json!({ "sku": format!("{i}-red"), "qty": 1 }));
+    text["cart"].as_array_mut().unwrap().extend(skus);
+    text["saved"] = (0..60_000).collect::<Vec<u32>>().into();
+    text["names"] = serde_json::json!([]);
+    let shop = store().load(&text.to_string());
+    assert_eq!(shop.cart.lines.len(), 1);
+    assert!(shop.cart.notices.len() <= 20 && shop.notices.len() <= 20);
+}

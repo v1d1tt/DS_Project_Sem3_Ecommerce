@@ -1,13 +1,17 @@
 //! Orders: the table of steps, the promise and the checks before an order.
 
 use crate::catalog::{MAX_PRICE, MOST_PER_LINE};
-use crate::types::{Address, Cart, Order, Step, StepTime};
+use crate::types::{Address, Cart, Line, Order, Step, StepTime};
 
 /// The number of the first order of a visitor. The made-up orders of the desk are
 /// below it.
 pub const FIRST_NUMBER: u32 = 10_482;
 /// Numbers have five digits.
 pub const LAST_NUMBER: u32 = 99_999;
+
+/// No order costs this much: twenty of everything at the highest price is less. A
+/// page cannot hold whole numbers from 2^53 on.
+const MOST_TOTAL: u64 = 100_000_000_000_000;
 
 /// Milliseconds of a day.
 pub const DAY: i64 = 86_400_000;
@@ -193,6 +197,8 @@ impl Order {
                 && l.total == u64::from(l.price) * u64::from(l.qty)
         });
         let subtotal: u64 = self.lines.iter().map(|l| l.total).sum();
+        let list = |l: &Line| u64::from(l.was.unwrap_or(l.price)) * u64::from(l.qty);
+        let list_total: u64 = self.lines.iter().map(list).sum();
         let off = self.promo.as_ref().map_or(0, |p| p.amount);
         known
             && begins
@@ -202,6 +208,8 @@ impl Order {
             && !self.lines.is_empty()
             && lines
             && self.subtotal == subtotal
+            && self.list_total == list_total
+            && list_total.max(subtotal) < MOST_TOTAL
             && off <= subtotal
             && self.total == subtotal - off + u64::from(self.delivery_price)
     }
