@@ -1,6 +1,6 @@
 // Start in the browser. The HTML is already on screen; this file makes it work.
 import { createApp, createSSRApp, nextTick } from "vue";
-import { createWebHistory } from "vue-router";
+import { createWebHistory, type RouteLocationNormalized } from "vue-router";
 import App from "./App.vue";
 import { makeRouter } from "./router";
 import { headOf, setHead } from "./shop/head";
@@ -35,28 +35,36 @@ if (first) setPage(first.path, first.data);
 const trim = (path: string) => path.replace(/\/$/, "") || "/";
 let started = false;
 let finish: (() => void) | undefined;
+/** Where the visitor wants to go now. An older page can still load; it must change nothing any more. */
+let latest: RouteLocationNormalized | undefined;
+router.beforeEach((to) => { latest = to; });
 
 router.beforeResolve(async (to, from) => {
   // The data is in the HTML. The host sends the 404 page for every address that it does not know.
   if (!started && first && (trim(to.path) === first.path || (first.path === "/404" && to.name === "nowhere"))) return true;
-  const slow = setTimeout(() => { waiting.value = true; }, 120);
+  const slow = setTimeout(() => { if (latest === to) waiting.value = true; }, 120);
   try {
     const data = (await to.meta.load?.(to, tools)) ?? null;
+    if (latest !== to) return false;
     if (started && to.path !== from.path && "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       await new Promise<void>((ready) => {
-        document.startViewTransition(() => { ready(); return new Promise<void>((done) => { finish = done; }); });
+        const change = document.startViewTransition(() => { ready(); return new Promise<void>((done) => { finish = done; }); });
+        // The browser skips a transition when the next one starts. That is fine.
+        change.ready.catch(() => undefined);
       });
+      if (latest !== to) return false;
     }
     setPage(trim(to.path), data);
     return true;
   } catch (error) {
+    if (latest !== to) return false;
     if (error instanceof NotFound) return { name: "nowhere", params: { rest: to.path.slice(1).split("/") }, query: to.query, hash: to.hash, replace: true };
     if (started) { say((error as Error).message, undefined, "bad"); return false; }
     broken.value = (error as Error).message;
     return false;
   } finally {
     clearTimeout(slow);
-    waiting.value = false;
+    if (latest === to) waiting.value = false;
   }
 });
 
@@ -69,12 +77,20 @@ router.afterEach(async (to, from, failure) => {
   finish = undefined;
   // Tell people with a screen reader that the page changed, and start the keyboard at its top.
   if (started && to.path !== from.path && !to.hash) document.getElementById("main")?.focus({ preventScroll: true });
+  if (started && to.meta.shop) engine().catch(noEngine);
 });
+
+/** Pages that show the visitor's own things are empty without the engine, so they say what is wrong. The others go on. */
+function noEngine(error: unknown) {
+  if (router.currentRoute.value.meta.shop) broken.value = (error as Error).message;
+  else if (!broken.value) say((error as Error).message, undefined, "bad");
+}
 
 // A part of the site that does not load any more: there is a newer version. Open the page anew.
 router.onError((_error, to) => { if (started) location.assign(to.fullPath); });
 
-await router.isReady().catch(() => undefined);
+await router.isReady().catch(() => { broken.value ||= "A part of it is missing. Check your connection and try again."; });
+if (broken.value) document.getElementById("app")!.replaceChildren();
 app.mount("#app");
 document.documentElement.classList.remove("asks");
 started = true;
@@ -87,6 +103,6 @@ const soon = "requestIdleCallback" in window ? (f: () => void) => requestIdleCal
 soon(() => void engine().then(
   // The cart page shows what changed since the last visit in its own place.
   () => { if (location.pathname !== "/cart") for (const text of news.value.slice(0, 2)) say(text); },
-  (error: unknown) => { if (!broken.value) say((error as Error).message, undefined, "bad"); },
+  noEngine,
 ));
 if ("modelContext" in document) soon(() => void import("./shop/assistant").then((a) => a.offerTools()));

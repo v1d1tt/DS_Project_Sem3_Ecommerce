@@ -11,8 +11,9 @@ const fake = vi.hoisted(() => {
   return {
     log,
     reset() { list = []; log.length = 0; },
+    broken: false,
     client: {
-      shop: async () => view(),
+      shop: async () => { if (fake.broken) throw new Error("The store did not load completely."); return view(); },
       load: async (text: string) => { log.push(`load ${text}`); list = JSON.parse(text || "[]") as string[]; return view(); },
       apply: async (event: { sku: string }) => {
         log.push(`apply ${event.sku}`);
@@ -39,6 +40,7 @@ class Channel {
   constructor() { channels.push(this); }
   addEventListener(_type: string, listener: (event: { data: unknown }) => void) { this.heard.push(listener); }
   postMessage(data: unknown) { this.sent.push(data); }
+  close() { this.heard = []; }
   /** A message from another tab. */
   receive(data: unknown) { for (const listener of this.heard) listener({ data }); }
 }
@@ -56,11 +58,12 @@ beforeEach(async () => {
   disk.closed = false;
   channels.length = 0;
   fake.reset();
+  fake.broken = false;
   let last: Promise<unknown> = Promise.resolve();
   const request = (_name: string, work: () => Promise<unknown>) => { const run = last.then(work); last = run.catch(() => undefined); return run; };
   Object.defineProperty(navigator, "locks", { configurable: true, value: { request } });
   vi.stubGlobal("BroadcastChannel", Channel);
-  vi.stubGlobal("earlyEngine", {});
+  vi.stubGlobal("earlyEngine", { terminate: () => undefined });
   vi.resetModules();
   store = await import("./store");
 });
@@ -72,6 +75,15 @@ describe("the shop state", () => {
     expect(one).toBe(two);
     expect(fake.log).toEqual(['load ["a"]']);
     expect(list()).toEqual(["a"]);
+  });
+  it("starts a new engine after a start that failed", async () => {
+    const workers: unknown[] = [];
+    vi.stubGlobal("Worker", class { constructor() { workers.push(this); } });
+    fake.broken = true;
+    await expect(store.engine()).rejects.toThrow("The store did not load completely.");
+    fake.broken = false;
+    await store.engine();
+    expect([workers.length, channels[0]!.heard.length, list()]).toEqual([1, 0, []]);
   });
   it("saves one change before it starts the next", async () => {
     await Promise.all([store.apply(add("a")), store.apply(add("b"))]);

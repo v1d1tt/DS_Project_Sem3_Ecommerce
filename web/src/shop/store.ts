@@ -24,19 +24,31 @@ let rev = "";
 let readable = true;
 let channel: BroadcastChannel | undefined;
 
-/** Starts the engine once. Every later call gets the same one. */
+/** Starts the engine once. Every later call gets the same one. After a start that failed, the next call tries again. */
 export function engine(): Promise<Engine> {
-  return (started ??= (async () => {
-    // See web/public/early.js.
-    const early = (window as { earlyEngine?: Worker }).earlyEngine;
-    const client = createClient((early ?? new Worker(new URL("../engine/worker.ts", import.meta.url), { type: "module" })) as unknown as Port);
+  return (started ??= start());
+}
+
+async function start(): Promise<Engine> {
+  // See web/public/early.js.
+  const page = window as { earlyEngine?: Worker };
+  const worker = page.earlyEngine ?? new Worker(new URL("../engine/worker.ts", import.meta.url), { type: "module" });
+  page.earlyEngine = undefined;
+  try {
+    const client = createClient(worker as unknown as Port);
     channel = "BroadcastChannel" in window ? new BroadcastChannel(KEY) : undefined;
-    channel?.addEventListener("message", () => void alone(() => refresh(client)));
+    // Without an answer this tab keeps what it shows. The next change reads the saved state again.
+    channel?.addEventListener("message", () => void alone(() => refresh(client)).catch(() => undefined));
     await alone(() => refresh(client));
     shop.value ??= await client.shop();
     news.value = shop.value.notices;
     return client;
-  })());
+  } catch (error) {
+    worker.terminate();
+    channel?.close();
+    started = undefined;
+    throw error;
+  }
 }
 
 /** One change at a time, over all tabs. */
@@ -80,7 +92,7 @@ export async function apply(event: Event): Promise<Shop> {
 /** Forgets everything the browser holds about this visitor. */
 export async function forgetAll() {
   const { clear } = await import("idb-keyval");
-  await clear();
+  await alone(clear);
   localStorage.clear();
   channel?.postMessage("forget");
   location.assign("/");
