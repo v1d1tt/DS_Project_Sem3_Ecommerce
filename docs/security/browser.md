@@ -61,7 +61,7 @@ The store sets no cookie. On `/account` the visitor can download all of it as `y
 - The npm packages have exact versions in `package.json`, and `package-lock.json` is in git. The host installs with `npm ci`.
 - `Cargo.lock` holds the exact version of each Rust package. `rust-toolchain.toml` holds the version of Rust.
 - `scripts/engine/install.sh` downloads wasm-bindgen 0.2.130 and checks its SHA-256. It knows two systems: Linux x86_64 and macOS on Apple silicon.
-- CI reads the repository only. Each action is pinned to a commit. It runs `npm audit` and `cargo audit`.
+- CI reads the repository only. Each action is pinned to a commit. The checkout keeps no token on the disk. It runs `npm audit` and `cargo audit`.
 - Dependabot asks for updates each week. Small npm and Rust updates merge when CI passes. Large ones and updates of actions wait for the owner.
 - The built engine is in git ([decision 0010](../adr/0010-prebuilt-engine.md)).
 

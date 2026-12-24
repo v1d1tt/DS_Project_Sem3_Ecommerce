@@ -50,6 +50,9 @@ Catalogue in the editor. `.vscode/settings.json` connects the JSON schema to the
 
 - 258 lines of types were written by hand twice, in Rust and in TypeScript. They are now generated.
 - A script hid a certificate error with a bare `except` that returned nothing. The error was silent.
+- A comma too many in `catalog/store.json` stopped the dev server, because the error came from a timer. `buildCatalog` now gives it back as a problem.
+- `npm run new:product` read the photo after the last question. A wrong photo cost all answers and left a copy behind. It now checks the photo at once, and a stop clears all that it made.
+- The Rust job took 131 s. Cargo runs one build at a time in one folder, so checks and the engine build are now two jobs with a cache each. The old cache also took the one before it along, and grew from 136 to 417 MB.
 
 ## Interview questions
 
