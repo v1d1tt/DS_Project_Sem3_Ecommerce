@@ -41,8 +41,8 @@ const print = () => window.print();
 
 <template>
   <div>
-    <PageHead v-if="!shop" :rod="5" :title="title" low />
-    <PageHead v-else-if="!order" :rod="2" title="We do not find this order" :line="`This browser has no order ${String(route.params.number)}. Orders stay in the browser that placed them.`">
+    <PageHead v-if="!shop" :title="title" low />
+    <PageHead v-else-if="!order" stairs title="We do not find this order" :line="`This browser has no order ${String(route.params.number)}. Orders stay in the browser that placed them.`">
       <p class="start"><RouterLink class="btn" to="/orders">See my orders</RouterLink></p>
     </PageHead>
     <template v-else>

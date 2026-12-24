@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Up to four products side by side: drawn at one scale, then every fact in one table.
 import { computed, reactive, ref, watch } from "vue";
+import CardRow from "../parts/CardRow.vue";
 import Icon from "../parts/Icon.vue";
 import PageHead from "../parts/PageHead.vue";
 import Photo from "../parts/Photo.vue";
@@ -9,11 +10,11 @@ import Stars from "../parts/Stars.vue";
 import type { Card } from "../engine/types";
 import { deliveryOf } from "../product/facts";
 import { useBox } from "../product/useBox";
-import { classOf } from "../shop/catalogue";
-import { length, money, plural, rich, weight } from "../shop/format";
+import { classOf, department, type StandingRow } from "../shop/catalogue";
+import { length, longest, money, plural, rich, weight } from "../shop/format";
 import { loadDetail, type ProductDetail } from "../shop/product";
 import { act, say } from "../shop/say";
-import { placed, scaleFor } from "../shop/shelf";
+import { floor, placed, scaleFor } from "../shop/shelf";
 import { shop } from "../shop/store";
 
 const cards = computed(() => shop.value?.compare ?? []);
@@ -53,6 +54,14 @@ const rows = computed<Row[]>(() => {
   ];
 });
 const differs = (r: Row) => new Set(r.cells).size > 1;
+/** The head has the colour of the largest product. Without products it is white, and some furniture shows what the page does. */
+const rod = computed(() => (cards.value.length ? Math.max(...cards.value.map((c) => c.size_class)) : undefined));
+/** What the shopper looked at and can still add. */
+const recent = computed(() => shop.value?.recent.filter((r) => !cards.value.some((c) => c.item === r.item)) ?? []);
+const example = department("furniture")!.row;
+/** Two of them, large enough for a phone. */
+const [first, second] = example.items.slice(1, 3) as [StandingRow["items"][number], StandingRow["items"][number]];
+const examplePair: StandingRow = { w: second.x + second.w - first.x, h: example.h, items: [first, second].map((i) => ({ ...i, x: i.x - first.x })) };
 const only = ref(false);
 const shown = computed(() => (only.value ? rows.value.filter(differs) : rows.value));
 /** The longest value of the three sides, so that all rods share one scale. */
@@ -62,10 +71,10 @@ const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `$
 
 <template>
   <div>
-    <PageHead v-if="shop && cards.length < 2" :rod="9" :title="cards.length ? 'Pick one more' : 'Nothing to compare yet'" :line="cards.length ? `${cards[0]!.name} waits for company. Press Compare on a second product.` : 'Press Compare on two to four products, and they stand side by side here at one scale.'">
+    <PageHead v-if="shop && cards.length < 2" :rod="rod" :title="cards.length ? 'Pick one more' : 'Nothing to compare yet'" :line="cards.length ? `${cards[0]!.name} waits for company. Press Compare on a second product.` : 'Choose two to four products and press Compare on each. Here you see them at one scale, with their sizes, prices and materials side by side.'" :row="cards.length ? floor(things, 1, 1) : example" :pair="cards.length ? undefined : examplePair">
       <p class="start"><RouterLink class="btn" :to="cards.length ? `/d/${cards[0]!.department}/${cards[0]!.category}` : '/search'">{{ cards.length ? "Find a second one" : "Browse all products" }}</RouterLink></p>
     </PageHead>
-    <PageHead v-else :rod="9" title="Compare" low :line="`${plural(cards.length, 'product')} at one scale.`" />
+    <PageHead v-else :rod="rod" title="Compare" low :line="cards.length ? `${plural(cards.length, 'product')} at one scale. The longest side is ${length(Math.max(...cards.map((c) => longest(c.size))))}.` : undefined" />
 
     <div ref="table" class="wrap">
       <template v-if="cards.length > 1">
@@ -99,12 +108,14 @@ const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `$
         </div>
         <p class="end"><button type="button" class="btn line" @click="act({ type: 'no-compare' }, 'The comparison is empty.')">Clear the comparison</button></p>
       </template>
+      <CardRow v-else-if="recent.length" class="recent" title="You looked at" :cards="recent" />
     </div>
   </div>
 </template>
 
 <style scoped>
 .start { margin-top: 1.25rem; }
+.recent { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .only { display: inline-flex; align-items: center; gap: 0.625rem; margin-top: 1.75rem; font-weight: 650; min-height: var(--tap); }
 .only input { width: 1.25rem; height: 1.25rem; }
 .scroll { overflow-x: auto; margin-inline: calc(var(--side) * -1); padding-inline: var(--side); }

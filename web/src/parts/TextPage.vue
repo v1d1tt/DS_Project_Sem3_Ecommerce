@@ -1,13 +1,13 @@
 <script setup lang="ts">
-// A page to read: a coloured head, a list of its parts, and the text.
+// A page to read: a head, white without products, a list of its parts, and the text.
 import PageHead from "./PageHead.vue";
 import type { StandingRow } from "../shop/catalogue";
-defineProps<{ rod: number; title: string; line?: string; parts?: { id: string; name: string }[]; row?: StandingRow; pair?: StandingRow }>();
+defineProps<{ rod?: number; title: string; line?: string; parts?: { id: string; name: string }[]; row?: StandingRow; pair?: StandingRow }>();
 </script>
 
 <template>
   <div>
-    <PageHead :rod="rod" :title="title" :line="line" low :row="row" :pair="pair" />
+    <PageHead :rod="rod" :title="title" :line="line" low :row="row" :pair="pair" :stairs="!row" />
     <div class="wrap page" :class="{ alone: !parts }">
       <nav v-if="parts" aria-label="On this page"><ul><li v-for="p in parts" :key="p.id"><a :href="`#${p.id}`">{{ p.name }}</a></li></ul></nav>
       <article><slot /></article>

@@ -10,7 +10,7 @@ const KEPT = [
 </script>
 
 <template>
-  <TextPage :rod="3" title="Privacy" line="What you do here stays in your browser. We get nothing.">
+  <TextPage title="Privacy" line="What you do here stays in your browser. We get nothing.">
     <section class="prose">
       <h2>What your browser keeps</h2>
       <div class="table full">

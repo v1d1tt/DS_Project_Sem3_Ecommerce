@@ -2,6 +2,7 @@ import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it } from "vitest";
 import { nextTick } from "vue";
 import { units } from "../shop/prefs";
+import PageHead from "./PageHead.vue";
 import Price from "./Price.vue";
 import Qty from "./Qty.vue";
 import Rich from "./Rich.vue";
@@ -42,6 +43,12 @@ describe("the price", () => {
     expect([part.get("s").text(), part.text().replace(/\s+/g, " ")]).toEqual(["$25.00", "$19.00, was $25.00, Save $6"]);
   });
   it("keeps the cents of a saving that is not whole", () => expect(price({ price: 1950, was: 2500 })).toContain("Save $5.50"));
+});
+
+describe("the head of a page", () => {
+  const head = (props: { rod?: number; stairs?: boolean }) => { const part = mount(PageHead, { props: { title: "Help", ...props } }); return [part.classes().join(" "), part.find(".stairs").exists()]; };
+  it("has a colour only for a size", () => expect([head({ rod: 3 }), head({}), head({ stairs: true })]).toEqual([["head rod-3", false], ["head bare", false], ["head bare", true]]));
+  it("turns its buttons light on the ink of 75 to 100 cm", () => expect(head({ rod: 7 })[0]).toBe("head rod-7 on-dark"));
 });
 
 describe("the stars", () => {

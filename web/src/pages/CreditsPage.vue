@@ -2,11 +2,11 @@
 // Who made the things that this site stands on. The licence of the photos asks for this page.
 import TextPage from "../parts/TextPage.vue";
 import { departments, store } from "../shop/catalogue";
-const row = departments.find((d) => d.id === "decor")!.row;
+const decor = departments.find((d) => d.id === "decor")!;
 </script>
 
 <template>
-  <TextPage :rod="8" title="Credits" line="Who made the photos, the 3D models, the letters and the tools." :row="row">
+  <TextPage :rod="decor.rod" title="Credits" line="Who made the photos, the 3D models, the letters and the tools." :row="decor.row">
     <section class="prose">
       <h2>Photos, 3D models and measures</h2>
       <p>The product photos, the 3D models and the measures come from the <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a> data set. Its licence is <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0</a>.</p>

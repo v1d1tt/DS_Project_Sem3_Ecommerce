@@ -1,13 +1,14 @@
 <script setup lang="ts">
-// The coloured head of a page. The colour is the size class of what stands in it.
+// The head of a page. Its colour is the size class of the largest thing in it. A page without things has a white head.
+import Stairs from "./Stairs.vue";
 import Standing from "./Standing.vue";
 import type { StandingRow } from "../shop/catalogue";
 
-defineProps<{ rod: number; title: string; line?: string; low?: boolean; /** Things at one scale, and a shorter row for phones. */ row?: StandingRow; pair?: StandingRow }>();
+defineProps<{ rod?: number; title: string; line?: string; low?: boolean; /** Things at one scale, and a shorter row for phones. */ row?: StandingRow; pair?: StandingRow; /** The ten rods of the store, for a white head. */ stairs?: boolean }>();
 </script>
 
 <template>
-  <header class="head" :class="[`rod-${rod}`, { low }]">
+  <header class="head" :class="[rod ? `rod-${rod}` : 'bare', { low, 'on-dark': rod === 7 }]">
     <div class="wrap">
       <div class="text">
         <slot name="before" />
@@ -16,6 +17,7 @@ defineProps<{ rod: number; title: string; line?: string; low?: boolean; /** Thin
         <slot />
       </div>
       <Standing v-if="row?.items.length" data-asks class="goods" :class="{ all: pair?.items.length }" :row="row" />
+      <Stairs v-else-if="stairs" class="goods" />
       <Standing v-if="pair?.items.length" data-asks class="goods pair" :row="pair" />
     </div>
   </header>
@@ -23,6 +25,7 @@ defineProps<{ rod: number; title: string; line?: string; low?: boolean; /** Thin
 
 <style scoped>
 .head { background: var(--rod); color: var(--on); }
+.bare { background: var(--ground); color: var(--ink); border-bottom: 2px solid var(--ink); }
 .wrap { display: flex; justify-content: space-between; gap: 2rem; min-height: clamp(11rem, 19vw, 17.5rem); }
 .low .wrap { min-height: clamp(8.5rem, 13vw, 12rem); }
 .text { align-self: center; padding-block: 1.25rem; min-width: 0; }

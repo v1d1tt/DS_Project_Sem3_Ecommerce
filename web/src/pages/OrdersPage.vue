@@ -6,6 +6,7 @@ import StepRod from "../orders/StepRod.vue";
 import { useAgain } from "../orders/again";
 import { isOpen, sentenceOf } from "../orders/steps";
 import PageHead from "../parts/PageHead.vue";
+import CardRow from "../parts/CardRow.vue";
 import Standing from "../parts/Standing.vue";
 import { dateText, money, plural } from "../shop/format";
 import { shop } from "../shop/store";
@@ -15,15 +16,16 @@ const line = computed(() => {
   const open = orders.value.filter(isOpen).length;
   return open ? `${plural(open, "order")} on the way to you.` : "Everything is delivered or closed.";
 });
+const lines = computed(() => orders.value.flatMap((o) => o.lines));
 const again = useAgain();
 </script>
 
 <template>
   <div>
-    <PageHead v-if="shop && !orders.length" :rod="9" title="No orders yet" line="After your first order you can track it here, cancel it, send it back or buy it again.">
+    <PageHead v-if="shop && !orders.length" stairs title="No orders yet" line="Your orders show here. You can track them, cancel them, send things back and buy them again.">
       <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink></p>
     </PageHead>
-    <PageHead v-else :rod="9" title="Your orders" low :line="shop ? line : undefined" />
+    <PageHead v-else :rod="lines.length ? largest(lines) : undefined" title="Your orders" low :line="shop ? line : undefined" :row="lines.length ? standing(lines) : undefined" :pair="lines.length ? standing(lines, 2, 1.7) : undefined" />
     <div class="wrap">
       <ul v-if="orders.length" class="orders">
         <li v-for="o in orders" :key="o.number">
@@ -41,12 +43,14 @@ const again = useAgain();
         </li>
       </ul>
       <div v-else-if="!shop" aria-busy="true" class="blank"></div>
+      <CardRow v-else-if="shop.recent.length" class="recent" title="You looked at" :cards="shop.recent" />
     </div>
   </div>
 </template>
 
 <style scoped>
 .start { margin-top: 1.25rem; }
+.recent { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .orders { margin-top: 1rem; }
 .orders li { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 9rem; gap: 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
 .pic { height: 8.5rem; padding: 0.75rem 0.75rem 0; background: var(--wash); border-radius: var(--r); }

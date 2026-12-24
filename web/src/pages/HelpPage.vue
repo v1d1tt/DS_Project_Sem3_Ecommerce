@@ -16,7 +16,7 @@ const half = (n: number) => `${Math.floor(n)}${n % 1 ? "½" : ""}`;
 </script>
 
 <template>
-  <TextPage :rod="2" title="Help" line="Short answers. The numbers are the same as in the cart." :parts="PARTS">
+  <TextPage title="Help" line="Short answers. The numbers are the same as in the cart." :parts="PARTS">
     <section id="delivery" class="prose">
       <h2>Delivery</h2>
       <p>The cart shows the ways that are possible and the days for each one. Days are working days, Monday to Friday.</p>

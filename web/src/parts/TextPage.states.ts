@@ -8,5 +8,5 @@ const text = () => ["Delivery", "Returns"].map((name) => h("section", { class: "
 
 export default states(TextPage, "A page to read: a head, a list of its parts and the text.", {
   "with a list of parts": { rod: d.rod, title: "Help", line: "Delivery, returns and answers.", parts: [{ id: "delivery", name: "Delivery" }, { id: "returns", name: "Returns" }], row: d.row, $slot: text, $ground: "bench-bleed" },
-  "text only": { rod: 7, title: "Terms", $slot: text, $ground: "bench-bleed" },
+  "text only": { title: "Terms", $slot: text, $ground: "bench-bleed" },
 });

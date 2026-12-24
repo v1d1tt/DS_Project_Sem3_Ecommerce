@@ -4,7 +4,7 @@ import { store } from "../shop/catalogue";
 </script>
 
 <template>
-  <TextPage :rod="7" title="Terms" :line="`${store.name} is a demonstration. It looks like a store, but it sells nothing.`">
+  <TextPage title="Terms" :line="`${store.name} is a demonstration. It looks like a store, but it sells nothing.`">
     <section class="prose">
       <h2>What this is</h2>
       <p>{{ store.name }} is a software project that shows how a store can work when every product has its true size. You can search, fill a cart, place an order and follow it. All of that happens in your browser.</p>

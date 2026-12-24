@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import Logo from "./Logo.vue";
+import Stairs from "./Stairs.vue";
 import { departments, store } from "../shop/catalogue";
-const stairs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 </script>
 
 <template>
   <footer class="no-print">
-    <div class="stairs" aria-hidden="true"><span v-for="n in stairs" :key="n" :class="[`rod-${n}`, `len-${n}`]"></span></div>
+    <Stairs class="stairs" />
     <div class="ground on-dark">
       <div class="wrap cols">
         <div class="about">
@@ -46,8 +46,6 @@ const stairs = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 <style scoped>
 footer { margin-top: auto; padding-top: 5rem; }
-.stairs { display: grid; grid-template-columns: repeat(10, 1fr); align-items: end; height: 7.5rem; }
-.stairs span { height: calc(var(--len) * 10%); background: var(--rod); }
 .ground { background: var(--ink); color: #fff; }
 .cols { display: grid; grid-template-columns: 1.5fr 1.3fr 1fr 1fr; gap: 2.5rem; padding-block: 3.5rem 2.5rem; }
 .about { display: grid; gap: 1.25rem; align-content: start; max-width: 24rem; }
@@ -59,5 +57,5 @@ nav:first-of-type ul { columns: 2; column-gap: 1.5rem; }
 .last { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.25rem 2rem; font-size: var(--t-2); color: #cdc9d4; }
 .last p a { text-decoration: underline; }
 .last ul { display: flex; gap: 1.5rem; }
-@media (max-width: 60rem) { .cols { grid-template-columns: 1fr 1fr; } .about, nav:first-of-type { grid-column: 1 / -1; } .stairs { height: 4.5rem; } footer { padding-top: 3.5rem; } }
+@media (max-width: 60rem) { .cols { grid-template-columns: 1fr 1fr; } .about, nav:first-of-type { grid-column: 1 / -1; } footer .stairs { height: 4.5rem; } footer { padding-top: 3.5rem; } }
 </style>

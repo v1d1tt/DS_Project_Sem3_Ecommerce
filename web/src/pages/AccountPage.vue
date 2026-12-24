@@ -38,7 +38,7 @@ const ask = ref<InstanceType<typeof Ask>>();
 </script>
 
 <template>
-  <TextPage :rod="4" title="Account" line="No password needed. Everything about you stays in this browser." :parts="PARTS">
+  <TextPage title="Account" line="No password needed. Everything about you stays in this browser." :parts="PARTS">
     <section id="lists" class="prose">
       <h2>Orders and lists</h2>
       <ul class="lists">
