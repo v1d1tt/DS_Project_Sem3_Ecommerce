@@ -102,3 +102,4 @@ Before the first browser test, run `npx playwright install chromium`. When a cha
 | 'Rust is missing' | Install it from https://rustup.rs. Only changes in the engine need it |
 | Port 5173 is in use | The dev server takes the next port. Read the address in the terminal |
 | Port 4173 is in use | Stop the other program, or run `npx vite preview --port 4180` |
+| A unit test fails, but the code is right | Empty the cache of the test tool: `npx vitest --clearCache` |
