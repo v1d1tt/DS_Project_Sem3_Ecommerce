@@ -46,7 +46,8 @@
         {
           "file": "red-1",
           "kind": "main",
-          "source": "da/daee5bc3.jpg"
+          "source": "da/daee5bc3.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "red-2",
@@ -78,7 +79,8 @@
         {
           "file": "tan-1",
           "kind": "main",
-          "source": "b8/b86e4520.jpg"
+          "source": "b8/b86e4520.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "tan-2",

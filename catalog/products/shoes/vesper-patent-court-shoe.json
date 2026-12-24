@@ -62,7 +62,8 @@
         {
           "file": "lipstick-red-1",
           "kind": "main",
-          "source": "e8/e88903c5.jpg"
+          "source": "e8/e88903c5.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "lipstick-red-2",

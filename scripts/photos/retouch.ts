@@ -13,6 +13,8 @@ export interface Mark {
   along?: [number, number];
   /** Paints only what differs this much from the colour of the shape, such as the letters on leather. */
   ink?: number;
+  /** Fills the shape with white. For a reflection on the white ground. */
+  white?: boolean;
 }
 
 export interface Pixels {
@@ -50,11 +52,15 @@ function letters(hole: number[], { data, width }: Pixels, ink: number): number[]
 }
 
 /** Changes RGB pixels in place. */
-export function paintOver(image: Pixels, { area, from, along, ink }: Mark): void {
+export function paintOver(image: Pixels, { area, from, along, ink, white }: Mark): void {
   const { data, width } = image;
   const old = Uint8Array.from(data);
   const shape = inside(area, image);
   const hole = ink ? letters(shape, image, ink) : shape;
+  if (white) {
+    for (const at of hole) data.fill(255, at * 3, at * 3 + 3);
+    return;
+  }
   const holed = new Set(hole);
   for (let c = 0; c < 3; c++) {
     if (along) {

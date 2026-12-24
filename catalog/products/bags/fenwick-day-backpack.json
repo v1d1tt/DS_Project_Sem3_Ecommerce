@@ -46,7 +46,7 @@
           "file": "sky-1",
           "kind": "main",
           "source": "fe/fe51de3b.jpg",
-          "cut": "fine"
+          "cut": "fine-floor"
         },
         {
           "file": "sky-2",
@@ -78,7 +78,8 @@
         {
           "file": "royal-blue-1",
           "kind": "main",
-          "source": "ff/ffb17a47.jpg"
+          "source": "ff/ffb17a47.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "royal-blue-2",

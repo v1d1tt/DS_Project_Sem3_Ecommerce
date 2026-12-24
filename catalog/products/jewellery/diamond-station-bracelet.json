@@ -53,7 +53,8 @@
         {
           "file": "platinum-1",
           "kind": "main",
-          "source": "d5/d587795f.jpg"
+          "source": "d5/d587795f.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "platinum-2",

@@ -45,7 +45,8 @@
         {
           "file": "navy-and-fuchsia-1",
           "kind": "main",
-          "source": "92/9279780a.jpg"
+          "source": "92/9279780a.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "navy-and-fuchsia-2",
@@ -83,7 +84,8 @@
         {
           "file": "black-and-blue-1",
           "kind": "main",
-          "source": "9f/9fbec3bb.jpg"
+          "source": "9f/9fbec3bb.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "black-and-blue-2",

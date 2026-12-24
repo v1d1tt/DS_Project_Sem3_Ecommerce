@@ -17,6 +17,9 @@ fine    Like object, with a second model. Slower. Better for pale shoes and for 
         straps with open space between them.
 outline No model: everything inside the outline is product. For flat things that fill
         their outline, such as rugs, paintings and folded sheets.
+
+A mode that ends in -floor ends at the lowest point of the object in each column. For a photo
+with a reflection under the product.
 """
 
 import json
@@ -49,6 +52,7 @@ def cut(path: str, mode: str) -> tuple[Image.Image, list[float]]:
     rgb = np.asarray(image).astype(np.float32)
     # How far each pixel is from white. Four levels of JPEG noise are ignored.
     ink = np.clip((251 - rgb.min(axis=2)) / 247, 0, 1)
+    mode, floor = mode.removesuffix("-floor"), mode.endswith("-floor")
     if mode == "glass":
         alpha = ink
         solid = ink > 0.06
@@ -66,6 +70,10 @@ def cut(path: str, mode: str) -> tuple[Image.Image, list[float]]:
         mask = np.where(near, mask, 0)
         alpha = np.maximum(mask, ink)
         solid = mask > 0.5
+        if floor and solid.any():
+            last = len(solid) - 1 - np.argmax(solid[::-1], axis=0)
+            last = np.where(solid.any(axis=0), last, last[solid.any(axis=0)].max())
+            alpha = np.where(np.arange(len(solid))[:, None] <= last + 1, alpha, 0)
         labels, count = ndimage.label(alpha > 0.02)
         if count > 1:  # drop specks that touch nothing
             area = ndimage.sum(alpha > 0.02, labels, range(1, count + 1))

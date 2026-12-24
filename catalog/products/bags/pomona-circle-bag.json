@@ -46,7 +46,8 @@
         {
           "file": "tangerine-1",
           "kind": "main",
-          "source": "5a/5a9fc0a2.jpg"
+          "source": "5a/5a9fc0a2.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "tangerine-2",
@@ -78,7 +79,8 @@
         {
           "file": "poppy-red-1",
           "kind": "main",
-          "source": "f7/f7211441.jpg"
+          "source": "f7/f7211441.jpg",
+          "cut": "fine-floor"
         },
         {
           "file": "poppy-red-2",
@@ -98,7 +100,8 @@
         {
           "file": "black-1",
           "kind": "main",
-          "source": "f0/f0f8c3d7.jpg"
+          "source": "f0/f0f8c3d7.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "black-2",

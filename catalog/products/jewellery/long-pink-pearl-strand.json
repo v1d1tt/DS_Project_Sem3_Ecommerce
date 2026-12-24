@@ -54,7 +54,8 @@
         {
           "file": "blush-1",
           "kind": "main",
-          "source": "e8/e82b0fe1.jpg"
+          "source": "e8/e82b0fe1.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "blush-2",

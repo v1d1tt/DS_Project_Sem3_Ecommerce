@@ -7,7 +7,7 @@ export interface ProductPhoto {
   note?: string;
   source?: string;
   /** How scripts/photos/cutout.py cuts a main photo. Most photos need no value. */
-  cut?: "object" | "solid" | "whole" | "glass" | "outline" | "fine";
+  cut?: "object" | "solid" | "whole" | "glass" | "outline" | "fine" | "object-floor" | "whole-floor" | "fine-floor";
 }
 
 export interface ProductColour {

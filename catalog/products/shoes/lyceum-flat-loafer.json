@@ -58,7 +58,8 @@
         {
           "file": "burgundy-1",
           "kind": "main",
-          "source": "59/59725a99.jpg"
+          "source": "59/59725a99.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "burgundy-2",

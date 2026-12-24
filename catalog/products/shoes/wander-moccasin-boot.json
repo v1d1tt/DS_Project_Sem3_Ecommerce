@@ -62,7 +62,7 @@
           "file": "coral-brick-1",
           "kind": "main",
           "source": "1c/1cd72a7a.jpg",
-          "cut": "fine"
+          "cut": "fine-floor"
         },
         {
           "file": "coral-brick-2",
@@ -124,7 +124,7 @@
           "file": "black-1",
           "kind": "main",
           "source": "b1/b1214488.jpg",
-          "cut": "fine"
+          "cut": "fine-floor"
         },
         {
           "file": "black-2",

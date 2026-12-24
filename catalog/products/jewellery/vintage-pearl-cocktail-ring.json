@@ -48,7 +48,8 @@
         {
           "file": "white-pearl-1",
           "kind": "main",
-          "source": "7f/7f909365.jpg"
+          "source": "7f/7f909365.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "white-pearl-2",

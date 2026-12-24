@@ -48,7 +48,8 @@
         {
           "file": "black-1",
           "kind": "main",
-          "source": "e2/e26e12be.jpg"
+          "source": "e2/e26e12be.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "black-2",

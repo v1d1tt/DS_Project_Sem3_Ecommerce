@@ -54,7 +54,8 @@
         {
           "file": "silver-and-blue-1",
           "kind": "main",
-          "source": "d5/d5f1325e.jpg"
+          "source": "d5/d5f1325e.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "silver-and-blue-2",

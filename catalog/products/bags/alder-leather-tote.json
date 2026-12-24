@@ -47,7 +47,7 @@
           "file": "cognac-1",
           "kind": "main",
           "source": "09/09f16b26.jpg",
-          "cut": "fine"
+          "cut": "fine-floor"
         },
         {
           "file": "cognac-2",
@@ -80,7 +80,7 @@
           "file": "blush-1",
           "kind": "main",
           "source": "85/856bb637.jpg",
-          "cut": "fine"
+          "cut": "fine-floor"
         },
         {
           "file": "blush-2",

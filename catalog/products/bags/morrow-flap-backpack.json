@@ -44,7 +44,8 @@
         {
           "file": "olive-1",
           "kind": "main",
-          "source": "b1/b12f4a00.jpg"
+          "source": "b1/b12f4a00.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "olive-2",
@@ -82,7 +83,8 @@
         {
           "file": "navy-1",
           "kind": "main",
-          "source": "27/27af0ad6.jpg"
+          "source": "27/27af0ad6.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "navy-2",
@@ -102,7 +104,8 @@
         {
           "file": "grey-1",
           "kind": "main",
-          "source": "90/9023810e.jpg"
+          "source": "90/9023810e.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "grey-2",

@@ -45,7 +45,8 @@
         {
           "file": "red-1",
           "kind": "main",
-          "source": "8c/8c28fb30.jpg"
+          "source": "8c/8c28fb30.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "red-2",
@@ -77,7 +78,8 @@
         {
           "file": "sand-1",
           "kind": "main",
-          "source": "93/93c8a64b.jpg"
+          "source": "93/93c8a64b.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "sand-2",
@@ -98,7 +100,7 @@
           "file": "chalk-1",
           "kind": "main",
           "source": "b0/b096af47.jpg",
-          "cut": "fine"
+          "cut": "fine-floor"
         },
         {
           "file": "chalk-2",

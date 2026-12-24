@@ -47,7 +47,8 @@
         {
           "file": "silver-1",
           "kind": "main",
-          "source": "e1/e18319ab.jpg"
+          "source": "e1/e18319ab.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "silver-2",

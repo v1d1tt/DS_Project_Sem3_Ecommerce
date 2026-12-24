@@ -48,7 +48,8 @@
         {
           "file": "cobalt-1",
           "kind": "main",
-          "source": "dc/dc536591.jpg"
+          "source": "dc/dc536591.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "cobalt-2",
@@ -86,7 +87,8 @@
         {
           "file": "caramel-1",
           "kind": "main",
-          "source": "b6/b66a3614.jpg"
+          "source": "b6/b66a3614.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "caramel-2",

@@ -19,6 +19,13 @@ describe("painting over a mark", () => {
     });
   }
 
+  test("white, for a reflection", () => {
+    const image = ramp();
+    paintOver(image, { area: [13, 6, 27, 14], white: true });
+    expect(image.data[(10 * 40 + 20) * 3]).toBe(255);
+    expect(image.data[(2 * 40 + 20) * 3]).toBe(140);
+  });
+
   test("every area in the list is a rectangle or a shape", () => {
     const { about, ...photos } = JSON.parse(readFileSync("catalog/retouch.json", "utf8")) as Record<string, Mark[]>;
     for (const mark of Object.values(photos).flat()) expect(mark.area.length === 4 || (mark.area.length >= 6 && mark.area.length % 2 === 0)).toBe(true);

@@ -62,7 +62,8 @@
         {
           "file": "tan-1",
           "kind": "main",
-          "source": "72/72828a3d.jpg"
+          "source": "72/72828a3d.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "tan-2",
@@ -102,7 +103,8 @@
         {
           "file": "black-1",
           "kind": "main",
-          "source": "c8/c8c37ceb.jpg"
+          "source": "c8/c8c37ceb.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "black-2",

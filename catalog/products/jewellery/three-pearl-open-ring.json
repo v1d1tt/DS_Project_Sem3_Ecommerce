@@ -48,7 +48,8 @@
         {
           "file": "gold-and-white-1",
           "kind": "main",
-          "source": "f9/f99283bd.jpg"
+          "source": "f9/f99283bd.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "gold-and-white-2",

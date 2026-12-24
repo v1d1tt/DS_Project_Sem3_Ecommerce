@@ -59,7 +59,8 @@
         {
           "file": "sunflower-1",
           "kind": "main",
-          "source": "cd/cd475893.jpg"
+          "source": "cd/cd475893.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "sunflower-2",

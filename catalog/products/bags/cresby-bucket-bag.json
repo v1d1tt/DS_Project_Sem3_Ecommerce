@@ -47,7 +47,8 @@
         {
           "file": "tobacco-1",
           "kind": "main",
-          "source": "f7/f785d897.jpg"
+          "source": "f7/f785d897.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "tobacco-2",

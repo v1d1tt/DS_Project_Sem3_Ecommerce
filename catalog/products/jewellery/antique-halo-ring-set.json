@@ -49,7 +49,8 @@
         {
           "file": "rose-gold-1",
           "kind": "main",
-          "source": "71/71460001.jpg"
+          "source": "71/71460001.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "rose-gold-2",
@@ -81,7 +82,8 @@
         {
           "file": "yellow-gold-1",
           "kind": "main",
-          "source": "39/391776ae.jpg"
+          "source": "39/391776ae.jpg",
+          "cut": "object-floor"
         },
         {
           "file": "yellow-gold-2",

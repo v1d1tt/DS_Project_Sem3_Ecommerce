@@ -63,7 +63,10 @@
             "whole",
             "glass",
             "outline",
-            "fine"
+            "fine",
+            "object-floor",
+            "whole-floor",
+            "fine-floor"
           ],
           "description": "How the main photo is cut out. Leave it away: the default fits most photos. See scripts/photos/cutout.py."
         }
