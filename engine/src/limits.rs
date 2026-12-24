@@ -27,12 +27,26 @@ enum Unit {
     Length(f64),
 }
 
-/// "At most" or "at least".
+const FOOT: Unit = Unit::Length(304.8);
+const INCH: Unit = Unit::Length(25.4);
+
+/// "At most", "at least" or "about".
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Side {
     Most,
     Least,
+    Near,
 }
+
+/// "About $50" is a fifth less to a fifth more.
+const NEAR: f64 = 0.2;
+/// After one of these a number is no price: "under 60 pieces".
+const COUNTED: [&str; 37] = [
+    "piece", "pieces", "pc", "pcs", "pack", "packs", "x", "kg", "kilo", "kilos", "g", "gram",
+    "grams", "lb", "lbs", "pound", "pounds", "oz", "l", "litre", "litres", "liter", "liters", "ml",
+    "w", "watt", "watts", "person", "people", "seater", "seats", "steps", "drawers", "shelves",
+    "years", "months", "hours",
+];
 
 #[derive(Debug, Clone, Copy)]
 struct Amount {
@@ -78,41 +92,98 @@ impl Reader<'_> {
         }
     }
 
-    /// "under", "less than", "at least": the side and the next token.
-    fn comparison(&self, i: usize) -> Option<(Side, usize)> {
-        let two = self.word(i + 1);
-        match (self.word(i), two) {
-            ("less" | "cheaper", "than") | ("up", "to") => Some((Side::Most, i + 2)),
-            ("more", "than") | ("at", "least") => Some((Side::Least, i + 2)),
-            ("under" | "below" | "max", _) => Some((Side::Most, i + 1)),
-            ("over" | "above" | "from", _) => Some((Side::Least, i + 1)),
-            _ => None,
+    /// Past a hyphen inside a word: "24-inch-wide".
+    fn dash(&self, i: usize) -> usize {
+        i + usize::from(self.sign(i, '-') && self.glued(i) && self.glued(i + 1))
+    }
+
+    /// Past "of": "width of 80 cm", "budget of $50".
+    fn of(&self, i: usize) -> usize {
+        i + usize::from(self.word(i) == "of")
+    }
+
+    /// "under", "no more than", "at least", "wider than": what the number is, the
+    /// side it names and the next token.
+    fn comparison(&self, i: usize) -> Option<(Side, Option<ReadingKind>, usize)> {
+        use ReadingKind::{Depth, Height, Length, Width};
+        if ["no", "not"].contains(&self.word(i)) {
+            let (side, kind, end) = self.comparison(i + 1)?;
+            let other = match side {
+                Side::Most => Side::Least,
+                Side::Least => Side::Most,
+                Side::Near => return None,
+            };
+            return Some((other, kind, end));
         }
+        let (side, kind, count) = match (self.word(i), self.word(i + 1)) {
+            ("less" | "cheaper" | "smaller", "than") => (Side::Most, None, 2),
+            ("more" | "bigger" | "larger" | "greater", "than") => (Side::Least, None, 2),
+            ("narrower", "than") => (Side::Most, Some(Width), 2),
+            ("wider", "than") => (Side::Least, Some(Width), 2),
+            ("lower", "than") => (Side::Most, Some(Height), 2),
+            ("higher" | "taller", "than") => (Side::Least, Some(Height), 2),
+            ("shallower", "than") => (Side::Most, Some(Depth), 2),
+            ("deeper", "than") => (Side::Least, Some(Depth), 2),
+            ("shorter", "than") => (Side::Most, Some(Length), 2),
+            ("longer", "than") => (Side::Least, Some(Length), 2),
+            ("up", "to") | ("at", "most") => (Side::Most, None, 2),
+            ("at", "least") | ("starting", "at" | "from") => (Side::Least, None, 2),
+            ("under" | "below" | "max" | "maximum" | "within" | "budget", _) => {
+                (Side::Most, None, 1)
+            }
+            ("over" | "above" | "from" | "min" | "minimum", _) => (Side::Least, None, 1),
+            ("about" | "around" | "approximately" | "roughly", _) => (Side::Near, None, 1),
+            _ if self.sign(i, '<') => (Side::Most, None, 1),
+            _ if self.sign(i, '>') => (Side::Least, None, 1),
+            _ => return None,
+        };
+        Some((side, kind, i + count))
+    }
+
+    /// The same behind a number: "$50 or less", "$100+", "80 cm max".
+    fn comparison_after(&self, i: usize) -> Option<(Side, usize)> {
+        let (side, end) = match (self.word(i), self.word(i + 1)) {
+            ("or" | "and", "less" | "under" | "below" | "cheaper" | "smaller") => {
+                (Side::Most, i + 2)
+            }
+            ("or" | "and", "more" | "over" | "above" | "up" | "bigger" | "larger") => {
+                (Side::Least, i + 2)
+            }
+            ("max" | "maximum", _) => (Side::Most, i + 1),
+            ("min" | "minimum", _) => (Side::Least, i + 1),
+            _ if self.sign(i, '+') && self.glued(i) => (Side::Least, i + 1),
+            _ => return None,
+        };
+        // In "$50 max 60 cm high" the word belongs to the next number.
+        let next = self.of(end + usize::from(self.side(end).is_some()));
+        self.amount(next).is_none().then_some((side, end))
     }
 
     /// The unit after a number and the next token.
-    fn unit(&self, i: usize, compared: bool) -> (Option<Unit>, usize) {
-        let unit = match self.word(i) {
-            "dollar" | "dollars" => Unit::Dollar,
-            "mm" => Unit::Length(1.0),
-            "cm" => Unit::Length(10.0),
+    fn unit(&self, i: usize) -> (Option<Unit>, usize) {
+        let at = self.dash(i);
+        let unit = match self.word(at) {
+            "dollar" | "dollars" | "usd" | "buck" | "bucks" => Unit::Dollar,
+            "mm" | "millimetre" | "millimetres" | "millimeter" | "millimeters" => Unit::Length(1.0),
+            "cm" | "centimetre" | "centimetres" | "centimeter" | "centimeters" => {
+                Unit::Length(10.0)
+            }
             "m" | "metre" | "metres" | "meter" | "meters" => Unit::Length(1000.0),
-            "inch" | "inches" => Unit::Length(25.4),
-            "ft" | "foot" | "feet" => Unit::Length(304.8),
-            // "Set of 3 in blue": alone, "in" is not a unit.
-            "in" if compared
-                || self.glued(i)
-                || self.side(i + 1).is_some()
-                || i + 1 == self.tokens.len() =>
+            "inch" | "inches" => INCH,
+            "ft" | "foot" | "feet" => FOOT,
+            // "Set of 3 in blue", "12-in-1": alone, "in" is not a unit.
+            "in" if self.side(self.dash(at + 1)).is_some()
+                || at + 1 == self.tokens.len()
+                || self.glued(at) && !self.glued(at + 1) =>
             {
-                Unit::Length(25.4)
+                INCH
             }
             _ if self.sign(i, '$') && self.glued(i) => Unit::Dollar,
-            _ if self.sign(i, '"') && self.glued(i) && !self.quoted(i) => Unit::Length(25.4),
-            _ if self.sign(i, '\'') && self.glued(i) => Unit::Length(304.8),
+            _ if self.sign(i, '"') && self.glued(i) && !self.quoted(i) => INCH,
+            _ if self.sign(i, '\'') && self.glued(i) => FOOT,
             _ => return (None, i),
         };
-        (Some(unit), i + 1)
+        (Some(unit), at + 1)
     }
 
     /// Does the sign at `i` close a quote that was opened before?
@@ -120,64 +191,139 @@ impl Reader<'_> {
         (0..i).filter(|&k| self.sign(k, '"')).count() % 2 == 1
     }
 
-    fn amount(&self, i: usize, compared: bool) -> Option<(Amount, usize)> {
-        let dollar = self.sign(i, '$');
-        let at = i + usize::from(dollar);
-        let Some(Kind::Number(value)) = self.tokens.get(at).map(|t| &t.kind) else {
-            return None;
-        };
-        let (unit, end) = if dollar {
-            (Some(Unit::Dollar), at + 1)
-        } else {
-            self.unit(at + 1, compared)
-        };
-        Some((
-            Amount {
-                value: *value,
-                unit,
-            },
-            end,
-        ))
+    fn number(&self, i: usize) -> Option<f64> {
+        match self.tokens.get(i)?.kind {
+            Kind::Number(value) => Some(value),
+            _ => None,
+        }
     }
 
-    /// "$20 to $50", "20-50 cm", and with `joined` also "20 and 50".
+    fn amount(&self, i: usize) -> Option<(Amount, usize)> {
+        let dollar = self.sign(i, '$') || self.word(i) == "usd";
+        let at = i + usize::from(dollar);
+        let mut value = self.number(at)?;
+        let (mut unit, mut end) = self.unit(at + 1);
+        if dollar {
+            // "$50 dollars" says it twice.
+            end = if unit == Some(Unit::Dollar) {
+                end
+            } else {
+                at + 1
+            };
+            unit = Some(Unit::Dollar);
+        }
+        // "5 ft 6 in" and 5'6" are one length.
+        if let Some(inches) = self.number(end).filter(|_| unit == Some(FOOT)) {
+            let (small, after) = match self.word(end + 1) {
+                "in" => (Some(INCH), end + 2),
+                _ => self.unit(end + 1),
+            };
+            if small == Some(INCH) || (small.is_none() && self.glued(end)) {
+                value += inches / 12.0;
+                end = after;
+            }
+        }
+        Some((Amount { value, unit }, end))
+    }
+
+    /// The longer side of "160 x 230 cm", or one amount.
+    fn sides(&self, i: usize) -> Option<(Amount, usize)> {
+        let (mut most, mut end) = self.amount(i)?;
+        while ["x", "by"].contains(&self.word(end))
+            && let Some((next, after)) = self.amount(end + 1)
+            && let Some(Unit::Length(mm)) = next.unit.or(most.unit)
+        {
+            let before = match most.unit {
+                Some(Unit::Length(mm)) => most.value * mm,
+                _ => most.value * mm,
+            };
+            most = Amount {
+                value: before.max(next.value * mm),
+                unit: Some(Unit::Length(1.0)),
+            };
+            end = after;
+        }
+        Some((most, end))
+    }
+
+    /// "$20 to $50", "20-50 cm", and with `and` also "20 and 50".
     fn pair(&self, i: usize, and: bool) -> Option<(Amount, Amount, usize)> {
-        let (a, next) = self.amount(i, false)?;
+        let (a, next) = self.amount(i)?;
         let joined =
             self.sign(next, '-') || self.word(next) == "to" || (and && self.word(next) == "and");
-        let (b, end) = self.amount(next + 1, false).filter(|_| joined)?;
+        let (b, end) = self.amount(next + 1).filter(|_| joined)?;
         Some((a, b, end))
+    }
+
+    /// The ends of a range when a number is the most, the least or about right.
+    fn ends(side: Side, a: Amount) -> (Option<Amount>, Option<Amount>) {
+        let part = |share: f64| Amount {
+            value: a.value * share,
+            ..a
+        };
+        match side {
+            Side::Most => (None, Some(a)),
+            Side::Least => (Some(a), None),
+            Side::Near => (Some(part(1.0 - NEAR)), Some(part(1.0 + NEAR))),
+        }
     }
 
     /// A price or a length that starts at token `i`.
     fn measure(&self, i: usize) -> Option<Phrase> {
-        let front = self.side(i);
-        let at = i + usize::from(front.is_some());
-        let between = self.word(at) == "between";
-        let (from, to, end, compared) = if between {
+        let mut named = self.side(i);
+        let at = match named {
+            Some(_) => self.of(i + 1),
+            None => i,
+        };
+        // A plain "60" is money after "under", but not alone.
+        let mut compared = true;
+        let mut alone = false;
+        let ((from, to), mut end) = if self.word(at) == "between" {
             let (a, b, end) = self.pair(at + 1, true)?;
-            (Some(a), Some(b), end, true)
-        } else if let Some((side, next)) = self.comparison(at) {
-            if let Some((a, b, end)) = self.pair(next, false).filter(|_| self.word(at) == "from") {
-                (Some(a), Some(b), end, true)
+            ((Some(a), Some(b)), end)
+        } else if let Some((side, kind, next)) = self.comparison(at) {
+            let mut next = self.of(next);
+            if named.is_none() && self.side(next).is_some() {
+                named = self.side(next);
+                next = self.of(next + 1);
+            }
+            named = named.or(kind);
+            let from = self.word(at) == "from";
+            if let Some((a, b, end)) = self.pair(next, false).filter(|_| from) {
+                ((Some(a), Some(b)), end)
             } else {
-                let (a, end) = self.amount(next, true)?;
-                match side {
-                    Side::Most => (None, Some(a), end, true),
-                    Side::Least => (Some(a), None, end, self.word(at) != "from"),
-                }
+                let (a, end) = self.amount(next)?;
+                compared = !from;
+                (Self::ends(side, a), end)
             }
         } else if let Some((a, b, end)) = self.pair(at, false) {
-            (Some(a), Some(b), end, false)
+            compared = false;
+            ((Some(a), Some(b)), end)
         } else {
             // "60 dollars" and "40 inch wide" mean: no more than that.
-            let (a, end) = self.amount(at, false)?;
-            (None, Some(a), end, false)
+            let (a, end) = self.sides(at)?;
+            (compared, alone) = (false, true);
+            (Self::ends(Side::Most, a), end)
         };
         let stated = from.and_then(|a| a.unit).or(to.and_then(|a| a.unit));
-        // "Under 60" at the end of the text is money. "Under 60 pieces" is not.
-        let bare = compared && front.is_none() && end == self.tokens.len();
+        let counted = COUNTED.contains(&self.word(self.dash(end))) || self.side(end).is_some();
+        let bare = compared && named.is_none() && !counted;
         let unit = stated.or(bare.then_some(Unit::Dollar))?;
+        let (mut from, mut to) = (from, to);
+        let mut turn = |end: &mut usize| {
+            if let Some((side, after)) = self.comparison_after(*end).filter(|_| alone) {
+                (from, to) = Self::ends(side, to.or(from)?);
+                (alone, *end) = (false, after);
+            }
+            Some(())
+        };
+        turn(&mut end);
+        let back = self.dash(end);
+        if unit != Unit::Dollar && named.is_none() && self.side(back).is_some() {
+            named = self.side(back);
+            end = back + 1;
+            turn(&mut end);
+        }
         let whole = |a: Amount| {
             let factor = match a.unit.unwrap_or(unit) {
                 Unit::Dollar => 100.0,
@@ -192,16 +338,11 @@ impl Reader<'_> {
         {
             (from, to) = (Some(b), Some(a));
         }
-        let back = self.side(end).filter(|_| front.is_none());
-        let (kind, end) = match unit {
-            Unit::Dollar => (ReadingKind::Price, end),
-            Unit::Length(_) => (
-                front.or(back).unwrap_or(ReadingKind::Length),
-                end + usize::from(back.is_some()),
-            ),
-        };
         Some(Phrase {
-            kind,
+            kind: match unit {
+                Unit::Dollar => ReadingKind::Price,
+                Unit::Length(_) => named.unwrap_or(ReadingKind::Length),
+            },
             from,
             to,
             value: None,
@@ -211,15 +352,20 @@ impl Reader<'_> {
     }
 
     fn sorting(&self, i: usize) -> Option<(Sort, usize)> {
-        let sort = match self.word(i) {
-            "cheap" | "cheapest" => Sort::PriceUp,
-            "smallest" => Sort::SmallFirst,
-            "biggest" | "largest" => Sort::LargeFirst,
-            "newest" => Sort::Newest,
-            "best" if self.word(i + 1) == "rated" => return Some((Sort::Rating, i + 2)),
+        let (sort, count) = match (self.word(i), self.word(i + 1)) {
+            ("best" | "top" | "highest", "rated") => (Sort::Rating, 2),
+            ("best", "seller" | "sellers" | "selling") => (Sort::Popular, 2),
+            ("most", "expensive") => (Sort::PriceDown, 2),
+            ("most", "popular") => (Sort::Popular, 2),
+            ("new", "arrival" | "arrivals" | "in") => (Sort::Newest, 2),
+            ("cheap" | "cheapest", _) => (Sort::PriceUp, 1),
+            ("smallest", _) => (Sort::SmallFirst, 1),
+            ("biggest" | "largest", _) => (Sort::LargeFirst, 1),
+            ("new" | "newest" | "latest", _) => (Sort::Newest, 1),
+            ("popular" | "bestseller" | "bestsellers" | "bestselling", _) => (Sort::Popular, 1),
             _ => return None,
         };
-        Some((sort, i + 1))
+        Some((sort, i + count))
     }
 
     fn sale(&self, i: usize) -> Option<usize> {
@@ -325,6 +471,25 @@ mod tests {
             ("more than $20", Some(2000), None, "more than $20"),
             ("at least $20", Some(2000), None, "at least $20"),
             ("from $20", Some(2000), None, "from $20"),
+            ("no more than $50", None, Some(5000), "no more than $50"),
+            ("not over $50", None, Some(5000), "not over $50"),
+            ("not less than $50", Some(5000), None, "not less than $50"),
+            ("at most 50 usd", None, Some(5000), "at most 50 usd"),
+            ("maximum 50 bucks", None, Some(5000), "maximum 50 bucks"),
+            ("min. $50 lamp", Some(5000), None, "min. $50"),
+            ("lamp <50", None, Some(5000), "<50"),
+            ("lamp <= $50", None, Some(5000), "<= $50"),
+            ("lamp >50", Some(5000), None, ">50"),
+            ("$50 or less", None, Some(5000), "$50 or less"),
+            ("lamp $50 and up", Some(5000), None, "$50 and up"),
+            ("$50+ lamp", Some(5000), None, "$50+"),
+            ("starting at $50", Some(5000), None, "starting at $50"),
+            ("around $50", Some(4000), Some(6000), "around $50"),
+            ("budget of $50", None, Some(5000), "budget of $50"),
+            // A plain number is money in any place of the text.
+            ("under 50 lamp", None, Some(5000), "under 50"),
+            ("under 50 for my bedroom", None, Some(5000), "under 50"),
+            ("sofa under 500 in blue", None, Some(50_000), "under 500"),
             (
                 "between $20 and $50 mug",
                 Some(2000),
@@ -376,6 +541,63 @@ mod tests {
                 "width under 1.2 m",
             ),
             ("mirror 30 in", Length, None, Some(762), "30 in"),
+            ("24-inch table", Length, None, Some(610), "24-inch"),
+            ("24-inch-wide", Width, None, Some(610), "24-inch-wide"),
+            ("5 ft 6 in rug", Length, None, Some(1676), "5 ft 6 in"),
+            ("rug 5 ft 6 in", Length, None, Some(1676), "5 ft 6 in"),
+            ("rug 5'6\"", Length, None, Some(1676), "5'6\""),
+            ("160 x 230 cm", Length, None, Some(2300), "160 x 230 cm"),
+            ("2m x 3m rug", Length, None, Some(3000), "2m x 3m"),
+            (
+                "no more than 40 cm high",
+                Height,
+                None,
+                Some(400),
+                "no more than 40 cm high",
+            ),
+            (
+                "not wider than 80 cm",
+                Width,
+                None,
+                Some(800),
+                "not wider than 80 cm",
+            ),
+            (
+                "taller than 1 m",
+                Height,
+                Some(1000),
+                None,
+                "taller than 1 m",
+            ),
+            ("max width 80 cm", Width, None, Some(800), "max width 80 cm"),
+            (
+                "height of 90 centimetres",
+                Height,
+                None,
+                Some(900),
+                "height of 90 centimetres",
+            ),
+            (
+                "80 cm wide or less",
+                Width,
+                None,
+                Some(800),
+                "80 cm wide or less",
+            ),
+            (
+                "1 m or more high",
+                Height,
+                Some(1000),
+                None,
+                "1 m or more high",
+            ),
+            (
+                "about 1 m wide",
+                Width,
+                Some(800),
+                Some(1200),
+                "about 1 m wide",
+            ),
         ] {
             assert_eq!(limits(text), [(kind, from, to, phrase)], "{text}");
         }
@@ -386,6 +608,12 @@ mod tests {
         for text in [
             "18 piece dinner set",
             "under 60 pieces",
+            "under 60-piece set",
+            "under 10 kg dumbbell",
+            "wider than 80",
+            "rug 5 x 7",
+            "12-in-1 tool",
+            "12in1",
             "set of 3 in blue",
             "between friends",
             "20-50",
@@ -414,5 +642,17 @@ mod tests {
             ]
         );
         assert_eq!(limits("best lamp for reading"), []);
+        // The word between two numbers belongs to the second one.
+        let two = limits("$50 min 60 cm high");
+        assert_eq!(two[0], (Price, None, Some(5000), "$50"));
+        assert_eq!(two[1], (Height, Some(600), None, "min 60 cm high"));
+        for (text, sort) in [
+            ("top rated lamp", "top rated"),
+            ("most expensive sofa", "most expensive"),
+            ("best sellers", "best sellers"),
+            ("new lamps", "new"),
+        ] {
+            assert_eq!(limits(text), [(Sort, None, None, sort)], "{text}");
+        }
     }
 }

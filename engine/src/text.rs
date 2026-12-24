@@ -11,7 +11,7 @@ pub enum Kind {
     Word(String),
     /// Digits with an optional decimal part.
     Number(f64),
-    /// One of the signs that mean something next to a number: `$ - " '`.
+    /// One of the signs that mean something next to a number: `$ - " ' < > +`.
     Sign(char),
 }
 
@@ -63,6 +63,9 @@ fn sign(c: char) -> Option<char> {
     match c {
         '$' => Some('$'),
         '-' | '–' | '—' => Some('-'),
+        '<' | '≤' => Some('<'),
+        '>' | '≥' => Some('>'),
+        '+' => Some('+'),
         '"' | '”' | '“' | '″' => Some('"'),
         '\'' | '’' | '‘' | '′' => Some('\''),
         _ => None,
