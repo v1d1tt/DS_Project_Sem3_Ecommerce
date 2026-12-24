@@ -20,8 +20,7 @@
   },
   "photoWidth": 10.5,
   "materials": [
-    "aluminium",
-    "steel",
+    "zinc",
     "rubber"
   ],
   "specs": {
@@ -50,12 +49,6 @@
           "kind": "main",
           "source": "36/368b1b11.jpg",
           "cut": "fine"
-        },
-        {
-          "file": "black-2",
-          "kind": "scene",
-          "note": "holding a tablet upright on a table",
-          "source": "3c/3cc81c65.jpg"
         },
         {
           "file": "black-3",

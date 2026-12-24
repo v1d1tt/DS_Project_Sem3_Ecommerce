@@ -6,7 +6,7 @@
   "price": 19,
   "added": "2025-05-20",
   "summary": "A compact black charger with two 18 W USB-C ports.",
-  "description": "Two USB-C ports, each fixed at 18 W, so a phone and a tablet charge at the same time without one taking power from the other. The plug folds into the back and a blue light shows where the sockets are in a dark room. It is {4.4cm} tall and weighs {0.11kg}. No cable comes in the box.",
+  "description": "Two USB-C ports, each fixed at 18 W, so a phone and a tablet charge at the same time without one taking power from the other. The plug folds into the back and a blue light shows where the sockets are in a dark room. It is {6.1cm} tall and weighs {0.11kg}. No cable comes in the box.",
   "highlights": [
     "Two ports of 18 W each",
     "Folding US plug",
@@ -14,11 +14,11 @@
   ],
   "size": {
     "w": 2.8,
-    "d": 4.6,
-    "h": 4.4,
+    "d": 5.5,
+    "h": 6.1,
     "kg": 0.11
   },
-  "photoWidth": 4.1,
+  "photoWidth": 5.5,
   "materials": [
     "plastic",
     "metal"
@@ -88,5 +88,6 @@
       "name": "Dina S.",
       "date": "2026-07-15"
     }
-  ]
+  ],
+  "sizeFrom": "photo"
 }

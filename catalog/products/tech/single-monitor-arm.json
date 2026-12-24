@@ -7,7 +7,7 @@
   "was": 39,
   "added": "2026-06-20",
   "summary": "A clamp-on steel arm that holds one screen above the desk.",
-  "description": "The clamp grips the desk edge and the screen hangs from a jointed arm on a steel pole, so the space under it is free. It tilts and turns to portrait, and clips keep the cables against the arm. It fits screens from {33cm} to {76cm} corner to corner, up to {10kg}, with a 75 or 100 VESA mount. Desks from {2cm} to {10cm} thick will take the clamp.",
+  "description": "The clamp grips the desk edge and the screen hangs from a jointed arm on a steel pole, so the space under it is free. It tilts and turns to portrait, and clips keep the cables against the arm. It fits screens from {33cm} to {76cm} corner to corner, up to {10kg}, with a 75 or 100 VESA mount. Desks from {2cm} to {10cm} thick will take the clamp. No screen is included.",
   "highlights": [
     "Holds screens up to {10kg}",
     "Turns to portrait",
@@ -60,12 +60,6 @@
           "kind": "angle",
           "note": "with the arm swung to one side",
           "source": "fa/fa852229.jpg"
-        },
-        {
-          "file": "black-4",
-          "kind": "detail",
-          "note": "the desk clamp and its screw",
-          "source": "1d/1d596f8b.jpg"
         }
       ]
     }
