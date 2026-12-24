@@ -8,7 +8,7 @@ const sofa = product(SOFA);
 const list = (page: Page) => page.getByRole("region", { name: "Products" });
 const filters = (page: Page) => page.getByRole("complementary", { name: "Filters" });
 const facet = (page: Page, value: string) => filters(page).getByRole("checkbox", { name: new RegExp(`^${value} \\d+$`) });
-const chip = (page: Page, text: string) => page.getByRole("list", { name: "Filters that are on" }).getByRole("button", { name: `Remove ${text}`, exact: true });
+const chip = (page: Page, text: string) => page.getByRole("list", { name: "Active filters" }).getByRole("button", { name: `Remove ${text}`, exact: true });
 const total = (page: Page) => list(page).getByText(/^[\d,]+ products?$/).first();
 const count = async (page: Page) => Number((await total(page).innerText()).split(" ")[0]);
 const names = (page: Page) => list(page).getByRole("article").getByRole("heading").allInnerTexts();
@@ -48,7 +48,7 @@ test("on a low window the suggestions start with the kinds of products, and none
 
 test("a typing mistake is read as the right word", async ({ page }) => {
   await search(page, "armchiar");
-  await expect(list(page).getByText("We read armchiar as armchair.")).toBeVisible();
+  await expect(list(page).getByText("Showing results for armchair instead of armchiar.")).toBeVisible();
   await expect(list(page).getByRole("heading", { name: chair.name })).toBeVisible();
 });
 
@@ -175,7 +175,7 @@ test("the view to scale draws every product at one scale", async ({ page }) => {
 test("an empty result says which limit is in the way and offers a way out", async ({ page }) => {
   await search(page, "lamp under $1");
   await expect(total(page)).toHaveText("0 products");
-  await expect(list(page).getByRole("heading", { name: "Nothing matches all of that" })).toBeVisible();
+  await expect(list(page).getByRole("heading", { name: "No exact matches" })).toBeVisible();
   await list(page).getByRole("button", { name: /^Without .under \$1. \d+ products$/ }).click();
   await expect(page).toHaveURL(/q=lamp$/);
   await expect.poll(() => count(page)).toBeGreaterThan(0);
@@ -225,10 +225,10 @@ test("a colour from my search words can be switched off among the filters", asyn
 
 test("a page that cannot load says so and loads on the next try", async ({ page, trouble }) => {
   // Each browser has its own words for the same fault.
-  trouble.allow(/\.wasm/, /Failed to load resource/, /Failed to fetch|Load failed|JSHandle@object/, /did not load/);
+  trouble.allow(/\.wasm/, /Failed to load resource/, /Failed to fetch|Load failed|JSHandle@object/, /didn't load/);
   await page.route("**/*.wasm", (route) => route.abort());
   await page.goto("/search?q=lamp");
-  await expect(page.getByRole("heading", { level: 1, name: "This page did not load" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "This page didn't load" })).toBeVisible();
   await page.unroute("**/*.wasm");
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.getByRole("region", { name: "Products" }).getByRole("article").first()).toBeVisible();

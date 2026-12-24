@@ -101,8 +101,8 @@ describe("the space planner", () => {
   const chair = async () => JSON.parse(await files["../../public/data/p/pim-swivel-armchair.json"]!()) as ProductDetail;
   it("says that the width is full, or that a shared plan is too wide", async () => {
     const { item, size } = await chair();
-    expect((await open(`/fit?fits=${size.w * 2}x900x900&with=${item},${item}`)).page.get(".plan .rest").text()).toContain("The width is full.");
-    expect((await open(`/fit?fits=${size.w}x900x900&with=${item},${item}`)).page.get(".plan .rest").text()).toContain("This is 79 cm too wide for the space.");
+    expect((await open(`/fit?fits=${size.w * 2}x900x900&with=${item},${item}`)).page.get(".plan .rest").text()).toContain("No width left.");
+    expect((await open(`/fit?fits=${size.w}x900x900&with=${item},${item}`)).page.get(".plan .rest").text()).toContain("79 cm too wide for the space.");
   });
   it("keeps more than eight things", async () => {
     const { item } = await chair();
@@ -119,7 +119,7 @@ describe("the space planner", () => {
     const { page } = await open("/fit?fits=2000x600x900");
     const deep = page.findAll(".cards > li").filter((li) => Number(li.get(".measure").text().match(/D ([\d.]+)/)![1]) > 60 && li.find("button.line").exists());
     expect(deep.length).toBeGreaterThan(0);
-    expect(deep.map((li) => li.get("button.line").text())).toEqual(deep.map(() => "Goes in only turned"));
+    expect(deep.map((li) => li.get("button.line").text())).toEqual(deep.map(() => "Fits if you turn it"));
   });
 });
 

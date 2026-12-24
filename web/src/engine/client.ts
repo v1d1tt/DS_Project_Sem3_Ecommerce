@@ -35,8 +35,8 @@ export function createClient(port: Port, timeoutMs = 15_000, startMs = 60_000): 
     }
     waiting.clear();
   }
-  port.onerror = () => fail("The store did not load completely. Check your connection and try again.");
-  port.onmessageerror = () => fail("The store stopped. Reload the page to go on. Your cart is saved.");
+  port.onerror = () => fail("The store didn't load completely. Check your connection and try again.");
+  port.onmessageerror = () => fail("Something went wrong. Reload the page to continue. Your cart is saved.");
   port.onmessage = ({ data }) => {
     answered = true;
     const w = waiting.get(data.id);
@@ -53,7 +53,7 @@ export function createClient(port: Port, timeoutMs = 15_000, startMs = 60_000): 
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
         waiting.delete(id);
-        reject(new EngineError("The store takes too long to answer. Try again."));
+        reject(new EngineError("That took too long. Try again."));
       }, answered ? timeoutMs : startMs);
       waiting.set(id, { resolve, reject, timer });
       port.postMessage({ id, method, args });

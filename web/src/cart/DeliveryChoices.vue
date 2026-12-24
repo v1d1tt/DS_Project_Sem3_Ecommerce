@@ -19,7 +19,7 @@ const when = (days: [number, number]) => (now.value === null ? `${days[0]} to ${
     <p class="label">Delivery</p>
     <p class="name">{{ only.name }}</p>
     <p class="price num">{{ only.free ? "Free" : money(only.price) }}</p>
-    <p class="when">{{ when(only.days) }}<template v-if="cart.large">. Something in your cart is large or heavy, so two people bring it to the room you choose.</template></p>
+    <p class="when">{{ when(only.days) }}<template v-if="cart.large">. Your cart has a large or heavy item, so two people will carry it into the room you choose.</template></p>
   </div>
   <fieldset v-else class="ways">
     <legend class="label">Delivery</legend>

@@ -39,7 +39,7 @@ impl Catalog {
         match stock {
             0 => format!("{name} is sold out."),
             n if n <= self.store.max_per_line => format!("Only {n} left of {name}."),
-            _ => format!("You can buy at most {} of {name}.", self.store.max_per_line),
+            _ => format!("You can order up to {} of {name}.", self.store.max_per_line),
         }
     }
 
@@ -194,10 +194,10 @@ impl Catalog {
         let mut free = None;
         let mut amount = 0;
         let problem = if rule.first_order && ordered {
-            Some(format!("{code} is only for a first order."))
+            Some(format!("{code} works on a first order only."))
         } else if subtotal < from {
             let more = dollars(from - subtotal);
-            Some(format!("Add {more} more to use {code}."))
+            Some(format!("Spend {more} more to use {code}."))
         } else {
             match rule.kind {
                 PromoKind::Percent => {
@@ -210,7 +210,7 @@ impl Catalog {
                     None
                 }
                 PromoKind::Delivery if large => {
-                    Some(format!("{code} does not work with large things."))
+                    Some(format!("{code} doesn't cover two-person delivery."))
                 }
                 PromoKind::Delivery => {
                     free = normal.map(|d| d.id.clone());

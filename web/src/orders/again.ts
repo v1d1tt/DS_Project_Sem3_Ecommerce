@@ -14,7 +14,7 @@ export function useAgain() {
     if (busy) return;
     busy = true;
     const alone = shop.value?.cart.lines.length === 0;
-    const next = await act({ type: "reorder", number }, "The same things are in your cart.", "undo");
+    const next = await act({ type: "reorder", number }, "The same items are in your cart.", "undo");
     const ready = alone && next && !next.cart.notices.length && !Object.keys(problemsOf(buyer.value)).length;
     if (next) await router.push(ready ? "/checkout" : "/cart");
     busy = false;

@@ -166,7 +166,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
   <section ref="box" class="lineup" :class="[`rod-${ground}`, { 'on-dark': DARK.has(ground) }]" aria-labelledby="hello">
     <svg
       ref="svg" class="stage" :viewBox="live ? `0 0 ${frame.w} ${frame.h}` : `0 0 ${still.w} ${still.h}`" preserveAspectRatio="xMaxYMax slice"
-      role="group" aria-label="Products next to each other at one scale"
+      role="group" aria-label="Products side by side at one scale"
     >
       <g :transform="`translate(${camera.x.toFixed(2)} ${frame.h}) scale(${camera.s.toFixed(4)})`">
         <a
@@ -190,7 +190,7 @@ onBeforeUnmount(() => { cancelAnimationFrame(request); watcher?.disconnect(); })
     <div class="wrap over">
       <div ref="words" class="words">
         <h1 id="hello">Everything here is drawn to scale.</h1>
-        <p>{{ productCount }} things for home, work and play. Each one has its true width, depth and height, so you know that it fits before you buy it.</p>
+        <p>{{ productCount }} products for home, work and play. Each one shows its true width, depth and height, so you know it fits before you buy it.</p>
         <div class="do">
           <RouterLink class="btn" :to="shopTo">{{ shopText }}</RouterLink>
           <button v-if="picked" type="button" class="btn line" @click="pick(picked)">Show all sizes</button>

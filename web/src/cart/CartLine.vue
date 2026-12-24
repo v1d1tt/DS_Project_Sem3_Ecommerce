@@ -15,7 +15,7 @@ const { line, later = false } = defineProps<{ line: Line; later?: boolean }>();
 const to = computed(() => colourInfo(line));
 const kind = computed(() => [line.colour_name, line.size_name].filter(Boolean).join(", "));
 const out = computed(() => line.qty === 0 && !later);
-const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sku }, `${line.name} is removed.`, "undo");
+const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sku }, `${line.name} was removed.`, "undo");
 </script>
 
 <template>
@@ -26,7 +26,7 @@ const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sk
       <h3><RouterLink :to="to" class="tap">{{ line.name }}</RouterLink></h3>
       <p>{{ kind }}</p>
       <p class="soft num">{{ sizeText(line.size) }}</p>
-      <p v-if="out" class="wrong">Sold out now. Save it for later or remove it.</p>
+      <p v-if="out" class="wrong">Now sold out. Save it for later or remove it.</p>
       <p v-else-if="line.stock <= store.lowStock && !later" class="wrong">Only {{ line.stock }} left</p>
     </div>
     <div class="cost">
@@ -34,7 +34,7 @@ const remove = () => act({ type: later ? "remove-later" : "remove", sku: line.sk
       <p v-if="line.qty > 1 && !later" class="soft small num">{{ money(line.price) }} each</p>
     </div>
     <div class="do">
-      <Qty v-if="!later && !out" :value="line.qty" :max="line.max" :label="`How many ${line.name}`" @change="(qty) => act({ type: 'qty', sku: line.sku, qty })" />
+      <Qty v-if="!later && !out" :value="line.qty" :max="line.max" :label="`Quantity of ${line.name}`" @change="(qty) => act({ type: 'qty', sku: line.sku, qty })" />
       <button v-if="later" type="button" class="btn line slim" :disabled="line.stock === 0" @click="act({ type: 'to-cart', sku: line.sku }, `${line.name} is back in your cart.`, 'undo')">{{ line.stock ? "Move to cart" : "Sold out" }}</button>
       <button v-else type="button" class="link" @click="act({ type: 'later', sku: line.sku }, `${line.name} is saved for later.`, 'undo')">Save for later</button>
       <button type="button" class="link" :aria-label="`Remove ${line.name}`" @click="remove">Remove</button>

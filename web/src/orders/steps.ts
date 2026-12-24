@@ -4,13 +4,13 @@ import { dayText, dateText } from "../shop/format";
 
 export const WAY: Step[] = ["placed", "packed", "sent", "arriving", "delivered"];
 export const STEP_NAMES: Record<Step, string> = {
-  placed: "Order placed", packed: "Packed", sent: "On its way", arriving: "Arrives today", delivered: "Delivered",
+  placed: "Order placed", packed: "Packed", sent: "On its way", arriving: "Out for delivery", delivered: "Delivered",
   cancelled: "Cancelled", "return-asked": "Return started", returned: "Returned",
 };
 /** What the store does to bring an order to this step. */
 export const WORK_NAMES: Record<Step, string> = {
-  placed: "Place", packed: "Pack it", sent: "Send it", arriving: "Put it in the van", delivered: "Deliver it",
-  cancelled: "Cancel", "return-asked": "Take it back", returned: "Money back",
+  placed: "Place", packed: "Pack it", sent: "Ship it", arriving: "Load the van", delivered: "Mark as delivered",
+  cancelled: "Cancel", "return-asked": "Start a return", returned: "Refund it",
 };
 
 const last = (order: Order, step: Step) => order.steps.findLast((s) => s.step === step)?.at;
@@ -24,7 +24,7 @@ export function sentenceOf(order: Order): string {
     case "arriving": return "Arrives today";
     case "delivered": return `Delivered on ${dateText(last(order, "delivered") ?? order.at)}`;
     case "cancelled": return "Cancelled. Nothing was charged";
-    case "return-asked": return "Return started. Send it with the label from the email";
-    case "returned": return "Returned. The money is on its way back";
+    case "return-asked": return "Return started. Use the label from the email";
+    case "returned": return "Returned. Your refund is on its way";
   }
 }

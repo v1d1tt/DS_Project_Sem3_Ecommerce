@@ -91,10 +91,10 @@ watch(() => route.path, () => sheet.value?.close());
           </label>
         </div>
 
-        <p v-if="page.listing.corrected.length" class="note">We read <s v-for="c in page.listing.corrected" :key="c.from">{{ c.from }}</s> as <strong>{{ page.listing.corrected.map((c) => c.to).join(" ") }}</strong>.</p>
+        <p v-if="page.listing.corrected.length" class="note">Showing results for <strong>{{ page.listing.corrected.map((c) => c.to).join(" ") }}</strong> instead of <s v-for="c in page.listing.corrected" :key="c.from">{{ c.from }}</s>.</p>
         <p v-if="page.listing.partial" class="note">Nothing matches all of these words. Here are the closest products.</p>
 
-        <ul v-if="chips.length" class="chips" aria-label="Filters that are on">
+        <ul v-if="chips.length" class="chips" aria-label="Active filters">
           <li v-for="c in chips" :key="c.key"><button type="button" :aria-label="`Remove ${c.text}`" @click="change(c.off)">{{ c.text }}<Icon name="close" :size="14" /></button></li>
           <li><button type="button" class="link" @click="clear">Clear all</button></li>
         </ul>

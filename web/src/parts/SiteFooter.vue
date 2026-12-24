@@ -11,8 +11,8 @@ import { departments, store } from "../shop/catalogue";
       <div class="wrap cols">
         <div class="about">
           <Logo />
-          <p>{{ store.tagline }}. Every product is measured in three directions and drawn at one scale.</p>
-          <p class="note">This is a demonstration store. Orders are not real, no card is asked for, and reviews are samples.</p>
+          <p>{{ store.tagline }}. Every product comes with its width, depth and height, and is drawn to scale.</p>
+          <p class="note">This is a demo store. Orders are not real, we never ask for a card, and reviews are samples.</p>
         </div>
         <nav aria-label="Shop"><h2>Shop</h2>
           <ul><li v-for="d in departments" :key="d.id"><RouterLink :to="`/d/${d.id}`">{{ d.name }}</RouterLink></li></ul>

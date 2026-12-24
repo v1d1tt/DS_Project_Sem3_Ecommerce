@@ -79,7 +79,7 @@ watch(view, async (v) => {
     ModelView.value ??= (await import("../product/ModelView.vue")).default;
   } catch {
     view.value = "photo";
-    say("The 3D view did not load. Check your connection and try again.", undefined, "bad");
+    say("The 3D view didn't load. Check your connection and try again.", undefined, "bad");
   }
 });
 // The close-up loads only when a visitor opens it, like the 3D view.
@@ -91,7 +91,7 @@ async function enlarge(e: MouseEvent) {
   try {
     CloseUp.value ??= (await import("../product/CloseUp.vue")).default;
   } catch {
-    say("The large photo did not load. Check your connection and try again.", undefined, "bad");
+    say("The large photo didn't load. Check your connection and try again.", undefined, "bad");
     return;
   }
   await nextTick();
@@ -147,9 +147,9 @@ const recent = computed(() => (live.value ? (shop.value?.recent.filter((r) => r.
         <Details class="text" :card="card" :detail="detail" :size="own" />
       </div>
       <Reviews class="part" :card="card" :detail="detail" />
-      <CardRow v-if="page.related.together.length" class="part" title="Often bought with it" :cards="page.related.together" />
-      <CardRow v-if="page.related.similar.length" class="part" title="Similar things" :cards="page.related.similar" :to="`/d/${d.id}/${c.id}`" :more="`All ${c.name.toLowerCase()}`" />
-      <CardRow v-if="recent.length" class="part" title="You looked at" :cards="recent" />
+      <CardRow v-if="page.related.together.length" class="part" title="Often bought together" :cards="page.related.together" />
+      <CardRow v-if="page.related.similar.length" class="part" title="Similar items" :cards="page.related.similar" :to="`/d/${d.id}/${c.id}`" :more="`All ${c.name.toLowerCase()}`" />
+      <CardRow v-if="recent.length" class="part" title="Recently viewed" :cards="recent" />
     </div>
     <component :is="CloseUp" v-if="CloseUp" ref="closeUp" :at="nth" :photos="shown.photos" :alts="shown.photos.map((_, i) => altOf(i))" @update:at="(i: number) => (at = i)" />
     <Transition name="up">

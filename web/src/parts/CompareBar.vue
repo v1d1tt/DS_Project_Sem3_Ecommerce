@@ -24,7 +24,7 @@ const shown = computed(() => cards.value.length > 0 && ["department", "category"
             </button>
           </li>
         </ul>
-        <p :class="{ many: cards.length > 1 }">{{ cards.length === 1 ? "Pick one more to compare" : `${plural(cards.length, "product")} next to each other` }}</p>
+        <p :class="{ many: cards.length > 1 }">{{ cards.length === 1 ? "Pick one more to compare" : `${plural(cards.length, "product")} to compare` }}</p>
         <button type="button" class="link" @click="act({ type: 'no-compare' })">Clear</button>
         <RouterLink v-if="cards.length > 1" to="/compare" class="btn slim">Compare</RouterLink>
       </div>

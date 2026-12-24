@@ -10,16 +10,16 @@ const express = delivery("express");
 const cart = (page: Page) => page.getByRole("region", { name: "In your cart" });
 const later = (page: Page) => page.getByRole("region", { name: "Saved for later" });
 const line = (page: Page, name: string) => cart(page).getByRole("listitem").filter({ has: page.getByRole("heading", { name }) });
-const howMany = (page: Page, name: string) => page.getByRole("textbox", { name: `How many ${name}` });
-const oneMore = (page: Page, name: string) => page.getByRole("group", { name: `How many ${name}` }).getByRole("button", { name: "One more" });
+const howMany = (page: Page, name: string) => page.getByRole("textbox", { name: `Quantity of ${name}` });
+const oneMore = (page: Page, name: string) => page.getByRole("group", { name: `Quantity of ${name}` }).getByRole("button", { name: "One more" });
 const total = (page: Page) => sumLine(page, /^Total$/);
 /** Moves inside the site, so no save has to finish first. */
 const openCart = (page: Page) => page.getByRole("link", { name: /^Cart/ }).click();
 
 async function useCode(page: Page, code: string) {
-  await page.getByText("I have a code").click();
+  await page.getByText("Add a promo code").click();
   await page.getByRole("textbox", { name: "Code" }).fill(code);
-  await page.getByRole("button", { name: "Use code" }).click();
+  await page.getByRole("button", { name: "Apply" }).click();
 }
 
 test("I change the number, remove a thing, then undo and redo", async ({ page }) => {
@@ -74,11 +74,11 @@ test("a wrong code is named, and a code below its limit says how much is missing
   await addToCart(page, MIRROR);
   await openCart(page);
   await useCode(page, "NOPE");
-  await expect(page.getByRole("alert")).toHaveText("We do not know the code NOPE.");
+  await expect(page.getByRole("alert")).toHaveText("The code NOPE doesn't exist.");
 
   await page.getByRole("textbox", { name: "Code" }).fill("BIGFIT");
-  await page.getByRole("button", { name: "Use code" }).click();
-  await expect(page.getByText(`Add ${money(promo("BIGFIT").from * 100 - mirror.price)} more to use BIGFIT.`)).toBeVisible();
+  await page.getByRole("button", { name: "Apply" }).click();
+  await expect(page.getByText(`Spend ${money(promo("BIGFIT").from * 100 - mirror.price)} more to use BIGFIT.`)).toBeVisible();
   await expect(sumLine(page, "Code BIGFIT")).toHaveCount(0);
 });
 
@@ -94,14 +94,14 @@ test("the free delivery code makes standard delivery free", async ({ page }) => 
 used("the first order code does not work for a second order", async ({ page }) => {
   await page.goto("/cart");
   await useCode(page, "FIRSTINCH");
-  await expect(page.getByText("FIRSTINCH is only for a first order.")).toBeVisible();
+  await expect(page.getByText("FIRSTINCH works on a first order only.")).toBeVisible();
 });
 
 test("I choose a delivery and reach free delivery", async ({ page }) => {
   await addToCart(page, carrier.id);
   await openCart(page);
   const free = standard.freeFrom! * 100;
-  await expect(page.getByText(`Add ${money(free - carrier.price)} for free delivery.`)).toBeVisible();
+  await expect(page.getByText(`Add ${money(free - carrier.price)} more for free delivery.`)).toBeVisible();
   await page.getByRole("radio", { name: new RegExp(`^${express.name}`) }).check();
   await expect(sumLine(page, express.name)).toHaveText(money(express.price * 100));
   await expect(total(page)).toHaveText(money(carrier.price + express.price * 100));
@@ -110,7 +110,7 @@ test("I choose a delivery and reach free delivery", async ({ page }) => {
   await expect(total(page)).toHaveText(money(carrier.price + standard.price * 100));
   await addToCart(page, MIRROR);
   await openCart(page);
-  await expect(page.getByText("Delivery is free.", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("You get free delivery.", { exact: true }).first()).toBeVisible();
   await expect(sumLine(page, standard.name)).toHaveText("Free");
   await expect(total(page)).toHaveText(money(carrier.price + mirror.price));
 });
@@ -126,12 +126,12 @@ test("the sum is right to the cent and is the same after a reload", async ({ pag
   const subtotal = sofa.price + 3 * mirror.price;
   const off = Math.round((subtotal * promo("FIRSTINCH").value) / 100);
   const large = delivery("two-person");
-  // The code takes the sum under the limit for free delivery. Delivery stays free: a code never makes a cart dearer.
+  // The code takes the sum under the limit more for free delivery. Delivery stays free: a code never makes a cart dearer.
   expect(subtotal).toBeGreaterThan(large.freeFrom! * 100);
   expect(subtotal - off).toBeLessThan(large.freeFrom! * 100);
   const check = async () => {
-    await expect(sumLine(page, /^Products$/)).toHaveText(money(sofa.was! + 3 * mirror.price));
-    await expect(sumLine(page, "Lower prices")).toHaveText(`−${money(sofa.was! - sofa.price)}`);
+    await expect(sumLine(page, /^Items$/)).toHaveText(money(sofa.was! + 3 * mirror.price));
+    await expect(sumLine(page, "Discounts")).toHaveText(`−${money(sofa.was! - sofa.price)}`);
     await expect(sumLine(page, "Code FIRSTINCH")).toHaveText(`−${money(off)}`);
     await expect(sumLine(page, large.name)).toHaveText("Free");
     await expect(total(page)).toHaveText(money(subtotal - off));
@@ -150,14 +150,14 @@ test("the button to go on is on the first screen of a low window", async ({ page
   await openCart(page);
   await expect(page.getByRole("link", { name: "Go to checkout" })).toBeInViewport({ ratio: 1 });
   // Large things have one way of delivery, so there is nothing to choose.
-  await expect(page.getByText("so two people bring it")).toBeVisible();
+  await expect(page.getByText("so two people will carry it")).toBeVisible();
   await expect(page.getByRole("radio")).toHaveCount(0);
 });
 
 test("an empty cart offers a way on", async ({ page }) => {
   await addToCart(page, MIRROR);
   await openCart(page);
-  await page.getByRole("button", { name: "Empty the cart" }).click();
+  await page.getByRole("button", { name: "Empty cart" }).click();
   await expect(page.getByRole("heading", { name: "Your cart is empty" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Check my space" })).toBeVisible();
   await page.getByRole("link", { name: "Browse all products" }).click();

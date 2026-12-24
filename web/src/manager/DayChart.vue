@@ -23,7 +23,7 @@ const nameOf = (ago: number) => (ago === 0 ? "Today" : dayText(now - ago * 86_40
 
 const at = ref<number | null>(null);
 const shown = computed(() => at.value ?? days.length - 1);
-const text = computed(() => { const d = days[shown.value]!; return `${nameOf(d.ago)}: ${dollars(d.revenue)} from ${plural(d.orders, "order")}, ${plural(d.units, "thing")}`; });
+const text = computed(() => { const d = days[shown.value]!; return `${nameOf(d.ago)}: ${dollars(d.revenue)} from ${plural(d.orders, "order")}, ${plural(d.units, "item")}`; });
 function point(event: PointerEvent) {
   const box = (event.currentTarget as SVGElement).getBoundingClientRect();
   at.value = Math.min(days.length - 1, Math.max(0, Math.floor(((event.clientX - box.left) / box.width) * days.length)));
@@ -41,7 +41,7 @@ function key(event: KeyboardEvent) {
     <p class="read num">{{ text }}</p>
     <div class="plot">
       <svg
-        class="days" :height="HIGH" role="slider" tabindex="0" aria-label="Sales of each day" aria-valuemin="0" :aria-valuemax="days.length - 1" :aria-valuenow="shown" :aria-valuetext="text"
+        class="days" :height="HIGH" role="slider" tabindex="0" aria-label="Sales by day" aria-valuemin="0" :aria-valuemax="days.length - 1" :aria-valuenow="shown" :aria-valuetext="text"
         @pointermove="point" @pointerdown="point" @pointerleave="at = null" @keydown="key" @blur="at = null"
       >
         <line v-for="l in lines" :key="l" x1="0" x2="100%" :y1="y(l)" :y2="y(l)" />
@@ -56,7 +56,7 @@ function key(event: KeyboardEvent) {
     <details>
       <summary>Show the numbers</summary>
       <table class="num">
-        <thead><tr><th scope="col">Day</th><th scope="col">Orders</th><th scope="col">Things</th><th scope="col">Sales</th></tr></thead>
+        <thead><tr><th scope="col">Day</th><th scope="col">Orders</th><th scope="col">Items</th><th scope="col">Sales</th></tr></thead>
         <tbody><tr v-for="d in [...days].reverse()" :key="d.ago"><th scope="row">{{ nameOf(d.ago) }}</th><td>{{ d.orders }}</td><td>{{ d.units }}</td><td>{{ dollars(d.revenue) }}</td></tr></tbody>
       </table>
     </details>

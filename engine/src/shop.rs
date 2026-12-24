@@ -17,8 +17,8 @@ pub(crate) const RECENT: usize = 12;
 /// How many products can stand side by side.
 pub(crate) const COMPARED: usize = 4;
 
-const NO_PRODUCT: &str = "This product is not in the store.";
-const NOT_IN_CART: &str = "This is not in your cart.";
+const NO_PRODUCT: &str = "We don't sell this product.";
+const NOT_IN_CART: &str = "This isn't in your cart.";
 
 /// Everything that belongs to one visitor.
 #[derive(Debug, Clone)]
@@ -158,7 +158,7 @@ impl Engine {
                 let variant = self.variant(&sku)?;
                 let qty = self.visitor.basket.number(List::Later, &sku);
                 if qty == 0 {
-                    return Err("This is not in your list for later.".into());
+                    return Err("This isn't saved for later.".into());
                 }
                 let mut edits = Vec::new();
                 self.put(variant, qty, &mut edits, news)?;
@@ -183,19 +183,19 @@ impl Engine {
             Event::Promo { code } => {
                 let code: String = code.trim().chars().take(30).collect();
                 if code.is_empty() {
-                    return Err("Type a code first.".into());
+                    return Err("Enter a code first.".into());
                 }
                 let code = code.to_uppercase();
                 let known = self.catalog.promo(&code).map(|r| r.code.clone());
-                let known = known.ok_or_else(|| format!("We do not know the code {code}."))?;
+                let known = known.ok_or_else(|| format!("The code {code} doesn't exist."))?;
                 let mut edits = Vec::new();
-                let label = format!("Use the code {known}");
+                let label = format!("Apply code {known}");
                 self.visitor.basket.set_promo(Some(known), &mut edits);
                 self.visitor.basket.record(label, edits);
             }
             Event::NoPromo => {
                 let basket = &mut self.visitor.basket;
-                let label = format!("Remove the code {}", basket.promo.as_deref().unwrap_or(""));
+                let label = format!("Remove code {}", basket.promo.as_deref().unwrap_or(""));
                 let mut edits = Vec::new();
                 basket.set_promo(None, &mut edits);
                 basket.record(label, edits);
@@ -204,7 +204,7 @@ impl Engine {
                 let large = self.cart().large;
                 let mut options = self.catalog.deliveries(large);
                 let option = options.find(|d| d.id == id);
-                let option = option.ok_or("This delivery is not possible for your cart.")?;
+                let option = option.ok_or("This delivery option isn't available for your cart.")?;
                 let label = format!("Choose {}", option.name);
                 let mut edits = Vec::new();
                 self.visitor.basket.set_delivery(Some(id), &mut edits);
@@ -234,7 +234,7 @@ impl Engine {
                 } else if !compare.contains(&item) {
                     if compare.len() == COMPARED {
                         return Err(format!(
-                            "You can compare {COMPARED} products. Remove one first."
+                            "You can compare up to {COMPARED} products. Remove one first."
                         ));
                     }
                     compare.push(item);
@@ -257,13 +257,13 @@ impl Engine {
             } => {
                 self.catalog.product(item).ok_or(NO_PRODUCT)?;
                 if !(1..=5).contains(&stars) {
-                    return Err("Give 1 to 5 stars.".into());
+                    return Err("Choose 1 to 5 stars.".into());
                 }
                 let fit = match fit.as_str() {
                     "smaller" => Fit::Smaller,
                     "expected" => Fit::Expected,
                     "larger" => Fit::Larger,
-                    _ => return Err("Tell us if the size is as you expected.".into()),
+                    _ => return Err("Tell us if the size was what you expected.".into()),
                 };
                 check_length("The title", &title, 60)?;
                 check_length("Your review", &text, 600)?;
@@ -377,10 +377,10 @@ impl Engine {
         let last = own.filter_map(|o| number_of(&o.number)).max();
         let number = last.map_or(FIRST_NUMBER, |n| n + 1);
         if number > LAST_NUMBER {
-            return Err("The store cannot take more orders.".into());
+            return Err("The store can't take more orders.".into());
         }
         let at = self.now(at)?;
-        let mut order = Order::new(number, at, cart).ok_or("We cannot deliver this.")?;
+        let mut order = Order::new(number, at, cart).ok_or("We can't deliver this.")?;
         order.email = email.trim().into();
         order.address = address;
         order.note = note.trim().into();
@@ -411,7 +411,7 @@ impl Engine {
             None => {
                 let mut samples = self.samples(at).into_iter();
                 let sample = samples.find(|o| o.number == number);
-                sample.ok_or_else(|| format!("We do not know the order {number}."))?
+                sample.ok_or_else(|| format!("We can't find order {number}."))?
             }
         };
         order.go(to, at, self.catalog.store.returns_days)?;
@@ -435,7 +435,7 @@ impl Engine {
     fn reorder(&mut self, number: &str, news: &mut News) -> Result<(), String> {
         let mut own = self.visitor.orders.iter().filter(|o| !o.sample);
         let order = own.find(|o| o.number == number);
-        let order = order.ok_or_else(|| format!("We do not know the order {number}."))?;
+        let order = order.ok_or_else(|| format!("We can't find order {number}."))?;
         let mut edits = Vec::new();
         let mut some = false;
         for line in order.lines.clone() {
@@ -449,7 +449,7 @@ impl Engine {
             }
         }
         if !some {
-            return Err("Nothing from this order can be bought now.".into());
+            return Err("Nothing from this order is available now.".into());
         }
         let label = format!("Buy order {number} again");
         self.visitor.basket.record(label, edits);

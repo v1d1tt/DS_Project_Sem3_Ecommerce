@@ -18,8 +18,8 @@ export interface Pile { name: string; orders: Order[]; empty: string }
 export function piles(d: Desk): Pile[] {
   return [
     { name: "To pack", orders: d.queue.filter((o) => o.step === "placed"), empty: "Everything is packed." },
-    { name: "To send", orders: d.queue.filter((o) => o.step === "packed"), empty: "Nothing waits for the van." },
+    { name: "To ship", orders: d.queue.filter((o) => o.step === "packed"), empty: "Nothing is waiting to ship." },
     { name: "On the way", orders: d.moving.filter((o) => o.step !== "return-asked"), empty: "" },
-    { name: "Coming back", orders: d.moving.filter((o) => o.step === "return-asked"), empty: "" },
+    { name: "Returns", orders: d.moving.filter((o) => o.step === "return-asked"), empty: "" },
   ].filter((p) => p.orders.length || p.empty);
 }

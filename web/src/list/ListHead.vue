@@ -21,8 +21,8 @@ const title = computed(() => c.value?.name ?? d.value?.name ?? (name === "deals"
 const line = computed(() => {
   if (c.value) return "";
   if (d.value) return d.value.line;
-  if (name === "deals") return "Every product with a lower price today.";
-  if (name === "new") return "The newest products in the store, latest first.";
+  if (name === "deals") return "Everything on sale today.";
+  if (name === "new") return "The latest arrivals, newest first.";
   return "";
 });
 const trail = computed(() => (c.value && d.value ? [{ name: d.value.name, to: `/d/${d.value.id}` }] : []));
@@ -33,7 +33,7 @@ const trail = computed(() => (c.value && d.value ? [{ name: d.value.name, to: `/
     <template v-if="d" #before><Crumbs :trail="trail" :here="title" /></template>
   </PageHead>
 
-  <nav v-if="d" class="wrap kinds" :class="{ small: c }" :aria-label="`Kinds of ${d.name.toLowerCase()}`">
+  <nav v-if="d" class="wrap kinds" :class="{ small: c }" :aria-label="`${d.name} categories`">
     <ul>
       <li v-for="k in d.categories" :key="k.id">
         <RouterLink :to="c?.id === k.id ? `/d/${d.id}` : `/d/${d.id}/${k.id}`" :class="[`rod-${d.rod}`, { on: c?.id === k.id }]" :aria-current="c?.id === k.id ? 'page' : undefined">

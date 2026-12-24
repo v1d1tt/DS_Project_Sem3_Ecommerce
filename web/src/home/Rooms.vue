@@ -14,7 +14,7 @@ for (const r of rooms) {
 
 <template>
   <section class="rooms" aria-labelledby="rooms">
-    <div class="wrap"><h2 id="rooms">Seen at home</h2></div>
+    <div class="wrap"><h2 id="rooms">Shop the room</h2></div>
     <div v-for="(row, i) in rows" :key="i" class="row">
       <RouterLink v-for="r in row" :key="r.photo.src" :to="productPath(r)" class="room" :class="[`rod-${r.rod}`, `len-${r.wide}`]">
         <span class="frame"><Photo :photo="r.photo" alt="" :sizes="`(max-width: 40rem) 100vw, ${r.wide * 10}vw`" /></span>

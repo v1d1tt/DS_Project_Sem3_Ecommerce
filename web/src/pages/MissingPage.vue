@@ -13,12 +13,12 @@ const things = page.value.cards.map(placed);
 
 <template>
   <div>
-    <PageHead :rod="5" title="This page is not here" line="The address has a mistake in it, or the page has moved. Search above, or go on from here." :row="floor(things, 4, 3.4)" :pair="floor(things, 2, 1.7)">
+    <PageHead :rod="5" title="We can't find this page" line="The address may be wrong, or the page has moved. Search above or start here." :row="floor(things, 4, 3.4)" :pair="floor(things, 2, 1.7)">
       <p class="do"><RouterLink class="btn" to="/">Go to the home page</RouterLink><RouterLink class="btn line" to="/search">Browse all products</RouterLink></p>
     </PageHead>
     <div class="wrap">
       <h2>404 is also a length</h2>
-      <p>These are about 404 mm wide, which is {{ length(404) }}, and they exist.</p>
+      <p>These are about 404 mm wide, which is {{ length(404) }}, and they do exist.</p>
       <ul class="cards"><li v-for="c in page.cards" :key="c.item"><ProductCard :card="c" /></li></ul>
     </div>
   </div>

@@ -31,13 +31,13 @@ describe("the engine client", () => {
   });
   it("turns a refusal into an EngineError with its sentence", async () => {
     const call = createClient(port).related(1);
-    reply({ id: 1, ok: false, error: "This product is not in the store." });
-    await expect(call).rejects.toThrow(new EngineError("This product is not in the store."));
+    reply({ id: 1, ok: false, error: "We don't sell this product." });
+    await expect(call).rejects.toThrow(new EngineError("We don't sell this product."));
     await expect(call).rejects.toBeInstanceOf(EngineError);
   });
   it("gives up after the time limit, and drops a reply that comes later", async () => {
     const engine = createClient(port, 1000, 5000);
-    const late = "The store takes too long to answer. Try again.";
+    const late = "That took too long. Try again.";
     const first = expect(engine.shop()).rejects.toThrow(late);
     await vi.advanceTimersByTimeAsync(4999);
     expect(vi.getTimerCount()).toBe(1);
@@ -52,8 +52,8 @@ describe("the engine client", () => {
     await slow;
   });
   it.each([
-    ["onerror", "The store did not load completely. Check your connection and try again."],
-    ["onmessageerror", "The store stopped. Reload the page to go on. Your cart is saved."],
+    ["onerror", "The store didn't load completely. Check your connection and try again."],
+    ["onmessageerror", "Something went wrong. Reload the page to continue. Your cart is saved."],
   ] as const)("fails the open calls and all later ones after %s", async (event, sentence) => {
     const engine = createClient(port);
     const open = [engine.shop(), engine.save()].map((call) => expect(call).rejects.toThrow(sentence));

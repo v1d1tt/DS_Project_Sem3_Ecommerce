@@ -66,24 +66,24 @@ const only = ref(false);
 const shown = computed(() => (only.value ? rows.value.filter(differs) : rows.value));
 /** The longest value of the three sides, so that all rods share one scale. */
 const longestSide = computed(() => Math.max(1, ...rows.value.flatMap((r) => r.mm ?? [])));
-const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `${c.name} is out of the comparison.`, { type: "compare", item: c.item, on: true });
+const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `${c.name} was removed from the comparison.`, { type: "compare", item: c.item, on: true });
 </script>
 
 <template>
   <div>
-    <PageHead v-if="shop && cards.length < 2" :rod="rod" :title="cards.length ? 'Pick one more' : 'Nothing to compare yet'" :line="cards.length ? `${cards[0]!.name} waits for company. Press Compare on a second product.` : 'Choose two to four products and press Compare on each. Here you see them at one scale, with their sizes, prices and materials side by side.'" :row="cards.length ? floor(things, 1, 1) : example" :pair="cards.length ? undefined : examplePair">
-      <p class="start"><RouterLink class="btn" :to="cards.length ? `/d/${cards[0]!.department}/${cards[0]!.category}` : '/search'">{{ cards.length ? "Find a second one" : "Browse all products" }}</RouterLink></p>
+    <PageHead v-if="shop && cards.length < 2" :rod="rod" :title="cards.length ? 'Pick one more' : 'Nothing to compare yet'" :line="cards.length ? `${cards[0]!.name} is ready. Press Compare on a second product.` : 'Press Compare on two to four products. You will see them here at one scale, with sizes, prices and materials side by side.'" :row="cards.length ? floor(things, 1, 1) : example" :pair="cards.length ? undefined : examplePair">
+      <p class="start"><RouterLink class="btn" :to="cards.length ? `/d/${cards[0]!.department}/${cards[0]!.category}` : '/search'">{{ cards.length ? "Find another one" : "Browse all products" }}</RouterLink></p>
     </PageHead>
     <PageHead v-else :rod="rod" title="Compare" low :line="cards.length ? `${plural(cards.length, 'product')} at one scale. The longest side is ${length(Math.max(...cards.map((c) => longest(c.size))))}.` : undefined" />
 
     <div ref="table" class="wrap">
       <template v-if="cards.length > 1">
-        <label class="only"><input v-model="only" type="checkbox" /> Show only what is different</label>
+        <label class="only"><input v-model="only" type="checkbox" /> Show only differences</label>
         <div class="scroll" tabindex="0" role="region" aria-label="Comparison">
           <table :class="`of-${cards.length}`">
             <thead>
               <tr>
-                <th scope="col" class="side"><span class="hide">Fact</span></th>
+                <th scope="col" class="side"><span class="hide">Detail</span></th>
                 <th v-for="t in things" :key="t.card.item" scope="col">
                   <div class="col">
                     <RouterLink :to="`/p/${t.card.slug}`" tabindex="-1" aria-hidden="true" class="pic" :class="`rod-${t.card.size_class}`" :style="{ height: `${tallest}px` }"><Photo :photo="t.photo" alt="" sizes="(max-width: 40rem) 44vw, 22vw" :style="{ width: `${t.wide * px}px` }" /></RouterLink>
@@ -100,15 +100,15 @@ const remove = (c: Card) => act({ type: "compare", item: c.item, on: false }, `$
                 <th scope="row" class="side">{{ r.name }}</th>
                 <td v-for="(cell, i) in r.cells" :key="i" :class="{ num: r.mm }">
                   <svg v-if="r.mm" class="rod" :class="`rod-${classOf(r.mm[i]!)}`" width="100%" height="10" aria-hidden="true"><rect :width="`${(r.mm[i]! / longestSide) * 100}%`" height="10" rx="1.5" /></svg>
-                  <template v-if="cell">{{ cell }}</template><span v-else class="soft"><span aria-hidden="true">–</span><span class="hide">Not given</span></span>
+                  <template v-if="cell">{{ cell }}</template><span v-else class="soft"><span aria-hidden="true">–</span><span class="hide">Not listed</span></span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="end"><button type="button" class="btn line" @click="act({ type: 'no-compare' }, 'The comparison is empty.')">Clear the comparison</button></p>
+        <p class="end"><button type="button" class="btn line" @click="act({ type: 'no-compare' }, 'The comparison is empty.')">Clear all</button></p>
       </template>
-      <CardRow v-else-if="recent.length" class="recent" title="You looked at" :cards="recent" />
+      <CardRow v-else-if="recent.length" class="recent" title="Recently viewed" :cards="recent" />
     </div>
   </div>
 </template>

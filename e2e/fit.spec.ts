@@ -7,7 +7,7 @@ function goesIn(thing: Product, space: { w: number; d?: number; h?: number }) {
   return (thing.sizes ?? [thing.size]).some((s) => s.h <= h && ((s.w <= w && s.d <= d) || (s.d <= w && s.w <= d)));
 }
 const offered = (page: Page) => page.getByRole("main").getByRole("article").getByRole("heading").allInnerTexts();
-const heading = (page: Page) => page.getByRole("heading", { level: 2, name: /go(es)? in/ });
+const heading = (page: Page) => page.getByRole("heading", { level: 2, name: / fits?\b/ });
 
 async function width(page: Page, cm: number) {
   await page.getByRole("textbox", { name: "Width cm" }).fill(String(cm));
@@ -73,22 +73,22 @@ test("I plan two things in a free space and put both in the cart", async ({ page
   let left = 150;
   for (let n = 0; n < 2; n++) {
     // A thing with sizes needs its own page first, so the plan takes things with one size.
-    const usable = async () => (await page.getByRole("button", { name: /^Put it in: / }).evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")!.slice("Put it in: ".length))))
+    const usable = async () => (await page.getByRole("button", { name: /^Place it here: / }).evaluateAll((all) => all.map((b) => b.getAttribute("aria-label")!.slice("Place it here: ".length))))
       .map(productNamed).filter((p) => !p.sizes && p.size.w <= left && p.size.w < 80);
     await expect.poll(async () => (await usable()).length).toBeGreaterThan(0);
     const [thing] = await usable();
     chosen.push(thing!);
     left = Math.round((left - thing!.size.w) * 10) / 10;
-    await page.getByRole("button", { name: `Put it in: ${thing!.name}` }).click();
+    await page.getByRole("button", { name: `Place it here: ${thing!.name}` }).click();
     await expect(plan.getByRole("listitem")).toHaveCount(n + 1);
-    await expect(plan).toContainText(`${left} cm of the width is left.`);
+    await expect(plan).toContainText(`${left} cm of width left.`);
   }
   const sum = chosen[0]!.price + chosen[1]!.price;
   await expect(plan).toContainText(`${money(sum)} so far.`);
 
   await plan.getByRole("button", { name: "Add all 2 to cart" }).click();
-  await message(page, "2 things from your plan in the cart.").getByRole("link", { name: "Go to cart" }).click();
+  await message(page, "2 items from your plan are in your cart.").getByRole("link", { name: "Go to cart" }).click();
   await expect(page).toHaveURL("/cart");
   for (const thing of chosen) await expect(page.getByRole("region", { name: "In your cart" }).getByRole("link", { name: thing.name, exact: true })).toBeVisible();
-  await expect(sumLine(page, /^Products$/)).toHaveText(money(chosen.reduce((all, p) => all + (p.was ?? p.price), 0)));
+  await expect(sumLine(page, /^Items$/)).toHaveText(money(chosen.reduce((all, p) => all + (p.was ?? p.price), 0)));
 });

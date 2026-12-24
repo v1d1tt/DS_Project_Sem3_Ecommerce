@@ -39,5 +39,5 @@ it("says which price is too high", async () => {
   expect(part.get("#price-problem").text()).toBe("The highest price is $10,000,000.00");
 });
 it("says so when no order is left to work on", () => {
-  expect(shallowMount(PackDesk).findComponent(PageHead).props("title")).toBe("Everything is delivered");
+  expect(shallowMount(PackDesk).findComponent(PageHead).props("title")).toBe("All orders are delivered");
 });

@@ -14,5 +14,5 @@ export function lastDays(days: Desk["days"], n: number) {
 }
 export function compared(percent: number | null): string {
   if (percent === null) return "";
-  return percent === 0 ? "As much as in the 7 days before." : `${Math.abs(percent)}% ${percent > 0 ? "more" : "less"} than in the 7 days before.`;
+  return percent === 0 ? "The same as the 7 days before." : `${Math.abs(percent)}% ${percent > 0 ? "more" : "less"} than the 7 days before.`;
 }

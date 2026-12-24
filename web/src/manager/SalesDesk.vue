@@ -22,22 +22,22 @@ const most = computed(() => Math.max(1, ...d.value.departments.map((x) => x.reve
   <div>
     <PageHead :rod="rod" :title="`${dollars(week.now)} in the last 7 days`" :line="compared(week.percent)" low :row="floor(best, 5, 4.4)" :pair="floor(best, 2, 1.7)" />
     <div class="wrap sales">
-      <section aria-label="Sales of each day">
+      <section aria-label="Sales by day">
         <dl class="num">
-          <div><dt>Sales in 30 days</dt><dd>{{ dollars(sum.revenue) }}</dd></div>
+          <div><dt>Sales, last 30 days</dt><dd>{{ dollars(sum.revenue) }}</dd></div>
           <div><dt>Orders</dt><dd>{{ sum.orders.toLocaleString("en-US") }}</dd></div>
-          <div><dt>Things</dt><dd>{{ sum.units.toLocaleString("en-US") }}</dd></div>
-          <div><dt>One order on average</dt><dd>{{ dollars(sum.revenue / Math.max(1, sum.orders)) }}</dd></div>
+          <div><dt>Items</dt><dd>{{ sum.units.toLocaleString("en-US") }}</dd></div>
+          <div><dt>Average order</dt><dd>{{ dollars(sum.revenue / Math.max(1, sum.orders)) }}</dd></div>
         </dl>
         <DayChart :days="d.days" :last="7" />
-        <p class="hint">These sales are made up. Your own orders count from the moment you place them. Before codes and delivery.</p>
+        <p class="hint">These are sample sales. Your own orders are added as you place them. Promo codes and delivery are not included.</p>
       </section>
 
       <div class="two">
         <section aria-labelledby="by-department">
           <h2 id="by-department">Departments</h2>
           <table>
-            <thead class="hide"><tr><th scope="col">Department</th><th scope="col">Share</th><th scope="col">Sales in 30 days</th></tr></thead>
+            <thead class="hide"><tr><th scope="col">Department</th><th scope="col">Share</th><th scope="col">Sales, last 30 days</th></tr></thead>
             <tbody>
               <tr v-for="x in d.departments" :key="x.id">
                 <th scope="row"><RouterLink :to="`/d/${x.id}`" class="tap">{{ department(x.id)?.short ?? x.name }}</RouterLink></th>

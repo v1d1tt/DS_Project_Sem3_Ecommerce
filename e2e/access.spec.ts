@@ -51,7 +51,7 @@ const STATES: State[] = [
   },
   {
     name: "a question", path: ORDER, open: async (page) => {
-      await page.getByRole("button", { name: "Cancel the order" }).click();
+      await page.getByRole("button", { name: "Cancel order" }).click();
       await expect(page.getByRole("dialog")).toBeVisible();
     },
   },

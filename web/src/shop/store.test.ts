@@ -13,11 +13,11 @@ const fake = vi.hoisted(() => {
     reset() { list = []; log.length = 0; },
     broken: false,
     client: {
-      shop: async () => { if (fake.broken) throw new Error("The store did not load completely."); return view(); },
+      shop: async () => { if (fake.broken) throw new Error("The store didn't load completely."); return view(); },
       load: async (text: string) => { log.push(`load ${text}`); list = JSON.parse(text || "[]") as string[]; return view(); },
       apply: async (event: { sku: string }) => {
         log.push(`apply ${event.sku}`);
-        if (event.sku === "gone") throw new Error("This product is not in the store.");
+        if (event.sku === "gone") throw new Error("We don't sell this product.");
         list.push(event.sku);
         return view();
       },
@@ -80,7 +80,7 @@ describe("the shop state", () => {
     const workers: unknown[] = [];
     vi.stubGlobal("Worker", class { constructor() { workers.push(this); } });
     fake.broken = true;
-    await expect(store.engine()).rejects.toThrow("The store did not load completely.");
+    await expect(store.engine()).rejects.toThrow("The store didn't load completely.");
     fake.broken = false;
     await store.engine();
     expect([workers.length, channels[0]!.heard.length, list()]).toEqual([1, 0, []]);
@@ -106,7 +106,7 @@ describe("the shop state", () => {
   it("keeps the shop and saves nothing when the engine refuses a change", async () => {
     await store.apply(add("a"));
     const before = disk.value;
-    await expect(store.apply(add("gone"))).rejects.toThrow("This product is not in the store.");
+    await expect(store.apply(add("gone"))).rejects.toThrow("We don't sell this product.");
     expect([list(), disk.value]).toEqual([["a"], before]);
     await store.apply(add("b"));
     expect(written()).toEqual(["a", "b"]);

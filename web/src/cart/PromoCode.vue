@@ -24,14 +24,14 @@ async function use(text = code.value) {
     <div v-if="cart.promo" class="used">
       <Icon name="tag" :size="20" />
       <p><strong>{{ cart.promo.code }}</strong> {{ cart.promo.text }}</p>
-      <button type="button" class="link" @click="act({ type: 'no-promo' }, 'The code is removed.', 'undo')">Remove</button>
+      <button type="button" class="link" @click="act({ type: 'no-promo' }, 'The code was removed.', 'undo')">Remove</button>
       <p v-if="cart.promo_problem" class="wrong why">{{ cart.promo_problem }}</p>
     </div>
     <details v-else :open="Boolean(problem || cart.promo_problem)">
-      <summary><Icon name="tag" :size="20" /><span class="link">I have a code</span></summary>
+      <summary><Icon name="tag" :size="20" /><span class="link">Add a promo code</span></summary>
       <form novalidate @submit.prevent="use()">
-        <input v-model="code" class="input" aria-label="Code" autocomplete="off" autocapitalize="characters" spellcheck="false" :aria-invalid="problem ? true : undefined" />
-        <button type="submit" class="btn line">Use code</button>
+        <input v-model="code" class="input" aria-label="Promo code" autocomplete="off" autocapitalize="characters" spellcheck="false" :aria-invalid="problem ? true : undefined" />
+        <button type="submit" class="btn line">Apply</button>
       </form>
       <p v-if="problem || cart.promo_problem" class="wrong" role="alert">{{ problem || cart.promo_problem }}</p>
       <ul class="known">

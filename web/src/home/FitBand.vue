@@ -35,7 +35,7 @@ onPrefs(() => { if (hasSpace()) space.value = { ...kept.value }; });
 <template>
   <SpaceBand class="fit" :space="space" :cards="cards" aria-labelledby="fit">
     <h2 id="fit">Will it fit?</h2>
-    <p>Measure the free space at home. We show only the things that go in, and draw them for you.</p>
+    <p>Measure the space you have. We show only what fits, drawn to scale in your space.</p>
     <form class="form" @submit.prevent="router.push(to)">
       <SpaceFields v-model="space" dark />
       <button class="btn" type="submit"><span aria-live="polite">{{ total ? `See ${plural(total, "product")} that ${total === 1 ? "fits" : "fit"}` : "Nothing fits. Try a larger space" }}</span></button>

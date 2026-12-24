@@ -22,16 +22,16 @@ const opener = ref<HTMLElement>();
 const own = ref<HTMLElement>();
 async function send() {
   const f = form.value;
-  if (!f.stars) { problem.value = "Choose how many stars you give."; return; }
+  if (!f.stars) { problem.value = "Choose a star rating."; return; }
   if (!f.text.trim()) { problem.value = "Write one or two sentences."; return; }
   problem.value = "";
-  const done = await act({ type: "review", item: card.item, at: Date.now(), ...f, title: f.title.trim(), text: f.text.trim(), name: f.name.trim() || "You" }, "Your review is on the page. Only this browser keeps it.");
+  const done = await act({ type: "review", item: card.item, at: Date.now(), ...f, title: f.title.trim(), text: f.text.trim(), name: f.name.trim() || "You" }, "Your review is on the page. Only this browser can see it.");
   if (!done) return;
   open.value = false;
   await focusOn(own);
 }
 async function remove() {
-  if (await act({ type: "remove-review", item: card.item }, "Your review is gone.")) await focusOn(opener);
+  if (await act({ type: "remove-review", item: card.item }, "Your review was deleted.")) await focusOn(opener);
 }
 /** The button that had the focus is gone, so the focus moves to what took its place. */
 async function focusOn(part: Ref<HTMLElement | undefined>) {
@@ -57,18 +57,18 @@ async function focusOn(part: Ref<HTMLElement | undefined>) {
           </tr>
         </tbody>
       </table>
-      <p class="hint">This is a demonstration store. We wrote these reviews and numbers to show how the page works.</p>
+      <p class="hint">This is a demo store. We wrote these sample reviews and ratings to show how the page works.</p>
       <button v-if="!mine" ref="opener" type="button" class="btn line" :aria-expanded="open" @click="open = !open">Write a review</button>
     </div>
 
     <div class="list">
       <form v-if="open && !mine" novalidate @submit.prevent="send">
-        <fieldset class="give"><legend class="label">Your stars</legend>
+        <fieldset class="give"><legend class="label">Your rating</legend>
           <label v-for="n in 5" :key="n" :class="{ on: form.stars >= n }"><input v-model="form.stars" class="hide" type="radio" name="stars" :value="n" /><svg width="34" height="34" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8l2.2 4.7 5.1.6-3.8 3.5 1 5L8 12.1 3.500 14.600l1-5L.7 6.100l5.100-.6z" /></svg><span class="hide">{{ plural(n, "star") }}</span></label>
         </fieldset>
-        <div class="field"><label for="r-fit">Is it as large as you thought?</label><select id="r-fit" v-model="form.fit" class="input"><option v-for="(text, id) in FITS" :key="id" :value="id">{{ text }}</option></select></div>
+        <div class="field"><label for="r-fit">Is the size what you expected?</label><select id="r-fit" v-model="form.fit" class="input"><option v-for="(text, id) in FITS" :key="id" :value="id">{{ text }}</option></select></div>
         <div class="field"><label for="r-title">Title</label><input id="r-title" v-model="form.title" class="input" maxlength="60" /></div>
-        <div class="field"><label for="r-text">What is good, what is not?</label><textarea id="r-text" v-model="form.text" class="input" rows="4" maxlength="600"></textarea></div>
+        <div class="field"><label for="r-text">What do you like, and what not?</label><textarea id="r-text" v-model="form.text" class="input" rows="4" maxlength="600"></textarea></div>
         <div class="field"><label for="r-name">Your name</label><input id="r-name" v-model="form.name" class="input" maxlength="40" autocomplete="given-name" /></div>
         <p v-if="problem" class="wrong" role="alert">{{ problem }}</p>
         <button type="submit" class="btn">Post review</button>

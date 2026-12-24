@@ -12,7 +12,7 @@ const padlock = product("tools/brass-padlock-set");
 /** The name, rating and price block above the choices. */
 const top = (page: Page) => page.getByRole("heading", { level: 1 }).locator("..");
 const fact = (page: Page, words: string) => page.getByRole("listitem").filter({ hasText: words });
-const boughtTogether = (page: Page) => page.getByRole("region", { name: "Often bought with it" }).getByRole("article").first().getByRole("heading").getByRole("link");
+const boughtTogether = (page: Page) => page.getByRole("region", { name: "Often bought together" }).getByRole("article").first().getByRole("heading").getByRole("link");
 const colour = (page: Page, name: string) => page.getByRole("group", { name: /^Colour / }).getByTitle(name, { exact: true });
 
 test("a colour and a size change the photo, the price, the stock and the address", async ({ page }) => {
@@ -189,7 +189,7 @@ test("the size view puts it next to a person, a door and a bank card", async ({ 
 
 test("the tables give the measures and the facts", async ({ page }) => {
   await visit(page, `/p/${chair.slug}`);
-  const table = page.getByRole("region", { name: "Measures" }).getByRole("row");
+  const table = page.getByRole("region", { name: "Dimensions" }).getByRole("row");
   for (const [name, value] of [["Width", `${chair.size.w} cm`], ["Depth", `${chair.size.d} cm`], ["Height", `${chair.size.h} cm`], ["Weight", `${chair.size.kg} kg`]] as const) {
     await expect(table.filter({ hasText: name })).toContainText(value);
   }
@@ -210,10 +210,10 @@ test("I can read the spread of ratings, write a review and remove it", async ({ 
 
   await reviews.getByRole("button", { name: "Write a review" }).click();
   await reviews.getByRole("button", { name: "Post review" }).click();
-  await expect(reviews.getByRole("alert")).toHaveText("Choose how many stars you give.");
+  await expect(reviews.getByRole("alert")).toHaveText("Choose a star rating.");
   await reviews.locator("label").filter({ has: page.getByRole("radio", { name: "4 stars" }) }).click();
   await reviews.getByLabel("Title").fill("Fits by the window");
-  await reviews.getByLabel("What is good, what is not?").fill("The seat is firm and the frame is quiet.");
+  await reviews.getByLabel("What do you like, and what not?").fill("The seat is firm and the frame is quiet.");
   await reviews.getByRole("button", { name: "Post review" }).click();
 
   const mine = reviews.getByRole("article").filter({ hasText: "Fits by the window" });
@@ -251,7 +251,7 @@ test("the 3D view loads its library and model only when I ask for it", async ({ 
 
 test("things that are often bought together stand under the product", async ({ page }) => {
   await visit(page, `/p/${suitcase.slug}`);
-  const cards = page.getByRole("region", { name: "Often bought with it" }).getByRole("article");
+  const cards = page.getByRole("region", { name: "Often bought together" }).getByRole("article");
   await expect(cards.first()).toBeVisible();
   for (const name of await cards.getByRole("heading").allInnerTexts()) {
     expect(name).not.toBe(suitcase.name);
@@ -273,9 +273,9 @@ test("the store remembers what I looked at", async ({ page }) => {
   const other = page.getByRole("region", { name: "Products" }).getByRole("article").filter({ hasNotText: suitcase.name }).first().getByRole("heading").getByRole("link");
   const name = await other.innerText();
   await other.click();
-  await expect(page.getByRole("region", { name: "You looked at" }).getByRole("heading", { name: suitcase.name })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Recently viewed" }).getByRole("heading", { name: suitcase.name })).toBeVisible();
   await page.getByRole("link", { name: "Yardstick, home page" }).click();
-  const row = page.getByRole("region", { name: "Continue where you stopped" });
+  const row = page.getByRole("region", { name: "Recently viewed" });
   await expect(row.getByRole("article").getByRole("heading")).toHaveText([name, suitcase.name]);
   await saved(page);
   await reload(page);

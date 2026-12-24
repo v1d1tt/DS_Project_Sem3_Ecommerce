@@ -71,7 +71,7 @@ test("an address that does not exist answers 404 and offers a way out", async ({
   trouble.allow(/status (of )?404/i, /404 .*no-such-page/);
   const response = await page.goto("/no-such-page");
   expect(response!.status()).toBe(404);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("This page is not here");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("We can't find this page");
   await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
   await page.getByRole("link", { name: "Browse all products" }).click();
   await expect(page).toHaveURL("/search");
@@ -110,7 +110,7 @@ test.describe("with JavaScript off", () => {
     await page.goto(`/p/${chair.slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(chair.name);
     await expect(page.getByText(`$${chair.price / 100}.00`).first()).toBeVisible();
-    await expect(page.getByRole("region", { name: "Measures" })).toContainText(`${chair.size.w} cm`);
+    await expect(page.getByRole("region", { name: "Dimensions" })).toContainText(`${chair.size.w} cm`);
     await loaded(page.getByRole("img", { name: `${chair.name} in peacock blue`, exact: true }));
   });
 });

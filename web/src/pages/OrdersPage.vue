@@ -14,7 +14,7 @@ import { shop } from "../shop/store";
 const orders = computed(() => shop.value?.orders ?? []);
 const line = computed(() => {
   const open = orders.value.filter(isOpen).length;
-  return open ? `${plural(open, "order")} on the way to you.` : "Everything is delivered or closed.";
+  return open ? `${plural(open, "order")} on the way to you.` : "All your orders are delivered or closed.";
 });
 const lines = computed(() => orders.value.flatMap((o) => o.lines));
 const again = useAgain();
@@ -22,7 +22,7 @@ const again = useAgain();
 
 <template>
   <div>
-    <PageHead v-if="shop && !orders.length" stairs title="No orders yet" line="Your orders show here. You can track them, cancel them, send things back and buy them again.">
+    <PageHead v-if="shop && !orders.length" stairs title="No orders yet" line="Your orders will appear here. You can track, cancel, return or repeat them.">
       <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink></p>
     </PageHead>
     <PageHead v-else :rod="lines.length ? largest(lines) : undefined" title="Your orders" low :line="shop ? line : undefined" :row="lines.length ? standing(lines) : undefined" :pair="lines.length ? standing(lines, 2, 1.7) : undefined" />
@@ -37,13 +37,13 @@ const again = useAgain();
           </div>
           <div class="do">
             <strong class="num">{{ money(o.total) }}</strong>
-            <RouterLink class="btn slim" :to="`/orders/${o.number}`">{{ isOpen(o) ? "Track it" : "Open it" }}</RouterLink>
+            <RouterLink class="btn slim" :to="`/orders/${o.number}`">{{ isOpen(o) ? "Track order" : "View order" }}</RouterLink>
             <button type="button" class="btn line slim" @click="again(o.number)">Buy again</button>
           </div>
         </li>
       </ul>
       <div v-else-if="!shop" aria-busy="true" class="blank"></div>
-      <CardRow v-else-if="shop.recent.length" class="recent" title="You looked at" :cards="shop.recent" />
+      <CardRow v-else-if="shop.recent.length" class="recent" title="Recently viewed" :cards="shop.recent" />
     </div>
   </div>
 </template>

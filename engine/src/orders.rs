@@ -49,7 +49,7 @@ pub fn check_time(at: i64) -> Result<i64, String> {
     if TIMES.contains(&at) {
         Ok(at)
     } else {
-        Err("The clock of this device is not right. Set the date and try again.".into())
+        Err("The clock of this device looks wrong. Set the date and try again.".into())
     }
 }
 
@@ -88,7 +88,9 @@ fn is_email(text: &str) -> bool {
 /// Refuse a text that is much longer than what it is for.
 pub fn check_length(what: &str, text: &str, most: usize) -> Result<(), String> {
     match text.trim().chars().count() {
-        n if n > most => Err(format!("{what} is too long. Use at most {most} letters.")),
+        n if n > most => Err(format!(
+            "{what} is too long. Use {most} characters or fewer."
+        )),
         _ => Ok(()),
     }
 }
@@ -96,11 +98,11 @@ pub fn check_length(what: &str, text: &str, most: usize) -> Result<(), String> {
 /// Can we send something to this person? One sentence for each missing thing.
 pub fn check_address(address: &Address, email: &str) -> Result<(), String> {
     let needed = [
-        (&address.name, "Tell us your name."),
-        (&address.line1, "Tell us your street and house number."),
-        (&address.city, "Tell us your city."),
-        (&address.postcode, "Tell us your postcode."),
-        (&address.country, "Tell us your country."),
+        (&address.name, "Enter your full name."),
+        (&address.line1, "Enter your street and house number."),
+        (&address.city, "Enter your city."),
+        (&address.postcode, "Enter your postcode."),
+        (&address.country, "Choose your country."),
     ];
     for (value, sentence) in needed {
         if value.trim().is_empty() {
@@ -108,10 +110,10 @@ pub fn check_address(address: &Address, email: &str) -> Result<(), String> {
         }
     }
     if email.trim().is_empty() {
-        return Err("Tell us your email address.".into());
+        return Err("Enter your email address.".into());
     }
     if !is_email(email.trim()) {
-        return Err("This email address is not complete.".into());
+        return Err("Enter a complete email address, for example kim@example.com.".into());
     }
     let short = [
         ("Your name", &address.name),
@@ -237,7 +239,7 @@ impl Order {
         let end = self.returns_until(returns_days);
         if to == Step::ReturnAsked && end.is_some_and(|end| at > end) {
             return Err(format!(
-                "You can return an order in the first {returns_days} days after delivery."
+                "You can return an order within {returns_days} days of delivery."
             ));
         }
         // A clock that was set back does not turn the story around.

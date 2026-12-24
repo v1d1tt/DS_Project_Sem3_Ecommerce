@@ -92,7 +92,7 @@ used("Escape closes the suggestions and the focus stays in the search field", as
 
 used("Escape closes a question and gives the focus back", async ({ page, usedShop }) => {
   await ready(page, ORDER, usedShop.order);
-  const cancel = page.getByRole("button", { name: "Cancel the order" });
+  const cancel = page.getByRole("button", { name: "Cancel order" });
   await cancel.press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -123,7 +123,7 @@ async function places(page: Page) {
     const seen = new Set<string>();
     const start = performance.now();
     const look = () => {
-      seen.add(document.querySelector("svg[aria-label='Products next to each other at one scale'] > g")!.getAttribute("transform")!);
+      seen.add(document.querySelector("svg[aria-label='Products side by side at one scale'] > g")!.getAttribute("transform")!);
       // The drawing starts to move after 650 ms, so a still drawing is watched past that.
       if (seen.size <= 10 && performance.now() - start < 1100) requestAnimationFrame(look);
       else done(seen.size);

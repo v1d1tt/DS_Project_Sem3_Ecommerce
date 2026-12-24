@@ -6,7 +6,7 @@ import PageHead from "../parts/PageHead.vue";
 import ProductCard from "../parts/ProductCard.vue";
 import ScaleView from "../list/ScaleView.vue";
 import ViewSwitch from "../list/ViewSwitch.vue";
-import { plural } from "../shop/format";
+import { length, longest, plural } from "../shop/format";
 import { listView } from "../shop/prefs";
 import { floor, placed } from "../shop/shelf";
 import { shop } from "../shop/store";
@@ -19,17 +19,17 @@ const scaled = computed(() => listView.value === "scale");
 
 <template>
   <div>
-    <PageHead v-if="shop && !cards.length" stairs title="Nothing saved yet" line="Press the heart on a product, and it waits for you here.">
+    <PageHead v-if="shop && !cards.length" stairs title="Nothing saved yet" line="Press the heart on a product to keep it here.">
       <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink></p>
     </PageHead>
-    <PageHead v-else :rod="rod" title="Saved" low :line="cards.length ? `${plural(cards.length, 'thing')}. This browser keeps the list.` : undefined" :row="floor(things, 5, 4.4)" :pair="floor(things, 2, 1.7)" />
+    <PageHead v-else :rod="rod" title="Saved" low :line="cards.length ? `${plural(cards.length, 'item')}, saved in this browser. The longest side is ${length(Math.max(...cards.map((c) => longest(c.size))))}.` : undefined" :row="floor(things, 5, 4.4)" :pair="floor(things, 2, 1.7)" />
     <div class="wrap">
       <template v-if="cards.length">
         <ViewSwitch class="views" :scaled="scaled" @pick="(on) => (listView = on ? 'scale' : 'photos')" />
         <ScaleView v-if="scaled" :cards="cards" />
         <ul v-else class="cards"><li v-for="c in cards" :key="c.item"><ProductCard :card="c" :level="2" /></li></ul>
       </template>
-      <CardRow v-if="shop?.recent.length" class="recent" title="You looked at" :cards="shop.recent" />
+      <CardRow v-if="shop?.recent.length" class="recent" title="Recently viewed" :cards="shop.recent" />
     </div>
   </div>
 </template>

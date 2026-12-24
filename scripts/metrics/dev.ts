@@ -34,7 +34,7 @@ async function editEngine(page: Page, clone: string) {
   await page.getByRole("banner").getByRole("link", { name: /^Cart/ }).click();
   await change("We do not know this code"); // not timed: the first build compiles all crates
   const time = await change("We do not know that code");
-  await page.getByText("I have a code").click();
+  await page.getByText("Add a promo code").click();
   await page.getByLabel("Code").fill("NOPE");
   await page.getByLabel("Code").press("Enter");
   await page.getByText("We do not know that code").waitFor();

@@ -22,7 +22,7 @@ export const sku = (item: number, colour: string, size?: string | null) => [item
 
 export async function loadDetail(slug: string): Promise<ProductDetail> {
   const reply = await fetch(`/data/p/${slug}.json`);
-  if (!reply.ok) throw new Error("The details did not load. Check your connection and try again.");
+  if (!reply.ok) throw new Error("The details didn't load. Check your connection and try again.");
   return (await reply.json()) as ProductDetail;
 }
 

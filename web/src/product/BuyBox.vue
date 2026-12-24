@@ -39,7 +39,7 @@ const real = computed(() => own.value ?? detail.size);
 const ratings = computed(() => ratingsOf(detail.ratings, shop.value?.reviews.find((r) => r.item === card.item)?.stars));
 
 const stock = computed(() => {
-  if (detail.sizes.length && !size) return { tone: "", text: "Choose a size to see if we have it." };
+  if (detail.sizes.length && !size) return { tone: "", text: "Choose a size to check stock." };
   const left = chosen.value?.left;
   const level = left === undefined ? shade.value.stock : left === 0 ? "out" : left <= store.lowStock ? "low" : "in";
   if (level === "out") return { tone: "bad", text: `Sold out in ${[shade.value.name.toLowerCase(), own.value?.name].filter(Boolean).join(", ")}` };
@@ -82,7 +82,7 @@ const fitText = computed(() => {
   const f = fit.value;
   if (!f) return "";
   const side = SIDE_NAMES[f.side].toLowerCase();
-  return f.fits ? `It fits${f.turned ? " when you turn it" : ""}. ${f.mm < 10 ? "There is no room" : `You have ${length(f.mm)}`} to spare in the ${side}.` : `It does not fit. It is ${f.mm > -10 ? `less than ${length(10)}` : length(-f.mm)} too long for the ${side}.`;
+  return f.fits ? `It fits${f.turned ? " if you turn it" : ""}. ${f.mm < 10 ? "There is no room" : `You have ${length(f.mm)}`} to spare in the ${side}.` : `It doesn't fit. It is ${f.mm > -10 ? `less than ${length(10)}` : length(-f.mm)} too long for the ${side}.`;
 });
 const say = computed(() => {
   const seen = detail.reviews.filter((r) => r.fit === "expected").length;
@@ -114,7 +114,7 @@ defineExpose({ add, price, was, out });
     </fieldset>
 
     <fieldset v-if="sizes.length" ref="sizegroup" class="group" :aria-describedby="missing ? 'size-missing' : undefined">
-      <legend><span class="label">{{ detail.scale ? "EU size" : "Size" }}</span> {{ own?.name ?? "" }}<RouterLink v-if="detail.scale" to="/help#shoe-sizes" class="link small">Size table</RouterLink></legend>
+      <legend><span class="label">{{ detail.scale ? "EU size" : "Size" }}</span> {{ own?.name ?? "" }}<RouterLink v-if="detail.scale" to="/help#shoe-sizes" class="link small">Size guide</RouterLink></legend>
       <div :class="detail.scale ? 'shoes' : 'sizes'">
         <label v-for="s in sizes" :key="s.id" :class="{ on: s.id === size, gone: leftOf(s.id) === 0 }">
           <input class="hide" type="radio" name="size" :value="s.id" :checked="s.id === size" @change="pickSize(s.id)" />
@@ -142,7 +142,7 @@ defineExpose({ add, price, was, out });
       <li>
         <Icon name="ruler" />
         <details :open="checking">
-          <summary><strong>Will it fit?</strong> <span v-if="!fit" class="link">Type the size of your space</span></summary>
+          <summary><strong>Will it fit?</strong> <span v-if="!fit" class="link">Enter the size of your space</span></summary>
           <SpaceFields v-model="space" />
           <p v-if="fit" class="fit" :class="{ no: !fit.fits }" aria-live="polite"><Icon :name="fit.fits ? 'check' : 'close'" :size="20" />{{ fitText }}</p>
         </details>

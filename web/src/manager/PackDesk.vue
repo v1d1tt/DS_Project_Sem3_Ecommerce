@@ -25,7 +25,7 @@ const box = computed(() => (order.value ? boxFor(order.value.lines) : null));
 const heavy = computed(() => (order.value ? weightOf(order.value.lines) : null));
 const things = (o: Order) => o.lines.reduce((n, l) => n + l.qty, 0);
 
-const DONE: Partial<Record<Step, string>> = { packed: "is packed", sent: "is on its way", arriving: "is in the van", delivered: "is delivered", cancelled: "is cancelled", returned: "is back. The customer gets the money" };
+const DONE: Partial<Record<Step, string>> = { packed: "is packed", sent: "is on its way", arriving: "is out for delivery", delivered: "is delivered", cancelled: "is cancelled", returned: "is refunded" };
 const next = computed(() => order.value?.next.find((s) => s !== "cancelled" && s !== "return-asked"));
 async function move(to: Step) {
   const { number } = order.value!;
@@ -50,10 +50,10 @@ const cancel = ref<InstanceType<typeof Ask>>();
         <div class="text">
           <p class="num place">{{ group!.name }}, {{ group!.orders.indexOf(order) + 1 }} of {{ group!.orders.length }}</p>
           <h1 id="on-desk"><span class="hide">Order </span>{{ order.number }}</h1>
-          <p class="who">{{ plural(things(order), "thing") }} for {{ order.address.name }}, {{ order.address.city }}<br />{{ order.delivery.name }}, there by {{ dayText(order.promise[1]) }}</p>
+          <p class="who">{{ plural(things(order), "item") }} for {{ order.address.name }}, {{ order.address.city }}<br />{{ order.delivery.name }}, due by {{ dayText(order.promise[1]) }}</p>
           <p class="do">
             <button v-if="next" type="button" class="btn" @click="move(next)">{{ WORK_NAMES[next] }}</button>
-            <button v-if="order.next.includes('cancelled')" type="button" class="link" @click="cancel!.open()">Cancel the order</button>
+            <button v-if="order.next.includes('cancelled')" type="button" class="link" @click="cancel!.open()">Cancel order</button>
           </p>
         </div>
         <Transition name="belt" mode="out-in">
@@ -61,7 +61,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
             <BoxDrawing :lines="order.lines" :box="box" />
             <figcaption class="num">
               <strong>{{ box ? box.name : "No box" }}</strong>
-              <span>{{ box ? sizeText({ ...box, g: null }) : "It is too large for every box and goes as it is" }}<template v-if="heavy">, {{ weight(heavy) }} together</template></span>
+              <span>{{ box ? sizeText({ ...box, g: null }) : "Too large for our boxes, so it ships as it is" }}<template v-if="heavy">, {{ weight(heavy) }} in total</template></span>
             </figcaption>
           </figure>
         </Transition>
@@ -70,7 +70,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
 
     <div class="wrap split">
       <div class="list">
-        <h2>What goes in</h2>
+        <h2>Contents</h2>
         <ul>
           <li v-for="l in order.lines" :key="l.sku" :class="`rod-${l.size_class}`">
             <span class="pic"><Photo :photo="l.photo" alt="" sizes="80px" /></span>
@@ -80,7 +80,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
         </ul>
         <div class="to">
           <div><h3>Label</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ [order.address.city, order.address.region].filter(Boolean).join(", ") }} {{ order.address.postcode }}<br />{{ countryName(order.address.country) }}</address></div>
-          <div><h3>Placed</h3><p>{{ timeText(order.at) }}</p><p class="soft small">{{ order.sample ? "A made-up order." : "Your own order." }}</p></div>
+          <div><h3>Placed</h3><p>{{ timeText(order.at) }}</p><p class="soft small">{{ order.sample ? "Sample order." : "Your own order." }}</p></div>
           <div v-if="order.note"><h3>Note for the driver</h3><p>{{ order.note }}</p></div>
         </div>
       </div>
@@ -94,7 +94,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
                 <span class="num number">{{ o.number }}</span>
                 <span class="name">{{ o.address.name }}</span>
                 <span class="num day">{{ dayText(o.promise[1]) }}</span>
-                <span class="soft small more">{{ plural(things(o), "thing") }}<template v-if="o.delivery.id === 'express'">, express</template><template v-if="!o.sample">, yours</template></span>
+                <span class="soft small more">{{ plural(things(o), "item") }}<template v-if="o.delivery.id === 'express'">, express</template><template v-if="!o.sample">, yours</template></span>
               </button>
             </li>
           </ul>
@@ -102,9 +102,9 @@ const cancel = ref<InstanceType<typeof Ask>>();
         </section>
       </nav>
     </div>
-    <Ask ref="cancel" :title="`Cancel ${order.number}?`" text="The things go back to the shelf. This cannot be undone." yes="Cancel the order" no="Keep it" @yes="move('cancelled')" />
+    <Ask ref="cancel" :title="`Cancel ${order.number}?`" text="The items go back into stock. This can't be undone." yes="Cancel order" no="Keep it" @yes="move('cancelled')" />
   </div>
-  <PageHead v-else :rod="5" title="Everything is delivered" line="No order waits here. A new order comes when somebody uses the checkout." low />
+  <PageHead v-else :rod="5" title="All orders are delivered" line="No order waits here. A new order comes when somebody uses the checkout." low />
 </template>
 
 <style scoped>

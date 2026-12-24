@@ -16,7 +16,7 @@ const rows = rowsOf(departments).map((row, i) => (i % 2 ? row : row.reverse()));
 
 <template>
   <section ref="wall" class="wall" aria-labelledby="departments">
-    <div class="wrap"><h2 id="departments">Twelve departments, from a sofa to a ring</h2></div>
+    <div class="wrap"><h2 id="departments">Twelve departments, from sofas to rings</h2></div>
     <div v-for="(row, i) in rows" :key="i" class="row">
       <div v-for="d in row" :key="d.id" class="block" :class="[`rod-${d.rod}`, `len-${d.rod}`, { short: d.rod < 4, second: second(departments, d) }]">
         <div class="text">

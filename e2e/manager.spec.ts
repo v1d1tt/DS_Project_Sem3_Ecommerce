@@ -16,7 +16,7 @@ async function findProduct(page: Page) {
   await searchProduct(page, mirror.name);
   await page.getByRole("button", { name: new RegExp(mirror.name) }).click();
   // The fields still hold the best seller until the picked product is here.
-  await expect(page.getByRole("region", { name: "Price and stock of one product" }).getByRole("heading", { level: 3, name: mirror.name }).first()).toBeVisible();
+  await expect(page.getByRole("region", { name: "Edit a product" }).getByRole("heading", { level: 3, name: mirror.name }).first()).toBeVisible();
 }
 
 test("I pack and send an order, and the shopper sees the new step", async ({ page }) => {
@@ -27,11 +27,11 @@ test("I pack and send an order, and the shopper sees the new step", async ({ pag
   await page.getByRole("button", { name: "Pack it" }).click();
   await expect(message(page, `${number} is packed.`)).toBeVisible();
   await inQueue(page, number).click();
-  await page.getByRole("button", { name: "Send it" }).click();
+  await page.getByRole("button", { name: "Ship it" }).click();
   await expect(message(page, `${number} is on its way.`)).toBeVisible();
 
   await page.getByRole("link", { name: "Track an order" }).first().click();
-  await page.getByRole("main").getByRole("listitem").filter({ hasText: number }).first().getByRole("link", { name: "Track it" }).click();
+  await page.getByRole("main").getByRole("listitem").filter({ hasText: number }).first().getByRole("link", { name: "Track order" }).click();
   await expect(step(page)).toContainText("On its way");
 });
 
@@ -39,7 +39,7 @@ test("I change a price and take it back, and the product page shows both", async
   await visit(page, "/manager?view=stock");
   await findProduct(page);
   await page.getByLabel("Price in dollars").fill("70");
-  await page.getByRole("button", { name: "Save the price" }).click();
+  await page.getByRole("button", { name: "Save price" }).click();
   const done = message(page, `${mirror.name} costs`);
   await expect(done).toContainText("$70");
   await page.getByRole("main").getByRole("article").getByRole("heading").getByRole("link", { name: mirror.name }).click();
@@ -85,7 +85,7 @@ test("the product that I pick stays, also on a slow line", async ({ page }) => {
   await visit(page, "/manager?view=stock");
   await searchProduct(page, mirror.name);
   await page.getByRole("button", { name: new RegExp(mirror.name) }).click();
-  const picked = page.getByRole("region", { name: "Price and stock of one product" }).getByRole("heading", { level: 3, name: mirror.name }).first();
+  const picked = page.getByRole("region", { name: "Edit a product" }).getByRole("heading", { level: 3, name: mirror.name }).first();
   await expect(picked).toBeVisible();
   const late = page.waitForEvent("requestfinished", (request) => request.url().includes("/data/p/"));
   release();

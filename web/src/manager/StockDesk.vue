@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// What runs out first, and how many to order so that the shelf holds for six weeks.
+// Running low, and how many to order so that the shelf holds for six weeks.
 import { computed, reactive, ref, shallowRef, watch } from "vue";
 import type { Card, Desk } from "../engine/types";
 import PageHead from "../parts/PageHead.vue";
@@ -29,7 +29,7 @@ const left = (r: Low) => now.get(r.sku) ?? r.stock;
 const days = (r: Low) => (r.sold_30 ? Math.floor((left(r) * 30) / r.sold_30) : null);
 const more = (r: Low) => Math.max(5, Math.ceil(((r.sold_30 * WEEKS * 7) / 30 - left(r)) / 5) * 5);
 const enough = (r: Low) => left(r) > r.stock && (days(r) ?? 99) >= WEEKS * 7 - 7;
-const order = (r: Low) => { const n = more(r); return act({ type: "stock", sku: r.sku, count: left(r) + n }, `${n} more on the shelf: ${r.name}, ${r.variant}.`, { type: "stock", sku: r.sku, count: left(r) }); };
+const order = (r: Low) => { const n = more(r); return act({ type: "stock", sku: r.sku, count: left(r) + n }, `Added ${n} to stock: ${r.name}, ${r.variant}.`, { type: "stock", sku: r.sku, count: left(r) }); };
 
 /** What is sold out now stands in the head, in the colour that is sold out. */
 const out = computed(() => rows.value.filter((r) => left(r) === 0).slice(0, 12));
@@ -41,11 +41,11 @@ const rod = computed(() => Math.max(6, ...gone.value.slice(0, 6).map((g) => g.ca
 
 <template>
   <div>
-    <PageHead :rod="rod" :title="counts.sold_out ? `${counts.sold_out} sold out` : 'Every shelf is full'" :line="counts.soon ? `${counts.soon} more run out in the next two weeks.` : 'Nothing runs out in the next two weeks.'" low :row="floor(gone, 6, 4.4)" :pair="floor(gone, 2, 1.7)" />
+    <PageHead :rod="rod" :title="counts.sold_out ? `${counts.sold_out} sold out` : 'Everything is in stock'" :line="counts.soon ? `${counts.soon} more will run out in the next two weeks.` : 'Nothing will run out in the next two weeks.'" low :row="floor(gone, 6, 4.4)" :pair="floor(gone, 2, 1.7)" />
     <div class="wrap stock">
       <section aria-labelledby="low">
-        <h2 id="low">What runs out first</h2>
-        <p class="soft">Shoppers see each change at once. The buttons order enough for {{ WEEKS }} weeks.</p>
+        <h2 id="low">Running low</h2>
+        <p class="soft">Each button orders enough stock for {{ WEEKS }} weeks. Shoppers see the change right away.</p>
         <table>
           <thead><tr><th scope="col">Product</th><th scope="col">Sold in 30 days</th><th scope="col">In stock</th><th scope="col">Lasts</th><th scope="col"><span class="hide">Order</span></th></tr></thead>
           <tbody>
@@ -55,7 +55,7 @@ const rod = computed(() => Math.max(6, ...gone.value.slice(0, 6).map((g) => g.ca
               <td class="num" data-name="In stock">{{ left(r) }}</td>
               <td class="lasts" data-name="Lasts">
                 <svg width="100%" height="12" aria-hidden="true"><rect class="ground" width="100%" height="12" rx="2" /><rect :width="`${Math.min(1, (days(r) ?? 99) / (WEEKS * 7)) * 100}%`" height="12" rx="2" /></svg>
-                <span class="num" :class="{ wrong: !left(r) }">{{ left(r) === 0 ? "Sold out" : days(r) === null ? "Does not sell" : plural(days(r)!, "day") }}</span>
+                <span class="num" :class="{ wrong: !left(r) }">{{ left(r) === 0 ? "Sold out" : days(r) === null ? "No sales" : plural(days(r)!, "day") }}</span>
               </td>
               <td class="do"><span v-if="enough(r)" class="done">Ordered</span><button v-else type="button" class="btn line slim num" :aria-label="`Order ${more(r)} more: ${r.name}, ${r.variant}`" @click="order(r)">Order {{ more(r) }} more</button></td>
             </tr>

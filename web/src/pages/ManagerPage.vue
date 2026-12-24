@@ -26,7 +26,7 @@ const views = computed(() => [
         <nav data-asks aria-label="Store manager"><ul><li v-for="v in views" :key="v.id"><RouterLink :to="v.to" :class="{ on: v.id === view }" :aria-current="v.id === view ? 'page' : undefined">{{ v.name }}<span v-if="v.count" class="num count">{{ v.count }}</span></RouterLink></li></ul></nav>
       </div>
     </div>
-    <PageHead v-if="!desk" :rod="5" title="Store manager" line="Orders to pack, stock, prices and sales." low />
+    <PageHead v-if="!desk" title="Store manager" line="Orders to pack, stock, prices and sales." low />
     <PackDesk v-else-if="view === 'orders'" />
     <StockDesk v-else-if="view === 'stock'" />
     <SalesDesk v-else />

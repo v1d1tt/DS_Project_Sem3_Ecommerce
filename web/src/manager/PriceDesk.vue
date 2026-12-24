@@ -53,7 +53,7 @@ const HIGHEST = 1_000_000_000;
 
 const problem = computed(() => {
   const [now, old] = [cents(price.value), cents(was.value)];
-  if (now === null || now <= 0) return "Type a price, for example 49.00";
+  if (now === null || now <= 0) return "Enter a price, for example 49.00";
   if (Math.max(now, old ?? 0) > HIGHEST) return `The highest price is ${money(HIGHEST)}`;
   if (was.value.trim() && (old === null || old <= now)) return "The old price must be higher than the new one";
   return "";
@@ -77,24 +77,24 @@ function count(c: Choice, event: Event) {
 <template>
   <section class="prices" aria-labelledby="prices">
     <div class="form">
-      <h2 id="prices">Price and stock of one product</h2>
+      <h2 id="prices">Edit a product</h2>
       <div class="field find">
         <label for="find">Find a product</label>
         <input id="find" v-model="looked" class="input" type="search" autocomplete="off" placeholder="For example loafer or wall clock" />
         <ul v-if="found.length">
           <li v-for="c in found" :key="c.item"><button type="button" @click="take(c.item)"><Photo :photo="c.colours[c.colour]!.photo" alt="" sizes="40px" /><span>{{ c.name }}</span><span class="num soft">{{ money(c.price) }}</span></button></li>
         </ul>
-        <p v-else-if="looked.trim().length > 1" class="hint">No product has this name.</p>
+        <p v-else-if="looked.trim().length > 1" class="hint">No product found.</p>
       </div>
       <template v-if="card">
         <h3>{{ card.name }}</h3>
         <form @submit.prevent="save">
           <div class="field"><label for="price">Price in dollars</label><input id="price" v-model="price" class="input num" inputmode="decimal" autocomplete="off" :aria-invalid="(problem && !problem.startsWith('The old')) || undefined" aria-describedby="price-problem" /></div>
-          <div class="field"><label for="was">Old price, crossed out</label><input id="was" v-model="was" class="input num" inputmode="decimal" autocomplete="off" placeholder="None" :aria-invalid="problem.startsWith('The old') || undefined" aria-describedby="price-problem" /></div>
-          <button type="submit" class="btn" :disabled="Boolean(problem) || same">Save the price</button>
+          <div class="field"><label for="was">Old price, shown crossed out</label><input id="was" v-model="was" class="input num" inputmode="decimal" autocomplete="off" placeholder="None" :aria-invalid="problem.startsWith('The old') || undefined" aria-describedby="price-problem" /></div>
+          <button type="submit" class="btn" :disabled="Boolean(problem) || same">Save price</button>
           <p id="price-problem" class="wrong" role="status">{{ problem }}</p>
         </form>
-        <p v-if="card.price_from" class="hint">This is the price of the smallest size. The other sizes move by the same amount.</p>
+        <p v-if="card.price_from" class="hint">This is the price of the smallest size. Other sizes change by the same amount.</p>
         <table>
           <caption>In stock</caption>
           <tbody><tr v-for="c in choices" :key="c.sku"><th scope="row"><label :for="`n-${c.sku}`">{{ nameOf(c) }}</label></th><td><input :id="`n-${c.sku}`" class="input num" type="number" min="0" max="9999" :value="c.left" @change="count(c, $event)" /></td></tr></tbody>

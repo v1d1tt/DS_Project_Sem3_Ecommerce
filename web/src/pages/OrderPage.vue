@@ -29,7 +29,7 @@ const title = computed(() => (fresh.value && order.value ? `Thank you, ${order.v
 const line = computed(() => {
   const o = order.value;
   if (!o) return "";
-  return fresh.value ? `Your order ${o.number} is placed. A real store would send a receipt to ${o.email}. This one sends no email.` : `Placed on ${dateText(o.at)}, ${plural(o.lines.reduce((n, l) => n + l.qty, 0), "thing")}.`;
+  return fresh.value ? `Order ${o.number} is placed. A real store would email a receipt to ${o.email}. This one sends no email.` : `Placed on ${dateText(o.at)}, ${plural(o.lines.reduce((n, l) => n + l.qty, 0), "item")}.`;
 });
 const move = (to: Step, done?: string) => act({ type: "step", number: order.value!.number, to, at: Date.now() }, done);
 const next = computed(() => (order.value?.step === "return-asked" ? "returned" : order.value?.next.find((s) => s !== "cancelled" && s !== "return-asked")));
@@ -42,7 +42,7 @@ const print = () => window.print();
 <template>
   <div>
     <PageHead v-if="!shop" :title="title" low />
-    <PageHead v-else-if="!order" stairs title="We do not find this order" :line="`This browser has no order ${String(route.params.number)}. Orders stay in the browser that placed them.`">
+    <PageHead v-else-if="!order" stairs title="We can't find this order" :line="`There is no order ${String(route.params.number)} in this browser. Orders stay in the browser you used to place them.`">
       <p class="start"><RouterLink class="btn" to="/orders">See my orders</RouterLink></p>
     </PageHead>
     <template v-else>
@@ -55,7 +55,7 @@ const print = () => window.print();
           <section aria-labelledby="where">
             <h2 id="where" aria-live="polite">{{ sentenceOf(order) }}</h2>
             <StepRod :order="order" />
-            <p v-if="next" class="play no-print"><span>You are also the store. What happens next?</span><button type="button" class="btn slim" @click="move(next)">{{ WORK_NAMES[next] }}</button><RouterLink :to="`/manager?order=${order.number}`" class="link small">Open the store manager</RouterLink></p>
+            <p v-if="next" class="play no-print"><span>Demo: move this order to the next step</span><button type="button" class="btn slim" @click="move(next)">{{ WORK_NAMES[next] }}</button><RouterLink :to="`/manager?order=${order.number}`" class="link small">Open the store manager</RouterLink></p>
           </section>
 
           <section aria-labelledby="things">
@@ -73,21 +73,21 @@ const print = () => window.print();
 
         <aside class="side" aria-label="Order details">
           <Sums :sums="order" :delivery="order.delivery.name" />
-          <div class="whole-part"><h3>Goes to</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ order.address.postcode }} {{ order.address.city }}<br /><template v-if="order.address.region">{{ order.address.region }}, </template>{{ countryName(order.address.country) }}</address></div>
+          <div class="whole-part"><h3>Delivery address</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ order.address.postcode }} {{ order.address.city }}<br /><template v-if="order.address.region">{{ order.address.region }}, </template>{{ countryName(order.address.country) }}</address></div>
           <div v-if="order.note"><h3>Note for the driver</h3><p>{{ order.note }}</p></div>
           <div class="do no-print">
-            <button type="button" class="btn wide" @click="again(order.number)">Buy it again</button>
-            <button type="button" class="btn line wide" @click="print"><Icon name="print" :size="20" />Print the receipt</button>
-            <button v-if="order.can_cancel" type="button" class="btn line wide" @click="cancel!.open()">Cancel the order</button>
-            <button v-if="order.can_return" type="button" class="btn line wide" @click="giveBack!.open()">Send it back</button>
-            <button v-if="order.step === 'return-asked'" type="button" class="btn line wide" @click="move('delivered', 'The return is stopped. You keep the order.')">Keep it after all</button>
-            <p v-if="order.can_return && order.return_until" class="hint">You can send it back until {{ dateText(order.return_until) }}.</p>
-            <p v-else-if="isOpen(order)" class="hint">After delivery you have {{ store.returnsDays }} days to send it back.</p>
+            <button type="button" class="btn wide" @click="again(order.number)">Buy again</button>
+            <button type="button" class="btn line wide" @click="print"><Icon name="print" :size="20" />Print receipt</button>
+            <button v-if="order.can_cancel" type="button" class="btn line wide" @click="cancel!.open()">Cancel order</button>
+            <button v-if="order.can_return" type="button" class="btn line wide" @click="giveBack!.open()">Return items</button>
+            <button v-if="order.step === 'return-asked'" type="button" class="btn line wide" @click="move('delivered', 'The return is stopped. You keep the order.')">Cancel the return</button>
+            <p v-if="order.can_return && order.return_until" class="hint">You can return it until {{ dateText(order.return_until) }}.</p>
+            <p v-else-if="isOpen(order)" class="hint">You can return it within {{ store.returnsDays }} days of delivery.</p>
           </div>
         </aside>
       </div>
-      <Ask ref="cancel" :title="`Cancel order ${order.number}?`" text="The things go back to the shelf. This cannot be undone, but you can buy them again." yes="Cancel the order" no="Keep it" @yes="move('cancelled', 'The order is cancelled.')" />
-      <Ask ref="giveBack" :title="`Send back order ${order.number}?`" text="In a real store you get a label by email and bring the parcel to a post office. The money comes back when it arrives." yes="Start the return" no="Keep it" @yes="move('return-asked', 'The return is started.')" />
+      <Ask ref="cancel" :title="`Cancel order ${order.number}?`" text="The items go back into stock. You can't undo this, but you can buy them again." yes="Cancel order" no="Keep it" @yes="move('cancelled', 'The order is cancelled.')" />
+      <Ask ref="giveBack" :title="`Return order ${order.number}?`" text="A real store would email you a label for the post office, and refund you when the parcel arrives." yes="Start the return" no="Keep it" @yes="move('return-asked', 'The return is started.')" />
     </template>
   </div>
 </template>

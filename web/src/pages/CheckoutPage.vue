@@ -30,7 +30,7 @@ function fill() {
   const typed = { ...buyer.value };
   buyer.value = { ...SAMPLE };
   fields.value!.reset();
-  if (typed.name || typed.line1 || typed.email) say("The sample details took the place of yours.", { name: "Undo", run: () => { buyer.value = typed; } });
+  if (typed.name || typed.line1 || typed.email) say("The sample details replaced yours.", { name: "Undo", run: () => { buyer.value = typed; } });
 }
 
 async function place() {
@@ -50,41 +50,41 @@ async function place() {
 
 <template>
   <div>
-    <PageHead v-if="shop && !lines.length" :rod="5" title="Nothing to pay for yet" line="Your cart is empty. Put something in it first.">
+    <PageHead v-if="shop && !lines.length" stairs title="Your cart is empty" line="Add something to your cart first, then come back here.">
       <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink></p>
     </PageHead>
     <template v-else>
-      <PageHead :rod="lines.length ? largest(lines) : 5" title="Checkout" low :row="lines.length ? standing(lines) : undefined" :pair="lines.length ? standing(lines, 2, 1.7) : undefined" />
+      <PageHead :rod="lines.length ? largest(lines) : undefined" title="Checkout" low :row="lines.length ? standing(lines) : undefined" :pair="lines.length ? standing(lines, 2, 1.7) : undefined" />
       <form class="wrap split" novalidate @submit.prevent="place">
         <div class="main">
           <div class="demo">
-            <p><strong>This is a demonstration store.</strong> It sells nothing and takes no money. What you type stays in this browser.</p>
+            <p><strong>This is a demo store.</strong> Nothing is sold and no money is taken. What you type stays in this browser.</p>
             <button type="button" class="btn slim" @click="fill">Use sample details</button>
           </div>
 
           <section aria-labelledby="who">
-            <h2 id="who">Who gets it, and where</h2>
+            <h2 id="who">Delivery address</h2>
             <AddressFields ref="fields" />
           </section>
 
           <section aria-labelledby="how">
-            <h2 id="how">How it comes</h2>
+            <h2 id="how">Delivery method</h2>
             <DeliveryChoices v-if="cart" :cart="cart" />
             <details class="note"><summary class="link">Add a note for the driver</summary><textarea v-model="note" class="input" rows="3" maxlength="200" aria-label="Note for the driver"></textarea></details>
           </section>
 
           <section aria-labelledby="pay">
             <h2 id="pay">Payment</h2>
-            <p class="pay"><Icon name="card" />Nothing to pay. There is no field for a card on this page, and you should never type a card number into a demonstration store.</p>
+            <p class="pay"><Icon name="card" />Nothing to pay. This page has no card field, and you should never enter a card number in a demo store.</p>
           </section>
         </div>
 
         <aside class="side" aria-label="Your order">
-          <div class="top"><h2>{{ plural(cart?.count ?? 0, "thing") }}</h2><RouterLink to="/cart" class="link small">Change the cart</RouterLink></div>
+          <div class="top"><h2>{{ plural(cart?.count ?? 0, "item") }}</h2><RouterLink to="/cart" class="link small">Edit cart</RouterLink></div>
           <ul>
             <li v-for="l in lines" :key="l.sku" :class="`rod-${l.size_class}`">
               <span class="pic"><Photo :photo="l.photo" alt="" sizes="56px" /></span>
-              <p><strong>{{ l.name }}</strong><span class="soft">{{ [l.colour_name, l.size_name, l.qty > 1 ? `${l.qty} pieces` : ""].filter(Boolean).join(", ") }}</span></p>
+              <p><strong>{{ l.name }}</strong><span class="soft">{{ [l.colour_name, l.size_name, l.qty > 1 ? `Qty ${l.qty}` : ""].filter(Boolean).join(", ") }}</span></p>
               <span class="num">{{ money(l.total) }}</span>
             </li>
           </ul>

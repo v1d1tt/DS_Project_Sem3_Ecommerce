@@ -156,10 +156,10 @@ const watchSize = (el: unknown) => {
       </svg>
     </div>
     <div v-else-if="state === 'error'" class="cover" role="alert">
-      <p>The 3D view did not load.</p>
+      <p>The 3D view didn't load.</p>
       <button type="button" class="btn slim" @click="retry">Try again</button>
     </div>
-    <div v-else-if="state === 'none'" class="cover" role="alert"><p>This browser cannot show 3D. The photos show the same product.</p></div>
+    <div v-else-if="state === 'none'" class="cover" role="alert"><p>This browser can't show 3D. The photos show the same product.</p></div>
   </div>
 </template>
 

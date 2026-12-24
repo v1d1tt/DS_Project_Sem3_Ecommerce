@@ -24,8 +24,8 @@ test("I save a thing, find it on the saved page, remove it and take that back", 
 
   await page.getByRole("button", { name: `Save ${chair.name}` }).first().click();
   await expect(page.getByRole("heading", { name: "Nothing saved yet" })).toBeVisible();
-  await message(page, `${chair.name} is no longer saved.`).getByRole("button", { name: "Undo" }).click();
-  await expect(page.getByText("1 thing. This browser keeps the list.")).toBeVisible();
+  await message(page, `${chair.name} was removed from your saved items.`).getByRole("button", { name: "Undo" }).click();
+  await expect(page.getByText("1 item, saved in this browser.")).toBeVisible();
   await expect(kept(page, chair.name)).toBeVisible();
 });
 
@@ -48,10 +48,10 @@ test("I compare four things and can hide the rows that are the same", async ({ p
   const bar = page.getByRole("region", { name: "Products to compare" });
   for (const [n, name] of names.slice(0, 4).entries()) {
     await card(page, name).getByRole("button", { name: `Compare ${name}` }).click();
-    await expect(bar).toContainText(n ? `${n + 1} products next to each other` : "Pick one more to compare");
+    await expect(bar).toContainText(n ? `${n + 1} products to compare` : "Pick one more to compare");
   }
   await card(page, names[4]!).getByRole("button", { name: `Compare ${names[4]}` }).click();
-  await expect(message(page, "You can compare 4 products. Remove one first.")).toBeVisible();
+  await expect(message(page, "You can compare up to 4 products. Remove one first.")).toBeVisible();
   await expect(bar.getByRole("button", { name: /^Remove .* from the comparison$/ })).toHaveCount(4);
 
   await bar.getByRole("link", { name: "Compare" }).click();
@@ -59,14 +59,14 @@ test("I compare four things and can hide the rows that are the same", async ({ p
   const table = page.getByRole("region", { name: "Comparison" }).getByRole("table");
   await expect(table.getByRole("columnheader")).toHaveCount(5);
   // The facts of each product arrive one by one. All have a material, so this row is full at the end.
-  await expect(table.getByRole("row", { name: /^Material/ })).not.toContainText("Not given");
+  await expect(table.getByRole("row", { name: /^Material/ })).not.toContainText("Not listed");
   /** True for each shown row whose cells are all the same. */
   const same = () => table.locator("tbody").getByRole("row").evaluateAll((rows) => rows.map((row) => new Set([...row.querySelectorAll("td")].map((cell) => cell.textContent)).size === 1));
   const rows = table.locator("tbody").getByRole("row");
   await expect.poll(same).toContain(true);
   const before = await rows.count();
 
-  await page.getByRole("checkbox", { name: "Show only what is different" }).check();
+  await page.getByRole("checkbox", { name: "Show only differences" }).check();
   await expect.poll(same).not.toContain(true);
   expect(await rows.count()).toBeLessThan(before);
   await page.getByRole("button", { name: `Remove ${names[0]}` }).click();

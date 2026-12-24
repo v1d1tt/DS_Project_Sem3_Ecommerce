@@ -8,7 +8,7 @@ const { item, name, text = false } = defineProps<{ item: number; name: string; t
 const on = computed(() => savedItems.value.has(item));
 const flip = () => {
   const next = !on.value;
-  void act({ type: "save", item, on: next }, next ? `${name} is saved.` : `${name} is no longer saved.`, { type: "save", item, on: !next });
+  void act({ type: "save", item, on: next }, next ? `${name} is saved.` : `${name} was removed from your saved items.`, { type: "save", item, on: !next });
 };
 </script>
 

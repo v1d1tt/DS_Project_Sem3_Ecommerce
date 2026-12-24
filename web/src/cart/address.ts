@@ -7,18 +7,18 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@.]+$/;
 /** Five digits, or five and four, in the United States. Elsewhere letters and digits, with single spaces or hyphens between them. */
 const POSTCODE = { us: /^\d{5}(-\d{4})?$/, other: /^[a-z\d]+([ -][a-z\d]+)*$/i };
 const postcode = (text: string, country: string) => {
-  if (!text) return "Tell us your postcode.";
-  if (country === "US") return !POSTCODE.us.test(text) && "A postcode in the United States has five digits, for example 97205.";
-  return !(text.length > 1 && POSTCODE.other.test(text)) && "Type your postcode with letters and digits only.";
+  if (!text) return "Enter your postcode.";
+  if (country === "US") return !POSTCODE.us.test(text) && "A US ZIP code has five digits, for example 97205.";
+  return !(text.length > 1 && POSTCODE.other.test(text)) && "Use only letters and digits in your postcode.";
 };
 
 const RULES: [Field, (text: string, country: string) => string | false][] = [
-  ["email", (t) => (!t ? "Tell us your email address." : !EMAIL.test(t) && "This email address is not complete.")],
-  ["name", (t) => !t && "Tell us your name."],
-  ["line1", (t) => !t && "Tell us your street and house number."],
+  ["email", (t) => (!t ? "Enter your email address." : !EMAIL.test(t) && "Enter a complete email address, for example kim@example.com.")],
+  ["name", (t) => !t && "Enter your full name."],
+  ["line1", (t) => !t && "Enter your street and house number."],
   ["postcode", postcode],
-  ["city", (t) => !t && "Tell us your city."],
-  ["country", (t) => !t && "Tell us your country."],
+  ["city", (t) => !t && "Enter your city."],
+  ["country", (t) => !t && "Choose your country."],
 ];
 
 /** One sentence for each field that is not right yet, in the order of the form. */

@@ -38,7 +38,7 @@ export async function act(event: Event, done?: string, back?: Event | "undo"): P
     if (done) say(notice ? `${done} ${notice}` : done, back === "undo" ? undo(next) : back && { name: "Undo", run: () => void act(back) }, "plain", event.type === "add");
     return next;
   } catch (error) {
-    say(error instanceof Error ? error.message : "That did not work. Try again.", undefined, "bad");
+    say(error instanceof Error ? error.message : "That didn't work. Try again.", undefined, "bad");
     return null;
   }
 }

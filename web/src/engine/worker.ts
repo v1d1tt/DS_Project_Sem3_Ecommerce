@@ -8,7 +8,7 @@ const ready = Promise.all([init(), fetch(catalogUrl).then((r) => {
   return r.text();
 })]).then(([, catalog]) => new Engine(catalog)).catch((error: unknown) => {
   console.error(error);
-  throw new Error("The store did not load completely. Check your connection and try again.");
+  throw new Error("The store didn't load completely. Check your connection and try again.");
 });
 
 /** After a fault in the engine its later answers make no sense any more. */
@@ -18,7 +18,7 @@ function sentence(error: unknown): string {
   if (stopped || error instanceof WebAssembly.RuntimeError) {
     stopped = true;
     console.error(error);
-    return "The store stopped. Reload the page to go on. Your cart is saved.";
+    return "Something went wrong. Reload the page to continue. Your cart is saved.";
   }
   return error instanceof Error ? error.message : String(error);
 }

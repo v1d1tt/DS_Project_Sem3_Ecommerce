@@ -13,11 +13,11 @@ const again = () => location.reload();
 <template>
   <svg hidden><symbol id="stars"><path v-for="n in 5" :key="n" d="M8 .8l2.2 4.7 5.1.6-3.8 3.5 1 5L8 12.1 3.5 14.6l1-5L.7 6.1l5.1-.6z" :transform="`translate(${(n - 1) * 18})`" /></symbol></svg>
   <a class="skip" href="#main">Skip to the content</a>
-  <div class="busy" :class="{ on: waiting }" role="progressbar" aria-label="Page is loading" :aria-hidden="!waiting"><span v-for="n in 10" :key="n" :class="`rod-${n}`"></span></div>
+  <div class="busy" :class="{ on: waiting }" role="progressbar" aria-label="Loading the page" :aria-hidden="!waiting"><span v-for="n in 10" :key="n" :class="`rod-${n}`"></span></div>
   <CheckoutHeader v-if="$route.name === 'checkout'" />
   <SiteHeader v-else />
   <Messages />
-  <main id="main" tabindex="-1"><PageHead v-if="broken" :rod="2" title="This page did not load" :line="broken"><p class="again"><button type="button" class="btn" @click="again">Try again</button></p></PageHead><RouterView v-else v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></RouterView></main>
+  <main id="main" tabindex="-1"><PageHead v-if="broken" stairs title="This page didn't load" :line="broken"><p class="again"><button type="button" class="btn" @click="again">Try again</button></p></PageHead><RouterView v-else v-slot="{ Component, route }"><component :is="Component" :key="route.path" /></RouterView></main>
   <SiteFooter />
   <CompareBar />
 </template>

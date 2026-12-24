@@ -7,8 +7,8 @@ defineProps<{ sums: { list_total: number; subtotal: number; promo: { code: strin
 
 <template>
   <dl class="sums num">
-    <div><dt>Products</dt><dd>{{ money(sums.list_total) }}</dd></div>
-    <div v-if="sums.list_total > sums.subtotal" class="less"><dt>Lower prices</dt><dd>−{{ money(sums.list_total - sums.subtotal) }}</dd></div>
+    <div><dt>Items</dt><dd>{{ money(sums.list_total) }}</dd></div>
+    <div v-if="sums.list_total > sums.subtotal" class="less"><dt>Discounts</dt><dd>−{{ money(sums.list_total - sums.subtotal) }}</dd></div>
     <div v-if="sums.promo?.amount" class="less"><dt>Code {{ sums.promo.code }}</dt><dd>−{{ money(sums.promo.amount) }}</dd></div>
     <div><dt>{{ delivery }}</dt><dd>{{ sums.delivery_price ? money(sums.delivery_price) : "Free" }}</dd></div>
     <div class="total"><dt>Total</dt><dd>{{ money(sums.total) }}</dd></div>

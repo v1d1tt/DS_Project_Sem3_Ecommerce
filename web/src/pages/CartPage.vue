@@ -12,7 +12,7 @@ import Icon from "../parts/Icon.vue";
 import PageHead from "../parts/PageHead.vue";
 import type { Card } from "../engine/types";
 import { freeFrom } from "../shop/catalogue";
-import { money, plural, weight } from "../shop/format";
+import { length, longest, money, plural, weight } from "../shop/format";
 import { act } from "../shop/say";
 import { engine, shop } from "../shop/store";
 
@@ -20,15 +20,15 @@ const cart = computed(() => shop.value?.cart);
 const lines = computed(() => cart.value?.lines ?? []);
 const line = computed(() => {
   if (!cart.value?.count) return "";
-  return `${plural(cart.value.count, "thing")}${cart.value.g ? `, ${weight(cart.value.g)} together` : ""}, drawn at one scale.`;
+  return `${plural(cart.value.count, "item")}${cart.value.g ? `, ${weight(cart.value.g)} in total` : ""}. The longest side is ${length(Math.max(...lines.value.map((l) => longest(l.size))))}.`;
 });
 const chosen = computed(() => cart.value?.delivery.find((d) => d.on));
 /** How near the cart is to free delivery. Null when this way of delivery is never free. */
 const near = computed(() => {
   const c = cart.value;
   if (!c?.count || c.large) return null;
-  if (chosen.value?.free) return { part: 1, text: "Delivery is free." };
-  return c.to_free === null ? null : { part: 1 - c.to_free / freeFrom, text: `Add ${money(c.to_free)} for free delivery.` };
+  if (chosen.value?.free) return { part: 1, text: "You get free delivery." };
+  return c.to_free === null ? null : { part: 1 - c.to_free / freeFrom, text: `Add ${money(c.to_free)} more for free delivery.` };
 });
 
 const ideas = shallowRef<Card[]>([]);
@@ -47,8 +47,8 @@ onMounted(() => { void look(); watch(key, () => void look()); });
 
 <template>
   <div>
-    <PageHead v-if="!shop" :rod="5" title="Cart" low />
-    <PageHead v-else-if="!cart!.lines.length" :rod="5" title="Your cart is empty" line="Look around, or type the size of your space and see what fits in it.">
+    <PageHead v-if="!shop" title="Cart" low />
+    <PageHead v-else-if="!cart!.lines.length" stairs title="Your cart is empty" line="Browse the store, or enter the size of your space and see what fits.">
       <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink><RouterLink class="btn line" to="/fit">Check my space</RouterLink></p>
     </PageHead>
     <PageHead v-else :rod="largest(lines)" title="Your cart" low :line="line" :row="standing(lines)" :pair="standing(lines, 2, 1.7)" />
@@ -64,11 +64,11 @@ onMounted(() => { void look(); watch(key, () => void look()); });
             <h2>{{ plural(cart!.lines.length, "product") }}</h2>
             <button v-if="cart!.undo" type="button" class="link" :title="cart!.undo" @click="act({ type: 'undo' })">Undo</button>
             <button v-if="cart!.redo" type="button" class="link" :title="cart!.redo" @click="act({ type: 'redo' })">Redo</button>
-            <button type="button" class="link" @click="act({ type: 'empty' }, 'Your cart is empty.', 'undo')">Empty the cart</button>
+            <button type="button" class="link" @click="act({ type: 'empty' }, 'Your cart is empty.', 'undo')">Empty cart</button>
           </div>
           <ul class="lines"><CartLine v-for="l in cart!.lines" :key="l.sku" :line="l" /></ul>
         </section>
-        <aside class="side" aria-label="Sum">
+        <aside class="side" aria-label="Order summary">
           <Sums :sums="cart!" :delivery="chosen?.name ?? 'Delivery'" />
           <RouterLink v-if="cart!.count" class="btn wide go" to="/checkout">Go to checkout</RouterLink>
           <p v-else class="wrong">Everything here is sold out. Remove it or save it for later.</p>
@@ -82,8 +82,8 @@ onMounted(() => { void look(); watch(key, () => void look()); });
         <h2 id="later">Saved for later</h2>
         <ul class="lines"><CartLine v-for="l in cart.later" :key="l.sku" :line="l" later /></ul>
       </section>
-      <CardRow v-if="ideas.length" class="part" :title="lines.length ? 'Often bought with these' : 'Best sellers'" :cards="ideas" />
-      <CardRow v-if="shop?.recent.length" class="part" title="You looked at" :cards="shop.recent" />
+      <CardRow v-if="ideas.length" class="part" :title="lines.length ? 'Often bought together' : 'Best sellers'" :cards="ideas" />
+      <CardRow v-if="shop?.recent.length" class="part" title="Recently viewed" :cards="shop.recent" />
     </div>
   </div>
 </template>

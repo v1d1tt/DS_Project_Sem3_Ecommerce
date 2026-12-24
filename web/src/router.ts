@@ -78,15 +78,15 @@ export const routes: RouteRecordRaw[] = [
   },
   {
     path: "/search", name: "search", component: () => import("./pages/ListingPage.vue"),
-    meta: { asks: true, load: listing(() => ({})), head: (d: never) => { const text = (d as ListingPage | null)?.query.text; return { title: text ? `${text} | ${store.name}` : `All products | ${store.name}`, description: "Search all products by name, colour, price or size.", noindex: Boolean(text) }; } },
+    meta: { asks: true, load: listing(() => ({})), head: (d: never) => { const text = (d as ListingPage | null)?.query.text; return { title: text ? `${text} | ${store.name}` : `All products | ${store.name}`, description: "Search 330 products by name, colour, price or size. Each one shows its true width, depth and height.", noindex: Boolean(text) }; } },
   },
   {
     path: "/deals", name: "deals", component: () => import("./pages/ListingPage.vue"),
-    meta: { asks: true, load: listing(() => ({}), (q) => { q.filters.sale = true; }), head: simple(`Deals | ${store.name}`, "Every product with a lower price today, in one list.") },
+    meta: { asks: true, load: listing(() => ({}), (q) => { q.filters.sale = true; }), head: simple(`Deals | ${store.name}`, "Everything on sale today, with the old price, the new price and the true size of each product.") },
   },
   {
     path: "/new", name: "new", component: () => import("./pages/ListingPage.vue"),
-    meta: { asks: true, load: listing(() => ({}), (q) => { q.filters.is_new = true; if (q.sort === "best") q.sort = "newest"; }), head: simple(`New in | ${store.name}`, "The newest products in the store.") },
+    meta: { asks: true, load: listing(() => ({}), (q) => { q.filters.is_new = true; if (q.sort === "best") q.sort = "newest"; }), head: simple(`New in | ${store.name}`, "The latest arrivals, newest first, each with its true width, depth and height.") },
   },
   {
     path: "/p/:slug", name: "product", component: () => import("./pages/ProductPage.vue"),
@@ -117,7 +117,7 @@ export const routes: RouteRecordRaw[] = [
         query.sort = "large-first";
         return { space, picked, left, query, listing: await e.browse(query) };
       },
-      head: simple(`Will it fit? | ${store.name}`, "Type the width, depth and height of your space and see what fits in it."),
+      head: simple(`Will it fit? | ${store.name}`, "Enter the width, depth and height of your space and see everything that fits, drawn to scale."),
     },
   },
   { path: "/cart", name: "cart", component: () => import("./pages/CartPage.vue"), meta: { shop: true, head: simple(`Cart | ${store.name}`, "Your cart.", true) } },
@@ -128,10 +128,10 @@ export const routes: RouteRecordRaw[] = [
   { path: "/compare", name: "compare", component: () => import("./pages/ComparePage.vue"), meta: { shop: true, head: simple(`Compare | ${store.name}`, "Up to four products next to each other, at one scale.", true) } },
   { path: "/account", name: "account", component: () => import("./pages/AccountPage.vue"), meta: { shop: true, head: simple(`Account | ${store.name}`, "Units, your space, your data.", true) } },
   { path: "/manager", name: "manager", component: () => import("./pages/ManagerPage.vue"), meta: { asks: true, shop: true, head: simple(`Store manager | ${store.name}`, "Orders to pack, stock and sales of the demo store.", true) } },
-  { path: "/help", name: "help", component: () => import("./pages/HelpPage.vue"), meta: { head: simple(`Help | ${store.name}`, "Delivery, returns, shoe sizes and answers.") } },
-  { path: "/measure", name: "measure", component: () => import("./pages/MeasurePage.vue"), meta: { load: async (_route, { engine, json }): Promise<MeasurePage> => { const detail = await json<ProductDetail>("/data/p/pim-swivel-armchair.json"); return { detail, card: (await (await engine()).cards([detail.item]))[0]! }; }, head: simple(`How we measure | ${store.name}`, "Three measures, one scale, ten colours.") } },
-  { path: "/credits", name: "credits", component: () => import("./pages/CreditsPage.vue"), meta: { head: simple(`Credits | ${store.name}`, "Who made the photos, the 3D models and the data.") } },
-  { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue"), meta: { head: simple(`Terms | ${store.name}`, "What this demonstration store is, and what it is not.") } },
+  { path: "/help", name: "help", component: () => import("./pages/HelpPage.vue"), meta: { head: simple(`Help | ${store.name}`, `Delivery options and prices, returns within ${store.returnsDays} days, shoe size charts, promo codes, and how to measure your space.`) } },
+  { path: "/measure", name: "measure", component: () => import("./pages/MeasurePage.vue"), meta: { load: async (_route, { engine, json }): Promise<MeasurePage> => { const detail = await json<ProductDetail>("/data/p/pim-swivel-armchair.json"); return { detail, card: (await (await engine()).cards([detail.item]))[0]! }; }, head: simple(`How we measure | ${store.name}`, "How we measure width, depth and height, what the ten colours mean, and where the numbers come from.") } },
+  { path: "/credits", name: "credits", component: () => import("./pages/CreditsPage.vue"), meta: { head: simple(`Credits | ${store.name}`, "Who made the product photos, the 3D models and the data, and the tools and typeface behind the store.") } },
+  { path: "/terms", name: "terms", component: () => import("./pages/TermsPage.vue"), meta: { head: simple(`Terms | ${store.name}`, "What this demo store is, and what it is not.") } },
   { path: "/privacy", name: "privacy", component: () => import("./pages/PrivacyPage.vue"), meta: { head: simple(`Privacy | ${store.name}`, "What the browser keeps and what we get: nothing leaves your device.") } },
   ...(import.meta.env.DEV ? [{ path: "/workbench", name: "workbench", component: () => import("./workbench/WorkbenchPage.vue"), meta: { head: simple(`Workbench | ${store.name}`, "Each component of the store in each state.", true) } }] : []),
   { path: "/404", name: "missing", component: () => import("./pages/MissingPage.vue"), meta: { load: missing, head: simple(`Page not found | ${store.name}`, "This address leads nowhere.", true) } },

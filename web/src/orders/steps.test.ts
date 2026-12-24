@@ -13,7 +13,7 @@ describe("the sentence of an order", () => {
     expect(sentenceOf(order("delivered", undefined, [{ step: "placed", at: day(24) }, { step: "delivered", at: day(29) }]))).toBe("Delivered on December 29, 2026"));
   it("has its own sentence for every other step", () =>
     expect((["arriving", "cancelled", "return-asked", "returned"] as const).map((s) => sentenceOf(order(s)))).toEqual([
-      "Arrives today", "Cancelled. Nothing was charged", "Return started. Send it with the label from the email", "Returned. The money is on its way back",
+      "Arrives today", "Cancelled. Nothing was charged", "Return started. Use the label from the email", "Returned. Your refund is on its way",
     ]));
   it("calls an order open until it is delivered or stopped", () =>
     expect((Object.keys(STEP_NAMES) as Step[]).filter((s) => isOpen(order(s)))).toEqual(["placed", "packed", "sent", "arriving"]));

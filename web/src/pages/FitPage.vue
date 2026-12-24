@@ -66,7 +66,7 @@ const ready = computed(() => picked.value.every((c) => !c.sizes && c.stock !== "
 async function buy() {
   try {
     for (const c of picked.value) await apply({ type: "add", sku: `${c.item}-${c.colours[c.colour]!.id}`, qty: 1 });
-    say(`${plural(picked.value.length, "thing")} from your plan in the cart.`, undefined, "plain", true);
+    say(`${plural(picked.value.length, "item")} from your plan ${picked.value.length === 1 ? "is" : "are"} in your cart.`, undefined, "plain", true);
   } catch (error) { say((error as Error).message, undefined, "bad"); }
 }
 /** The same things as a list with all filters. */
@@ -77,7 +77,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
   <div data-asks>
     <SpaceBand :space="space" :cards="listing.cards" :picked="picked" aria-labelledby="fit">
       <h1 id="fit">Will it fit?</h1>
-      <p>Measure the free space: along the wall, into the room, and up to the next thing above.</p>
+      <p>Measure the space you have: along the wall, out into the room, and up to whatever is above.</p>
       <SpaceFields v-model="space" dark />
       <p class="try"><span>Or try</span><button v-for="t in TRY" :key="t.name" type="button" class="link" @click="space = t.space">{{ t.name }}</button></p>
     </SpaceBand>
@@ -90,24 +90,24 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
             <button type="button" :aria-label="`Take ${c.name} out`" @click="out(i)"><Icon name="close" :size="16" /></button>
           </li>
         </ul>
-        <p class="rest"><strong v-if="rest !== null" class="num">{{ rest < -1 ? `This is ${length(-rest)} too wide for the space.` : rest < 2 ? "The width is full." : `${length(rest)} of the width is left.` }}</strong> <span class="num">{{ money(sum) }} so far.</span></p>
-        <button v-if="ready" type="button" class="btn slim" @click="buy">{{ picked.length === 1 ? "Add it to cart" : `Add all ${picked.length} to cart` }}</button>
+        <p class="rest"><strong v-if="rest !== null" class="num">{{ rest < -1 ? `${length(-rest)} too wide for the space.` : rest < 2 ? "No width left." : `${length(rest)} of width left.` }}</strong> <span class="num">{{ money(sum) }} so far.</span></p>
+        <button v-if="ready" type="button" class="btn slim" @click="buy">{{ picked.length === 1 ? "Add to cart" : `Add all ${picked.length} to cart` }}</button>
       </div>
     </section>
 
     <div class="wrap">
       <div class="head">
-        <h2 aria-live="polite">{{ listing.total ? `${plural(listing.total, "product")} ${listing.total === 1 ? "goes" : "go"} in${picked.length ? " next to that" : ""}` : "Nothing more goes in" }}</h2>
+        <h2 aria-live="polite">{{ listing.total ? `${plural(listing.total, "product")} ${listing.total === 1 ? "fits" : "fit"}${picked.length ? " next to that" : ""}` : "Nothing else fits" }}</h2>
         <RouterLink v-if="listing.total > listing.cards.length" class="link" :to="all">See all with filters</RouterLink>
       </div>
-      <ul v-if="kinds.length" class="kinds" aria-label="Kinds that go in">
+      <ul v-if="kinds.length" class="kinds" aria-label="Kinds that fit">
         <li v-for="k in kinds" :key="k.id"><button type="button" :aria-pressed="k.on" @click="toggle(k.id)">{{ k.name }} <span class="num">{{ k.count }}</span></button></li>
       </ul>
-      <p v-if="!listing.total" class="none">{{ picked.length ? "The rest is too small for the things we sell. Take something out, or go on with your plan." : "This space is smaller than everything we sell. Check the three numbers: one of them is the tight side." }}</p>
+      <p v-if="!listing.total" class="none">{{ picked.length ? "The space that is left is too small for anything we sell. Take something out, or keep your plan." : "This space is smaller than everything we sell. Check the three numbers. One of them may be too small." }}</p>
       <ul class="cards">
         <li v-for="c in listing.cards" :key="c.item">
           <ProductCard :card="c" />
-          <button v-if="c.category !== 'rugs'" type="button" class="btn line slim" :disabled="turned(c)" :aria-label="`${turned(c) ? 'Goes in only turned' : 'Put it in'}: ${c.name}`" @click="put(c)">{{ turned(c) ? "Goes in only turned" : "Put it in" }}</button>
+          <button v-if="c.category !== 'rugs'" type="button" class="btn line slim" :disabled="turned(c)" :aria-label="`${turned(c) ? 'Fits if you turn it' : 'Place it here'}: ${c.name}`" @click="put(c)">{{ turned(c) ? "Fits if you turn it" : "Place it here" }}</button>
         </li>
       </ul>
     </div>

@@ -2,10 +2,10 @@
 import TextPage from "../parts/TextPage.vue";
 
 const KEPT = [
-  { what: "Cart, saved items, comparison, orders and your reviews", why: "So that they are here when you come back" },
-  { what: "Name, email and address from the checkout", why: "So that the next order needs no typing" },
+  { what: "Cart, saved items, comparison, orders and your reviews", why: "So they are here when you come back" },
+  { what: "Name, email and address from the checkout", why: "So your next order needs no typing" },
   { what: "Units, your free space, your height and the size of your screen", why: "For the drawings at true scale" },
-  { what: "Products you looked at", why: "For the row with that name" },
+  { what: "Products you viewed", why: "For the row Recently viewed" },
 ];
 </script>
 
@@ -19,10 +19,10 @@ const KEPT = [
           <tbody><tr v-for="k in KEPT" :key="k.what"><th scope="row">{{ k.what }}</th><td>{{ k.why }}</td></tr></tbody>
         </table>
       </div>
-      <p>All of it is in the storage of this browser and goes nowhere else. You can <RouterLink to="/account#data">download it or delete it</RouterLink> at any time.</p>
+      <p>All of it is stored in this browser and goes nowhere else. You can <RouterLink to="/account#data">download it or delete it</RouterLink> at any time.</p>
     </section>
     <section class="prose">
-      <h2>What we do not do</h2>
+      <h2>What we don't do</h2>
       <ul>
         <li>No cookies, no advertising and no counting of visitors.</li>
         <li>No files from other sites. The browser gets everything from this address and is told to refuse the rest.</li>
@@ -31,7 +31,7 @@ const KEPT = [
     </section>
     <section class="prose">
       <h2>What the host sees</h2>
-      <p>The site is on the servers of Vercel. Like every web server, they see the internet address of a visitor and the files the browser asks for, and keep that for a short time to protect the service. Read their <a href="https://vercel.com/legal/privacy-policy">privacy notice</a> for details.</p>
+      <p>The site runs on the servers of Vercel. Like any web server, they see the internet address of a visitor and the files the browser asks for, and keep that for a short time to protect the service. Read their <a href="https://vercel.com/legal/privacy-policy">privacy notice</a> for details.</p>
     </section>
   </TextPage>
 </template>

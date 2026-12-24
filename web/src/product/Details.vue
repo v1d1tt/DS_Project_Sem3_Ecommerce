@@ -18,13 +18,13 @@ const materials = computed(() => detail.materials.map((m) => MATERIALS[m] ?? m).
 <template>
   <div class="details">
     <section aria-labelledby="about">
-      <h2 id="about">About it</h2>
+      <h2 id="about">Description</h2>
       <p class="text">{{ rich(detail.description) }}</p>
       <ul class="points"><li v-for="h in detail.highlights" :key="h">{{ rich(h) }}</li></ul>
     </section>
 
     <section aria-labelledby="measures">
-      <h2 id="measures">Measures</h2>
+      <h2 id="measures">Dimensions</h2>
       <table class="rods">
         <tbody>
           <tr v-for="r in rows" :key="r.name" :class="`rod-${classOf(r.mm)}`">
@@ -35,8 +35,8 @@ const materials = computed(() => detail.materials.map((m) => MATERIALS[m] ?? m).
           <tr v-if="real.g"><th scope="row">Weight</th><td></td><td class="num">{{ weight(real.g) }}</td></tr>
         </tbody>
       </table>
-      <p v-if="detail.size_from === 'photo'" class="hint">The maker gives no full measures. We took the missing ones from the photo, so they can be a little off.</p>
-      <p v-if="detail.scale" class="hint">Measured on the outside of a middle size.</p>
+      <p v-if="detail.size_from === 'photo'" class="hint">The maker doesn't list every dimension. We estimated the missing ones from the photo, so they may be slightly off.</p>
+      <p v-if="detail.scale" class="hint">Measured on the outside, in a medium size.</p>
     </section>
 
     <section aria-labelledby="facts">

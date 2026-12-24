@@ -12,13 +12,13 @@ import { bodyHeight, buyer, dotsPerMm, space, units } from "../shop/prefs";
 import { say } from "../shop/say";
 import { cartCount, engine, forgetAll, shop } from "../shop/store";
 
-const PARTS = [{ id: "lists", name: "Orders and lists" }, { id: "measures", name: "Your measures" }, { id: "address", name: "Your address" }, { id: "data", name: "Your data" }];
+const PARTS = [{ id: "lists", name: "Orders and lists" }, { id: "measures", name: "Your measurements" }, { id: "address", name: "Your address" }, { id: "data", name: "Your data" }];
 const lists = computed(() => {
   const s = shop.value;
   const open = s?.orders.filter(isOpen).length ?? 0;
   return [
     { name: "Orders", to: "/orders", text: s?.orders.length ? `${plural(s.orders.length, "order")}${open ? `, ${open} on the way` : ""}` : "None yet" },
-    { name: "Cart", to: "/cart", text: cartCount.value ? plural(cartCount.value, "thing") : "Empty" },
+    { name: "Cart", to: "/cart", text: cartCount.value ? plural(cartCount.value, "item") : "Empty" },
     { name: "Saved", to: "/saved", text: s?.saved.length ? plural(s.saved.length, "product") : "None yet" },
     { name: "Compare", to: "/compare", text: s?.compare.length ? plural(s.compare.length, "product") : "Nothing to compare" },
   ];
@@ -47,7 +47,7 @@ const ask = ref<InstanceType<typeof Ask>>();
     </section>
 
     <section id="measures" class="prose">
-      <h2>Your measures</h2>
+      <h2>Your measurements</h2>
       <fieldset class="units">
         <legend class="label">Units</legend>
         <label><input v-model="units" type="radio" value="cm" /> Centimetres</label>
@@ -56,28 +56,28 @@ const ask = ref<InstanceType<typeof Ask>>();
       <div>
         <p class="label">Your free space</p>
         <SpaceFields v-model="space" />
-        <p class="hint">Each product page tells you if it goes in. <RouterLink to="/fit">Plan the space</RouterLink></p>
+        <p class="hint">Every product page tells you if it fits. <RouterLink to="/fit">Plan a space</RouterLink></p>
       </div>
       <label class="height"><span class="label">Your height</span><input type="range" min="1000" max="2100" :step="units === 'cm' ? 10 : 25.4" :value="bodyHeight" @input="height" /><output class="num">{{ length(bodyHeight) }}</output></label>
       <div>
         <p class="label">Your screen</p>
-        <p v-if="dotsPerMm">Measured. Products can show at their real size. <button type="button" class="link" @click="dotsPerMm = null">Measure it again</button></p>
-        <p v-else>Not measured. Open a small product and press Real size: a bank card held against the screen is enough.</p>
+        <p v-if="dotsPerMm">Measured. Small products can show at real size. <button type="button" class="link" @click="dotsPerMm = null">Measure again</button></p>
+        <p v-else>Not measured yet. Open a small product, press Real size and hold a bank card against the screen.</p>
       </div>
     </section>
 
     <section id="address" class="prose">
       <h2>Your address</h2>
-      <p class="hint">The checkout uses it. It never leaves this device.</p>
+      <p class="hint">Checkout fills it in for you. It never leaves this device.</p>
       <AddressFields />
     </section>
 
     <section id="data" class="prose">
       <h2>Your data</h2>
-      <p>Download everything as one file, or delete it. After that the store does not know you any more.</p>
+      <p>Download everything as one file, or delete it all and start fresh.</p>
       <p class="do"><button type="button" class="btn line" @click="run(download)">Download my data</button><button type="button" class="btn line" @click="ask!.open()">Delete everything</button></p>
     </section>
-    <Ask ref="ask" title="Delete everything?" text="Your orders, cart, saved items, reviews, address and measures go away for good." yes="Delete everything" no="Keep it" @yes="run(forgetAll)" />
+    <Ask ref="ask" title="Delete everything?" text="This deletes your orders, cart, saved items, reviews, address and measurements for good." yes="Delete everything" no="Keep it" @yes="run(forgetAll)" />
   </TextPage>
 </template>
 

@@ -19,6 +19,6 @@ it("explains a refusal, and after a fault says each time that the store stopped"
   await ask(2, "shop");
   engine.save.mockImplementationOnce(() => { throw new Error("recursive use of an object detected"); });
   await ask(3, "save");
-  const stop = "The store stopped. Reload the page to go on. Your cart is saved.";
+  const stop = "Something went wrong. Reload the page to continue. Your cart is saved.";
   expect(replies.map((r) => !r.ok && r.error)).toEqual(["This size is sold out.", stop, stop]);
 });

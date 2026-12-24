@@ -39,7 +39,7 @@ function fits(next: Space) {
       <div class="body">
         <SpaceFields :model-value="free" @update:model-value="fits" />
         <button v-if="!query.filters.fits && hasSpace()" type="button" class="link small" @click="fits({ ...space })">Use my space, {{ spaceText(space) }}</button>
-        <p v-else class="hint">The size of your free space. We turn things sideways when that helps.</p>
+        <p v-else class="hint">Enter the space you have. We also try each item turned sideways.</p>
       </div>
     </details>
 

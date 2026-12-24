@@ -12,9 +12,9 @@ const emit = defineEmits<{ widen: [query: Query] }>();
 
 <template>
   <div class="none">
-    <h2>Nothing matches all of that</h2>
+    <h2>No exact matches</h2>
     <template v-if="page.listing.rescue.length">
-      <p>Leave out one thing:</p>
+      <p>Try it without one of these:</p>
       <ul class="ways">
         <li v-for="r in page.listing.rescue" :key="r.drop">
           <button type="button" class="btn line" @click="emit('widen', r.query)">{{ r.label }} <span class="num">{{ plural(r.total, "product") }}</span></button>
@@ -22,11 +22,11 @@ const emit = defineEmits<{ widen: [query: Query] }>();
       </ul>
     </template>
     <template v-else>
-      <p>Check the spelling, or try one plain word such as lamp or rug. You can also start in a department:</p>
+      <p>Check the spelling, or try a simple word like lamp or rug. You can also start with a department:</p>
       <ul class="ways"><li v-for="d in departments" :key="d.id"><RouterLink :to="`/d/${d.id}`" class="link">{{ d.name }}</RouterLink></li></ul>
     </template>
     <template v-if="page.listing.near.length">
-      <h3>These come close</h3>
+      <h3>Close matches</h3>
       <ul class="near"><li v-for="c in page.listing.near" :key="c.item"><ProductCard :card="c" :level="3" /></li></ul>
     </template>
   </div>

@@ -100,7 +100,7 @@ describe("an event with a wrong value", () => {
   });
   it("is a fifth product to compare", () => {
     for (const item of items.slice(0, 4)) engine.apply({ type: "compare", item, on: true });
-    expect(refused({ type: "compare", item: items[4], on: true })).toBe("You can compare 4 products. Remove one first.");
+    expect(refused({ type: "compare", item: items[4], on: true })).toBe("You can compare up to 4 products. Remove one first.");
     expect(engine.shop().compare).toHaveLength(4);
   });
 });

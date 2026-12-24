@@ -3,23 +3,25 @@
 import Stage from "../product/Stage.vue";
 import TextPage from "../parts/TextPage.vue";
 import type { MeasurePage } from "../router";
-import { lineup, sizeCounts, store } from "../shop/catalogue";
+import { department, lineup, sizeCounts, store } from "../shop/catalogue";
 import { classText, length, plural } from "../shop/format";
 import { usePage } from "../shop/page";
 
 const page = usePage<MeasurePage>();
 const first = page.value.detail.colours[0]!;
 const size = page.value.detail.size;
+const sofa = department("furniture")!.sign;
 /** The drawing is a little wider than 2 m, so that the last class runs out of it. */
 const WIDE = 2200;
 const classes = store.sizeClasses.map((c) => ({ id: c.id, part: ((c.mm ?? WIDE) / WIDE) * 100, count: sizeCounts[c.id - 1]!, sample: lineup.find((l) => l.rod === c.id) }));
 </script>
 
 <template>
-  <TextPage title="How we measure" line="Three measures, one scale, ten colours.">
+  <TextPage title="How we measure" line="Three measurements, one scale, ten colours.">
     <section class="prose">
-      <h2>A colour is a length</h2>
-      <p>Every length in the store has a rod, and the colour of the rod tells you how long it is. Red is always {{ classText(2) }}. Orange is always {{ classText(10).toLowerCase() }}. The number stands next to the colour, so you never have to know the colours or to see them.</p>
+      <h2>Each colour is a length</h2>
+      <p>Every product has a coloured rod. The colour tells you how long its longest side is. Red is always {{ classText(2) }}. Orange is always {{ classText(10).toLowerCase() }}. The number is always next to the colour, so you never have to learn the colours, or see them.</p>
+      <p>Each department takes the colour of one of its products. Furniture is orange because the {{ sofa.name }} is {{ length(sofa.side) }} long.</p>
       <ol class="classes full wide">
         <li v-for="c in classes" :key="c.id" :class="`rod-${c.id}`">
           <RouterLink :to="`/search?size=${c.id}`">
@@ -33,23 +35,23 @@ const classes = store.sizeClasses.map((c) => ({ id: c.id, part: ((c.mm ?? WIDE) 
 
     <section class="three">
       <div class="prose">
-        <h2>Three measures</h2>
-        <p>Width goes from left to right when the front looks at you. Depth goes from the front to the back. Height goes from the floor to the highest point.</p>
+        <h2>Three measurements</h2>
+        <p>Width runs from left to right when the front faces you. Depth runs from front to back. Height runs from the floor to the highest point.</p>
         <p>The {{ page.card.name }} is {{ length(size.w) }} wide, {{ length(size.d) }} deep and {{ length(size.h) }} high.</p>
-        <p>The rods in a photo stand only along the sides that the photo shows at their true length. When a photo looks at a thing from the corner, the page gives you a scale bar instead, and all three measures are in the text.</p>
+        <p>A photo has rods only along the sides that it shows at their true length. If a photo is taken from a corner, you get a scale bar instead, and all three measurements are in the text.</p>
       </div>
       <Stage :class="`rod-${page.card.size_class}`" class="stage" :photo="first.photos[0]!" :size="size" :sides="first.sides" :alt="page.card.name" />
     </section>
 
     <section class="prose">
       <h2>One scale</h2>
-      <p>When two things are in one picture, they are at one scale. That is true for the shelf on the home page, for the drawings at the top of each list, for your cart and for the comparison. In a list, press To scale to see all products that way.</p>
-      <p>Some products can also show at their real size on your screen. A screen does not know how large it is, so you hold a bank card against it once.</p>
+      <p>When two products share a picture, they are at the same scale. That goes for the line-up on the home page, the drawings at the top of each list, your cart and the comparison. In any list, press To scale to see every product that way.</p>
+      <p>Small products can also show at real size on your screen. A screen doesn't know how large it is, so you hold a bank card against it once.</p>
     </section>
 
     <section class="prose">
       <h2>Where the numbers come from</h2>
-      <p>Most measures come with the photos, from an open data set. We checked them against the photos and corrected the ones that could not be true. Some small things, most of the jewellery for example, had no measures. For these we estimated the size from the photo and from things of the same kind.</p>
+      <p>Most measurements come with the photos, from an open data set. We checked them against the photos and corrected the ones that could not be right. Some small items, such as most of the jewellery, had none. We estimated those from the photo and from similar items.</p>
     </section>
   </TextPage>
 </template>

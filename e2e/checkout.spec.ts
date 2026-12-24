@@ -22,19 +22,19 @@ test("a missing or wrong field gets the focus and says what is wrong", async ({ 
   const email = page.getByLabel("Email");
   await placeButton(page).click();
   await expect(email).toBeFocused();
-  await expect(email).toHaveAccessibleDescription("Tell us your email address.");
+  await expect(email).toHaveAccessibleDescription("Enter your email address.");
 
   await fillAddress(page);
   await email.fill("kim.lee@example");
   await placeButton(page).click();
   await expect(email).toBeFocused();
-  await expect(email).toHaveAccessibleDescription("This email address is not complete.");
+  await expect(email).toHaveAccessibleDescription("Enter a complete email address, for example kim@example.com.");
 
   await email.fill("kim.lee@example.com");
   await page.getByLabel("Postcode").fill("");
   await placeButton(page).click();
   await expect(page.getByLabel("Postcode")).toBeFocused();
-  await expect(page.getByLabel("Postcode")).toHaveAccessibleDescription("Tell us your postcode.");
+  await expect(page.getByLabel("Postcode")).toHaveAccessibleDescription("Enter your postcode.");
   await expect(page).toHaveURL("/checkout");
 });
 
@@ -103,14 +103,14 @@ test("the confirmation gives the number and the delivery date, and the order can
   await addToCart(page, MIRROR);
   const number = await placeOrder(page);
   const arrives = "Arrives Thu, Mar 5 to Mon, Mar 9";
-  await expect(page.getByText(`Your order ${number} is placed.`)).toBeVisible();
+  await expect(page.getByText(`Order ${number} is placed.`)).toBeVisible();
   await expect(page.getByRole("heading", { name: arrives })).toBeVisible();
   await expect(page.getByRole("complementary", { name: "Order details" }).getByText(money(mirror.price + delivery("standard").price * 100))).toBeVisible();
 
   await page.getByRole("link", { name: "Track an order" }).first().click();
   const order = page.getByRole("main").getByRole("listitem").filter({ hasText: number }).first();
   await expect(order.getByRole("heading", { name: arrives })).toBeVisible();
-  await order.getByRole("link", { name: "Track it" }).click();
+  await order.getByRole("link", { name: "Track order" }).click();
   await expect(page).toHaveURL(`/orders/${number}`);
 });
 
@@ -122,7 +122,7 @@ test("a cancelled order puts the units back in stock", async ({ page }) => {
   await expect(page.getByText("Sold out in blue and white")).toBeVisible();
 
   await page.goBack();
-  await confirm(page, "Cancel the order", "Cancel the order");
+  await confirm(page, "Cancel order", "Cancel order");
   await expect(message(page, "The order is cancelled.")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Cancelled. Nothing was charged" })).toBeVisible();
   await things.getByRole("link", { name: carrier.name }).click();
@@ -131,14 +131,14 @@ test("a cancelled order puts the units back in stock", async ({ page }) => {
 
 used("a delivered order can be sent back, and the return can be stopped", async ({ page, usedShop }) => {
   await visit(page, `/orders/${usedShop.order}`);
-  await toStep(page, "Pack it", "Send it", "Put it in the van", "Deliver it");
+  await toStep(page, "Pack it", "Ship it", "Load the van", "Mark as delivered");
   await expect(page.getByRole("heading", { name: /^Delivered on / })).toBeVisible();
-  await confirm(page, "Send it back", "Start the return");
+  await confirm(page, "Return items", "Start the return");
   await expect(page.getByRole("heading", { name: /^Return started/ })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Send it back" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Keep it after all" }).click();
+  await expect(page.getByRole("button", { name: "Return items" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Cancel the return" }).click();
   await expect(message(page, "The return is stopped. You keep the order.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Send it back" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Return items" })).toBeVisible();
 });
 
 used("I buy the same again and see the cart, because something else is in it", async ({ page }) => {
