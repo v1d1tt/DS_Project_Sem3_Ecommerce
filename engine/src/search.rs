@@ -17,7 +17,7 @@
 use crate::bits::Bits;
 use crate::catalog::{AttributeKind, Catalog, Product};
 use crate::order::sort_by;
-use crate::text::{is_filler, stem, words};
+use crate::text::{is_common, is_filler, stem, words};
 use crate::trie::Trie;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
@@ -30,7 +30,7 @@ const KEYWORD: u32 = 50;
 const MAKER: u32 = 50;
 const COLOUR: u32 = 40;
 const MATERIAL: u32 = 30;
-const DEPARTMENT: u32 = 30;
+const DEPARTMENT: u32 = 55;
 const ATTRIBUTE: u32 = 30;
 const SUMMARY: u32 = 10;
 /// Added when the word says what the thing is.
@@ -373,7 +373,7 @@ impl Search {
                 has.set(p.product, true);
             }
             let second = self.exact(&word[at..]).iter();
-            let shared = second.filter(|p| p.head && has.has(p.product)).count();
+            let shared = second.filter(|p| p.names && has.has(p.product)).count();
             best = best.max((shared, at));
         }
         (best.0 > 0).then_some(best.1)
@@ -422,6 +422,7 @@ impl Search {
                 _ => continue,
             };
             if is_filler(&word.text)
+                || is_common(&word.text)
                 || word.text.starts_with(|c: char| c.is_ascii_digit())
                 || !meanings[i].is_empty()
                 || !self.exact(&word.text).is_empty()

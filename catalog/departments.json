@@ -306,8 +306,8 @@
           }
         },
         {
-          "id": "cutlery-tools",
-          "name": "Cutlery and tools",
+          "id": "cutlery-utensils",
+          "name": "Cutlery and utensils",
           "attributes": {
             "pieces": null
           }
@@ -623,8 +623,8 @@
           "attributes": {}
         },
         {
-          "id": "outdoor-living",
-          "name": "Outdoor living",
+          "id": "patio-camping",
+          "name": "Patio and camping",
           "attributes": {}
         }
       ]

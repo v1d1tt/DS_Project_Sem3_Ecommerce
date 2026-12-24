@@ -179,6 +179,19 @@ pub fn stem(word: &str) -> String {
     }
 }
 
+/// Common words of shoppers that this store may not have. They are no typing mistakes:
+/// "gloves" are not "globes".
+pub fn is_common(word: &str) -> bool {
+    const WORDS: &str = "bicycle bike blouse book camera candle cardigan coat coffee cooker curtain \
+        dishwasher doll dress drill drone dryer freezer fridge fryer game glove grill guitar \
+        hair headset heater helmet hoodie iron jacket jean juicer kite lipstick mask mixer \
+        mower novel oven paint pants paper pencil perfume phone piano plant printer \
+        projector puzzle radio razor refrigerator router scarf scooter shampoo shirt shorts \
+        skirt soap stove sunglasses sweater swimsuit tablet television tent toaster torch \
+        toy trousers umbrella underwear vacuum violin washer watch ";
+    WORDS.split_whitespace().any(|w| stem(w) == stem(word))
+}
+
 /// Words that say nothing about a product. They never block a match.
 pub fn is_filler(word: &str) -> bool {
     const FILLER: [&str; 27] = [

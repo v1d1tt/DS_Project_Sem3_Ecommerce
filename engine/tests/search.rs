@@ -325,7 +325,7 @@ fn the_same_question_in_other_words_finds_the_same() {
         let found = ask(&mut engine, one).total;
         assert_eq!(found, ask(&mut engine, other).total, "{one}, {other}");
     }
-    // A room is no thing: more than the one chair from "Outdoor living".
+    // A room is no thing: more than the one chair from "Patio and camping".
     assert!(ask(&mut engine, "living room").total > 5);
 }
 
@@ -335,6 +335,31 @@ fn a_word_with_another_first_letter_is_no_typing_mistake() {
     for text in ["drill", "fish"] {
         let found = ask(&mut engine, text);
         assert_eq!((found.total, found.corrected.len()), (0, 0), "{text}");
+    }
+}
+
+#[test]
+fn a_common_word_is_no_typing_mistake() {
+    let mut engine = store();
+    // Not "globes", "fringe", "heather" and "printed".
+    for text in ["gloves", "fridge", "heater", "printer"] {
+        let found = ask(&mut engine, text);
+        assert_eq!((found.total, found.corrected.len()), (0, 0), "{text}");
+    }
+}
+
+#[test]
+fn the_name_of_a_department_shows_its_products_first() {
+    let mut engine = store();
+    for (text, department) in [
+        ("furniture", "furniture"),
+        ("jewellery", "jewellery"),
+        ("tools", "tools"),
+        ("shoes", "shoes"),
+    ] {
+        for card in ask(&mut engine, text).cards.iter().take(12) {
+            assert_eq!(card.department, department, "{text}: {}", card.name);
+        }
     }
 }
 
