@@ -52,7 +52,7 @@ async function start(): Promise<Engine> {
 }
 
 /** One change at a time, over all tabs. */
-const alone = <T>(work: () => Promise<T>): Promise<T> => ("locks" in navigator ? navigator.locks.request(KEY, work) : work()) as Promise<T>;
+const alone = <T>(work: () => Promise<T>): Promise<T> => ("locks" in navigator ? navigator.locks.request(KEY, () => work()) : work()) as Promise<T>;
 
 /** Reads what another tab saved or deleted, if it did. */
 async function refresh(client: Engine) {

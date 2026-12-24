@@ -30,7 +30,7 @@ vi.mock("../engine/client", () => ({ createClient: () => fake.client }));
 vi.mock("idb-keyval", () => ({
   get: async () => { if (disk.closed) throw new Error("UnknownError"); return disk.value; },
   set: async (_key: string, value: { rev: string; text: string }) => { if (disk.full) throw new Error("QuotaExceededError"); disk.value = value; },
-  clear: async () => { disk.value = undefined; },
+  clear: async (...store: unknown[]) => { if (store.length) throw new TypeError("customStore is not a function"); disk.value = undefined; },
 }));
 
 const channels: Channel[] = [];
@@ -60,7 +60,7 @@ beforeEach(async () => {
   fake.reset();
   fake.broken = false;
   let last: Promise<unknown> = Promise.resolve();
-  const request = (_name: string, work: () => Promise<unknown>) => { const run = last.then(work); last = run.catch(() => undefined); return run; };
+  const request = (_name: string, work: (lock: object) => Promise<unknown>) => { const run = last.then(() => work({})); last = run.catch(() => undefined); return run; };
   Object.defineProperty(navigator, "locks", { configurable: true, value: { request } });
   vi.stubGlobal("BroadcastChannel", Channel);
   vi.stubGlobal("earlyEngine", { terminate: () => undefined });
