@@ -1,5 +1,8 @@
 # Audit of the semester-3 version (tag `v0-cpp`)
 
+> Note, 2026-12-24: this page describes the semester-3 C++ version only.
+> The store was rewritten, and Yardstick replaced the 0.1.0 bookshop. See the [plan](PRD.md).
+
 Date: 2026-12-16. Code read at commit `471cafb`.
 
 ## What it was

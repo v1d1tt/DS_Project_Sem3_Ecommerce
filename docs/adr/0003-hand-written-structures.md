@@ -1,14 +1,22 @@
 # 0003: Hand-written structures, tested against a reference
 
-Status: accepted, 2026-12-16
+Status: accepted, 2026-12-16. Text corrected on 2026-12-24.
+
+## Context
+
+This project started as a data structures project. The store needs fast answers for search, filters, sorting and the cart, from a file that a browser loads once.
 
 ## Decision
 
-The structures that power features (trie, AVL order-statistic tree, LRU cache, undo/redo stacks, binary heap, graph, top-k) are written by hand in `engine/src/`, with no external crate. Each one has property tests (proptest) that run random operation sequences against a reference built from the Rust standard library or brute force, and assert the same results after every step. Plain `Vec` and `HashMap` from the standard library are allowed as building blocks (arenas, child tables).
+Write by hand, in `engine/src/`, the structures that answer the shopper. Use no crate for them. [The engine notes](../engine.md) list each structure and the feature that uses it.
 
-Nodes live in arenas (`Vec<Node>`) and point to each other by index, not by `Box` or `Rc`. This avoids `unsafe`, keeps the WASM memory compact, and gives each node a stable id that the X-ray can draw.
+Each structure has a property test (proptest). The test gives it random input and compares the result with a simple reference. Plain `Vec` and `HashMap` from the standard library are allowed as building blocks.
+
+The trees and the lists keep their nodes in arenas (`Vec<Node>`) and link them by index, not by `Box` or `Rc`. The engine has no `unsafe` code.
 
 ## Consequences
 
-- More code than calling `BTreeMap`, which is the point of the project.
-- The Lab can compare each structure with the naive version on the same data.
+- There is more code than with the structures of the standard library.
+- A structure can fit the store. The tree counts its nodes, so a price slider gets its bars without a walk over all products.
+- The site never names a structure or an algorithm. A shopper sees what the store does. The names are in the code and in `docs/engine.md`.
+- Speed is measured in [benchmarks](../benchmarks.md).

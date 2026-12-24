@@ -1,6 +1,6 @@
 # 0002: Keep the visitor's store as an event log, replayed on load
 
-Status: accepted, 2026-12-16 (limits, compaction and catalog check added the same day)
+Status: replaced by [0008](0008-one-saved-state.md) on 2026-12-23. Accepted on 2026-12-16; limits, compaction and catalog check added the same day.
 
 ## Context
 
