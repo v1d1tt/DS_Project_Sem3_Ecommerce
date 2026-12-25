@@ -4,13 +4,13 @@ A general store on the web that shows every product at its true size, from a rin
 
 Live: **https://yardstick-store.vercel.app**
 
-https://github.com/user-attachments/assets/89b8b490-7282-4af0-bff5-1df81c051ca9
+https://github.com/user-attachments/assets/546a974b-9b32-4bda-9e62-607aa7745700
 
 Most online stores show a ring and a sofa in pictures of the same size. Yardstick knows the width, depth and height of all 330 products and uses them on every page: a colour that stands for length, lists where everything is drawn at one scale, a view next to a person or a door, and a planner that finds what fits a gap in your room.
 
 ## Features
 
-Version 1.0.0 is released.
+Version 1.1.0 is released.
 
 | Part | What a shopper can do there |
 |---|---|
