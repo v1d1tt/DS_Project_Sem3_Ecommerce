@@ -17,4 +17,4 @@ One note for each slice of the store. Each note says what the visitor gets, how 
 6. The new shop state goes back to the page, and Vue draws it again.
 7. The page saves the text from `save` in IndexedDB and tells the other tabs.
 
-The notes of version 0.1.0 (the bookshop) are at https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce/tree/v0.1.0/docs/learning
+The notes of version 0.1.0 (the bookshop) are at https://github.com/v1d1tt/YardStick/tree/v0.1.0/docs/learning

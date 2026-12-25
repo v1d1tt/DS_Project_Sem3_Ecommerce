@@ -79,7 +79,7 @@ const half = (n: number) => `${Math.floor(n)}${n % 1 ? "½" : ""}`;
 
     <section id="contact" class="prose">
       <h2>Contact</h2>
-      <p>This is a demo store, so there is nobody to call. If something doesn't work, <a href="https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce/issues">open an issue in the source code</a>.</p>
+      <p>This is a demo store, so there is nobody to call. If something doesn't work, <a href="https://github.com/v1d1tt/YardStick/issues">open an issue in the source code</a>.</p>
     </section>
   </TextPage>
 </template>

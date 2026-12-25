@@ -31,4 +31,4 @@ The icons are drawn for this store, in [icons.ts](../web/src/parts/icons.ts). No
 - [Rust](https://www.rust-lang.org) and wasm-bindgen for search, filters and the cart
 - [model-viewer](https://modelviewer.dev) for products in 3D
 
-The [code of this site](https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce) is open under the Apache License 2.0.
+The [code of this site](https://github.com/v1d1tt/YardStick) is open under the Apache License 2.0.

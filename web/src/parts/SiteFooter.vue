@@ -39,7 +39,7 @@ import { departments, store } from "../shop/catalogue";
       </div>
       <div class="wrap last">
         <p>Product photos and 3D models: Amazon.com, CC BY 4.0, changed. <RouterLink to="/credits">Full credits</RouterLink></p>
-        <ul><li><RouterLink to="/terms">Terms</RouterLink></li><li><RouterLink to="/privacy">Privacy</RouterLink></li><li><a href="https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce">Source code</a></li></ul>
+        <ul><li><RouterLink to="/terms">Terms</RouterLink></li><li><RouterLink to="/privacy">Privacy</RouterLink></li><li><a href="https://github.com/v1d1tt/YardStick">Source code</a></li></ul>
       </div>
     </div>
   </footer>
