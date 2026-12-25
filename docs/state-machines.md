@@ -65,7 +65,7 @@ Files: `web/src/main.ts`, `web/src/shop/page.ts`, `web/public/early.js`, `web/sr
 | Shell | An address `/orders/:number` | The frame, then the order |
 | Waiting | The next page takes more than 0.12 seconds | A bar of ten colours at the top |
 | Failed, later page | The data of the next page does not come | A message. The old page stays |
-| Failed, first page | The script of the page or the data of an asks page does not come. On a page with the visitor's own things: the engine does not start | 'This page didn't load', one sentence why, and the button 'Try again' |
+| Failed, first page | The script of the page or the data of an asks page does not come. On a page with the visitor's own things: the engine does not start. When this comes right after the visitor went on to another page, it waits 10 seconds, because Safari stops the loads then | 'This page didn't load', one sentence why, and the button 'Try again' |
 | Newer version | A script of the next page is gone | The browser opens the address again |
 | Not found | No such product, department or address | 'We can't find this page' |
 

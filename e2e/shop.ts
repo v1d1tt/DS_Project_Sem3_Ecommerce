@@ -5,13 +5,15 @@ export { expect };
 
 /** A request that the browser cancels because the shopper moved on is not a fault. */
 const CANCELLED = /ERR_ABORTED|NS_BINDING_ABORTED|cancelled/;
+/** In Safari the worker of a page that goes away reports its cancelled files as a fault. */
+const ECHO = /Load failed .*\/worker-|didn't load completely/;
 
-async function watch(context: BrowserContext, site: string, found: string[]) {
+async function watch(context: BrowserContext, site: string, found: string[], allowed: RegExp[]) {
   const own = (url: string) => url.startsWith(site);
   await context.addInitScript(() => document.addEventListener("securitypolicyviolation", (e) => console.error(`Security policy: ${e.violatedDirective} ${e.blockedURI}`)));
   context.on("console", (m) => { if (m.type() === "error" || /content security policy/i.test(m.text())) found.push(`console: ${m.text()} ${m.location().url}`); });
   context.on("weberror", (e) => found.push(`thrown: ${e.error().message}`));
-  context.on("requestfailed", (r) => { const why = r.failure()?.errorText ?? ""; if (own(r.url()) && !CANCELLED.test(why)) found.push(`failed: ${r.url()} ${why}`); });
+  context.on("requestfailed", (r) => { const why = r.failure()?.errorText ?? ""; if (CANCELLED.test(why)) { if (/\.wasm$|\/catalog-.*\.json$/.test(r.url())) allowed.push(ECHO); } else if (own(r.url())) found.push(`failed: ${r.url()} ${why}`); });
   context.on("response", (r) => { if (own(r.url()) && r.status() >= 400) found.push(`status ${r.status()}: ${r.url()}`); });
 }
 
@@ -30,7 +32,7 @@ export const test = base.extend<{ trouble: Trouble }, { usedShop: Used }>({
     async ({ context, baseURL }, use) => {
       const found: string[] = [];
       const allowed: RegExp[] = [];
-      await watch(context, baseURL!, found);
+      await watch(context, baseURL!, found, allowed);
       await use({ allow: (...patterns) => void allowed.push(...patterns) });
       expect(found.filter((line) => !allowed.some((a) => a.test(line))), "faults on the page").toEqual([]);
     },

@@ -152,7 +152,11 @@ onMounted(() => {
   go(target(), open, 2600, 650);
   let first = true;
   watcher = new ResizeObserver(() => {
-    if (first) { first = false; return; }
+    // The first report has the size from above, unless the window changed in between. Then the drawing has to follow.
+    const { width, height } = svg.value!.getBoundingClientRect();
+    const same = first && width === frame.value.w && height === frame.value.h;
+    first = false;
+    if (same) return;
     cancelAnimationFrame(request);
     moving.value = false;
     measure();
