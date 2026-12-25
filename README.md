@@ -66,8 +66,8 @@ Measured on 25 December 2026. [docs/metrics.md](docs/metrics.md) has all of them
 You need [Node](https://nodejs.org) 24 or newer.
 
 ```bash
-git clone https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce.git yardstick
-cd yardstick
+git clone https://github.com/v1d1tt/YardStick.git
+cd YardStick
 npm start
 ```
 

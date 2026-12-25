@@ -31,7 +31,7 @@ const decor = departments.find((d) => d.id === "decor")!;
         <li><a href="https://www.rust-lang.org">Rust</a> and wasm-bindgen for search, filters and the cart</li>
         <li><a href="https://modelviewer.dev">model-viewer</a> for products in 3D</li>
       </ul>
-      <p>The <a href="https://github.com/v1d1tt/DS_Project_Sem3_Ecommerce">code of this site</a> is open under the Apache License 2.0.</p>
+      <p>The <a href="https://github.com/v1d1tt/YardStick">code of this site</a> is open under the Apache License 2.0.</p>
     </section>
   </TextPage>
 </template>
