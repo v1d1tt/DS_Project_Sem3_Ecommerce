@@ -124,9 +124,10 @@ describe("the order form and the engine", () => {
   });
   it.each(["", "sam", "sam@example", "sam@.com", "a@b@c.com", "a b@c.de"])("say the same sentence for the email address '%s'", (email) =>
     expect(refused(order({ email }))).toBe(problemsOf({ ...SAMPLE, email }).email));
-  it("promise the same working days", () => {
-    const placed = engine.apply(order()).orders[0]!;
-    expect(placed.promise.map(dayText)).toEqual(placed.delivery.days.map((n) => dayText(workingDay(NOW, n))));
+  it.each(["2026-12-24", "2026-12-31", "2026-05-22", "2026-07-02", "2026-09-04", "2026-11-25", "2026-03-11"])("promise the same working days on %s", (day) => {
+    const at = Date.parse(day) + 15 * 3_600_000;
+    const placed = engine.apply(order({ at })).orders[0]!;
+    expect(placed.promise.map(dayText)).toEqual(placed.delivery.days.map((n) => dayText(workingDay(at, n))));
   });
 });
 
