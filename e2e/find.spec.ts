@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { Page } from "@playwright/test";
+import type { Page, Route } from "@playwright/test";
 import { CHAIR, SOFA, expect, measures, product, productNamed, reload, test, visit } from "./shop";
 
 const chair = product(CHAIR);
@@ -233,3 +233,19 @@ test("a page that cannot load says so and loads on the next try", async ({ page,
   await page.getByRole("button", { name: "Try again" }).click();
   await expect(page.getByRole("region", { name: "Products" }).getByRole("article").first()).toBeVisible();
 });
+
+for (const path of ["/orders", "/search?q=lamp"]) {
+  test(`${path} does not say that it failed when I go on while it loads`, async ({ page }) => {
+    // Safari stops the loads of the old page at once, and the old page stays until the next one answers.
+    const late = (ms: number) => async (route: Route) => { await new Promise((next) => setTimeout(next, ms)); await route.continue().catch(() => undefined); };
+    await page.route("**/*.wasm", late(3000));
+    await page.route("**/help", late(1000));
+    await page.addInitScript(() => new MutationObserver(() => {
+      if (document.querySelector("h1")?.textContent?.includes("didn't load")) sessionStorage.setItem("failed", location.pathname);
+    }).observe(document, { childList: true, subtree: true, characterData: true }));
+    await page.goto(path);
+    await page.evaluate(() => { location.href = "/help"; });
+    await expect(page.getByRole("heading", { level: 1, name: "Help" })).toBeVisible();
+    expect(await page.evaluate(() => sessionStorage.getItem("failed"))).toBeNull();
+  });
+}

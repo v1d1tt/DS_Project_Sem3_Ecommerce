@@ -43,9 +43,7 @@ async function walk(page: Page) {
   let stops = 0;
   for (let last = ""; stops < 170; stops++) {
     await page.keyboard.press(safari ? "Alt+Tab" : "Tab");
-    let stop = await focused(page);
-    // A busy computer draws late, so a fault counts only when it is still there a moment later.
-    if (stop?.fault) { await page.waitForTimeout(400); stop = await focused(page); }
+    const stop = await focused(page);
     if (!stop || stop.at === last) break;
     last = stop.at;
     if (stop.fault) faults.add(stop.fault);
@@ -138,6 +136,23 @@ test("with reduced motion the drawing on the home page stands still", async ({ p
   expect(await places(page)).toBe(1);
   const long = await page.evaluate(() => document.getAnimations().filter((a) => Number(a.effect?.getTiming().duration) > 1).length);
   expect(long).toBe(0);
+});
+
+test("the drawing on the home page fits when the window changes while the page starts", async ({ page }) => {
+  // A busy Safari does this. The height changes after the drawing measured itself, and before the browser reports the first size.
+  await page.addInitScript(() => {
+    const live = new MutationObserver(() => {
+      live.disconnect();
+      document.querySelector<HTMLElement>(".lineup")!.style.height = "50rem";
+    });
+    live.observe(document, { subtree: true, attributeFilter: ["viewBox"] });
+  });
+  await page.goto("/");
+  await mounted(page);
+  const things = page.getByRole("group", { name: "Products side by side at one scale" }).getByRole("link");
+  const [first, last] = [await things.first().boundingBox(), await things.last().boundingBox()];
+  expect(first!.x, "the smallest product").toBeGreaterThan(0);
+  expect(last!.x + last!.width, "the largest product").toBeLessThan(page.viewportSize()!.width);
 });
 
 test.describe("with motion allowed", () => {

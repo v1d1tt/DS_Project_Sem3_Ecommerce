@@ -49,6 +49,8 @@ What is measured:
 - On a phone only the name of a department took a tap, not its photo. A shared style for tap areas had moved the tap layer from the row to the name. A browser test taps on the photo now.
 - One slow visit in three saw its largest photo after 3.0 s. The second photo of the opening came last in the queue; now it loads with the page.
 - A message got new words, and its test still asked for the old ones. Only Firefox on GitHub found it, because only that browser has no 3D there.
+- After the release, one Safari test failed now and then with the same six products each time. A longer wait in the test did not help, because the store was wrong. The home drawing ignored the first size report of the browser, so a window that changed while the page started left the drawing too large and cut off.
+- Safari stops the loads of a page when the visitor goes on. The old page then said 'This page didn't load' until the next one came. Such news now waits, and shows only when the page is still there.
 - Making 330 link pictures took 16 s. With raw pixels between the steps it takes 2 s.
 
 ## Interview questions

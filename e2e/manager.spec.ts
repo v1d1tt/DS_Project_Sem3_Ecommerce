@@ -136,7 +136,7 @@ test.describe("on a phone", () => {
     for (const view of ["orders", "stock", "sales"]) {
       await page.goto(`/manager?view=${view}`);
       await mounted(page);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("main").getByRole("button", { name: "Sign out" }), "the desk is there").toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth), view).toBeLessThanOrEqual(375);
     }
     await visit(page, "/manager");

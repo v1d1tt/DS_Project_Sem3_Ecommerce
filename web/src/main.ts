@@ -30,6 +30,15 @@ const tools: Tools = {
   },
 };
 
+/**
+ * Safari stops the loads of a page when the visitor goes on, and the old page stays on screen until the
+ * next one answers. Bad news that comes right then waits, and shows only when the page is still here.
+ */
+let left = -Infinity;
+const leave = () => { left = performance.now(); };
+addEventListener("beforeunload", leave);
+const staying = () => new Promise<void>((go) => setTimeout(go, performance.now() - left < 1000 ? 10_000 : 0));
+
 const app = (first ? createSSRApp : createApp)(App);
 app.use(router);
 if (first) setPage(first.path, first.data);
@@ -62,6 +71,7 @@ router.beforeResolve(async (to, from) => {
     if (latest !== to) return false;
     if (error instanceof NotFound) return { name: "nowhere", params: { rest: to.path.slice(1).split("/") }, query: to.query, hash: to.hash, replace: true };
     if (started) { say((error as Error).message, undefined, "bad"); return false; }
+    await staying();
     broken.value = (error as Error).message;
     return false;
   } finally {
@@ -83,7 +93,8 @@ router.afterEach(async (to, from, failure) => {
 });
 
 /** Pages that show the visitor's own things are empty without the engine, so they say what is wrong. The others go on. */
-function noEngine(error: unknown) {
+async function noEngine(error: unknown) {
+  await staying();
   if (router.currentRoute.value.meta.shop) broken.value = (error as Error).message;
   else if (!broken.value) say((error as Error).message, undefined, "bad");
 }
@@ -105,7 +116,7 @@ if (!first && location.hash) document.getElementById(location.hash.slice(1))?.sc
 const soon = "requestIdleCallback" in window ? (f: () => void) => requestIdleCallback(f, { timeout: 1500 }) : (f: () => void) => setTimeout(f, 300);
 const start = () => void engine().then(
   // The cart page shows what changed since the last visit in its own place.
-  () => { if (location.pathname !== "/cart") for (const text of news.value.slice(0, 2)) say(text); },
+  () => { removeEventListener("beforeunload", leave); if (location.pathname !== "/cart") for (const text of news.value.slice(0, 2)) say(text); },
   noEngine,
 );
 if (router.currentRoute.value.meta.shop) start(); else soon(start);
