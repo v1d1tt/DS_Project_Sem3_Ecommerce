@@ -91,7 +91,7 @@ const all = computed(() => ({ path: "/search", query: writeQuery({ ...page.value
           </li>
         </ul>
         <p class="rest"><strong v-if="rest !== null" class="num">{{ rest < -1 ? `${length(-rest)} too wide for the space.` : rest < 2 ? "No width left." : `${length(rest)} of width left.` }}</strong> <span class="num">{{ money(sum) }} so far.</span></p>
-        <button v-if="ready" type="button" class="btn slim" @click="buy">{{ picked.length === 1 ? "Add to cart" : `Add all ${picked.length} to cart` }}</button>
+        <button v-if="ready" type="button" class="btn slim" @click="buy">{{ picked.length === 1 ? "Add to cart" : `Add ${picked.length === 2 ? "both" : `all ${picked.length}`} to cart` }}</button>
       </div>
     </section>
 

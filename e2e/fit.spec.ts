@@ -86,7 +86,7 @@ test("I plan two things in a free space and put both in the cart", async ({ page
   const sum = chosen[0]!.price + chosen[1]!.price;
   await expect(plan).toContainText(`${money(sum)} so far.`);
 
-  await plan.getByRole("button", { name: "Add all 2 to cart" }).click();
+  await plan.getByRole("button", { name: "Add both to cart" }).click();
   await message(page, "2 items from your plan are in your cart.").getByRole("link", { name: "Go to cart" }).click();
   await expect(page).toHaveURL("/cart");
   for (const thing of chosen) await expect(page.getByRole("region", { name: "In your cart" }).getByRole("link", { name: thing.name, exact: true })).toBeVisible();
