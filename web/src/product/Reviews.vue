@@ -6,6 +6,7 @@ import { ratingsOf } from "./facts";
 import type { Card } from "../engine/types";
 import type { ProductDetail } from "../shop/product";
 import { dateText, plural, rich } from "../shop/format";
+import { account } from "../shop/prefs";
 import { act } from "../shop/say";
 import { shop } from "../shop/store";
 
@@ -25,7 +26,7 @@ async function send() {
   if (!f.stars) { problem.value = "Choose a star rating."; return; }
   if (!f.text.trim()) { problem.value = "Write one or two sentences."; return; }
   problem.value = "";
-  const done = await act({ type: "review", item: card.item, at: Date.now(), ...f, title: f.title.trim(), text: f.text.trim(), name: f.name.trim() || "You" }, "Your review is on the page. Only this browser can see it.");
+  const done = await act({ type: "review", item: card.item, at: Date.now(), ...f, title: f.title.trim(), text: f.text.trim(), name: f.name.trim() || account.value || "You" }, "Your review is on the page. Only this browser can see it.");
   if (!done) return;
   open.value = false;
   await focusOn(own);

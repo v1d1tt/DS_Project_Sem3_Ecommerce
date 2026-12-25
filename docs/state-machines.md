@@ -88,7 +88,7 @@ stateDiagram-v2
 | --- | --- |
 | Starting | Cart, saved items and orders are not there yet |
 | Ready | The store works |
-| Failed to start | 'The store didn't load completely. Check your connection and try again.' Cart, checkout, orders, saved items, compare, account and store manager show it in place of the page, other pages as a message |
+| Failed to start | 'The store didn't load completely. Check your connection and try again.' Cart, checkout, orders, saved items, compare, sign-in, account and store manager show it in place of the page, other pages as a message |
 | Down | 'Something went wrong. Reload the page to continue. Your cart is saved.' |
 | Saved state refused | The store starts fresh and says: 'We could not read what was saved on this device, so the store starts fresh.' |
 | A part of the saved state refused | The rest is there, and the store says: 'We could not read a part of what was saved on this device. The rest is here.' |
@@ -158,6 +158,41 @@ Files: `web/src/pages/CheckoutPage.vue`, `web/src/cart/AddressFields.vue`.
 | Busy | All fields are right | 'One moment'. The button is off |
 | Refused | The engine says no | One sentence by the sum. Then filling again |
 | Placed | The engine accepts | The order page with 'Thank you' |
+
+## Who is signed in
+
+Files: `web/src/shop/account.ts`, `web/src/shop/prefs.ts`. The sign-in is a demo ([decision 0014](adr/0014-demo-sign-in.md)).
+
+```mermaid
+stateDiagram-v2
+  state "signed in" as account
+  [*] --> guest
+  guest --> account: a new account, or the right password
+  account --> guest: 'Sign out'
+```
+
+| State | The visitor sees |
+| --- | --- |
+| Guest | 'Sign in' in the header, and the orders that belong to no account |
+| Signed in | The user name in the header, and the orders of the account |
+
+- A new account takes over the orders of the guest.
+- The store manager has a second sign-in of this kind. It does not change who shops.
+- Both last until 'Sign out' or 'Delete everything', and all tabs follow.
+
+## The sign-in form
+
+Files: `web/src/parts/SignIn.vue`, `web/src/pages/SignInPage.vue`, `web/src/pages/ManagerPage.vue`.
+
+| State | What leads there | The visitor sees |
+| --- | --- | --- |
+| Waiting | The scripts do not run yet | On `/sign-in` the form with the button off. On `/manager` only the head of the page |
+| New account | This browser has no account, or 'I am new here' | 'Create account' and '8 characters or more.' |
+| Known account | This browser has an account, or 'I have an account' | 'Sign in' |
+| Manager | The page `/manager` | 'Sign in', with the user name and the password above it |
+| Busy | The button | 'One moment'. The button is off |
+| Stopped | An empty field, a name that is taken or unknown, or a password that is short or wrong | One sentence under each such field, with the focus on the first one |
+| Done | Everything is right | 'You are signed in as' and the name. A shopper is back on the page before, the manager sees the desk |
 
 ## The review form
 

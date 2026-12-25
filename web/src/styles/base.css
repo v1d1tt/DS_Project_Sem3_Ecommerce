@@ -89,6 +89,8 @@ select.input { appearance: none; padding-right: 2.25rem; background: #fff url(".
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
 /* Some pages have a bar at the lower edge. It must not cover messages or the thing that has the focus. */
 html:has([data-foot]) { --foot: 4.5rem; scroll-padding-bottom: 6rem; }
+/* A menu right under the header. A message stands below it. */
+html:has([data-bar]) { --bar: 3.5rem; }
 @media print { .no-print { display: none !important; } }
 
 /* High contrast: the system gives the colours. Drawings must take them by hand, rods keep their own colour,

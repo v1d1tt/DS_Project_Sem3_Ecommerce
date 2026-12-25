@@ -8,28 +8,34 @@ import Icon from "../parts/Icon.vue";
 import SpaceFields from "../parts/SpaceFields.vue";
 import TextPage from "../parts/TextPage.vue";
 import { length, plural } from "../shop/format";
-import { bodyHeight, buyer, dotsPerMm, space, units } from "../shop/prefs";
+import { myOrders, signOut } from "../shop/account";
+import { account, bodyHeight, buyer, dotsPerMm, space, units } from "../shop/prefs";
 import { say } from "../shop/say";
 import { cartCount, engine, forgetAll, shop } from "../shop/store";
 
 const PARTS = [{ id: "lists", name: "Orders and lists" }, { id: "measures", name: "Your measurements" }, { id: "address", name: "Your address" }, { id: "data", name: "Your data" }];
 const lists = computed(() => {
   const s = shop.value;
-  const open = s?.orders.filter(isOpen).length ?? 0;
+  const orders = myOrders.value;
+  const open = orders.filter(isOpen).length;
   return [
-    { name: "Orders", to: "/orders", text: s?.orders.length ? `${plural(s.orders.length, "order")}${open ? `, ${open} on the way` : ""}` : "None yet" },
+    { name: "Orders", to: "/orders", text: orders.length ? `${plural(orders.length, "order")}${open ? `, ${open} on the way` : ""}` : "None yet" },
     { name: "Cart", to: "/cart", text: cartCount.value ? plural(cartCount.value, "item") : "Empty" },
     { name: "Saved", to: "/saved", text: s?.saved.length ? plural(s.saved.length, "product") : "None yet" },
     { name: "Compare", to: "/compare", text: s?.compare.length ? plural(s.compare.length, "product") : "Nothing to compare" },
   ];
 });
 
+function leave() {
+  signOut();
+  say("You are signed out. Your cart and saved items stay in this browser.");
+}
 const height = (event: Event) => { bodyHeight.value = Number((event.target as HTMLInputElement).value); };
 /** Runs a button that needs the engine or the storage, and says when that did not work. */
 const run = (work: () => Promise<void>) => work().catch((error: unknown) => { say((error as Error).message, undefined, "bad"); });
 async function download() {
   const kept = JSON.parse(await (await engine()).save()) as unknown;
-  const text = JSON.stringify({ shop: kept, address: buyer.value, units: units.value, space: space.value, height: bodyHeight.value, screen: dotsPerMm.value }, null, 2);
+  const text = JSON.stringify({ account: account.value, shop: kept, address: buyer.value, units: units.value, space: space.value, height: bodyHeight.value, screen: dotsPerMm.value }, null, 2);
   const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([text], { type: "application/json" })), download: "yardstick-data.json" });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
@@ -38,7 +44,10 @@ const ask = ref<InstanceType<typeof Ask>>();
 </script>
 
 <template>
-  <TextPage title="Account" line="No password needed. Everything about you stays in this browser." :parts="PARTS">
+  <TextPage title="Account" :line="`${account ? `Signed in as ${account}` : 'You are a guest'}. Everything about you stays in this browser.`" :parts="PARTS">
+    <template #head>
+      <p class="sign"><button v-if="account" type="button" class="btn line" @click="leave">Sign out</button><RouterLink v-else to="/sign-in" class="btn">Sign in</RouterLink></p>
+    </template>
     <section id="lists" class="prose">
       <h2>Orders and lists</h2>
       <ul class="lists">
@@ -77,11 +86,12 @@ const ask = ref<InstanceType<typeof Ask>>();
       <p>Download everything as one file, or delete it all and start fresh.</p>
       <p class="do"><button type="button" class="btn line" @click="run(download)">Download my data</button><button type="button" class="btn line" @click="ask!.open()">Delete everything</button></p>
     </section>
-    <Ask ref="ask" title="Delete everything?" text="This deletes your orders, cart, saved items, reviews, address and measurements for good." yes="Delete everything" no="Keep it" @yes="run(forgetAll)" />
+    <Ask ref="ask" title="Delete everything?" text="This deletes the orders, cart, saved items, reviews, address, measurements and accounts in this browser for good." yes="Delete everything" no="Keep it" @yes="run(forgetAll)" />
   </TextPage>
 </template>
 
 <style scoped>
+.sign { margin-top: 1.25rem; }
 .lists { border-bottom: 1px solid var(--line); }
 .lists a { display: grid; grid-template-columns: 8rem 1fr auto; align-items: center; gap: 1rem; min-height: 3.5rem; border-top: 1px solid var(--line); text-decoration: none; }
 .lists a:hover strong { text-decoration: underline; }

@@ -14,6 +14,7 @@ import PageHead from "../parts/PageHead.vue";
 import Photo from "../parts/Photo.vue";
 import { money, plural } from "../shop/format";
 import type { Cart } from "../engine/types";
+import { keepOrder } from "../shop/account";
 import { buyer } from "../shop/prefs";
 import { say } from "../shop/say";
 import { apply, shop } from "../shop/store";
@@ -40,7 +41,9 @@ async function place() {
   try {
     const { email, ...address } = Object.fromEntries(Object.entries(buyer.value).map(([field, text]) => [field, text.trim()])) as typeof buyer.value;
     const next = await apply({ type: "place", at: Date.now(), email, address, note: note.value });
-    await router.push({ path: `/orders/${next.orders[0]!.number}`, state: { fresh: true } });
+    const { number } = next.orders[0]!;
+    keepOrder(number);
+    await router.push({ path: `/orders/${number}`, state: { fresh: true } });
   } catch (error) {
     refused.value = (error as Error).message;
     sent.value = undefined;

@@ -4,7 +4,7 @@ One note for each slice of the store. Each note says what the visitor gets, how 
 ## Order
 
 1. Read `docs/PRD.md` and `docs/engine.md` first.
-2. Read the notes from 08 to 16. Start with `08-general-store.md`, because the other notes use its words.
+2. Read the notes from 08 to 17. Start with `08-general-store.md`, because the other notes use its words.
 3. Keep the named files open while you read.
 
 ## One click on 'Add to cart', through all layers

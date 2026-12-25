@@ -7,7 +7,7 @@ defineProps<{ rod?: number; title: string; line?: string; parts?: { id: string; 
 
 <template>
   <div>
-    <PageHead :rod="rod" :title="title" :line="line" low :row="row" :pair="pair" :stairs="!row" />
+    <PageHead :rod="rod" :title="title" :line="line" low :row="row" :pair="pair" :stairs="!row"><slot name="head" /></PageHead>
     <div class="wrap page" :class="{ alone: !parts }">
       <nav v-if="parts" aria-label="On this page"><ul><li v-for="p in parts" :key="p.id"><a :href="`#${p.id}`">{{ p.name }}</a></li></ul></nav>
       <article><slot /></article>

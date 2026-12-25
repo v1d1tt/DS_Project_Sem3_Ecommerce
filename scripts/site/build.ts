@@ -70,7 +70,7 @@ const addresses = [
   ...page.departments.flatMap((d) => [`/d/${d.id}`, ...d.categories.map((c) => `/d/${d.id}/${c.id}`)]),
   ...products.map((p) => `/p/${p.slug}`),
   "/help", "/measure", "/credits", "/terms", "/privacy",
-  "/cart", "/checkout", "/orders", "/saved", "/compare", "/account", "/manager", "/404",
+  "/cart", "/checkout", "/orders", "/saved", "/compare", "/sign-in", "/account", "/manager", "/404",
 ];
 const open: string[] = [];
 let bytes = 0;

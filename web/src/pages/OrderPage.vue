@@ -16,16 +16,21 @@ import type { Step } from "../engine/types";
 import { store } from "../shop/catalogue";
 import { dateText, money, plural } from "../shop/format";
 import { act } from "../shop/say";
+import { myOrders, ownerOf } from "../shop/account";
+import { account } from "../shop/prefs";
 import { shop } from "../shop/store";
 
 const route = useRoute();
-const order = computed(() => shop.value?.orders.find((o) => o.number === route.params.number));
+const number = computed(() => String(route.params.number));
+const order = computed(() => myOrders.value.find((o) => o.number === number.value));
+/** The order belongs to an account of this browser, and nobody is signed in. */
+const locked = computed(() => !account.value && ownerOf(number.value) !== undefined);
 /** The visitor comes from the checkout, and nothing has happened to the order since. */
 const sent = ref(false);
 onMounted(() => { sent.value = Boolean(history.state?.fresh); });
 const fresh = computed(() => sent.value && order.value?.step === "placed");
 
-const title = computed(() => (fresh.value && order.value ? `Thank you, ${order.value.address.name.split(" ")[0]}.` : `Order ${String(route.params.number)}`));
+const title = computed(() => (fresh.value && order.value ? `Thank you, ${order.value.address.name.split(" ")[0]}.` : `Order ${number.value}`));
 const line = computed(() => {
   const o = order.value;
   if (!o) return "";
@@ -42,7 +47,10 @@ const print = () => window.print();
 <template>
   <div>
     <PageHead v-if="!shop" :title="title" low />
-    <PageHead v-else-if="!order" stairs title="We can't find this order" :line="`There is no order ${String(route.params.number)} in this browser. Orders stay in the browser you used to place them.`">
+    <PageHead v-else-if="locked" stairs title="Sign in to see this order" :line="`Order ${number} belongs to an account in this browser.`">
+      <p class="start"><RouterLink class="btn" to="/sign-in">Sign in</RouterLink></p>
+    </PageHead>
+    <PageHead v-else-if="!order" stairs title="We can't find this order" :line="account ? `There is no order ${number} in your account.` : `There is no order ${number} in this browser. Orders stay in the browser you used to place them.`">
       <p class="start"><RouterLink class="btn" to="/orders">See my orders</RouterLink></p>
     </PageHead>
     <template v-else>

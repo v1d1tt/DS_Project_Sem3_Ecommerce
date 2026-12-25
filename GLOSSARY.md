@@ -1,5 +1,6 @@
 # Glossary
 
+- **Account:** a user name with a password and its own orders, for show; it lives in one browser.
 - **Asks page:** a page where the query of the address changes what shows; parts that depend on it have `data-asks`.
 - **Bridge:** the `engine-wasm/` crate, which lets the page call the engine.
 - **Card:** the short record of one product that lists show.
@@ -11,6 +12,7 @@
 - **Event:** one change that the engine can apply, such as add to cart, undo or place an order.
 - **Facet:** one group of filter choices, with the count of products for each.
 - **Finished page:** the HTML file of one address, made at build time.
+- **Guest:** a visitor who is not signed in; a guest can buy too.
 - **Hangs:** a mark on a category of things for a wall, such as mirrors and clocks; they do not turn when the engine looks for what fits.
 - **Item number:** the six digits of a product: two for the department, one for the category, two running, one check digit.
 - **Line-up:** the products on the home page, on one floor line at one scale.

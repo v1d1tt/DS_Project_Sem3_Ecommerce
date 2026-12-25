@@ -6,6 +6,7 @@ const KEPT = [
   { what: "Name, email and address from the checkout", why: "So your next order needs no typing" },
   { what: "Units, your free space, your height and the size of your screen", why: "For the drawings at true scale" },
   { what: "Products you viewed", why: "For the row Recently viewed" },
+  { what: "If you make an account: its name, its orders and a code made from your password", why: "So you can sign in again. The password itself is not kept" },
 ];
 </script>
 
@@ -26,7 +27,7 @@ const KEPT = [
       <ul>
         <li>No cookies, no advertising and no counting of visitors.</li>
         <li>No files from other sites. The browser gets everything from this address and is told to refuse the rest.</li>
-        <li>No accounts and no emails.</li>
+        <li>No emails, and no account outside your browser.</li>
       </ul>
     </section>
     <section class="prose">

@@ -66,7 +66,7 @@ function close(message: Message, run?: () => void) {
   .added .x { margin-left: auto; }
 }
 @media (min-width: 52.01rem) {
-  .under { position: absolute; top: 0.5rem; bottom: auto; left: auto; right: max(var(--side), calc((100% - var(--max)) / 2)); translate: none; }
+  .under { position: absolute; top: calc(0.5rem + var(--bar, 0rem)); bottom: auto; left: auto; right: max(var(--side), calc((100% - var(--max)) / 2)); translate: none; }
   .under .msg-enter-from, .under .msg-leave-to { transform: translateY(-1rem); }
   .under .msg-leave-active { top: 0; bottom: auto; }
 }

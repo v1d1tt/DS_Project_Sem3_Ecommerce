@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { MIRROR, addToCart, expect, message, mounted, money, placeOrder, product, saved, test, visit } from "./shop";
+import { MIRROR, addToCart, expect, managed as test, message, mounted, money, placeOrder, product, saved, visit } from "./shop";
 
 const mirror = product(MIRROR);
 const inQueue = (page: Page, number: string) => page.getByRole("navigation", { name: "Orders" }).getByRole("button", { name: number });
@@ -33,6 +33,15 @@ test("I pack and send an order, and the shopper sees the new step", async ({ pag
   await page.getByRole("link", { name: "Track an order" }).first().click();
   await page.getByRole("main").getByRole("listitem").filter({ hasText: number }).first().getByRole("link", { name: "Track order" }).click();
   await expect(step(page)).toContainText("On its way");
+});
+
+test("a message does not cover the menu of the manager", async ({ page }) => {
+  await visit(page, "/manager");
+  await page.getByRole("button", { name: "Pack it" }).click();
+  await expect(message(page, "is packed.")).toBeVisible();
+  const free = { trial: true, timeout: 1000 };
+  await page.getByRole("navigation", { name: "Store manager" }).getByRole("link", { name: "Orders" }).click(free);
+  await page.getByRole("main").getByRole("button", { name: "Sign out" }).click(free);
 });
 
 test("I change a price and take it back, and the product page shows both", async ({ page }) => {

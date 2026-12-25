@@ -20,6 +20,7 @@ import { departments, store } from "../shop/catalogue";
         <nav aria-label="Service"><h2>Service</h2>
           <ul>
             <li><RouterLink to="/orders">Track an order</RouterLink></li>
+            <li><RouterLink to="/account">Your account</RouterLink></li>
             <li><RouterLink to="/help#delivery">Delivery</RouterLink></li>
             <li><RouterLink to="/help#returns">Returns within {{ store.returnsDays }} days</RouterLink></li>
             <li><RouterLink to="/help#shoe-sizes">Shoe sizes</RouterLink></li>

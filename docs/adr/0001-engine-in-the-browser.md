@@ -1,6 +1,6 @@
 # 0001: Run the Rust engine in the browser as WebAssembly
 
-Status: accepted, 2026-12-16. Text corrected on 2026-12-24.
+Status: accepted, 2026-12-16. Text corrected on 2026-12-25.
 
 ## Context
 
@@ -12,9 +12,9 @@ Write the store engine as a Rust library with no browser type (`engine/`). Compi
 
 ## Consequences
 
-- The site is static files. It has no running costs, no cold start and no accounts.
+- The site is static files. It has no running costs and no cold start.
 - A change in one browser does not show in another. Stock and prices are private to the visitor.
 - The store manager works on the orders of the visitor and on 14 made-up orders, marked as made up.
-- There is no sign-in and no check on a server.
+- No server checks anything. The sign-in is a demo inside the browser ([0014](0014-demo-sign-in.md)).
 - The engine has no WebAssembly types, so a server can use the same code later.
 - The engine starts after the page shows. See [0007](0007-prerendered-pages.md).

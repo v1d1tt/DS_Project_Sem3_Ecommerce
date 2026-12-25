@@ -32,7 +32,7 @@ const half = (n: number) => `${Math.floor(n)}${n % 1 ? "½" : ""}`;
     <section id="orders" class="prose">
       <h2>Orders</h2>
       <p>Open <RouterLink to="/orders">your orders</RouterLink> to track a parcel. You can cancel an order until it ships. After that, wait for it to arrive and return it.</p>
-      <p>Orders are kept in the browser you used. On another device, or after you clear the data of this site, the list is empty.</p>
+      <p>Orders are kept in the browser you used. On another device, or after you clear the data of this site, the list is empty. The orders of an account show when you <RouterLink to="/sign-in">sign in</RouterLink>.</p>
     </section>
 
     <section id="returns" class="prose">

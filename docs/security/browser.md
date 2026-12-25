@@ -1,12 +1,12 @@
 # Browser security
 
-Status on 2026-12-24.
+Status on 2026-12-25.
 
 ## What we protect
 
-There is no server and no account. Three things need protection:
+There is no server. Three things need protection:
 
-1. The data of the visitor in their browser: cart, saved items, orders, reviews, name and address.
+1. The data of the visitor in their browser: cart, saved items, orders, reviews, name and address, and the demo accounts.
 2. The site itself: what it sends and which code runs.
 3. The trust of the visitor: nothing is sold or charged, and no page asks for a card ([decision 0013](../adr/0013-no-server-and-no-card-field.md)).
 
@@ -26,7 +26,7 @@ There is no server and no account. Three things need protection:
 | `object-src 'none'` | No plug-ins |
 | `base-uri 'none'` | No tag can move where the addresses of the page point |
 | `frame-ancestors 'none'` | No other site can show the store in a frame |
-| `form-action 'self'` | A form can only open a page of this site. The search works before the scripts are there. The button of the order form is off until the scripts run, so an address never gets into a link |
+| `form-action 'self'` | A form can only open a page of this site. The search works before the scripts are there. The buttons of the order form and of the sign-in are off until the scripts run, so an address or a password never gets into a link |
 
 The data blocks in the HTML are JSON, which the browser does not run.
 
@@ -44,9 +44,20 @@ The data blocks in the HTML are JSON, which the browser does not run.
 | --- | --- | --- |
 | IndexedDB | `yardstick:shop` | Cart, saved items, comparison, products looked at, reviews, orders with name, address and email, and changes of stock and prices |
 | localStorage | `yardstick:buyer` | Name, email and address from the checkout |
+| localStorage | `yardstick:accounts` | For each demo account: the user name, a random salt, a code made from the password, and the numbers of its orders |
+| localStorage | `yardstick:account`, `manager` | Who is signed in |
 | localStorage | `yardstick:units`, `space`, `screen`, `height` | Units, the free space, the screen size and the height of the visitor |
 
-The store sets no cookie. On `/account` the visitor can download all of it as `yardstick-data.json`, or delete all of it. `/privacy` says what is kept and why.
+The store sets no cookie. On `/account` the visitor can download it as `yardstick-data.json`, or delete all of it. The file names the account that is signed in, without the code of its password. `/privacy` says what is kept and why.
+
+## The demo sign-in
+
+The sign-in is for show and protects nothing ([decision 0014](../adr/0014-demo-sign-in.md)). Anyone who can use the browser can read or change what it keeps. Only the password needs care, because many people use one password in several places.
+
+- The browser never keeps the password. It keeps a code made with PBKDF2, SHA-256, 600,000 rounds and a random salt for each account. The number of rounds follows the [advice of OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- The page asks for a password that is used nowhere else.
+- A new password needs 8 characters or more, and has no other rule.
+- The sign-in of the manager stands on the page and in the code. It opens a demo store in the browser of the visitor, and nothing else.
 
 ## Text from outside
 
@@ -70,5 +81,6 @@ The store sets no cookie. On `/account` the visitor can download all of it as `y
 - CI tests the built engine in git, and checks its fingerprint against the code. It does not compare the file byte by byte with a new build.
 - The engine sets no limit on the number of orders, so none on the size of the saved state. This affects only the browser of the visitor.
 - The data is not encrypted. Anyone who can use this browser can read it, and so can an extension with access to the site.
+- Nothing limits how often a person can try a password. They could remove such a limit in their own browser.
 - The host sees the internet address of a visitor and the files the browser asks for.
 - The tools that make photos run on the computer of a developer. Only `rembg` has a fixed version there, and the originals have no checksum.

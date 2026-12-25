@@ -54,7 +54,7 @@ At this size a sort would do the same. The heap is the right shape when orders a
 No. Two long things can pass the volume rule and still not fit side by side. A real warehouse would place the things one by one, or try boxes with a packing heuristic.
 
 **What would change with a real server?**
-The desk would read orders from a database, and totals would be updated when an order changes. Staff would need a login, because now anyone can open the page and change prices in their own browser.
+The desk would read orders from a database, and totals would be updated when an order changes. Staff would need a real login. The sign-in of slice 17 is a demo, and it opens a store that exists only in the browser of the visitor.
 
 **Why is 'days left' only a rough number?**
 It assumes that the next weeks sell like the last 30 days. It does not know seasons or delivery times from suppliers.
