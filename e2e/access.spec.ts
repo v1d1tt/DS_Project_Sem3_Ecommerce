@@ -138,6 +138,16 @@ used.describe("with a finger", () => {
     expect(low.length / main.length, low.map((c) => `${c.h} px on ${c.path}: ${c.name}`).join("\n")).toBeLessThanOrEqual(0.1);
   });
 
+  used("each size button on the home page is 44 px or more both ways", async ({ page, usedShop }) => {
+    await ready(page, "/", usedShop.order);
+    for (const width of [320, 375, 430]) {
+      await page.setViewportSize({ width, height: 812 });
+      const sizes = await page.getByRole("group", { name: "Pick a size" }).getByRole("button").evaluateAll((all) => all.map((e) => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); }));
+      expect(sizes.length).toBe(10);
+      expect(Math.min(...sizes), `at ${width} px`).toBeGreaterThanOrEqual(44);
+    }
+  });
+
   used("a tap on the picture of a department opens the department", async ({ page, usedShop }) => {
     await ready(page, "/", usedShop.order);
     await page.getByRole("region", { name: /^Twelve departments/ }).locator(".block").filter({ has: page.getByRole("link", { name: "Lighting" }) }).locator(".sign").tap({ force: true });

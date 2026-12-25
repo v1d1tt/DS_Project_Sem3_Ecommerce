@@ -253,9 +253,10 @@ p { max-width: 27rem; font-size: var(--t-4); line-height: 1.45; }
   .words { gap: 0.875rem; }
   h1 { font-size: clamp(2.5rem, 12.5vw, 3.5rem); }
   p { font-size: var(--t-3); }
-  /* On a small screen the rods stand up: one stair for each size. */
-  .rods { grid-row: 3; height: 7.5rem; align-items: flex-end; }
-  .rods button, .rods .len-1, .rods .len-2, .rods .len-3 { flex: 1 1 0; height: calc(2.25rem + var(--len) * 0.525rem); padding: 0.5rem 0 0; align-content: start; text-align: center; font-size: 0.8125rem; }
+  /* On a small screen the rods stand up: five stairs on a base of the five large sizes. Ten in a row are too narrow for a finger. */
+  .rods { grid-row: 3; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; height: auto; padding-top: 0.75rem; }
+  .rods button { height: calc(2.25rem + var(--len) * 0.525rem); padding: 0.5rem 0 0; align-content: start; text-align: center; }
+  .rods button:nth-of-type(n + 6) { height: 3.5rem; padding: 0; align-content: center; }
   .rods .count, .rods .unit { display: none; }
   /* The low stairs on the left leave room for it. */
   .what { display: block; position: absolute; left: var(--side); top: 0.375rem; font-size: var(--t-1); font-weight: 650; }
