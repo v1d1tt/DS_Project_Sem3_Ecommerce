@@ -57,7 +57,7 @@ The sign-in is for show and protects nothing ([decision 0014](../adr/0014-demo-s
 - The browser never keeps the password. It keeps a code made with PBKDF2, SHA-256, 600,000 rounds and a random salt for each account. The number of rounds follows the [advice of OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
 - The page asks for a password that is used nowhere else.
 - A new password needs 8 characters or more, and has no other rule.
-- The sign-in of the manager stands on the page and in the code. It opens a demo store in the browser of the visitor, and nothing else.
+- The login of the manager stands neither on the page nor as text in the code. The code holds what the same PBKDF2 makes of both words, and a wrong login gets one error for both. This keeps visitors out, but not a person who knows the tools of the browser. Behind it is only a demo store in that browser.
 
 ## Text from outside
 

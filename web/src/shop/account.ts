@@ -4,12 +4,12 @@ import { computed } from "vue";
 import { account, accounts } from "./prefs";
 import { engine, shop } from "./store";
 
-/** The sign-in of the store manager. The page shows it, so it is no secret. */
-export const MANAGER = { name: "admin", password: "password123" };
+/** What `keyOf` makes of the user name and the password of the store manager. The two words are in no file. */
+const MANAGER = { salt: "c9e61846-df9f-4358-b205-f144b2150a03", key: "4F5DZrZ4PykTqfGqlJnxuZaI232E4/eIQ5iRaNxVTO4=" };
 
-/** One sentence for each field that is not right. */
-export interface Problems { name?: string; password?: string }
-const problemsIn = (all: Record<keyof Problems, string | false | undefined>): Problems | null => {
+/** One sentence for each field that is not right, or one for both when the page does not say which it is. */
+export interface Problems { name?: string; password?: string; both?: string }
+const problemsIn = (all: Record<"name" | "password", string | false | undefined>): Problems | null => {
   const found = Object.entries(all).filter(([, text]) => text);
   return found.length ? Object.fromEntries(found) : null;
 };
@@ -56,10 +56,12 @@ export async function signIn(name: string, password: string): Promise<Problems |
 export const signOut = () => { account.value = null; };
 
 /** Only looks at the two words. The manager's page opens itself when they are right. */
-export const checkManager = (name: string, password: string) => problemsIn({
-  name: name.trim().toLowerCase() !== MANAGER.name && `The user name of this demo is ${MANAGER.name}.`,
-  password: password !== MANAGER.password && `The password of this demo is ${MANAGER.password}.`,
-});
+export async function checkManager(name: string, password: string): Promise<Problems | null> {
+  const problems = problemsIn({ name: !name.trim() && "Enter your user name.", password: !password && "Enter your password." });
+  if (problems) return problems;
+  const key = await keyOf(`${name.trim().toLowerCase()}\n${password}`, MANAGER.salt);
+  return key === MANAGER.key ? null : { both: "Wrong credentials. Check the user name and the password." };
+}
 
 /** The name of the account that placed this order. Undefined when a guest did. */
 export const ownerOf = (number: string) => accounts.value.find((a) => a.orders.includes(number))?.name;

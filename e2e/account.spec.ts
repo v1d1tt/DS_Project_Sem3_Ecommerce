@@ -1,6 +1,6 @@
 // The demo sign-in: an account of this browser, and the store manager.
 import type { Page } from "@playwright/test";
-import { MIRROR, addToCart, expect, message, placeOrder, product, saved, signIn, test, visit } from "./shop";
+import { MANAGER_LOGIN, MIRROR, addToCart, expect, message, ownManager, placeOrder, product, saved, signIn, test, visit } from "./shop";
 
 const mirror = product(MIRROR);
 const PASSWORD = "true size 24";
@@ -60,10 +60,13 @@ test("what I ordered as a guest moves into my new account", async ({ page }) => 
 });
 
 test("the store manager signs in and packs the order of a shopper who signed out", async ({ page }) => {
+  await ownManager(page);
   await visit(page, "/sign-in");
   await signUp(page, "Sam");
   await addToCart(page, MIRROR);
   const number = await placeOrder(page);
+  await expect(page.getByRole("button", { name: "Pack it" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the store manager" }), "a shopper has no login for it").toHaveCount(0);
   await saved(page);
   await signOut(page);
 
@@ -71,10 +74,12 @@ test("the store manager signs in and packs the order of a shopper who signed out
   const queue = page.getByRole("navigation", { name: "Orders" }).getByRole("button", { name: number });
   await expect(page.getByLabel("User name")).toBeVisible();
   await expect(queue).toHaveCount(0);
-  await signIn(page, "Sam", PASSWORD);
-  await expect(page.getByLabel("User name")).toHaveAccessibleDescription("The user name of this demo is admin.");
-  await page.getByRole("button", { name: "Fill it in" }).click();
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await expect(page.getByRole("main").getByRole("button"), "nothing gives the login away").toHaveText(["Show password", "Sign in"]);
+  await signIn(page, MANAGER_LOGIN.name, "true size 25");
+  for (const field of ["User name", "Password"]) await expect(page.getByLabel(field, { exact: true })).toHaveAccessibleDescription("Wrong credentials. Check the user name and the password.");
+  await expect(page.getByLabel("User name")).toBeFocused();
+  await expect(queue).toHaveCount(0);
+  await signIn(page, MANAGER_LOGIN.name, MANAGER_LOGIN.password);
   await expect(message(page, "You are signed in as the store manager.")).toBeVisible();
   await queue.click();
   await expect(page.getByText("Your own order, from the account Sam.")).toBeVisible();
@@ -126,9 +131,9 @@ test.describe("on a phone", () => {
   });
 
   test("after the sign-in the store manager starts at the top of the page", async ({ page }) => {
+    await ownManager(page);
     await visit(page, "/manager");
-    await page.getByRole("button", { name: "Fill it in" }).click();
-    await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await signIn(page, MANAGER_LOGIN.name, MANAGER_LOGIN.password);
     await expect(page.getByRole("main").getByRole("button", { name: "Sign out" })).toBeInViewport();
   });
 });

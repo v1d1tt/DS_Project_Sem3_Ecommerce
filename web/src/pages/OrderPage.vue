@@ -17,7 +17,7 @@ import { store } from "../shop/catalogue";
 import { dateText, money, plural } from "../shop/format";
 import { act } from "../shop/say";
 import { myOrders, ownerOf } from "../shop/account";
-import { account } from "../shop/prefs";
+import { account, manager } from "../shop/prefs";
 import { shop } from "../shop/store";
 
 const route = useRoute();
@@ -63,7 +63,7 @@ const print = () => window.print();
           <section aria-labelledby="where">
             <h2 id="where" aria-live="polite">{{ sentenceOf(order) }}</h2>
             <StepRod :order="order" />
-            <p v-if="next" class="play no-print"><span>Demo: move this order to the next step</span><button type="button" class="btn slim" @click="move(next)">{{ WORK_NAMES[next] }}</button><RouterLink :to="`/manager?order=${order.number}`" class="link small">Open the store manager</RouterLink></p>
+            <p v-if="next" class="play no-print"><span>Demo: move this order to the next step</span><button type="button" class="btn slim" @click="move(next)">{{ WORK_NAMES[next] }}</button><RouterLink v-if="manager" :to="`/manager?order=${order.number}`" class="link small">Open the store manager</RouterLink></p>
           </section>
 
           <section aria-labelledby="things">

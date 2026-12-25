@@ -19,7 +19,7 @@ A C++11 web server (`backend/main.cpp`, 439 lines, cpp-httplib + nlohmann/json s
 
 | Area | Finding |
 |---|---|
-| Security | Plain-text passwords committed in `backend/auth.json` (`admin` / `password123`) and `backend/users.csv`. New sign-ups are appended in plain text. |
+| Security | Plain-text passwords committed in `backend/auth.json` and `backend/users.csv`. New sign-ups are appended in plain text. |
 | Security | Session tokens are kept in memory and never expire. No rate limit on sign-in. |
 | Security | Review text is shown with `innerHTML` in `public/app.js`, so a review can run a script (stored XSS). |
 | Correctness | The client sends prices and totals; the server trusts parts of the request. Quantities are not range-checked (negative quantities possible). |

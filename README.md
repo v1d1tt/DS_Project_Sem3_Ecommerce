@@ -18,7 +18,7 @@ Version 1.0.0 is released.
 | Choose | Colours, sizes, stock, delivery dates, reviews, size guides and a comparison of up to four products. A view next to a person, a door or a phone, the real size on your own screen, and 3D for 26 products. |
 | Measure | `Will it fit?` takes the size of a free space, lists what fits, and draws it to scale. Centimetres or inches. |
 | Buy | A cart with undo, promo codes, delivery choices and items saved for later. Checkout as a guest or with an account, then order tracking, cancel, return and buy again. There is no card field. |
-| Run the store | A manager page to pack and ship orders, change stock and prices, and see sales and products that run low. Sign in as `admin` with the password `password123`. |
+| Run the store | A manager page with its own sign-in, to pack and ship orders, change stock and prices, and see sales and products that run low. |
 
 | | |
 |---|---|

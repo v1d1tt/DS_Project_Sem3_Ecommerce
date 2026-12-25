@@ -21,7 +21,7 @@ async function findProduct(page: Page) {
 
 test("I pack and send an order, and the shopper sees the new step", async ({ page }) => {
   const number = await order(page);
-  await page.getByRole("link", { name: "Store manager" }).last().click();
+  await page.getByRole("link", { name: "Open the store manager" }).click();
   await expect(inQueue(page, number)).toContainText("yours");
   await inQueue(page, number).click();
   await page.getByRole("button", { name: "Pack it" }).click();

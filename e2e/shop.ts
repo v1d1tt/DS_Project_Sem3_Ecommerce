@@ -1,3 +1,4 @@
+import { pbkdf2Sync } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { test as base, expect, type BrowserContext, type Locator, type Page } from "@playwright/test";
 
@@ -174,6 +175,17 @@ export async function fillAddress(page: Page) {
   await page.getByLabel("Postcode").fill("97205");
   await page.getByLabel("City").fill("Portland");
   await page.getByLabel("Country").selectOption({ label: "United States" });
+}
+
+export const MANAGER_LOGIN = { name: "boss", password: "true size 26" };
+/** The real login of the store manager is in no file. This puts the code of the one above in its place. */
+export async function ownManager(page: Page) {
+  const [, salt, key] = /MANAGER = { salt: "(.+?)", key: "(.+?)" }/.exec(readFileSync("web/src/shop/account.ts", "utf8"))!;
+  const own = pbkdf2Sync(`${MANAGER_LOGIN.name}\n${MANAGER_LOGIN.password}`, salt!, 600_000, 32, "sha256").toString("base64");
+  await page.route("**/assets/*.js", async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(key!, own) });
+  });
 }
 
 /** Fills in the sign-in form of a shopper or of the store manager, and sends it. */

@@ -83,8 +83,7 @@ it("waits for the orders of the guest when the shop is not read yet", async () =
   expect(seen()).toEqual(["Y-9"]);
 });
 
-it("knows the demo sign-in of the store manager, and no other", () => {
-  expect(checkManager("Admin ", "password123")).toBeNull();
-  expect(checkManager("Sam", PASSWORD)).toEqual({ name: "The user name of this demo is admin.", password: "The password of this demo is password123." });
-  expect(checkManager("admin", PASSWORD)).toEqual({ password: "The password of this demo is password123." });
+it("does not tell a stranger what is wrong with the sign-in of the store manager", async () => {
+  expect(await checkManager("", "")).toEqual({ name: "Enter your user name.", password: "Enter your password." });
+  expect(await checkManager("Sam", PASSWORD)).toEqual({ both: "Wrong credentials. Check the user name and the password." });
 });
