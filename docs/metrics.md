@@ -18,7 +18,7 @@ Lighthouse was already at 99 to 100 for version 0.1.0, because that shop had no 
 | Metric | Before | Target | After |
 |---|---|---|---|
 | Real photos per product | 0 | 3 or more | median 4; 3 of the 330 products have only 2, so the target is missed there |
-| Pages with accessibility rule failures (axe, 2 widths) | 6 of 6 | 0 | 0 of 27, at 390 and 1440 px, also with open menus, sheets and messages |
+| Pages with accessibility rule failures (axe, 2 widths) | 6 of 6 | 0 | 0 of 28, at 390 and 1440 px, also with open menus, sheets, messages and wrong fields |
 | Tap targets under 24 px on the home page at 375 px | 83 of 211 | 0 | 0 of 103 |
 | Main controls of 44 px or more on the home page at 375 px | 42 of 211 | 90 % or more | 103 of 103 (93 in version 1.0.0, where the 10 size buttons were 38 px wide) |
 | Widths from 320 to 1920 px with sideways scroll | 0 of 6 | 0 of 6 | 0 of 6 |
@@ -57,7 +57,7 @@ Lighthouse was already at 99 to 100 for version 0.1.0, because that shop had no 
 | Metric | Before | Target | After |
 |---|---|---|---|
 | Lighthouse agentic browsing score | 50 | 100 | 100 on all four pages |
-| Pages with full text before any script runs | 0 | all | 410 of 415; the other 5 (cart, saved, compare, orders, manager) show data that only the browser of the visitor has |
+| Pages with full text before any script runs | 0 | all | 411 of 416; the other 5 (cart, saved, compare, orders, manager) show data that only the browser of the visitor has |
 | Products with structured data (schema.org) | 0 | all | 330 of 330 |
 
 ## The 40 store features

@@ -7,7 +7,7 @@ import Photo from "./Photo.vue";
 import SearchField from "./SearchField.vue";
 import { departments, freeFrom, store } from "../shop/catalogue";
 import { money } from "../shop/format";
-import { units } from "../shop/prefs";
+import { account, units } from "../shop/prefs";
 import { cartCount, shop } from "../shop/store";
 
 const route = useRoute();
@@ -28,6 +28,8 @@ function escape() {
   menu.value = false;
   opener.value?.focus();
 }
+/** Where the shopper signs in, or their account. */
+const way = computed(() => (account.value ? "/account" : "/sign-in"));
 const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
 </script>
 
@@ -35,13 +37,14 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
   <header class="no-print" @keydown.esc="escape">
     <div class="line on-dark">
       <div class="wrap">
-        <p>Free standard delivery from {{ money(freeFrom).replace(".00", "") }}</p>
+        <p>Free <span class="wide-only">standard </span>delivery from {{ money(freeFrom).replace(".00", "") }}</p>
         <p class="demo">Demo store. Nothing is sold or charged.</p>
         <div class="right">
           <button type="button" class="units" @click="flip">
             <span class="hide">Units:</span> <span :class="{ on: units === 'cm' }">cm</span> <span :class="{ on: units === 'in' }">in</span> <span class="hide">Now {{ units === "cm" ? "centimetres" : "inches" }}</span>
           </button>
-          <RouterLink to="/help">Help</RouterLink>
+          <RouterLink :to="way" class="phone-only"><span class="who"><span v-if="account" class="hide">Account of </span>{{ account ?? "Sign in" }}</span></RouterLink>
+          <RouterLink to="/help" class="wide-only">Help</RouterLink>
           <RouterLink to="/orders" class="wide-only">Track an order</RouterLink>
         </div>
       </div>
@@ -54,7 +57,7 @@ const flip = () => { units.value = units.value === "cm" ? "in" : "cm"; };
       <RouterLink to="/" class="home" :aria-label="`${store.name}, home page`"><Logo /></RouterLink>
       <SearchField class="find" @focusin="menu = false" />
       <nav class="tools" aria-label="Your things">
-        <RouterLink to="/account"><Icon name="user" /><span>Account</span></RouterLink>
+        <RouterLink :to="way"><Icon name="user" /><span class="who"><span v-if="account" class="hide">Account of </span>{{ account ?? "Sign in" }}</span></RouterLink>
         <RouterLink to="/saved"><Icon name="heart" /><span>Saved</span> <b v-if="shop?.saved.length" class="num badge">{{ shop.saved.length }}</b></RouterLink>
         <RouterLink to="/cart" class="cart"><Icon name="bag" /><span>Cart</span> <b v-if="cartCount" class="num badge">{{ cartCount }}</b></RouterLink>
       </nav>
@@ -102,6 +105,8 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .right { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
 .right a { text-decoration: none; min-height: 2rem; display: inline-flex; align-items: center; }
 .right a:hover { text-decoration: underline; }
+.right .phone-only { display: none; }
+.who { max-width: 5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .units { position: relative; display: inline-flex; border: 1px solid #77717f; border-radius: var(--r); }
 .units span { padding: 0.125rem 0.625rem; min-height: 1.625rem; color: #cdc9d4; }
 .units .on { background: #fff; color: var(--ink); font-weight: 700; border-radius: 1.5px; }
@@ -113,6 +118,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 .find { max-width: 46rem; margin-inline: auto; }
 .tools { display: flex; gap: 0.25rem; }
 .tools a { position: relative; display: grid; justify-items: center; align-content: center; min-width: 4rem; min-height: 3rem; font-size: var(--t-1); font-weight: 650; text-decoration: none; border-radius: var(--r); }
+.tools a:first-child { width: 5rem; }
 .tools a:hover { background: var(--ground-2); }
 .badge { position: absolute; top: 0; left: calc(50% + 0.375rem); min-width: 1.25rem; padding: 0 0.3rem; height: 1.25rem; line-height: 1.25rem; text-align: center; border-radius: var(--r); background: var(--rod-2); color: #fff; font-size: var(--t-1); font-weight: 750; }
 
@@ -152,6 +158,7 @@ header { position: relative; z-index: 20; background: var(--ground); border-bott
 }
 @media (max-width: 52rem) {
   .wide-only, .right .wide-only { display: none; }
+  .right .phone-only { display: inline-flex; }
   .main { flex-wrap: wrap; gap: 0.625rem; padding-block: 0.625rem; }
   .open { border: 0; padding: 0; width: 2.75rem; justify-content: center; }
   .find { order: 5; flex-basis: 100%; }

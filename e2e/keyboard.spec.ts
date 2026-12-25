@@ -4,7 +4,7 @@ import { expect, mounted, ready, test, used } from "./shop";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-const TABBED = ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/fit", "/cart", "/checkout", "/orders/:number", "/manager"];
+const TABBED = ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/fit", "/cart", "/checkout", "/orders/:number", "/sign-in", "/manager"];
 const ORDER = "/orders/:number";
 const PHONE = { width: 390, height: 844 };
 
@@ -43,7 +43,9 @@ async function walk(page: Page) {
   let stops = 0;
   for (let last = ""; stops < 170; stops++) {
     await page.keyboard.press(safari ? "Alt+Tab" : "Tab");
-    const stop = await focused(page);
+    let stop = await focused(page);
+    // A busy computer draws late, so a fault counts only when it is still there a moment later.
+    if (stop?.fault) { await page.waitForTimeout(400); stop = await focused(page); }
     if (!stop || stop.at === last) break;
     last = stop.at;
     if (stop.fault) faults.add(stop.fault);

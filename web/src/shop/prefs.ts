@@ -34,14 +34,23 @@ export const bodyHeight = kept<number>("height", 1700);
 /** Who gets the next order. It stays on this device. */
 export const buyer = kept<Address & { email: string }>("buyer", { email: "", name: "", line1: "", line2: "", city: "", region: "", postcode: "", country: "" });
 
+/** An account of the demo sign-in. See account.ts. */
+export interface Account { name: string; /** Random, so that the same password gives each account another key. */ salt: string; /** What the password gives. The password itself is not kept. */ key: string; /** The numbers of its orders. */ orders: string[] }
+export const accounts = kept<Account[]>("accounts", []);
+/** The name of the account that is signed in. Null for a guest. */
+export const account = kept<string | null>("account", null);
+/** The store manager is signed in, next to a shopper or a guest. */
+export const manager = kept<boolean>("manager", false);
+
 export const hasSpace = () => space.value.w !== null || space.value.d !== null || space.value.h !== null;
 
-const read = ref(false);
+/** True when the browser's copy is read. Until then the page shows the same as the ready-made HTML. */
+export const known = ref(false);
 export function readPrefs() {
-  for (const pref of [units, listView, space, dotsPerMm, bodyHeight, buyer]) pref.read();
-  read.value = true;
+  for (const pref of [units, listView, space, dotsPerMm, bodyHeight, buyer, accounts, account, manager]) pref.read();
+  known.value = true;
 }
 /** Runs `work` when the part is mounted and the browser's copy is read. On the first page that is a moment after onMounted. */
 export function onPrefs(work: () => void) {
-  onMounted(() => { if (read.value) work(); else watch(read, work, { once: true }); });
+  onMounted(() => { if (known.value) work(); else watch(known, work, { once: true }); });
 }

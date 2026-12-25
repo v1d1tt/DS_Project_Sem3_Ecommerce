@@ -54,7 +54,7 @@ What is measured:
 ## Interview questions
 
 **What does a Content Security Policy protect here?**
-If someone gets markup into the page, the browser still refuses scripts from other places and inline scripts. There is no server and no login, so the main risk is a bad script that reads the saved address.
+If someone gets markup into the page, the browser still refuses scripts from other places and inline scripts. There is no server, so the main risk is a bad script that reads the saved address.
 
 **Why can a high Lighthouse score be wrong?**
 The score comes from a model of a slow line, and one run of one page. It did not show that photos of another list were loading. Measuring through a real throttled connection did.

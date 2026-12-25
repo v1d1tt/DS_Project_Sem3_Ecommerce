@@ -17,8 +17,8 @@ Version 1.0.0 is released.
 | Find | Search that reads limits such as `lamp under $60` or `desk max 120 cm wide`, corrects typing mistakes and suggests while you type. Filters with live counts, kept in the address. Lists as photos or at one scale. |
 | Choose | Colours, sizes, stock, delivery dates, reviews, size guides and a comparison of up to four products. A view next to a person, a door or a phone, the real size on your own screen, and 3D for 26 products. |
 | Measure | `Will it fit?` takes the size of a free space, lists what fits, and draws it to scale. Centimetres or inches. |
-| Buy | A cart with undo, promo codes, delivery choices and items saved for later. Checkout as a guest, then order tracking, cancel, return and buy again. There is no card field. |
-| Run the store | A manager page to pack and ship orders, change stock and prices, and see sales and products that run low. |
+| Buy | A cart with undo, promo codes, delivery choices and items saved for later. Checkout as a guest or with an account, then order tracking, cancel, return and buy again. There is no card field. |
+| Run the store | A manager page to pack and ship orders, change stock and prices, and see sales and products that run low. Sign in as `admin` with the password `password123`. |
 
 | | |
 |---|---|
@@ -42,9 +42,9 @@ flowchart LR
 
 Search, filters, cart, prices, orders and stock are decided by one engine, written by hand in Rust without a search or store library. It is 259 KB compressed and runs in a Web Worker in the visitor's browser. [docs/engine.md](docs/engine.md) explains it.
 
-There is no server. The cart, the orders and the address stay in the visitor's browser.
+There is no server. The cart, the orders, the address and the accounts stay in the visitor's browser. The sign-in is there for show and protects nothing; [decision 0014](docs/adr/0014-demo-sign-in.md) has the details.
 
-The build runs the same Vue pages and the same engine in Node and writes 415 HTML files, so each page has its text, prices and photos before any script runs.
+The build runs the same Vue pages and the same engine in Node and writes 416 HTML files, so each page has its text, prices and photos before any script runs.
 
 A product is one JSON file with real photos. `npm run new:product` adds one without any code.
 
@@ -97,7 +97,7 @@ While the store runs in development, `/workbench` shows each component in each o
 ## Quality
 
 - 86 engine tests. With random input, each part that stores or finds data must give the same answers as a simple version of itself. Damaged saved data is tested too.
-- 525 unit tests and 136 browser tests, with checks for accessibility, keyboard use, touch sizes and narrow screens.
+- 547 unit tests and 154 browser tests, with checks for accessibility, keyboard use, touch sizes and narrow screens.
 - A strict content security policy without inline scripts. [docs/security/browser.md](docs/security/browser.md) lists the threats and the answers.
 - GitHub Actions runs everything on each pull request, and `main` accepts only a green result. Small dependency updates merge by themselves when all checks pass.
 

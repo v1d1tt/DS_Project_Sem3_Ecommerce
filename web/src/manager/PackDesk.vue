@@ -10,6 +10,7 @@ import Ask from "../parts/Ask.vue";
 import PageHead from "../parts/PageHead.vue";
 import Photo from "../parts/Photo.vue";
 import { dayText, plural, sizeText, timeText, weight } from "../shop/format";
+import { ownerOf } from "../shop/account";
 import { act } from "../shop/say";
 import BoxDrawing from "./BoxDrawing.vue";
 import { boxFor, weightOf } from "./boxes";
@@ -21,6 +22,7 @@ const chosen = ref(String(route.query.order ?? ""));
 const groups = computed(() => (desk.value ? piles(desk.value) : []));
 const order = computed(() => { const all = groups.value.flatMap((g) => g.orders); return all.find((o) => o.number === chosen.value) ?? all[0]; });
 const group = computed(() => groups.value.find((g) => g.orders.includes(order.value!)));
+const owner = computed(() => order.value && ownerOf(order.value.number));
 const box = computed(() => (order.value ? boxFor(order.value.lines) : null));
 const heavy = computed(() => (order.value ? weightOf(order.value.lines) : null));
 const things = (o: Order) => o.lines.reduce((n, l) => n + l.qty, 0);
@@ -80,7 +82,7 @@ const cancel = ref<InstanceType<typeof Ask>>();
         </ul>
         <div class="to">
           <div><h3>Label</h3><address>{{ order.address.name }}<br />{{ order.address.line1 }}<br /><template v-if="order.address.line2">{{ order.address.line2 }}<br /></template>{{ [order.address.city, order.address.region].filter(Boolean).join(", ") }} {{ order.address.postcode }}<br />{{ countryName(order.address.country) }}</address></div>
-          <div><h3>Placed</h3><p>{{ timeText(order.at) }}</p><p class="soft small">{{ order.sample ? "Sample order." : "Your own order." }}</p></div>
+          <div><h3>Placed</h3><p>{{ timeText(order.at) }}</p><p class="soft small">{{ order.sample ? "Sample order." : owner ? `Your own order, from the account ${owner}.` : "Your own order." }}</p></div>
           <div v-if="order.note"><h3>Note for the driver</h3><p>{{ order.note }}</p></div>
         </div>
       </div>

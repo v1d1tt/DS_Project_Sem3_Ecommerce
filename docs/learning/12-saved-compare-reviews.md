@@ -30,7 +30,7 @@ Sample reviews. The written reviews and the counts are made up, and the page say
 | --- | --- | --- |
 | Lists kept by the engine, in Rust 1.100.1 | Separate stores in Vue 3.5.48 | One saved text, one set of checks, and a review changes search and lists |
 | An LRU for viewed products | An array that is cut to 12 | The same structure also caches listings |
-| No account and no password | A login service | No server holds personal data |
+| No account needed | A login service | No server holds personal data. Slice 17 adds a demo account inside the browser |
 | Download as JSON | No export | The visitor can see everything that is kept |
 
 ## What went wrong

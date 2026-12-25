@@ -26,14 +26,14 @@ Owner: Vidit Arora. Version 2 of this plan, written 2026-12-23. It replaces the 
 
 ## Scope
 
-A visitor can: browse 12 departments, search with typos, synonyms and limits ('black lamp under $60'), filter with live counts, compare, save, see stock, choose colour and size, use a cart with undo, use promo codes, check out as a guest, follow, cancel and return an order, buy again, write a review, look at products in 3D. A manager can pack orders, change stock and prices, and read sales.
+A visitor can: browse 12 departments, search with typos, synonyms and limits ('black lamp under $60'), filter with live counts, compare, save, see stock, choose colour and size, use a cart with undo, use promo codes, check out as a guest or with a demo account, follow, cancel and return an order, buy again, write a review, look at products in 3D. A manager can sign in, pack orders, change stock and prices, and read sales.
 
 Pages that a shop needs: help, delivery, returns, size guide, privacy, terms, photo credits.
 
 ## Not in scope
 
 - Payments. The shop is a demo and says so on every page. It never asks for a card number.
-- Accounts on a server. Each visitor has a private store in their own browser (ADR 0001). The privacy page says it in one paragraph.
+- Accounts on a server. Each visitor has a private store in their own browser (ADR 0001), and the sign-in is a demo in that browser (ADR 0014). The privacy page says it in one paragraph.
 - Names of data structures or algorithms on the site. They belong in `docs/engine.md`.
 
 ## Data
@@ -71,3 +71,4 @@ Each slice is one branch, one pull request and one GitHub issue, and it ships to
 | 14 Store manager | Packing queue, stock, prices, sales |
 | 15 Developer experience | One-command start, no Rust needed for UI work, product wizard, component page, docs |
 | 16 Release | Quality pass, metrics, README, demo video, version 1.0.0 |
+| 17 Demo sign-in | Accounts for shoppers and a sign-in for the store manager, for show, inside the browser |

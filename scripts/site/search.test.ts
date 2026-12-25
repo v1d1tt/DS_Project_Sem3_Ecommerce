@@ -29,7 +29,7 @@ describe("the sitemap", () => {
     expect(files["robots.txt"]).toContain(`\nSitemap: ${store.url}/sitemap.xml\n`);
   });
   it("gets no page with visitor data, because those pages say noindex", () => {
-    expect(["/cart", "/checkout", "/orders", "/orders/Y-10482", "/saved", "/compare", "/account", "/manager", "/404"].filter((p) => !noindex(p))).toEqual([]);
+    expect(["/cart", "/checkout", "/orders", "/orders/Y-10482", "/saved", "/compare", "/sign-in", "/account", "/manager", "/404"].filter((p) => !noindex(p))).toEqual([]);
     expect(["/", "/deals", "/new", "/search", "/fit", "/help", "/measure", "/credits", "/terms", "/privacy"].filter(noindex)).toEqual([]);
   });
 });

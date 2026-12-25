@@ -20,7 +20,7 @@ interface Trouble {
   allow: (...patterns: RegExp[]) => void;
 }
 interface Used {
-  /** Cookies, storage and database of a shop with a cart, saved items, a comparison and one order. */
+  /** Cookies, storage and database of a shop with a cart, saved items, a comparison, one order of a guest, and the store manager signed in. */
   state: Awaited<ReturnType<BrowserContext["storageState"]>>;
   order: string;
 }
@@ -49,6 +49,7 @@ export const test = base.extend<{ trouble: Trouble }, { usedShop: Used }>({
       }
       const order = await placeOrder(page);
       await addToCart(page, MIRROR);
+      await page.evaluate(([key, value]) => localStorage.setItem(key!, value!), Object.values(MANAGER));
       const state = await context.storageState({ indexedDB: true });
       await context.close();
       await use({ state, order });
@@ -57,8 +58,12 @@ export const test = base.extend<{ trouble: Trouble }, { usedShop: Used }>({
   ],
 });
 
+/** What the browser keeps while the store manager is signed in. */
+const MANAGER = { name: "yardstick:manager", value: "true" };
 /** A test that starts in a shop that was used before. */
 export const used = test.extend({ storageState: async ({ usedShop }, use) => use(usedShop.state) });
+/** A test that starts with the store manager signed in. */
+export const managed = test.extend({ storageState: async ({ baseURL }, use) => use({ cookies: [], origins: [{ origin: baseURL!, localStorage: [MANAGER] }] }) });
 
 export const CHAIR = "furniture/ambrose-spindle-armchair";
 export const SOFA = "furniture/sorrel-tufted-sofa";
@@ -167,6 +172,13 @@ export async function fillAddress(page: Page) {
   await page.getByLabel("Postcode").fill("97205");
   await page.getByLabel("City").fill("Portland");
   await page.getByLabel("Country").selectOption({ label: "United States" });
+}
+
+/** Fills in the sign-in form of a shopper or of the store manager, and sends it. */
+export async function signIn(page: Page, name: string, password: string, button = "Sign in") {
+  await page.getByLabel("User name").fill(name);
+  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByRole("button", { name: button, exact: true }).click();
 }
 
 /** Orders what is in the cart, with the sample address. Gives the order number. */

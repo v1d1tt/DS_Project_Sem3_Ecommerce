@@ -13,7 +13,8 @@ import { store } from "../shop/catalogue";
       <h2>What it is not</h2>
       <ul>
         <li>An order here is not a contract. Nothing is shipped and nothing is charged.</li>
-        <li>The site never asks for a card or a password. If a page that looks like this one does, close it.</li>
+        <li>The site never asks for a card. If a page that looks like this one does, close it.</li>
+        <li>The sign-in is for show, and protects nothing. Use a password that you use nowhere else.</li>
         <li>The makers, products, prices and reviews are made up. Any match with a real name is a coincidence.</li>
       </ul>
     </section>

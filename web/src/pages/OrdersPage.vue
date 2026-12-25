@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// All orders from this browser, the newest first.
+// All orders of the account or of the guest, the newest first.
 import { computed } from "vue";
 import { largest, standing } from "../cart/lines";
 import StepRod from "../orders/StepRod.vue";
@@ -8,10 +8,13 @@ import { isOpen, sentenceOf } from "../orders/steps";
 import PageHead from "../parts/PageHead.vue";
 import CardRow from "../parts/CardRow.vue";
 import Standing from "../parts/Standing.vue";
+import { myOrders as orders } from "../shop/account";
 import { dateText, money, plural } from "../shop/format";
+import { account, accounts } from "../shop/prefs";
 import { shop } from "../shop/store";
 
-const orders = computed(() => shop.value?.orders ?? []);
+/** This browser has an account, and nobody is signed in. */
+const out = computed(() => !account.value && accounts.value.length > 0);
 const line = computed(() => {
   const open = orders.value.filter(isOpen).length;
   return open ? `${plural(open, "order")} on the way to you.` : "All your orders are delivered or closed.";
@@ -22,8 +25,8 @@ const again = useAgain();
 
 <template>
   <div>
-    <PageHead v-if="shop && !orders.length" stairs title="No orders yet" line="Your orders will appear here. You can track, cancel, return or repeat them.">
-      <p class="start"><RouterLink class="btn" to="/search">Browse all products</RouterLink></p>
+    <PageHead v-if="shop && !orders.length" stairs title="No orders yet" :line="out ? 'You are signed out. The orders of an account show when you sign in.' : 'Your orders will appear here. You can track, cancel, return or repeat them.'">
+      <p class="start"><RouterLink v-if="out" class="btn" to="/sign-in">Sign in</RouterLink><RouterLink class="btn" :class="{ line: out }" to="/search">Browse all products</RouterLink></p>
     </PageHead>
     <PageHead v-else :rod="lines.length ? largest(lines) : undefined" title="Your orders" low :line="shop ? line : undefined" :row="lines.length ? standing(lines) : undefined" :pair="lines.length ? standing(lines, 2, 1.7) : undefined" />
     <div class="wrap">
@@ -49,7 +52,7 @@ const again = useAgain();
 </template>
 
 <style scoped>
-.start { margin-top: 1.25rem; }
+.start { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
 .recent { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .orders { margin-top: 1rem; }
 .orders li { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 9rem; gap: 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }

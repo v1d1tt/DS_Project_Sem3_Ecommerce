@@ -1,13 +1,13 @@
 // Every kind of page, with a shop that holds a cart, saved things, a comparison and an order.
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, ready, test, used } from "./shop";
+import { expect, ready, signIn, test, used } from "./shop";
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
 const PAGES = [
   "/", "/d/furniture", "/d/furniture/sofas", "/d/shoes?colour=black&view=scale", "/search?q=lamp%20under%20%2460", "/search?q=zzzzqqq", "/deals", "/new",
-  "/p/ambrose-spindle-armchair", "/p/quadra-geometric-suitcase", "/fit", "/cart", "/checkout", "/orders", "/orders/:number", "/saved", "/compare", "/account",
+  "/p/ambrose-spindle-armchair", "/p/quadra-geometric-suitcase", "/fit", "/cart", "/checkout", "/orders", "/orders/:number", "/saved", "/compare", "/sign-in", "/account",
   "/manager", "/manager?view=stock", "/manager?view=sales", "/help", "/measure", "/credits", "/terms", "/privacy", "/no-such-page",
 ];
 const ORDER = "/orders/:number";
@@ -53,6 +53,25 @@ const STATES: State[] = [
     name: "a question", path: ORDER, open: async (page) => {
       await page.getByRole("button", { name: "Cancel order" }).click();
       await expect(page.getByRole("dialog")).toBeVisible();
+    },
+  },
+  {
+    name: "a sign-in that is not right", path: "/sign-in", open: async (page) => {
+      await signIn(page, "", "short", "Create account");
+      await expect(page.getByText("Enter a user name.")).toBeVisible();
+    },
+  },
+  {
+    name: "an account", path: "/sign-in", open: async (page) => {
+      await signIn(page, "Sam", "true size 24", "Create account");
+      await expect(page.getByRole("heading", { level: 1, name: "Account" })).toBeVisible();
+      await expect(page.getByRole("main").getByRole("button", { name: "Sign out" })).toBeVisible();
+    },
+  },
+  {
+    name: "the sign-in of the store manager", path: "/manager", open: async (page) => {
+      await page.getByRole("main").getByRole("button", { name: "Sign out" }).click();
+      await expect(page.getByLabel("User name")).toBeVisible();
     },
   },
   {
@@ -160,7 +179,7 @@ used.describe("on a small touch phone", () => {
 
   used("no text leaves its box and the department links do not overlap", async ({ page, usedShop }) => {
     const faults: string[] = [];
-    for (const path of ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/cart", "/checkout", "/manager"]) {
+    for (const path of ["/", "/d/furniture", "/p/ambrose-spindle-armchair", "/cart", "/checkout", "/sign-in", "/manager"]) {
       await ready(page, path, usedShop.order);
       const found = (await page.evaluate(() => {
         const name = (e: Element) => e.textContent!.trim().replace(/\s+/g, " ").slice(0, 30);
