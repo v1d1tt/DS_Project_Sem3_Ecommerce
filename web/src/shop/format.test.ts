@@ -58,10 +58,15 @@ describe("numbers and dates", () => {
     expect(timeText(noon)).toMatch(/^Dec 30,? (at )?12:05\sPM$/);
   });
   it("counts only Monday to Friday as working days", () => {
-    const thursday = Date.UTC(2026, 11, 24, 23, 30);
+    const thursday = Date.UTC(2026, 11, 10, 23, 30);
     const day = (from: number, n: number) => new Date(workingDay(from, n)).getUTCDate();
-    expect([0, 1, 2, 3].map((n) => day(thursday, n))).toEqual([24, 25, 28, 29]);
-    expect(day(Date.UTC(2026, 11, 26), 1)).toBe(28);
-    expect(day(Date.UTC(2026, 11, 27), 1)).toBe(28);
+    expect([0, 1, 2, 3].map((n) => day(thursday, n))).toEqual([10, 11, 14, 15]);
+    expect(day(Date.UTC(2026, 11, 12), 1)).toBe(14);
+    expect(day(Date.UTC(2026, 11, 13), 1)).toBe(14);
   });
+  it.each([
+    ["New Year's Day", "2026-12-31", "2027-01-04"], ["Memorial Day", "2026-05-22", "2026-05-26"], ["4 July", "2025-07-03", "2025-07-07"],
+    ["Labor Day", "2026-09-04", "2026-09-08"], ["Thanksgiving", "2026-11-25", "2026-11-27"], ["Christmas Day", "2026-12-24", "2026-12-28"],
+    ["no closed day: the fourth Monday of five in May", "2027-05-21", "2027-05-24"], ["no closed day: the fifth Thursday in November", "2028-11-29", "2028-11-30"],
+  ])("knows %s", (_, from, next) => expect(new Date(workingDay(Date.parse(from), 1)).toISOString().slice(0, 10)).toBe(next));
 });

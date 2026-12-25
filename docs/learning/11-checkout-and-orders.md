@@ -43,7 +43,7 @@ Buy again. `reorder` puts each line of an old order in the cart, as far as the s
 | --- | --- | --- |
 | A table of allowed steps in Rust 1.100.1 | Flags set by rules in Vue 3.5.48 pages | One place says what is possible, and the page only reads it |
 | The order keeps a copy of its lines | Item numbers only | A later price change does not change an old bill |
-| Dates from working days | A date from a delivery service | There is no server. Weekends do not count, but holidays are not known, so 25 December counts |
+| Dates from working days | A date from a delivery service | There is no server. Weekends and six closed days a year, such as 25 December, do not count |
 | The page sends the time | A clock in the engine | Tests can choose any time |
 | No card field | A test payment form | Nothing is sold, and a demo must not collect card numbers |
 
@@ -51,12 +51,13 @@ Buy again. `reorder` puts each line of an old order in the cart, as far as the s
 
 - The printed order did not name the store. The print view now has the store name, the order number and the date.
 - A question such as 'Cancel order?' now puts the focus on the safe answer.
+- Version 1.0.0 promised a delivery on 1 January. The engine and the pages now know the closed days, and a test compares both on seven dates.
 
 ## The structure behind it
 
 - A table of steps (`engine/src/orders.rs`): a `match` from one step to a list, O(1).
 - The test `the_table_allows_exactly_these_pairs` tries all 64 pairs against a list written by hand. `engine/tests/shop.rs` sends random steps to a real order and compares with a small model.
-- A promise: `working_day` counts one day at a time, at most 365. A property test counts the working days between the two dates.
+- A promise: `working_day` counts one day at a time, at most 365. A property test counts the working days between the two dates, and `six_days_a_year_do_not_count` walks through a plain calendar from 2000 to 2100.
 - `is_sound` checks a saved order before it is used: the steps follow the table and the sums add up.
 
 ## Interview questions

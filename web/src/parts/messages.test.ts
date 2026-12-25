@@ -4,6 +4,7 @@ import { nextTick } from "vue";
 import { messages, say } from "../shop/say";
 import Messages from "./Messages.vue";
 
+vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
 vi.mock("../shop/store", async () => ({ shop: (await import("vue")).shallowRef(null), apply: vi.fn() }));
 
 afterEach(() => { messages.value = []; document.body.innerHTML = ""; });

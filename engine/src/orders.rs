@@ -58,8 +58,7 @@ pub fn sane_time(at: i64) -> i64 {
     at.clamp(TIMES.start, TIMES.end - 1)
 }
 
-/// The day that is `days` working days after `at`, as the start of that day in
-/// UTC. Saturday and Sunday do not count.
+/// The day that is `days` working days after `at`, as the start of that day in UTC.
 pub fn working_day(at: i64, days: u32) -> i64 {
     let mut day = at.div_euclid(DAY);
     // No delivery takes a year.
@@ -71,9 +70,21 @@ pub fn working_day(at: i64, days: u32) -> i64 {
     day * DAY
 }
 
-/// 1 January 1970, day 0, was a Thursday.
+/// Monday to Friday, without six days of the year. The pages count the same way.
 fn is_workday(day: i64) -> bool {
-    (day + 3).rem_euclid(7) < 5
+    // 1 January 1970, day 0, was a Thursday.
+    let weekday = (day + 3).rem_euclid(7);
+    // Days since 1 March, so a leap day is the last one. Until 2100 every fourth year has one.
+    let closed = match ((day - 11_017) * 4 + 3).rem_euclid(1461) / 4 {
+        // 4 July, Christmas Day and New Year's Day.
+        125 | 299 | 306 => true,
+        // Memorial Day, the last Monday in May. Labor Day, the first one in September.
+        85..=91 | 184..=190 => weekday == 0,
+        // Thanksgiving, the fourth Thursday in November.
+        266..=272 => weekday == 3,
+        _ => false,
+    };
+    weekday < 5 && !closed
 }
 
 /// Is this an email address, roughly: one @ and a dot after it?
@@ -317,12 +328,49 @@ mod tests {
 
     #[test]
     fn a_weekend_does_not_count() {
-        // 1 January 2027 is a Friday.
-        let friday = 1_798_761_600_000;
+        // 8 January 2027 is a Friday.
+        let friday = 1_799_366_400_000;
         let days = |from: i64, n| (working_day(friday + from * DAY + 5, n) - friday) / DAY;
         assert_eq!([days(0, 0), days(0, 1), days(0, 5)], [0, 3, 7]);
         assert_eq!([days(1, 1), days(2, 1), days(3, 1)], [3, 3, 4]);
         assert_eq!([days(-1, 2), days(1, 5), days(0, 10)], [3, 7, 14]);
+    }
+
+    /// The reference walks through the calendar, one day at a time.
+    #[test]
+    fn six_days_a_year_do_not_count() {
+        let (mut year, mut month, mut date) = (2000, 1, 1);
+        for day in TIMES.start / DAY..TIMES.end / DAY {
+            let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+            let length = match month {
+                2 => 28 + i32::from(leap),
+                4 | 6 | 9 | 11 => 30,
+                _ => 31,
+            };
+            // 1 January 2000 was a Saturday.
+            let weekday = (day - TIMES.start / DAY + 5) % 7;
+            let closed = match month {
+                1 => date == 1,
+                5 => weekday == 0 && date + 7 > length,
+                7 => date == 4,
+                9 => weekday == 0 && date - 7 < 1,
+                11 => weekday == 3 && date - 21 >= 1 && date - 28 < 1,
+                12 => date == 25,
+                _ => false,
+            };
+            assert_eq!(
+                is_workday(day),
+                weekday < 5 && !closed,
+                "{year}-{month}-{date}"
+            );
+            date += 1;
+            if date > length {
+                (month, date) = (month + 1, 1);
+            }
+            if month > 12 {
+                (year, month) = (year + 1, 1);
+            }
+        }
     }
 
     proptest! {

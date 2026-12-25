@@ -19,7 +19,7 @@ const half = (n: number) => `${Math.floor(n)}${n % 1 ? "½" : ""}`;
   <TextPage title="Help" line="Delivery, returns, sizes and promo codes." :parts="PARTS">
     <section id="delivery" class="prose">
       <h2>Delivery</h2>
-      <p>Your cart shows the options for your order. Days are working days, Monday to Friday.</p>
+      <p>Your cart shows the options for your order. Days are working days, Monday to Friday. New Year's Day, Memorial Day, July 4, Labor Day, Thanksgiving and Christmas Day do not count.</p>
       <div class="table full">
         <table>
           <thead><tr><th scope="col">Option</th><th scope="col">Days</th><th scope="col">Price</th><th scope="col">Free from</th></tr></thead>

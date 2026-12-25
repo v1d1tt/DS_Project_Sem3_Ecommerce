@@ -4,7 +4,7 @@ import { states } from "../workbench/states";
 import Messages from "./Messages.vue";
 
 // The messages are the same for the whole page, so they also show in the place of the real ones.
-export default states(Messages, "Short messages: under the cart on a wide window, at the lower edge on a phone. A message stays while the pointer is on it.", {
+export default states(Messages, "Short messages: under the cart while a wide window shows it, else at the lower edge. A message stays while the pointer is on it.", {
   "say one with a button": {
     $height: 200,
     $act: {

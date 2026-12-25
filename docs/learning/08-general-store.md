@@ -52,6 +52,7 @@ Finished pages:
 - A download script hid a certificate error with a silent `except`. Errors now stop the script with the address in the message.
 - `v-show` writes an inline style, and the strict security policy blocks it in finished HTML. The shop menu stood open. The `hidden` attribute fixed it.
 - A filter address showed the unfiltered list for a moment. The `data-asks` attribute fixed it.
+- On a phone the ten size buttons shared one row, so each was only 38 px wide. They now stand in two rows of five.
 
 ## The structure behind it
 

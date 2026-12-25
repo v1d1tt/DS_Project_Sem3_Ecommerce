@@ -22,6 +22,20 @@ async function useCode(page: Page, code: string) {
   await page.getByRole("button", { name: "Apply" }).click();
 }
 
+test("on a wide window a message stands under the cart, or at the lower edge when the cart is out of view", async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await addToCart(page, MIRROR);
+  const top = async () => (await message(page, "is in your cart.").last().boundingBox())!.y;
+  const under = (await page.getByRole("banner").boundingBox())!.height;
+  await expect.poll(top).toBeGreaterThanOrEqual(under);
+  await expect.poll(top).toBeLessThan(under + 40);
+
+  await page.getByRole("button", { name: "Close message" }).click();
+  await page.evaluate(() => window.scrollTo(0, 420));
+  await page.getByRole("button", { name: "Add to cart", exact: true }).first().click();
+  await expect.poll(top).toBeGreaterThan(768 - 120);
+});
+
 test("I change the number, remove a thing, then undo and redo", async ({ page }) => {
   await addToCart(page, MIRROR);
   await addToCart(page, carrier.id);

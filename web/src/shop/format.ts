@@ -55,13 +55,20 @@ export const dateText = (ms: number) => date.format(ms);
 export const timeText = (ms: number) => stamp.format(ms);
 
 const DAY = 86_400_000;
-/** The day `n` working days after `from`, Monday to Friday, UTC. The engine counts the same way. */
+/** Monday to Friday, without six days of the year, UTC. The engine counts the same way. */
+function isWorkday(t: number): boolean {
+  const day = new Date(t);
+  const [weekday, month, date] = [day.getUTCDay(), day.getUTCMonth() + 1, day.getUTCDate()];
+  if (weekday === 0 || weekday === 6 || ["1/1", "7/4", "12/25"].includes(`${month}/${date}`)) return false;
+  // Memorial Day, Labor Day and Thanksgiving.
+  return !(weekday === 1 && ((month === 5 && date > 24) || (month === 9 && date < 8))) && !(weekday === 4 && month === 11 && date > 21 && date < 29);
+}
+/** The day `n` working days after `from`. */
 export function workingDay(from: number, n: number): number {
   let t = from;
   for (let left = n; left > 0;) {
     t += DAY;
-    const d = new Date(t).getUTCDay();
-    if (d !== 0 && d !== 6) left--;
+    if (isWorkday(t)) left--;
   }
   return t;
 }

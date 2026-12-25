@@ -29,6 +29,7 @@ vi.stubGlobal("fetch", async (url: string) => {
 });
 vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
 vi.stubGlobal("ResizeObserver", class { observe() {} disconnect() {} });
+vi.stubGlobal("IntersectionObserver", class { observe() {} disconnect() {} });
 
 const files = import.meta.glob<Stated>("../**/*.states.ts", { import: "default" });
 
