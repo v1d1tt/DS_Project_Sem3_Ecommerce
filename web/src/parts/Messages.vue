@@ -1,7 +1,17 @@
 <script setup lang="ts">
-import { nextTick, ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import Icon from "./Icon.vue";
 import { dismiss, hold, messages, type Message } from "../shop/say";
+
+/** The lower edge of the header. While it is in view, a wide window shows the messages under the cart. */
+const edge = ref<HTMLElement>();
+const under = ref(true);
+let watcher: IntersectionObserver | undefined;
+onMounted(() => {
+  watcher = new IntersectionObserver(([e]) => { under.value = e!.isIntersecting; });
+  watcher.observe(edge.value!);
+});
+onBeforeUnmount(() => watcher?.disconnect());
 
 const box = ref<HTMLElement>();
 /** The part that had the focus before a message got it. The keyboard goes back there. */
@@ -20,19 +30,22 @@ function close(message: Message, run?: () => void) {
 </script>
 
 <template>
-  <div ref="box" class="messages no-print" role="status" aria-live="polite" @mouseenter="hold(true)" @mouseleave="hold(false)" @focusin="enter" @focusout="hold(false)">
-    <TransitionGroup name="msg">
-      <p v-for="m in messages" :key="m.id" class="msg" :class="[m.tone, { added: m.added }]">
-        <span>{{ m.text }}</span>
-        <RouterLink v-if="m.added && $route.name !== 'cart'" to="/cart" class="go" @click="dismiss(m.id)">Go to cart</RouterLink>
-        <button v-if="m.action" type="button" class="do" @click="close(m, m.action.run)">{{ m.action.name }}</button>
-        <button type="button" class="x" aria-label="Close message" @click="close(m)"><Icon name="close" :size="16" /></button>
-      </p>
-    </TransitionGroup>
+  <div ref="edge" class="edge">
+    <div ref="box" class="messages no-print" :class="{ under }" role="status" aria-live="polite" @mouseenter="hold(true)" @mouseleave="hold(false)" @focusin="enter" @focusout="hold(false)">
+      <TransitionGroup name="msg">
+        <p v-for="m in messages" :key="m.id" class="msg" :class="[m.tone, { added: m.added }]">
+          <span>{{ m.text }}</span>
+          <RouterLink v-if="m.added && $route.name !== 'cart'" to="/cart" class="go" @click="dismiss(m.id)">Go to cart</RouterLink>
+          <button v-if="m.action" type="button" class="do" @click="close(m, m.action.run)">{{ m.action.name }}</button>
+          <button type="button" class="x" aria-label="Close message" @click="close(m)"><Icon name="close" :size="16" /></button>
+        </p>
+      </TransitionGroup>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.edge { position: relative; }
 .messages { position: fixed; z-index: 40; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--foot, 0rem)); left: 50%; translate: -50% 0; display: grid; gap: 0.5rem; width: min(34rem, calc(100vw - 2rem)); }
 .msg { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.5rem 0.5rem 0.5rem 1rem; border-radius: var(--r); background: var(--ink); color: #fff; outline: 2px solid #fff; box-shadow: 0 10px 28px -10px rgb(29 26 34 / 0.5); font-weight: 600; line-height: 1.35; }
 .msg span { flex: 1; }
@@ -52,11 +65,9 @@ function close(message: Message, run?: () => void) {
   .added span { flex-basis: 100%; padding-right: 0.5rem; }
   .added .x { margin-left: auto; }
 }
-/* On a wide window they stand under the cart. The part takes no height, so the page does not move. */
 @media (min-width: 52.01rem) {
-  .messages { position: sticky; top: 0.75rem; bottom: auto; left: auto; translate: none; align-self: flex-end; align-content: start; height: 0; margin-right: max(var(--side), calc((100% - var(--max)) / 2)); }
-  .msg { margin-top: 0.5rem; margin-bottom: -0.5rem; }
-  .msg-enter-from, .msg-leave-to { transform: translateY(-1rem); }
-  .msg-leave-active { top: 0; bottom: auto; }
+  .under { position: absolute; top: 0.5rem; bottom: auto; left: auto; right: max(var(--side), calc((100% - var(--max)) / 2)); translate: none; }
+  .under .msg-enter-from, .under .msg-leave-to { transform: translateY(-1rem); }
+  .under .msg-leave-active { top: 0; bottom: auto; }
 }
 </style>

@@ -43,6 +43,7 @@ Saved state. `engine/src/save.rs` `save` writes one JSON text with a version num
 - After a reload the page could write an empty state before it read the saved one. Now the engine loads first, and all tabs share one lock.
 - Prices were in dollars in one file and in cents in another. All money is now cents from the catalogue script on.
 - The cart page jumped when the saved state arrived (layout shift 0.757). The main part now has a least height, and the shift is 0.
+- On a wide window that was scrolled down, the message about the cart covered the name of the product. It now goes to the lower edge when the cart is out of view.
 
 ## The structure behind it
 
