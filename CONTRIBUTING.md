@@ -92,6 +92,8 @@ Before the first browser test, run `npx playwright install chromium`. When a cha
 3. Give the pull request the title `Slice NN: ...`.
 4. Do not add co-author lines to commits or to the pull request.
 5. The check 'Lint and test' must pass before the merge.
+6. Vercel builds each pull request and adds a comment with a preview. Only the owner of the project can open the preview.
+7. A merge to `main` goes live at https://yardstick-store.vercel.app by itself.
 
 ## When something goes wrong
 
