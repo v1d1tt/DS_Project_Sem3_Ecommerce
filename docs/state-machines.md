@@ -189,9 +189,9 @@ Files: `web/src/parts/SignIn.vue`, `web/src/pages/SignInPage.vue`, `web/src/page
 | Waiting | The scripts do not run yet | On `/sign-in` the form with the button off. On `/manager` only the head of the page |
 | New account | This browser has no account, or 'I am new here' | 'Create account' and '8 characters or more.' |
 | Known account | This browser has an account, or 'I have an account' | 'Sign in' |
-| Manager | The page `/manager` | 'Sign in', with the user name and the password above it |
+| Manager | The page `/manager` | 'Sign in', without the choice of a new account |
 | Busy | The button | 'One moment'. The button is off |
-| Stopped | An empty field, a name that is taken or unknown, or a password that is short or wrong | One sentence under each such field, with the focus on the first one |
+| Stopped | An empty field, a name that is taken or unknown, or a password that is short or wrong | One sentence under each such field, with the focus on the first one. A wrong login of the manager gets one sentence for both fields: 'Wrong credentials' |
 | Done | Everything is right | 'You are signed in as' and the name. A shopper is back on the page before, the manager sees the desk |
 
 ## The review form

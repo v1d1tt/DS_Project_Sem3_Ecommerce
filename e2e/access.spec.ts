@@ -71,7 +71,8 @@ const STATES: State[] = [
   {
     name: "the sign-in of the store manager", path: "/manager", open: async (page) => {
       await page.getByRole("main").getByRole("button", { name: "Sign out" }).click();
-      await expect(page.getByLabel("User name")).toBeVisible();
+      await signIn(page, "Sam", "true size 25");
+      await expect(page.getByRole("alert")).toHaveText("Wrong credentials. Check the user name and the password.");
     },
   },
   {

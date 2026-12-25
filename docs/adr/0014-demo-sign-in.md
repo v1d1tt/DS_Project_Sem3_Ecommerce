@@ -1,6 +1,6 @@
 # 0014: A demo sign-in that lives in the browser
 
-Status: accepted, 2026-12-25
+Status: accepted, 2026-12-25. Changed on the same day: the page no longer shows the login of the store manager.
 
 ## Context
 
@@ -11,7 +11,7 @@ The first version of this project had accounts for shoppers and a sign-in for it
 - An account is a user name, a code made from the password and the numbers of its orders. It lives in localStorage (`web/src/shop/account.ts`).
 - A guest can still buy. A new account takes over what the guest ordered before.
 - The account decides which orders the pages show. The cart, saved items, the comparison, reviews and the address belong to the browser, as before.
-- The store manager has the sign-in of the first version, `admin` and `password123`. The page shows it and has a button that fills it in.
+- The store manager has one login. The page does not show it, and a wrong one gets 'Wrong credentials', without a word about which part is wrong. The code holds only what PBKDF2 makes of the user name and the password together.
 - The manager and a shopper can be signed in at the same time, so one visitor can place an order and pack it.
 - The engine does not know about accounts. It keeps all orders of the browser in one list.
 - The password is not kept. The browser keeps the result of PBKDF2 with SHA-256, 600,000 rounds and a random salt for each account.
