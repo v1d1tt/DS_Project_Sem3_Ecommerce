@@ -97,7 +97,7 @@ While the store runs in development, `/workbench` shows each component in each o
 ## Quality
 
 - 86 engine tests. With random input, each part that stores or finds data must give the same answers as a simple version of itself. Damaged saved data is tested too.
-- 546 unit tests and 154 browser tests, with checks for accessibility, keyboard use, touch sizes and narrow screens.
+- 547 unit tests and 154 browser tests, with checks for accessibility, keyboard use, touch sizes and narrow screens.
 - A strict content security policy without inline scripts. [docs/security/browser.md](docs/security/browser.md) lists the threats and the answers.
 - GitHub Actions runs everything on each pull request, and `main` accepts only a green result. Small dependency updates merge by themselves when all checks pass.
 

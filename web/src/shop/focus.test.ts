@@ -25,6 +25,14 @@ it("goes on near the place of a button that is gone", async () => {
   by("next").remove();
   await now("more");
 });
+it("does not stop at a neighbour that went away too", async () => {
+  const list = by("one").parentElement!;
+  by("x-1").focus();
+  by("one").remove();
+  by("two").remove();
+  list.innerHTML = `<li><a href="/3" id="name-3">three</a></li>`;
+  await now("name-3");
+});
 it("leaves the focus alone when it is somewhere else", async () => {
   by("x-1").focus();
   by("pack").focus();

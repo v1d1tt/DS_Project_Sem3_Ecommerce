@@ -3,7 +3,7 @@
 
 const CAN = "a[href], button, input, select, textarea, summary, [tabindex]";
 const usable = (e: HTMLElement) => e.matches(CAN) && e.tabIndex >= 0 && !e.matches(":disabled") && !e.closest("[hidden]") && (!e.closest("details:not([open])") || e.tagName === "SUMMARY");
-const firstIn = (node: Node | null) => (node instanceof HTMLElement ? [node, ...node.querySelectorAll<HTMLElement>(CAN)].find(usable) : undefined);
+const firstIn = (node: Node | null) => (node instanceof HTMLElement && node.isConnected ? [node, ...node.querySelectorAll<HTMLElement>(CAN)].find(usable) : undefined);
 
 export function keepFocus(main: HTMLElement) {
   let last: Node | null = null;

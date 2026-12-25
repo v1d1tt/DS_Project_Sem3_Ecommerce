@@ -36,6 +36,7 @@ The code of a password. `crypto.subtle` runs PBKDF2 with SHA-256 for 600,000 rou
 - The message 'You are signed in as the store manager' never showed. The form was gone before it could report, and Vue drops events of a part that is gone. The page now opens the desk itself, after the form has reported.
 - A message covered the menu of the manager for five seconds after each click on 'Pack it'. A slow test showed it. Messages on that page now stand below the menu.
 - On a phone the manager landed in the middle of the desk after the sign-in. The address stays the same, so the router did not scroll. The page now goes to its top.
+- After 'Sign out' of the manager, a person with a keyboard started again at the top of the page. The helper in `web/src/shop/focus.ts` chose a button that was gone too. It now takes only parts that are still on the page.
 - On a phone there was no link to the account page at all. The upper line now has 'Sign in', and 'Help' is in the menu and at the foot of the page.
 
 ## Interview questions
